@@ -1,0 +1,269 @@
+<title>مراجعة AegisVault</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a scorecard ledger (complaint → status → evidence), then risks and a decision list. RTL. */
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --fg:#15202b; --muted:#5b6672; --line:#dde3e9; --chip:#eef3f8;
+  --accent:#257de0;
+  --good:#0a7d1f; --good-bg:#e6f4e9; --part:#8a5a00; --part-bg:#fdf3dc; --gap:#c23233; --gap-bg:#fdecec;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --f-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --surface:#181f27; --fg:#e7edf3; --muted:#9aa6b2; --line:#2a3440; --chip:#202933; --accent:#338ced;
+  --good:#4cc764; --good-bg:#16291b; --part:#e7b04a; --part-bg:#2e2512; --gap:#f07475; --gap-bg:#2d1d20; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161c; --surface:#181f27; --fg:#e7edf3; --muted:#9aa6b2; --line:#2a3440; --chip:#202933; --accent:#338ced;
+  --good:#4cc764; --good-bg:#16291b; --part:#e7b04a; --part-bg:#2e2512; --gap:#f07475; --gap-bg:#2d1d20; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0;max-width:70ch}
+ul{margin:0;padding-inline-start:1.2em;display:flex;flex-direction:column;gap:4px}
+code,.en{direction:ltr;unicode-bidi:isolate}
+code{font-family:var(--f-data);font-size:.85em;background:var(--chip);padding:1px 6px;border-radius:4px}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+header{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.1rem;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-family:var(--f-data);font-size:1.7rem;font-weight:500;line-height:1.2;direction:ltr;text-align:right}
+.kpi span{font-size:.85rem;color:var(--muted)}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.callout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.callout.verdict{border-inline-start:0;background:var(--chip);border-color:transparent}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card p{font-size:.93rem}
+
+/* scorecard */
+.legend{display:flex;gap:10px;flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.st.good{background:var(--good-bg);color:var(--good)} .st.good::before{content:"✓"}
+.st.part{background:var(--part-bg);color:var(--part)} .st.part::before{content:"◐"}
+.st.gap{background:var(--gap-bg);color:var(--gap)} .st.gap::before{content:"✕"}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.srow{display:grid;grid-template-columns:minmax(0,14rem) 6.5rem minmax(0,1fr);gap:14px;padding:13px 18px;border-bottom:1px solid var(--line);align-items:start}
+.srow:last-child{border-bottom:0}
+.srow.head{font-size:.75rem;color:var(--muted);padding-block:8px;background:var(--chip)}
+.srow .c{font-weight:500;font-size:.93rem}
+.srow .c small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.srow .e{font-size:.88rem;color:var(--fg)}
+@media (max-width:640px){.srow{grid-template-columns:minmax(0,1fr) auto}.srow .e{grid-column:1/-1}.srow.head span:nth-child(3){display:none}}
+.tally{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
+
+/* risks */
+.risks{display:flex;flex-direction:column;gap:12px}
+.risk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.risk-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.fix{background:var(--chip);border-radius:8px;padding:10px 14px;font-size:.92rem}
+.fix b{font-family:var(--f-display);font-weight:600}
+.sev{font-size:.72rem;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.sev.h{background:var(--gap-bg);color:var(--gap)}
+.sev.m{background:var(--part-bg);color:var(--part)}
+
+/* decisions */
+.decs{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dec{display:grid;grid-template-columns:5.2rem minmax(0,1fr) auto;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:start}
+.dec:last-child{border-bottom:0}
+.dec .id{font-family:var(--f-data);font-size:.82rem;color:var(--accent);padding-top:3px;direction:ltr;text-align:right}
+.dec p{font-size:.92rem}
+.dec .where{font-size:.75rem;color:var(--muted);white-space:nowrap;padding-top:4px}
+@media (max-width:640px){.dec{grid-template-columns:4.4rem minmax(0,1fr)}.dec .where{grid-column:2}}
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--f-data);color:var(--muted);font-size:.9rem;padding-top:2px}
+.step p{font-size:.93rem}
+.note{font-size:.82rem;color:var(--muted)}
+</style>
+
+<div class="wrap" dir="rtl">
+  <header>
+    <div class="eyebrow">مراجعة architecture و product · khaed1/AegisVault · محدّثة على commit df2d80e · 27 نوفمبر 2026</div>
+    <h1>مراجعة AegisVault</h1>
+    <p class="lede">قراءة لوثائق المنتج والـ architecture ومقارنتها بالشكاوى اللي طلعت من 1,429 مراجعة لمنافسين في الـ photo vault، مع اقتراحات وش نضيف ووش نعدّل.</p>
+  </header>
+
+  <section>
+    <h2>وش تغيّر في تحديث 27 نوفمبر</h2>
+    <div class="callout verdict">
+      <p>تعدّل <span class="num">23</span> ملف في <span class="num">30</span> commit (آخرها <code>df2d80e</code>)، وانضاف ملف قرارات جديد فيه PD-18 و PD-21 إلى PD-27، وقرار P-022. القرارات التسعة اللي اقترحتها كلها انضافت للريبو بشكل أو بآخر، وانحلّت كمان مخاطر النطاق والأولويات.</p>
+      <p>في بطاقة المقارنة: الشكاوى اللي ما لها حل في الريبو نزلت من <span class="num">5</span> إلى <span class="num">0</span>، والمغطّاة زادت من <span class="num">4</span> إلى <span class="num">9</span>.</p>
+    </div>
+    <div class="score">
+      <div class="srow head"><span>شكوى السوق</span><span>الحالة الحين</span><span>وش تغيّر</span></div>
+      <div class="srow"><span class="c">ضياع البيانات عند تغيير الجوال<small>كان: مستبعد من Phase 1</small></span><span class="st part">مقبول، يحتاج تحقق</span><span class="e">تعديل P-018: الـ backup والـ restore والنقل لجوال جديد صارت <b>مطلوبة في Phase 1</b>. و P-022 يفضّل استخدام backup الآيفون و Quick Start، بشرط التحقق على أجهزة حقيقية.</span></div>
+      <div class="srow"><span class="c">الصور رهينة الـ paywall<small>كان: غير موجود</small></span><span class="st good">مغطّى</span><span class="e">PD-18: العرض، والتصدير، واستعادة الـ Trash، والـ recovery، والنقل لجوال جديد ما تنقفل خلف اشتراك أبدًا.</span></div>
+      <div class="srow"><span class="c">تحديث يكسر التطبيق<small>كان: أساس موجود</small></span><span class="st good">مغطّى</span><span class="e">PD-24: migration تتحمّل انقطاع التطبيق، وخطة للرجوع، واختبار على مكتبة كبيرة ونسخ iOS beta، وما تنشال أي ميزة بصمت.</span></div>
+      <div class="srow"><span class="c">الـ support<small>كان: جزئي</small></span><span class="st good">مغطّى</span><span class="e">PD-25: Help في الإعدادات وفي شاشات الخطأ، و diagnostics المستخدم يشوفها قبل ما يشاركها، وطلب تقييم في الوقت المناسب. ومساعد AI في الموقع كاتجاه مستقبلي.</span></div>
+      <div class="srow"><span class="c">الفيديو<small>كان: مفتوح</small></span><span class="st good">مغطّى</span><span class="e">PD-22: تشغيل أساسي مع الصوت والـ seeking مطلوب في Phase 1، والملف الأصلي ما يتعدّل.</span></div>
+      <div class="srow"><span class="c">Trash<small>كان: المدة مفتوحة</small></span><span class="st good">مغطّى</span><span class="e">PD-18 يضمن إن الاستعادة من الـ Trash ما تكون مدفوعة. والمدة لسا مفتوحة.</span></div>
+      <div class="srow"><span class="c">ينهار مع آلاف الملفات<small>كان: غير موجود</small></span><span class="st part">مقبول، الأرقام مفتوحة</span><span class="e">PD-21: performance budgets مع dataset من 10,000 ملف وفيديو 4GB، والأرقام تتحدد بعد قياس على أجهزة حقيقية. و PD-23: cache مشفّر للصور المصغّرة.</span></div>
+      <div class="srow"><span class="c">مسح الأصل من الـ Photos<small>كان: غير موجود</small></span><span class="st part">مقرّر بشكل مختلف</span><span class="e">اخترت تحذير واضح مع تأكيد، بدل ما تشترط إن الـ recovery يكون جاهز قبل المسح. قرار معقول، بس مكتوب كملاحظة داخل PD-01–17 (سطر 233) بدون رقم خاص فيه.</span></div>
+      <div class="srow"><span class="c">نسي كلمة السر<small>كان: قوي لكن ثقيل</small></span><span class="st part">تحسّن</span><span class="e">التذكير بالـ recovery صار يزيد مع حجم وأهمية البيانات. لكن الـ 33 كلمة لكل vault ما تغيّرت، و workspace recovery لسا مؤجّل.</span></div>
+      <div class="srow"><span class="c">Decoy و duress<small>كان: غير موجود</small></span><span class="st part">هدف طويل المدى</span><span class="e">PD-26: الحماية من الإكراه هدف رسمي، بدون أي وعد لـ Phase 1، وبدون تسويق لها قبل تحقق مستقل. هذا متّسق مع مبدأ الصدق في الـ claims.</span></div>
+      <div class="srow"><span class="c">نطاق Phase 1 وأولوية البحث<small>كانت: مخاطر 4 و 5</small></span><span class="st good">انحلّت</span><span class="e">Credentials و AutoFill انتقلوا لـ Phase 2، وانضاف "Time-box security research" للـ roadmap، و vertical slice من 10 خطوات.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>اللي باقي، والمخاطر الجديدة</h2>
+    <div class="risks">
+      <article class="risk">
+        <div class="risk-head"><h3>أ. P-022 رهان ما تحقّقنا منه، وهو مو في الـ vertical slice</h3><span class="sev h">عالي</span></div>
+        <p>كل خطة النقل لجوال جديد مبنية على سلوك iOS: هل ملفات التطبيق المشفّرة تنتقل في backup الآيفون وفي Quick Start، والمفاتيح ما تنتقل. الـ vertical slice فيه 10 خطوات، وولا وحدة منها تختبر هذا. ولو طلع السلوك مختلف، تصميم الـ backup كله يتغيّر.</p>
+        <div class="fix"><b>الاقتراح:</b> اعمل spike صغير بدري، يعني تطبيق تجريبي بسيط مو منتج، على جهازين حقيقيين: backup على iCloud، و backup مشفّر على الكمبيوتر، و Quick Start. وتأكد من ثلاث أشياء: الملفات وصلت، ومفاتيح <code>ThisDeviceOnly</code> ما وصلت، والـ recovery يفك البيانات. وضيفه كخطوة 11 في الـ slice.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>ب. مساحة iCloud، والتطبيق ما يعرف إذا الـ backup نجح</h3><span class="sev h">عالي</span></div>
+        <p>iCloud المجاني 5GB بس، و vault فيه فيديوهات يتعدّاها بسهولة. وقتها الـ backup يفشل، والتطبيق ما عنده طريقة يعرف فيها إن نسخة iOS نجحت. فالمستخدم بيفترض إن بياناته محفوظة وهي مو محفوظة، وهذا نفس نمط "lost everything" في المراجعات. والوثائق ما تذكر حجم الـ backup أبدًا.</p>
+        <div class="fix"><b>الاقتراح:</b> (1) شاشة "حالة الاستمرارية" تقول بصدق وش التطبيق يقدر يعرفه ووش ما يقدر. (2) طريق بديل ما يعتمد على iCloud، مثل backup مشفّر على الكمبيوتر، أو أرشيف مشفّر يدوي إلى Files أو USB. (3) تحذير لما حجم الـ vault يقرّب من حدود iCloud الشائعة.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>ج. وثائق لسا تقول الكلام القديم</h3><span class="sev m">متوسط</span></div>
+        <p><code>README.md</code> و <code>PRODUCT_VISION_AND_PRINCIPLES.md</code> (القسمين 6 و 7) لسا يقولون إن Phase 1 فيه Passwords و TOTP و AutoFill، وإن الـ backup "outside Phase 1 under P-018". الـ README هو أول شي يقراه أي شخص، وأي AI agent بيشتغل على الريبو، فالتعارض هذا ممكن يخلّي أحد يبني نطاق غلط.</p>
+        <div class="fix"><b>الاقتراح:</b> حدّث الملفين ليطابقون PD-18 إلى PD-27 و P-022. وأعطِ قرار "مسح الأصل" رقمه الخاص، لأن الأرقام PD-19 و PD-20 مو موجودة كسجل، وهذا يربك الربط بين الوثائق.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>د. تسجيل الصوت انضاف للنطاق ولأول vertical slice</h3><span class="sev m">متوسط</span></div>
+        <p>PD-27 ميزة جديدة تضيف صلاحية microphone، وتسجيل في الخلفية، وقوانين موافقة على التسجيل. وهي الخطوة 6 في أول slice، بينما الفيديو، أكثر ميزة ممدوحة في المراجعات، مو موجود فيه. ما عندي بيانات من المراجعات عن الطلب على تسجيل الصوت في هذا السوق، لأني ما قسته.</p>
+        <div class="fix"><b>الاقتراح:</b> خلّ التسجيل في Phase 1 إذا تبغاه، بس فكّر تبدّل الخطوة 6 في الـ slice: استيراد فيديو وتشغيله بدل تسجيل الصوت. الفيديو يختبر الـ streaming decryption والـ cache والملفات الكبيرة، وهذي أخطر نقاط تقنية عندك.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>هـ. الـ 33 كلمة</h3><span class="sev m">متوسط</span></div>
+        <p>الـ recovery ما تغيّر: SLIP-39 فيه 33 كلمة، لكل vault. التذكير المتدرّج يساعد، لكن هذي لسا أكبر نقطة احتكاك للمستخدم العادي.</p>
+        <div class="fix"><b>الاقتراح:</b> اختبار usability بدري مع 5 أشخاص مو تقنيين على شاشة الـ recovery بس، قبل ما تثبّت الـ UX.</div>
+      </article>
+    </div>
+  </section>
+
+  <h2 style="margin-bottom:-28px">المراجعة الأصلية (commit 182510b)</h2>
+
+  <div class="kpis" role="list">
+    <div class="kpi" role="listitem"><b>43</b><span>وثيقة في docs</span></div>
+    <div class="kpi" role="listitem"><b>~145k</b><span>كلمة (بدون original-source)</span></div>
+    <div class="kpi" role="listitem"><b>38</b><span>قرار منتج (P و PD)</span></div>
+    <div class="kpi" role="listitem"><b>0</b><span>سطر من كود التطبيق</span></div>
+  </div>
+
+  <div class="callout verdict">
+    <h3>الخلاصة</h3>
+    <p>الـ architecture من أنضج اللي ممكن تشوفه في مشروع بهذا الحجم. التفكير في الحدود الأمنية والصدق في الـ claims والـ integrity أقوى بكثير من كل المنافسين. والأغلبية العظمى من شكاوى السوق محلولة في التصميم من البداية.</p>
+    <p>المشكلة في <b>الأولويات</b> مو في الجودة: أكبر سبب لنجمة وحدة في السوق هو <b>ضياع الصور عند تغيير الجوال</b>، وهذا بالضبط اللي القرار <code>P-018</code> أخرجه من Phase 1. والجهد كله رايح على تشفير ما يذكره المستخدمين (التشفير انذكر 9 مرات من 916 مراجعة إيجابية)، بينما أشياء يحكم عليها السوق مثل السعر والفيديو والأداء ما لها وثيقة أصلًا.</p>
+  </div>
+
+  <section>
+    <h2>وش اللي قوي فعلًا</h2>
+    <div class="grid2">
+      <div class="card"><h3>الـ integrity من الاستيراد للتصدير</h3><p>PD-03 يمنع نشر أي ملف ناقص، ويرجع كل شي لو انقطع الاستيراد، ويتحقق من التصدير byte-by-byte قبل ما يقول "تم". هذا يعالج مباشرة شكاوى "الملفات اختفت بعد الاستيراد" و"شاشة سودا".</p></div>
+      <div class="card"><h3>التصدير حق أساسي</h3><p>تصدير ملف واحد أو عدة ملفات، مع الحفاظ على الأصل، واختيار وش يصير بالـ metadata. المنافسين يحبسون الصور، وأنت مصمّم العكس.</p></div>
+      <div class="card"><h3>الصدق في الـ claims</h3><p>P-PR-07 و P-020 و P-021: لا "hardware-backed" بدون دليل، ولا وعد بحذف آمن من الـ flash، ولا ادعاء rollback resistance. هذا نادر، ويبني ثقة طويلة المدى.</p></div>
+      <div class="card"><h3>بدون telemetry ولا إعلانات</h3><p>PD-16: التشخيص محلي، والمستخدم يشاركه بنفسه بعد ما يشوف محتواه. ما فيه SDK إعلانات. وهذا يحل مشكلة موجودة عند 14 من 18 منافس.</p></div>
+      <div class="card"><h3>Trash و تنظيم من البداية</h3><p>PD-01 و PD-11: مجلدات داخل مجلدات، ونقل، وإعادة تسمية، وسلة محذوفات فيها استعادة. وهي من أساسيات Phase 1، مو ميزة مدفوعة.</p></div>
+      <div class="card"><h3>الـ migrations والـ versioning</h3><p>تخزين versioned و authenticated مع خطة migration. هذا الأساس اللي يمنع "حدّثت وضاع كل شي"، وهي شكوى في 16 تطبيق.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>بطاقة المقارنة بالشكاوى</h2>
+    <div class="legend"><span class="st good">مغطّى</span><span class="st part">جزئي أو مفتوح</span><span class="st gap">غير موجود</span></div>
+    <div class="score">
+      <div class="srow head"><span>شكوى السوق</span><span>الحالة</span><span>وين في الريبو</span></div>
+      <div class="srow"><span class="c">ضياع البيانات عند تغيير الجوال<small>12 من 18 منافس · أخطر شكوى</small></span><span class="st gap">مستبعد</span><span class="e">P-018 يخرج الـ backup والـ migration من Phase 1. والـ recovery يرجّع المفتاح بس: "Recovery cannot recreate deleted or corrupted content without a valid backup".</span></div>
+      <div class="srow"><span class="c">الصور رهينة الـ paywall<small>12 منافس على الأقل</small></span><span class="st gap">غير موجود</span><span class="e">ما فيه أي ذكر للسعر أو الاشتراك أو الـ business model. المبادئ تدعم ملكية المستخدم لبياناته، بس ما فيه قاعدة صريحة تمنع قفل التصدير أو الاستعادة خلف اشتراك.</span></div>
+      <div class="srow"><span class="c">تصدير الصور وإرجاعها<small>15 منافس</small></span><span class="st good">مغطّى</span><span class="e">PD-03: ملف واحد أو عدة ملفات، والأصل محفوظ، والـ metadata قابلة للتحكم، والتحقق قبل ما يقول "نجح".</span></div>
+      <div class="srow"><span class="c">ملفات تختفي أثناء الاستيراد<small>17 منافس</small></span><span class="st good">مغطّى</span><span class="e">PD-03: rollback كامل، وما يُنشر شي غير مكتمل، و integrity layers.</span></div>
+      <div class="srow"><span class="c">حذف الأصل من الـ Photos بعد الاستيراد<small>11 منافس</small></span><span class="st gap">غير موجود</span><span class="e">ما فيه أي قرار عن مسح الأصل من مكتبة الصور. وهي اللحظة اللي تسبّب أغلب حالات الضياع عند المنافسين.</span></div>
+      <div class="srow"><span class="c">نسي كلمة السر<small>16 منافس</small></span><span class="st part">قوي لكن ثقيل</span><span class="e">recovery مجاني لكل vault (TA-04D)، بس هو 33 كلمة SLIP-39 لكل vault، ويقدر المستخدم يأجّله (PD-04).</span></div>
+      <div class="srow"><span class="c">تحديث يكسر التطبيق<small>16 منافس</small></span><span class="st part">أساس موجود</span><span class="e">versioned storage و migration strategy موجودة. لكن ما فيه سياسة لأمان الـ migration نفسها (snapshot قبل الترقية، اختبار على مكتبة كبيرة، عدم سحب الميزات).</span></div>
+      <div class="srow"><span class="c">الـ support ما يرد<small>18 من 18</small></span><span class="st part">جزئي</span><span class="e">PD-16 يسمح بمشاركة diagnostics يدويًا، وهذا ممتاز. لكن ما فيه قناة support ولا مكان داخل التطبيق.</span></div>
+      <div class="srow"><span class="c">ينهار مع آلاف الملفات<small>17 منافس</small></span><span class="st gap">غير موجود</span><span class="e">ما فيه أي performance budget. وقرار الـ previews (في الذاكرة فقط أو cache مشفّر) مفتوح، وهو اللي يحدد سرعة التمرير.</span></div>
+      <div class="srow"><span class="c">الفيديو (أكثر ميزة ممدوحة)<small>113 مراجعة إيجابية</small></span><span class="st part">مفتوح</span><span class="e">PD-01 يقول إن الفيديو في الـ Library، و PD-17 يقول "documents و images أول، والفيديو selectively". وطريقة التشغيل بدون ملف plaintext مفتوحة.</span></div>
+      <div class="srow"><span class="c">التنظيم<small>17 منافس</small></span><span class="st good">مغطّى</span><span class="e">PD-01: مجلدات، ومجلدات فرعية، ونقل، وإعادة تسمية، و tags و favorites إذا أمكن.</span></div>
+      <div class="srow"><span class="c">Trash و استرجاع المحذوف<small>شكوى "ادفع عشان ترجّع"</small></span><span class="st part">مغطّى، المدة مفتوحة</span><span class="e">PD-11 موجود، لكن مدة الاحتفاظ وكونه مجاني دايمًا ما تحددت.</span></div>
+      <div class="srow"><span class="c">الإعلانات والتتبّع<small>14 منافس</small></span><span class="st good">مغطّى</span><span class="e">PD-16 و P-PR-06.</span></div>
+      <div class="srow"><span class="c">Decoy و duress و التمويه<small>ممدوحة · وسحبها يغضب الناس</small></span><span class="st gap">غير موجود</span><span class="e">ما فيه أي ذكر لها، ولا لتهديد الإكراه (coercion) في الـ threat model.</span></div>
+    </div>
+    <div class="tally"><span><span class="st good">4</span> مغطّاة</span><span><span class="st part">5</span> جزئية</span><span><span class="st gap">5</span> غير موجودة</span></div>
+  </section>
+
+  <section>
+    <h2>أكبر خمس مخاطر</h2>
+    <div class="risks">
+      <article class="risk">
+        <div class="risk-head"><h3>1. أول مستخدم يغيّر جواله بيفقد كل شي</h3><span class="sev h">عالي</span></div>
+        <p>في Phase 1، إذا المستخدم غيّر جواله أو انكسر: مفتاح الجهاز ما ينتقل (<code>ThisDeviceOnly</code>)، وما فيه backup، والـ recovery يرجّع المفتاح بس بدون البيانات. يعني <b>كل الصور تضيع</b>، وهذي حرفيًا أول نجمة وحدة حصلت لـ Vaultaire.</p>
+        <p>والملاحظة المهمة: الوثائق ما قررت إذا ملفات الـ vault المشفّرة تدخل في backup الآيفون (iCloud أو الكمبيوتر) وفي Quick Start. هذا قرار <b>لازم ينحسم في كل الأحوال</b>، لأن iOS يعمل backup لملفات التطبيق تلقائيًا إلا إذا استبعدتها.</p>
+        <div class="fix"><b>الاقتراح:</b> خلّ الـ ciphertext يدخل في backup الآيفون وفي النقل لجوال جديد (مع خيار للإيقاف). المفاتيح ما تنتقل، فـ Apple ما تشوف إلا بيانات مشفّرة. وعلى الجوال الجديد يدخل المستخدم الـ recovery اللي في Phase 1 أصلًا، فيفك الـ VMK وترجع البيانات. بهذا تحصل على device migration حقيقي <b>بدون أي backup product جديد، ولا سيرفر، ولا كسر لـ P-018</b>. المطلوب: metadata-leakage review (حجم الملفات وعددها يكون مرئي لـ Apple)، والتحقق على أجهزة حقيقية من سلوك الـ restore، ونص واضح في الـ onboarding.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>2. الـ recovery قوي لكن ثقيل على المستخدم العادي</h3><span class="sev h">عالي</span></div>
+        <p>33 كلمة SLIP-39 <b>لكل vault</b>، والمستخدم يقدر يأجّلها (PD-04)، و workspace recovery مؤجّل. المستخدم العادي، وهو الجمهور المستهدف حسب الوثائق، بيأجّل. ومع عدم وجود backup، نسيان كلمة السر يصير فقدان دائم.</p>
+        <div class="fix"><b>الاقتراح:</b> (أ) اربط أخطر لحظة بالجاهزية: ما تقدر تمسح الأصل من مكتبة الصور إلا بعد ما يكون الـ recovery مفعّل ومتحقق منه. (ب) تذكير يزيد مع عدد الملفات، مو بس banner ثابت. (ج) فكّر في "recovery kit" قابل للطباعة. (د) أعد النظر في تأجيل workspace recovery، لأن كل vault إضافي يعني 33 كلمة زيادة.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>3. ما فيه قاعدة تمنع حبس البيانات خلف الـ paywall</h3><span class="sev h">عالي</span></div>
+        <p>أول شكوى في السوق (29% من المراجعات السلبية) هي السعر. الريبو ما فيه أي كلمة عن الـ business model. لو انضاف السعر بعدين كقرار تجاري، ممكن يتسرّب نفس نمط المنافسين.</p>
+        <div class="fix"><b>الاقتراح:</b> سجّل الحين قاعدة منتج (invariant) قبل ما يكون فيه سعر: <i>"العرض، والتصدير، واستعادة المحذوف، والـ recovery، والنقل لجوال جديد، ما تنقفل خلف اشتراك أبدًا، حتى بعد ما ينتهي."</i> هذي نفسها تصير أقوى رسالة تسويقية لك.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>4. نطاق Phase 1 واسع</h3><span class="sev m">متوسط</span></div>
+        <p>Phase 1 فيه: Library، وكاميرا آمنة، و vaults متعددة، و multi-session، وكلمات سر، و TOTP، و AutoFill extension. سوق الـ photo vault لحاله فيه طلب واضح، وكلمات السر سوق مستقل مزدحم ومنافسه الأساسي Apple Passwords المجاني. وعلى العكس، المبدأ P-PR-10 يقول "smallest product that proves the vision".</p>
+        <div class="fix"><b>الاقتراح:</b> فكّر في أول إصدار يكون Library (صور، فيديو، ملفات) مع recovery ونقل لجوال جديد، وخلّ Credentials و AutoFill للإصدار اللي بعده. الـ architecture (TA-01: مفاتيح منفصلة لكل domain) جاهزة لهذا الفصل من غير ما تتغيّر.</div>
+      </article>
+      <article class="risk">
+        <div class="risk-head"><h3>5. الجهد يروح للتشفير والسوق يحكم على أشياء ثانية</h3><span class="sev m">متوسط</span></div>
+        <p>TA-04 لحاله حوالي 73 ألف كلمة (5,000 سطر) عن حماية الـ VMK، فيها ML-KEM post-quantum في الـ Secure Enclave وتحليل parsers للـ COSE. هذا عمل ممتاز، لكن المستخدمين ما يقدرون يشوفونه، بينما السعر والفيديو والأداء والـ support ما لها وثيقة.</p>
+        <div class="fix"><b>الاقتراح:</b> حدّد وقت محدود لباقي TA-04 (C و D)، واستخدم AES-GCM مع Argon2id و Secure Enclave P-256 للنسخة الأولى. هذي مقبولة ومجرّبة، والتصميم versioned أصلًا فتقدر تضيف ML-KEM بعدين. وحوّل الوقت لأول vertical slice يشتغل.</div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>قرارات مقترحة للإضافة</h2>
+    <p class="muted">بنفس صيغة سجل القرارات الموجود (PD-xx). كلها مسودّات للنقاش، مو مقبولة.</p>
+    <div class="decs">
+      <div class="dec"><span class="id">PD-18</span><p><b>ملكية البيانات:</b> العرض، والتصدير، واستعادة المحذوف من Trash، والـ recovery، والنقل لجوال جديد، ما تنقفل خلف أي اشتراك أو trial أو إعلان. وانتهاء الاشتراك ما يحجب أي محتوى موجود.</p><span class="where">PRODUCT_DECISIONS</span></div>
+      <div class="dec"><span class="id">PD-19</span><p><b>النقل لجوال جديد في Phase 1:</b> الـ ciphertext ومفاتيح الـ recovery envelope تدخل في backup الآيفون و Quick Start، والمفاتيح تبقى <code>ThisDeviceOnly</code>. وعلى الجهاز الجديد: recovery، ثم device enrollment جديد. ومعها شاشة "Moving to a new iPhone?".</p><span class="where">backup-recovery · P-018</span></div>
+      <div class="dec"><span class="id">PD-20</span><p><b>مسح الأصل من مكتبة الصور:</b> خيار يجي بعد ما يكتمل الاستيراد ويتحقق من الـ integrity، وبشرط إن الـ recovery جاهز. وتوضيح إن iOS يحط الأصل في Recently Deleted لمدة 30 يوم.</p><span class="where">phase1-import-export</span></div>
+      <div class="dec"><span class="id">PD-21</span><p><b>Performance budgets:</b> أهداف قابلة للقياس، مثل: فتح vault فيه 10,000 ملف خلال وقت محدد، وتمرير سلس في الشبكة، واستيراد فيديو 4GB بدون ما يطلع من الذاكرة، والحفاظ على الصوت والتاريخ والترتيب.</p><span class="where">جديد</span></div>
+      <div class="dec"><span class="id">PD-22</span><p><b>تشغيل الفيديو:</b> الفيديو من أساسيات Phase 1 (مو "selectively"). ومرشّح للتنفيذ: <code>AVAssetResourceLoaderDelegate</code> يفك التشفير chunk بعد chunk بدون ملف plaintext، ويحتاج تحقق.</p><span class="where">media-processing · PD-17</span></div>
+      <div class="dec"><span class="id">PD-23</span><p><b>الـ previews:</b> cache مشفّر ودائم للصور المصغّرة، لأن الاعتماد على الذاكرة بس معناه إعادة توليدها مع كل unlock، وهذا بطيء مع آلاف الملفات.</p><span class="where">media-processing §6</span></div>
+      <div class="dec"><span class="id">PD-24</span><p><b>أمان التحديثات:</b> كل migration لازم يكون crash-safe ويقدر يرجع، ويتختبر على مكتبة كبيرة وعلى نسخ iOS beta. وما تنشال أي ميزة ولا تصير مدفوعة بعد ما كانت مجانية.</p><span class="where">encrypted-storage</span></div>
+      <div class="dec"><span class="id">PD-25</span><p><b>Support:</b> مدخل "Get help" في الإعدادات وفي كل شاشة خطأ، يربط بمشاركة الـ diagnostics اللي في PD-16. ومعه طلب تقييم ذكي يسأل "مبسوط؟" قبل ما يوجّه للـ App Store.</p><span class="where">SETTINGS</span></div>
+      <div class="dec"><span class="id">PD-26</span><p><b>Coercion:</b> قرار صريح عن الـ decoy vault والـ duress والتمويه: هل هي ضمن المنتج؟ وكيف نوصفها بصدق؟ ملاحظة: الـ multi-vault عندك تقدر تكون أساس decoy نظيف.</p><span class="where">threat model</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>أول vertical slice مقترح</h2>
+    <div class="steps">
+      <div class="step"><p>إنشاء vault واحد بكلمة سر و Face ID، والـ recovery مع التحقق منه (بدون مفهوم الـ workspace في الواجهة).</p></div>
+      <div class="step"><p>استيراد صور وفيديو من الـ picker مع integrity check، ثم خيار مسح الأصل من مكتبة الصور.</p></div>
+      <div class="step"><p>شبكة صور سريعة بـ previews مشفّرة، وتشغيل فيديو، ومجلدات، و Trash.</p></div>
+      <div class="step"><p>تصدير ملف واحد أو عدة ملفات للـ camera roll أو الـ Share Sheet.</p></div>
+      <div class="step"><p>نقل لجوال ثاني عبر backup الآيفون، ثم recovery، ثم التحقق إن كل الملفات رجعت.</p></div>
+      <div class="step"><p>تحديث للتطبيق فيه migration، ويتختبر على vault فيه آلاف الملفات.</p></div>
+    </div>
+    <p class="note">إذا اشتغلت هذي الست بشكل موثوق، أنت حليت أكبر 5 أسباب لنجمة وحدة في السوق قبل ما تضيف أي ميزة ثانية.</p>
+  </section>
+
+  <section>
+    <h3>حدود هذي المراجعة</h3>
+    <p class="note">قرأت كاملة: README، و PRODUCT_VISION، و ROADMAP، و PRODUCT_DECISIONS PD-01 إلى PD-17، و backup-recovery-and-device-transitions، و phase1-import-export-contract، و vault-setup-and-recovery-ux، وقسم الفيديو في media-processing. وتصفّحت: DECISION_REGISTER، وعناوين TA-04 وأجزاء منه، و CROSS_DOCUMENT_AUDIT، و CAPABILITY_MAP، وريبو الـ Rust test harness، وبحثت في كل الوثائق عن السعر، والـ support، والـ decoy، والأداء، ومسح الأصل، وiCloud. ما قرأت كل الـ 145 ألف كلمة سطر بسطر، فممكن يكون فيه تفاصيل في وثائق ما فتحتها. مقارنة السوق مبنية على عيّنة مراجعات تميل للسلبي، فهي تحدد الأولويات ومو قياس دقيق.</p>
+  </section>
+</div>
