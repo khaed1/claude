@@ -1,0 +1,660 @@
+<title>AegisVault Marketing Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one RTL reading column of findings and plan sections, with ledger-style tables and evidence tags; same identity as the earlier vault-pains report. */
+:root{
+ --bg:#f4f6f8; --surface:#ffffff; --fg:#15202b; --muted:#566370; --line:#dbe2e8; --track:#e8edf2;
+ --accent:#1f6fd1; --accent-soft:#e6f0fb; --pos:#047a2b; --pos-bg:#e3f4e8; --warn:#9a5b00; --warn-bg:#fbf0dc;
+ --crit:#c62f30; --crit-bg:#fbe9e9; --chip:#eef2f6;
+ --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+ --f-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+ --f-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#10151b; --surface:#171e26; --fg:#e6ecf2; --muted:#9aa7b4; --line:#29333e; --track:#222b35;
+ --accent:#5aa2f0; --accent-soft:#1a2c42; --pos:#4cc571; --pos-bg:#16301f; --warn:#e5ad52; --warn-bg:#33270f;
+ --crit:#ef7273; --crit-bg:#3a1b1d; --chip:#202933; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#10151b; --surface:#171e26; --fg:#e6ecf2; --muted:#9aa7b4; --line:#29333e; --track:#222b35;
+ --accent:#5aa2f0; --accent-soft:#1a2c42; --pos:#4cc571; --pos-bg:#16301f; --warn:#e5ad52; --warn-bg:#33270f;
+ --crit:#ef7273; --crit-bg:#3a1b1d; --chip:#202933; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.75;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:700}
+h2{font-size:1.5rem;font-weight:600}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0;max-width:70ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.en{direction:ltr;unicode-bidi:isolate}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.eyebrow{font-size:.8rem;color:var(--muted);letter-spacing:.05em}
+header{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.1rem;color:var(--muted)}
+.part{font-family:var(--f-display);font-size:.85rem;color:var(--accent);letter-spacing:.06em;border-top:2px solid var(--accent);padding-top:10px}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font-family:var(--f-data);font-size:1.75rem;font-weight:500;line-height:1.2;direction:ltr;text-align:right}
+.kpi span{font-size:.85rem;color:var(--muted);line-height:1.5}
+@media (max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.note{background:var(--accent-soft);border-radius:10px;padding:14px 18px;font-size:.92rem}
+.alert{background:var(--crit-bg);border-radius:10px;padding:14px 18px;font-size:.92rem}
+ol.findings{margin:0;padding:0;list-style:none;counter-reset:f;display:flex;flex-direction:column;gap:12px}
+ol.findings li{counter-increment:f;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+ol.findings li::before{content:counter(f);font-family:var(--f-data);color:var(--accent);font-size:1.1rem}
+ol.findings b{font-weight:600}
+/* tags */
+.tag{display:inline-block;font-size:.7rem;line-height:1.7;padding:0 8px;border-radius:999px;white-space:nowrap;margin-inline-start:4px;vertical-align:1px;font-weight:500}
+.t-obs{background:var(--pos-bg);color:var(--pos)}
+.t-est{background:var(--warn-bg);color:var(--warn)}
+.t-unk{background:var(--chip);color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);align-items:center}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.6}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.78rem;background:var(--chip);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.n,th.n{font-family:var(--f-data);text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .q{direction:ltr;unicode-bidi:isolate;display:inline}
+.wide table{min-width:860px}
+.mid table{min-width:640px}
+.app{font-weight:600;white-space:nowrap}
+/* bar ledger */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) 3.4rem;align-items:center;gap:12px}
+.row .lbl{font-size:.9rem;direction:ltr;text-align:right;font-family:var(--f-data)}
+.track{height:14px;background:var(--track);border-radius:0 4px 4px 0;position:relative;overflow:hidden}
+.fill{position:absolute;inset-block:0;right:0;background:var(--accent);border-radius:4px 0 0 4px}
+.fill.low{background:var(--pos)}
+.row .v{font-family:var(--f-data);font-size:.88rem;text-align:left;direction:ltr}
+/* tracking label strip */
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lab{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.86rem}
+.lab .pill{font-size:.72rem;padding:0 8px;border-radius:999px;white-space:nowrap}
+.pill.trk{background:var(--crit-bg);color:var(--crit)}
+.pill.none{background:var(--pos-bg);color:var(--pos)}
+.pill.mid{background:var(--warn-bg);color:var(--warn)}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.pillar .k{font-family:var(--f-data);font-size:.75rem;color:var(--muted)}
+.pillar .say{font-family:var(--f-display);font-weight:600;font-size:1.02rem}
+.pillar .no{font-size:.82rem;color:var(--crit)}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.words{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-end}
+.chips span{font-size:.82rem;padding:2px 10px;border-radius:999px;background:var(--pos-bg);color:var(--pos)}
+.chips.bad span{background:var(--crit-bg);color:var(--crit);text-decoration:line-through}
+/* store mock */
+.store{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+@media (max-width:720px){.store{grid-template-columns:1fr}}
+.listing{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;direction:ltr;text-align:left}
+.icon{width:64px;height:64px;border-radius:15px;flex:none;background:linear-gradient(160deg,var(--accent),#0d3f80);display:grid;place-items:center}
+.icon svg{width:34px;height:34px}
+.listing .nm{font-family:"Readex Pro",system-ui,sans-serif;font-weight:600;font-size:1.05rem;line-height:1.3}
+.listing .sb{color:var(--muted);font-size:.92rem}
+.listing .meta{font-family:var(--f-data);font-size:.75rem;color:var(--muted);margin-top:6px}
+.kw{font-family:var(--f-data);font-size:.8rem;direction:ltr;text-align:left;background:var(--chip);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.frame{aspect-ratio:9/16;max-width:100%;border-radius:14px;background:var(--surface);border:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.frame .no{font-family:var(--f-data);font-size:.7rem;color:var(--muted)}
+.frame .en-h{direction:ltr;text-align:left;font-family:"Readex Pro",system-ui,sans-serif;font-weight:600;font-size:.86rem;line-height:1.3}
+.frame .ar-h{font-family:var(--f-display);font-size:.8rem;color:var(--accent);line-height:1.4}
+.frame .scr{margin-top:auto;flex:1;max-height:48%;border-radius:8px;background:var(--track);display:flex;align-items:flex-end;padding:6px;font-size:.68rem;color:var(--muted);line-height:1.4}
+.frame.gate::after{content:"بعد تحقق P-022";position:absolute;top:8px;left:8px;font-size:.62rem;background:var(--warn-bg);color:var(--warn);padding:0 6px;border-radius:999px}
+/* timeline */
+.timeline{display:flex;flex-direction:column;gap:0;border-inline-start:2px solid var(--line);margin-inline-start:6px}
+.step{position:relative;padding:4px 22px 18px 0}
+.step::before{content:"";position:absolute;right:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.step.launch::before{background:var(--accent)}
+.step .when{font-family:var(--f-data);font-size:.82rem;color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.step ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:3px;font-size:.92rem}
+.risk-h{color:var(--crit);font-weight:600}
+.lvl{font-size:.75rem;padding:0 8px;border-radius:999px;white-space:nowrap}
+.lvl.h{background:var(--crit-bg);color:var(--crit)}
+.lvl.m{background:var(--warn-bg);color:var(--warn)}
+.lvl.l{background:var(--chip);color:var(--muted)}
+ol.actions{margin:0;padding:0;list-style:none;counter-reset:a;display:flex;flex-direction:column;gap:10px}
+ol.actions li{counter-increment:a;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+ol.actions li::before{content:counter(a);font-family:var(--f-data);font-size:1.4rem;color:var(--surface);background:var(--accent);border-radius:8px;text-align:center;line-height:2.2rem}
+details{font-size:.88rem}
+summary{cursor:pointer;color:var(--muted)}
+details ul{padding-inline-start:18px;margin:8px 0 0;display:flex;flex-direction:column;gap:2px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.split{grid-template-columns:1fr}}
+ul.plain{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+
+<header>
+ <div class="eyebrow">AegisVault · بحث تسويق المنافسين وخطة التسويق · <span class="num">2026-11-28</span></div>
+ <h1>صورك تبقى لك: خطة تسويق AegisVault</h1>
+ <p class="lede">فحصت مواقع 9 منافسين، وصفحاتهم في App Store، ومحتواهم، وإعلاناتهم العامة. النتيجة: كل السوق يبيع "أخفِ صورك عن المتلصصين"، والمستخدمون يشتكون من شيء آخر، وهو احتجاز صورهم وفقدانها. هنا البحث، ثم خطة لما قبل الإطلاق والإطلاق والأشهر الستة الأولى، ضمن قيود المنتج (iOS فقط، بلا تتبع، ادعاءات صادقة).</p>
+ <div class="legend">كل ادعاء عن منافس موسوم:
+  <span class="tag t-obs">مُلاحَظ</span> رأيته في مصدر عام
+  <span class="tag t-est">تقديري</span> محسوب والطريقة مذكورة
+  <span class="tag t-unk">غير معروف</span> لا بيانات عامة، فلا تخمين
+ </div>
+ <nav class="toc" aria-label="المحتويات">
+  <a href="#summary">الخلاصة</a><a href="#web">المواقع</a><a href="#seo">المحتوى وSEO</a><a href="#ads">الإعلانات</a><a href="#creators">صناع المحتوى</a><a href="#aso">ASO</a><a href="#other">قنوات أخرى</a>
+  <a href="#position">التموضع</a><a href="#aso-plan">ASO المقترح</a><a href="#content">خطة المحتوى</a><a href="#paid">المدفوع</a><a href="#influence">المؤثرون</a><a href="#pr">المجتمع وPR</a><a href="#launch">الإطلاق</a><a href="#kpi">المؤشرات</a><a href="#risks">المخاطر</a><a href="#actions">أهم 5 إجراءات</a>
+ </nav>
+</header>
+
+<div class="kpis" role="list">
+ <div class="kpi" role="listitem"><b>9</b><span>منافسين فُحصوا: مواقع، متجر، محتوى، إعلانات</span></div>
+ <div class="kpi" role="listitem"><b>6 / 9</b><span>يحملون ملصق "Data Used to Track You"</span></div>
+ <div class="kpi" role="listitem"><b>~200</b><span>إعلان Google لـ Keepsafe، المعلن الواضح الوحيد</span></div>
+ <div class="kpi" role="listitem"><b>0 / 9</b><span>يعِدون كتابةً بالعرض والتصدير والنقل مجانًا للأبد</span></div>
+</div>
+
+<div class="part">الجزء الأول · بحث تسويق المنافسين</div>
+
+<section id="summary">
+ <h2>الخلاصة في سبع نقاط</h2>
+ <ol class="findings">
+  <li><div><b>السوق كله يبيع الرسالة نفسها:</b> lock وhide وsecret وdecoy وcatch intruders وmilitary-grade. سبعة من تسعة تطبيقات تبدأ لقطات الشاشة بكلمة Lock أو Hide.<span class="tag t-obs">مُلاحَظ</span></div></li>
+  <li><div><b>زاوية "صورك لك" لم تعد فارغة تمامًا، لكن لا أحد يقدمها مجانًا كوعد.</b> Vaultaire يختم لقطاته بـ "A NEW PHONE. Same memories." وPrivate Photo Vault أضاف في 2026 دليل "move private photos to new phone". في المقابل يبيع Hide it Pro إعادة تعيين كلمة السر بـ <span class="num">4.99$</span>، والنسخة المجانية من PPV بلا نسخ احتياطي، وخطة Vaultaire المجانية محدودة بـ 100 صورة و10 فيديوهات.<span class="tag t-obs">مُلاحَظ</span></div></li>
+  <li><div><b>التتبع هو القاعدة.</b> ستة من تسعة يحملون "Data Used to Track You". وحده Safe Lock يحمل "Data Not Collected".<span class="tag t-obs">مُلاحَظ</span></div></li>
+  <li><div><b>القدامى ضعفاء في المحتوى، والجديد عدواني.</b> مدونة Keepsafe متوقفة منذ فبراير 2019. Vaultaire لديه نحو 7,667 رابطًا: 147 دليلًا إنجليزيًا و33 صفحة "vs" بأسماء المنافسين، مترجمة لنحو 30 لغة.<span class="tag t-obs">مُلاحَظ</span><span class="tag t-est">تقديري للوتيرة</span></div></li>
+  <li><div><b>الإنفاق المرئي محدود.</b> Keepsafe لديه ~200 إعلان على Google (آخر ظهور 27 نوفمبر 2026)، وPPV لديه 3 فقط آخرها ديسمبر 2025. Meta وTikTok وApple Search Ads لم أستطع فحصها آليًا.<span class="tag t-obs">مُلاحَظ</span><span class="tag t-unk">غير معروف</span></div></li>
+  <li><div><b>"الحي" الذي يجب تجنبه:</b> إعلانات Keepsafe فيها إيحاء جنسي ورسالة "يمنع الأشخاص غير المرغوب فيهم من التلصص على أشيائك"، ولقطات Safe Lock وPrivault تستخدم صور بيكيني وعارضات.<span class="tag t-obs">مُلاحَظ</span></div></li>
+  <li><div><b>لا دليل عام على رعاية صناع محتوى</b> لأي منافس. الاستثناء إعلان فيديو عمودي لـ Keepsafe بأسلوب UGC.<span class="tag t-obs">مُلاحَظ للإعلان</span><span class="tag t-unk">غير معروف للرعايات</span></div></li>
+ </ol>
+ <div class="note"><b>ما لم أفحصه آليًا ولماذا.</b> Meta Ad Library: ملف <span class="en">facebook.com/robots.txt</span> يمنع كل الزواحف. TikTok Creative Center: يحتاج JavaScript وتسجيل دخول للتفاصيل. Apple Search Ads: لا مكتبة عامة. Sensor Tower وSimilarweb وSemrush وAhrefs: تتطلب حسابًا. لم أستخدم أي token خاص بـ Apple. كل هذه الخانات موسومة <span class="tag t-unk">غير معروف</span>، والفحص اليدوي ممكن من المتصفح (الروابط في المصادر).</div>
+</section>
+
+<section id="competitors">
+ <h2>المنافسون المشمولون</h2>
+ <p class="muted small">من صفحات المتجر الأمريكي في <span class="num">2026-11-28</span><span class="tag t-obs">مُلاحَظ</span>. نسبة السلبي من عينتنا السابقة (1,429 مراجعة)، لا من Apple.</p>
+ <div class="tbl mid"><table>
+  <thead><tr><th>التطبيق</th><th>المطوّر</th><th class="n">التقييمات</th><th class="n">المتوسط</th><th>الفئة</th><th class="n">سلبي في العينة</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Private Photo Vault</td><td>Legendary Software Labs</td><td class="n">1,020,728</td><td class="n">4.8</td><td>Photo &amp; Video</td><td class="n">15%</td></tr>
+   <tr><td class="app">Keepsafe</td><td>KeepSafe Software</td><td class="n">387,023</td><td class="n">4.7</td><td>Photo &amp; Video</td><td class="n">62%</td></tr>
+   <tr><td class="app">Privault</td><td>Binspir Technologies</td><td class="n">76,560</td><td class="n">4.7</td><td><b>Shopping</b></td><td class="n">22%</td></tr>
+   <tr><td class="app">SPV</td><td>Maple Labs</td><td class="n">70,255</td><td class="n">4.6</td><td>Utilities</td><td class="n">47%</td></tr>
+   <tr><td class="app">Secret Photo Album SA</td><td>BP Mobile</td><td class="n">38,917</td><td class="n">4.6</td><td>Photo &amp; Video</td><td class="n">49%</td></tr>
+   <tr><td class="app">Safe Lock</td><td>Katerina Akhlebinina</td><td class="n">25,018</td><td class="n">4.8</td><td>Photo &amp; Video</td><td class="n">25%</td></tr>
+   <tr><td class="app">Hide it Pro</td><td>Anuj Tenani</td><td class="n">24,841</td><td class="n">4.7</td><td>Photo &amp; Video</td><td class="n">51%</td></tr>
+   <tr><td class="app">KYMS</td><td>IdeaSolutions</td><td class="n">17,321</td><td class="n">4.7</td><td>Photo &amp; Video</td><td class="n">41%</td></tr>
+   <tr><td class="app">Vaultaire</td><td>Wraxle LLC</td><td class="n">72</td><td class="n">4.7</td><td>Photo &amp; Video</td><td class="n">—</td></tr>
+  </tbody></table></div>
+ <div class="card">
+  <h3>منافسون آخرون ظهروا</h3>
+  <ul class="plain small">
+   <li><b>Calculator₊ (Impala، 1.7 مليون تقييم):</b> كان في القائمة الخام، لكنه اليوم آلة حاسبة عادية ("Basic, Scientific, Plus Calc")، فاستبعدته.<span class="tag t-obs">مُلاحَظ</span></li>
+   <li><b>جدد بموقع "بلا اشتراك/بلا تتبع":</b> Obscura (شراء مرة واحدة)، Inner Gallery، LocalOne Vault ("no ads, no tracking")، Encamera (مفتوح المصدر). صغار اليوم، لكنهم ينافسون على رسالتنا نفسها.<span class="tag t-obs">مُلاحَظ</span></li>
+   <li><b>Ente Photos (مجاور، سحابة E2EE):</b> أفضل مثال لتسويق "الخصوصية الصادقة": مفتوح المصدر، تدقيق من ثلاث جهات، TechCrunch في أبريل 2025، وإطلاق Product Hunt في يونيو 2025.<span class="tag t-obs">مُلاحَظ</span></li>
+  </ul>
+ </div>
+</section>
+
+<section id="web">
+ <h2>المواقع: التموضع والثقة والـ CTA</h2>
+ <div class="tbl wide"><table>
+  <thead><tr><th>التطبيق</th><th>التموضع والرسالة</th><th>التسعير</th><th>إشارات الثقة</th><th>الـ CTA</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Private Photo Vault</td><td><span class="q">"Lock your photos &amp; videos"</span>، <span class="q">"Our team cannot see your photos"</span>، <span class="q">"No account required. Offline by default."</span><span class="tag t-obs">مُلاحَظ</span></td><td>لا أسعار؛ Cloud Vault <span class="q">"Optional · Premium"</span></td><td><span class="q">"Over 1,000,000 5-star reviews"</span>، "15+ years"، 20 لغة منها العربية والمصرية</td><td>رابط App Store مباشر + Google Play</td></tr>
+   <tr><td class="app">Keepsafe</td><td><span class="q">"Keep your photos private."</span> عائلة تطبيقات: Vault وCalculator وUnlisted وBrowser/VPN<span class="tag t-obs">مُلاحَظ</span></td><td>لا أسعار</td><td><span class="q">"75M people trust Keepsafe"</span>، <span class="q">"Military-grade encryption"</span>، <span class="q">"Lose your phone, not your photos"</span></td><td>"Download for iPhone" + QR</td></tr>
+   <tr><td class="app">Privault · Safe Lock</td><td>لا رابط موقع في صفحة المتجر<span class="tag t-obs">مُلاحَظ</span></td><td>—</td><td>—</td><td>—</td></tr>
+   <tr><td class="app">SPV</td><td><span class="en">maplelabs.co</span> صفحة JavaScript بلا نص في الـ HTML<span class="tag t-unk">غير معروف</span></td><td>—</td><td>—</td><td>—</td></tr>
+   <tr><td class="app">SA</td><td>صفحة داخل محفظة BP Mobile (Scanner، Fax، Cleaner…)<span class="tag t-obs">مُلاحَظ</span></td><td>لا</td><td>حسابات X وFacebook وInstagram وLinkedIn</td><td>رابط iTunes قديم</td></tr>
+   <tr><td class="app">Hide it Pro</td><td><span class="q">"#1 app in 140 countries… 20 million users"</span>، و<span class="q">"zero possibility of it getting leaked"</span> (ادعاء مطلق)<span class="tag t-obs">مُلاحَظ</span></td><td><span class="q">"FREE app"</span></td><td>شهادة: <span class="q">"saved me from embarrassment"</span></td><td>روابط X وFacebook فقط</td></tr>
+   <tr><td class="app">KYMS</td><td>صفحة شبه فارغة؛ العنوان محشو بكلمات <span class="q">"secret photos iphone, hidden photos iphone…"</span><span class="tag t-obs">مُلاحَظ</span></td><td>لا</td><td>عنوان شركة في نابولي</td><td>لا يوجد</td></tr>
+   <tr><td class="app">Vaultaire</td><td><span class="q">"Your Hidden album isn't actually hidden. Vaultaire is."</span> AES-256-GCM، بلا حساب، عبارة استرداد من 9 كلمات<span class="tag t-obs">مُلاحَظ</span></td><td><span class="q">"Free: 3 vaults, 100 photos, 10 videos"</span></td><td>شرح تقني مفصل؛ يعترف أن التحليلات وتشخيص الأعطال مفعّلة افتراضيًا</td><td>App Store + QR + "text me the link"</td></tr>
+  </tbody></table></div>
+ <div class="note">Vaultaire يعلن أن التحليلات مفعّلة افتراضيًا. AegisVault بلا تحليلات أصلًا (PD-16)، وهذا فرق نستطيع قوله بصدق.</div>
+</section>
+
+<section id="seo">
+ <h2>SEO والمحتوى</h2>
+ <div class="tbl wide"><table>
+  <thead><tr><th>التطبيق</th><th>الحجم</th><th>الوتيرة</th><th>المواضيع والكلمات</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Private Photo Vault</td><td>820 رابطًا = 41 صفحة × 20 لغة. 7 أدلة إنجليزية، 20 صفحة ميزات، صفحة مقارنة<span class="tag t-obs">مُلاحَظ</span></td><td>أقل من دليل شهريًا. آخر "news" في 2021؛ كل lastmod بين سبتمبر وأكتوبر 2026 (إعادة بناء)<span class="tag t-est">تقديري: sitemap</span></td><td>hide photos on iPhone، back up private photos، <b>move private photos to new phone</b>، zero-knowledge backup، offline vault</td></tr>
+   <tr><td class="app">Keepsafe</td><td>≈90 مقالًا في <span class="en">/blog/</span><span class="tag t-obs">مُلاحَظ</span></td><td><b>متوقفة</b>: آخر مقال 25 فبراير 2019<span class="tag t-obs">مُلاحَظ</span></td><td>خصوصية عامة، VPN، أرقام burner، "protect nude photos"</td></tr>
+   <tr><td class="app">Hide it Pro · KYMS · SA · SPV</td><td>صفحة واحدة أو sitemap صغير جدًا أو لا شيء<span class="tag t-obs">مُلاحَظ</span></td><td>لا محتوى</td><td>كلمات في الـ title والتذييل فقط</td></tr>
+   <tr><td class="app">Vaultaire</td><td>~7,667 رابطًا: 147 دليلًا، 33 مقارنة، 44 سيناريو، 31 أداة مجانية، × ~30 لغة<span class="tag t-obs">مُلاحَظ</span></td><td>≈ 4 أدلة إنجليزية أسبوعيًا (147 بين مارس ونوفمبر 2026)؛ 42 في نوفمبر وحده<span class="tag t-est">تقديري: lastmod</span></td><td>do hidden photos transfer to new iPhone، forgot photo vault password، export photos from vault app، switch from Keepsafe، best one-time payment photo vault، وصفحات <span class="en">vaultaire-vs-&lt;منافس&gt;</span> لـ 16 منافسًا</td></tr>
+  </tbody></table></div>
+ <p>الأسئلة التي يكتب عنها Vaultaire هي آلام عينتنا نفسها، فالطلب موجود. لكن آلاف الصفحات المترجمة آليًا معرّضة لسياسة Google ضد <span class="en">scaled content abuse</span>. نحن نختار محتوى أقل وأعمق.</p>
+ <p class="muted small">Backlinks وسلطة النطاق لكل المنافسين<span class="tag t-unk">غير معروف</span>: لا أداة مجانية بلا حساب. إشارات علنية فقط: TechCrunch 2013 لـ Keepsafe، وقوائم SaaSCity وPeerPush وAlternativeTo لـ Vaultaire.</p>
+</section>
+
+<section id="ads">
+ <h2>الإعلانات المدفوعة</h2>
+ <h3>Google Ads Transparency Center</h3>
+ <div class="tbl wide"><table>
+  <thead><tr><th>المعلن</th><th class="n">إعلانات</th><th>الصيغة</th><th>آخر ظهور</th><th>الزوايا والرسائل</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Keepsafe Software Inc.</td><td class="n">~200</td><td>فيديو غالبًا</td><td class="n">2026-11-27</td><td><span class="q">"50 million people trust Keepsafe"</span>، <span class="q">"Award-winning privacy app"</span>، <span class="q">"And back up to the cloud"</span>، فيديو UGC: <span class="q">"prevents unwanted people from snooping through your things"</span>، صور بإيحاء جنسي. بالألمانية والإسبانية والإيطالية والإندونيسية، ومعظمها يوجّه إلى Google Play<span class="tag t-obs">مُلاحَظ</span></td></tr>
+   <tr><td class="app">Legendary (PPV)</td><td class="n">3</td><td>فيديو</td><td class="n">2025-12-25</td><td>المحتوى<span class="tag t-unk">غير معروف</span></td></tr>
+   <tr><td class="app">Maple Labs (SPV)</td><td class="n">~500</td><td>فيديو</td><td class="n">2026-11-27</td><td>الصفحة الأولى لتطبيقات أخرى (HeyAlex). إعلانات SPV تحديدًا<span class="tag t-unk">غير معروف</span></td></tr>
+   <tr><td class="app">IdeaSolutions (KYMS)</td><td class="n">3</td><td>صورة ونص</td><td class="n">2026-08-02</td><td>لا يمكن ربطها بـ KYMS<span class="tag t-unk">غير معروف</span></td></tr>
+   <tr><td class="app">BP Mobile (SA)</td><td class="n">~6.1K</td><td>متعددة</td><td>—</td><td>محفظة كبيرة؛ لا يمكن عزل Secret Album<span class="tag t-unk">غير معروف</span></td></tr>
+   <tr><td class="app">Wraxle (Vaultaire)</td><td class="n">0</td><td>—</td><td>—</td><td>لا نتائج بالاسم أو النطاق<span class="tag t-obs">مُلاحَظ</span></td></tr>
+  </tbody></table></div>
+ <p class="muted small">البحث بالنطاق أعاد صفرًا للجميع، لأن إعلانات التثبيت تشير إلى المتجر لا إلى الموقع، فبحثت بأسماء المعلنين. المركز يعرض "آخر ظهور" فقط، فمدة التشغيل<span class="tag t-unk">غير معروف</span>. Meta وTikTok وApple Search Ads<span class="tag t-unk">غير معروف</span> للجميع.</p>
+
+ <h3>معايير الصناعة (Benchmarks)</h3>
+ <div class="alert"><b>هذه ليست بيانات منافسين.</b> هي متوسطات صناعية منشورة، وتختلف بين المصادر كثيرًا. استخدمها كنطاق للتخطيط فقط. معدلات تحويل المنافسين غير منشورة<span class="tag t-unk">غير معروف</span>.</div>
+ <div class="tbl mid"><table>
+  <thead><tr><th>المقياس (US، 2025)</th><th class="n">Photo &amp; Video</th><th class="n">Utilities</th><th>المصدر</th></tr></thead>
+  <tbody>
+   <tr><td>Apple Ads CPT (وسيط)</td><td class="n">$1.61</td><td class="n">$1.23</td><td>AppTweak</td></tr>
+   <tr><td>Apple Ads CPI (وسيط)</td><td class="n">$2.79</td><td class="n">$2.25</td><td>AppTweak</td></tr>
+   <tr><td>Apple Ads TTR (وسيط)</td><td class="n">11.5%</td><td class="n">10.6%</td><td>AppTweak</td></tr>
+   <tr><td>Apple Ads tap → install CR (وسيط)</td><td class="n">67.5%</td><td class="n">63.2%</td><td>AppTweak</td></tr>
+   <tr><td>استخدام Custom Product Pages في Apple Ads</td><td class="n">29.4%</td><td class="n">22.8%</td><td>AppTweak</td></tr>
+   <tr><td>Apple Ads CR (2025 مقابل 2024)</td><td class="n">50.4% / 73.6%</td><td class="n">—</td><td>MobileAction</td></tr>
+   <tr><td>Apple Ads CR (2025)</td><td class="n">69.9%</td><td class="n">—</td><td>SplitMetrics</td></tr>
+   <tr><td>تحويل صفحة المتجر، كل الفئات</td><td class="n">8.56%</td><td class="n">8.56%</td><td>AppTweak</td></tr>
+   <tr><td>تحويل صفحة المتجر، Photo &amp; Video (فترة غير واضحة)</td><td class="n">60.8%</td><td class="n">—</td><td>Adapty</td></tr>
+  </tbody></table></div>
+ <div class="chart" aria-label="CPI الوسيط حسب الدولة">
+  <div class="eyebrow">Apple Ads · CPI الوسيط حسب الدولة · كل الفئات · 2025 · AppTweak</div>
+  <div class="row"><span class="lbl">United States</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">$4.06</span></div>
+  <div class="row"><span class="lbl">United Kingdom</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="v">$2.60</span></div>
+  <div class="row"><span class="lbl">UAE</span><div class="track"><div class="fill" style="width:34%"></div></div><span class="v">$1.38</span></div>
+  <div class="row"><span class="lbl">Saudi Arabia</span><div class="track"><div class="fill" style="width:31.8%"></div></div><span class="v">$1.29</span></div>
+ </div>
+</section>
+
+<section id="creators">
+ <h2>صناع المحتوى والمؤثرون</h2>
+ <div class="tbl mid"><table>
+  <thead><tr><th>التطبيق</th><th>ما وجدته</th><th>الحالة</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Keepsafe</td><td>لا رعايات منشورة. إعلان Google بفيديو عمودي بأسلوب UGC (شخص يتحدث للكاميرا عن "التلصص")، واسم الملف يشير لصانع محتوى ("ANDREW 1 VERTICAL")</td><td><span class="tag t-obs">مُلاحَظ للإعلان</span><span class="tag t-unk">غير معروف للرعايات</span></td></tr>
+   <tr><td class="app">Hide it Pro</td><td>شهادات منسوبة لـ Twitter على الموقع</td><td><span class="tag t-obs">مُلاحَظ</span></td></tr>
+   <tr><td class="app">الباقون</td><td>لا شيء في البحث، ولا في SponsorRadar أو Modash</td><td><span class="tag t-unk">غير معروف</span></td></tr>
+  </tbody></table></div>
+ <div class="split">
+  <div class="card"><h3>يناسب AegisVault</h3><ul class="plain small"><li>قنوات خصوصية وأمن تشرح بدقة</li><li>مراجعو iPhone ونصائح "قبل نقل بياناتك للهاتف الجديد"</li><li>صناع محتوى تقني عربي</li><li>مصورون وأهالٍ يؤرشفون ذكريات العائلة</li></ul></div>
+  <div class="card"><h3 class="risk-h">لا يناسب</h3><ul class="plain small"><li>"أخفِ صورك عن شريكك/أهلك"</li><li>"اكتشف من فتح هاتفك"</li><li>أي إيحاء جنسي</li><li>"آلة حاسبة سرية"، خزنة وهمية، كود طوارئ (PD-26)</li></ul></div>
+ </div>
+</section>
+
+<section id="aso">
+ <h2>ASO لدى المنافسين</h2>
+ <div class="tbl wide"><table>
+  <thead><tr><th>التطبيق</th><th>العنوان الفرعي</th><th>رسائل لقطات الشاشة</th><th>فيديو</th><th class="n">لغات</th><th>الأسعار</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Private Photo Vault</td><td class="en">Keep Pictures+Videos Safe</td><td>Lock your photos · #1 Photo Privacy · Trusted by millions · Keep your photos hidden · Private browser</td><td>لا</td><td class="n">11</td><td class="n">$6.99–39.99</td></tr>
+   <tr><td class="app">Keepsafe</td><td class="en">Lock + hide private files, pic</td><td>Lock Private Photos · Trusted by millions · <b>Catch Intruders · Decoy Albums · Military-Grade</b></td><td>لا</td><td class="n">16</td><td class="n">$4.99–35.99</td></tr>
+   <tr><td class="app">Privault</td><td class="en">Private vault lock secret pics</td><td>صورة عارضة · Safeguard your photos · Hide your privacy behind a safe</td><td>نعم</td><td class="n">12</td><td class="n">$3.49/mo · $45.99</td></tr>
+   <tr><td class="app">SPV</td><td class="en">Hidden Calculator &amp; Video Safe</td><td>Protect Photo Vault · #1 Photo Privacy · Private browser · Change app icon</td><td>لا</td><td class="n">4</td><td class="n">$4.99–39.99</td></tr>
+   <tr><td class="app">SA</td><td class="en">Lock photos in Hidden Folder</td><td><span class="tag t-unk">غير معروف</span></td><td>لا</td><td class="n">12</td><td class="n">$1.99–51.99</td></tr>
+   <tr><td class="app">Safe Lock</td><td class="en">Secret Folder for Private Pics</td><td>NO services COLLECTING your DATA · REAL VAULT hidden with FAKE VAULT · CATCH INTRUDERS</td><td>لا</td><td class="n">13</td><td class="n">$4.99–29.99</td></tr>
+   <tr><td class="app">Hide it Pro</td><td class="en">Hide photos, videos, apps</td><td>Hide your photos behind a lock · Enjoy your priceless moments in privacy</td><td>لا</td><td class="n">1</td><td class="n">Password Reset $4.99</td></tr>
+   <tr><td class="app">KYMS</td><td class="en">Vault to hide and lock media</td><td>Hide and encrypt · Military grade encryption</td><td>نعم</td><td class="n">10</td><td class="n">$4.99</td></tr>
+   <tr><td class="app">Vaultaire</td><td class="en">Secret Locker &amp; Duress Mode</td><td>Your private life. Stays private. · Each pattern. Its own vault. · <b>A NEW PHONE. Same memories.</b></td><td>نعم</td><td class="n">31</td><td class="n">$1.99/wk – $39.99</td></tr>
+  </tbody></table></div>
+ <p class="muted small">كلها<span class="tag t-obs">مُلاحَظ</span> من <span class="en">apps.apple.com/us/app/id&lt;ID&gt;</span>. لا قسم In-App Events في أي صفحة وقت الفحص. Custom Product Pages وسلوك طلب التقييم داخل التطبيق<span class="tag t-unk">غير معروف</span>.</p>
+
+ <h3>ملصق الخصوصية في المتجر</h3>
+ <div class="labels">
+  <div class="lab"><span>Private Photo Vault</span><span class="pill trk">Used to Track You</span></div>
+  <div class="lab"><span>Keepsafe</span><span class="pill trk">Used to Track You</span></div>
+  <div class="lab"><span>Privault</span><span class="pill trk">Used to Track You</span></div>
+  <div class="lab"><span>SPV</span><span class="pill trk">Used to Track You</span></div>
+  <div class="lab"><span>Secret Photo Album SA</span><span class="pill trk">Used to Track You</span></div>
+  <div class="lab"><span>KYMS</span><span class="pill trk">Used to Track You</span></div>
+  <div class="lab"><span>Vaultaire</span><span class="pill mid">Linked to You</span></div>
+  <div class="lab"><span>Hide it Pro</span><span class="pill mid">Not Linked to You</span></div>
+  <div class="lab"><span>Safe Lock</span><span class="pill none">Data Not Collected</span></div>
+ </div>
+
+ <h3>مؤشر تقريبي لصعوبة الكلمات</h3>
+ <div class="chart">
+  <div class="eyebrow">عدد التطبيقات التي تضع الكلمة في اسمها، من 250 تطبيقًا منافسًا<span class="tag t-est">تقديري: بديل للصعوبة، لا لحجم البحث</span></div>
+  <div class="row"><span class="lbl">vault</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">164</span></div>
+  <div class="row"><span class="lbl">photo vault</span><div class="track"><div class="fill" style="width:51.2%"></div></div><span class="v">84</span></div>
+  <div class="row"><span class="lbl">lock</span><div class="track"><div class="fill" style="width:43.3%"></div></div><span class="v">71</span></div>
+  <div class="row"><span class="lbl">secret</span><div class="track"><div class="fill" style="width:33.5%"></div></div><span class="v">55</span></div>
+  <div class="row"><span class="lbl">private</span><div class="track"><div class="fill" style="width:33.5%"></div></div><span class="v">55</span></div>
+  <div class="row"><span class="lbl">hide</span><div class="track"><div class="fill" style="width:31.1%"></div></div><span class="v">51</span></div>
+  <div class="row"><span class="lbl">hide photos</span><div class="track"><div class="fill" style="width:15.2%"></div></div><span class="v">25</span></div>
+  <div class="row"><span class="lbl">album</span><div class="track"><div class="fill" style="width:9.1%"></div></div><span class="v">15</span></div>
+  <div class="row"><span class="lbl">encrypted</span><div class="track"><div class="fill low" style="width:1.2%"></div></div><span class="v">2</span></div>
+  <div class="row"><span class="lbl">decoy</span><div class="track"><div class="fill low" style="width:0%"></div></div><span class="v">0</span></div>
+  <p class="muted small">حجم البحث الفعلي<span class="tag t-unk">غير معروف</span>: Apple لا تنشره. الخطوة: حساب Apple Ads (مجاني) لقراءة popularity كل كلمة.</p>
+ </div>
+</section>
+
+<section id="other">
+ <h2>قنوات أخرى</h2>
+ <div class="tbl wide"><table>
+  <thead><tr><th>القناة</th><th>ما وجدته</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Reddit</td><td>لم تُرجع محركات البحث نقاشات مرتبطة بأي منافس<span class="tag t-unk">غير معروف</span></td></tr>
+   <tr><td class="app">الصحافة</td><td>Keepsafe: TechCrunch فبراير 2013 (مليار صورة، 3 ملايين نشط) ويوليو 2013 (تمويل 3.4 مليون$ بقيادة Floodgate، 13 مليون مستخدم). PPV: مراجعة bestforandroid.com (فبراير 2026) تصفه بـ "competent but dated"، وProtect Young Eyes يصنفه 17+<span class="tag t-obs">مُلاحَظ</span></td></tr>
+   <tr><td class="app">Product Hunt والمشابه</td><td>Keepsafe لديه صفحة. Vaultaire على SaaSCity (24 مايو 2026) وPeerPush وBetterLaunch وAlternativeTo<span class="tag t-obs">مُلاحَظ</span></td></tr>
+   <tr><td class="app">Cross-promotion</td><td>Keepsafe (عائلة تطبيقات)، BP Mobile (محفظة)، Legendary (تطبيق SV PRO شقيق)، عبر قسم "More by" في المتجر<span class="tag t-obs">مُلاحَظ</span></td></tr>
+   <tr><td class="app">الإحالة</td><td>لا برامج ظاهرة<span class="tag t-unk">غير معروف</span></td></tr>
+   <tr><td class="app">البريد</td><td>مسار <span class="en">unsubscribe.html</span> في robots.txt لـ Keepsafe يدل على قوائم بريدية<span class="tag t-est">تقديري</span></td></tr>
+   <tr><td class="app">الرد على المراجعات</td><td>ضمن المراجعات المعروضة: Keepsafe 8، PPV 8، SPV 8، SA 6، Privault 2؛ Safe Lock وHide it Pro وKYMS وVaultaire صفر<span class="tag t-obs">مُلاحَظ</span></td></tr>
+   <tr><td class="app">Featuring من Apple</td><td>لا شارة Editors' Choice ولا اقتباس تحريري ظاهر<span class="tag t-obs">مُلاحَظ</span></td></tr>
+   <tr><td class="app">مراجعة كاشفة</td><td>Vaultaire، أكتوبر 2026، نجمة واحدة: <span class="q">"Switched over to new iPhone and lost everything in vault"</span>، رغم أن رسالته "A new phone. Same memories."<span class="tag t-obs">مُلاحَظ</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<div class="part">الجزء الثاني · خطة تسويق AegisVault</div>
+
+<section id="position">
+ <h2>التموضع</h2>
+ <div class="card">
+  <div class="eyebrow">العبارة الرئيسية المقترحة</div>
+  <p style="font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.3">صورك تبقى لك. دائمًا.</p>
+  <p class="en" style="font-family:'Readex Pro',system-ui,sans-serif;font-size:1.15rem;text-align:left">Your photos stay yours. Always.</p>
+ </div>
+ <p><b>جملة التموضع (داخلية):</b> لمستخدمي iPhone الذين يحتفظون بصور وفيديوهات وملفات خاصة، AegisVault هو الخزنة التي تعِد كتابةً ألا تحتجز بياناتك أبدًا: العرض والتصدير والاسترجاع من سلة المحذوفات والاسترداد والنقل لهاتف جديد مجانية دائمًا، بلا إعلانات وبلا تتبع وبلا تحليلات.</p>
+ <p><b>لماذا هذه الزاوية:</b> 28.7% من المراجعات السلبية في عينتنا عن الدفع، و12.5% عن فقدان دائم، و11.5% عن عدم القدرة على التصدير. التشفير ذُكر إيجابيًا في 9 فقط من 916 مراجعة إيجابية. الناس يخافون من خسارة صورهم أكثر من التلصص عليها، والمنافسون كلهم يتحدثون عن التلصص.</p>
+
+ <h3>ركائز الرسائل</h3>
+ <div class="pillars">
+  <div class="pillar"><span class="k">1 · PD-18</span><span class="say">صورك ملكك</span><p class="small">العرض والتصدير والاسترجاع والاسترداد والنقل لهاتف جديد: مجانًا، دائمًا، حتى بلا اشتراك. الدليل: صفحة "تعهد الوصول" عامة ومؤرخة.</p><span class="no">لا نقول إن كل شيء مجاني.</span></div>
+  <div class="pillar"><span class="k">2 · P-018 · P-022</span><span class="say">لا تخسر مكتبتك عند تغيير الهاتف</span><p class="small">"مصمم لينتقل معك إلى هاتفك الجديد"، مع شاشة حالة الاستمرارية.</p><span class="no">لا "لن تفقد شيئًا أبدًا" قبل التحقق من P-022، ومع ذكر حد iCloud المجاني (5 GB).</span></div>
+  <div class="pillar"><span class="k">3 · PD-16</span><span class="say">بلا إعلانات، بلا تتبع، بلا تحليلات</span><p class="small">لا SDK إعلانات ولا تحليلات. لا شيء يغادر هاتفك دون أن تختاره.</p><span class="no">لا "مجهول تمامًا" إن كان الدعم بالبريد يجمع عنوانًا.</span></div>
+  <div class="pillar"><span class="k">4 · PD-22 · PD-03</span><span class="say">فيديو يعمل، والأصل لا يُمس</span><p class="small">شغّل فيديوهاتك داخل الخزنة؛ الملف الأصلي يبقى كما هو، بايت ببايت.</p><span class="no">لا "يدعم كل الصيغ"؛ نذكر الصيغ المدعومة.</span></div>
+  <div class="pillar"><span class="k">5 · P-PR-07</span><span class="say">أمان صادق</span><p class="small">نشرح ما نحميه وما لا نحميه، في صفحة threat model بلغة بسيطة.</p><span class="no">ممنوع: unhackable، invisible، military-grade، decoy، duress، "اكتشف المتطفلين".</span></div>
+ </div>
+ <div class="words">
+  <div class="card"><h3>كلمات نستخدمها</h3><div class="chips"><span>private</span><span>encrypted</span><span>yours</span><span>export</span><span>backup</span><span>move to new iPhone</span><span>no ads</span><span>no tracking</span><span>originals</span><span>video</span></div></div>
+  <div class="card"><h3>كلمات نتجنبها في النص الظاهر</h3><div class="chips bad"><span>secret</span><span>hide from</span><span>decoy</span><span>fake vault</span><span>intruder</span><span>calculator</span><span>military-grade</span><span>unhackable</span><span>invisible</span><span>100% secure</span></div></div>
+ </div>
+</section>
+
+<section id="aso-plan">
+ <h2>إعداد ASO الموصى به</h2>
+ <div class="store">
+  <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+   <div class="listing" aria-label="معاينة صفحة المتجر">
+    <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6L12 3Z"/><rect x="8.5" y="10" width="7" height="5.5" rx="1" fill="none"/><path d="m8.5 14 2-2 1.5 1.5 1.5-1 1.5 1.5"/></svg></div>
+    <div style="min-width:0">
+     <div class="nm">AegisVault: Photo &amp; File Vault</div>
+     <div class="sb">Encrypted photos, never lost</div>
+     <div class="meta">Photo &amp; Video · No ads · Data Not Collected*</div>
+    </div>
+   </div>
+   <div class="tbl"><table>
+    <tbody>
+     <tr><td>الاسم</td><td class="n">AegisVault: Photo &amp; File Vault</td><td class="n">30/30</td></tr>
+     <tr><td>بديل</td><td class="n">AegisVault – Private Vault</td><td class="n">26/30</td></tr>
+     <tr><td>العنوان الفرعي (موصى)</td><td class="n">Encrypted photos, never lost</td><td class="n">28/30</td></tr>
+     <tr><td>بديل 1</td><td class="n">No ads. No tracking. Yours.</td><td class="n">27/30</td></tr>
+     <tr><td>بديل 2</td><td class="n">Private photos, video &amp; files</td><td class="n">29/30</td></tr>
+    </tbody></table></div>
+   <div>
+    <div class="eyebrow">حقل الكلمات المفتاحية · 94/100</div>
+    <div class="kw">private,album,video,backup,export,locker,storage,hide,safe,lock,offline,documents,audio,camera</div>
+    <p class="small muted">"hide" و"lock" وصف صادق لما يفعله التطبيق. لا "secret" ولا "calculator" ولا "decoy" لأن التطبيق لا يقدمها (إرشادات Apple ‏2.3.7). *ملصق الخصوصية يُؤكد بعد مراجعة قانونية.</p>
+   </div>
+  </div>
+  <div class="card">
+   <h3>الإعدادات</h3>
+   <ul class="plain small">
+    <li><b>الفئة:</b> Photo &amp; Video رئيسية، Utilities ثانوية.</li>
+    <li><b>التوطين:</b> الإنجليزية (US، UK، CA، AU) والعربية (السعودية، الإمارات، مصر). PPV وKeepsafe وSafe Lock وVaultaire يدعمون العربية مسبقًا.</li>
+    <li><b>فيديو المعاينة (15–30 ث):</b> استيراد ← تشغيل فيديو ← تصدير الأصل ← هاتف جديد ← "No ads. No tracking."</li>
+    <li><b>طلب التقييم:</b> بعد أول تصدير أو استعادة ناجحة، لا أثناء الإعداد (PD-25)، عبر <span class="en">SKStoreReviewController</span> فقط.</li>
+    <li><b>الرد على المراجعات:</b> كل مراجعة 1–3★ خلال 48 ساعة في أول 90 يومًا.</li>
+    <li><b>Custom Product Pages:</b> "Switching iPhone"، "No subscription traps"، "No tracking"، ونسخة عربية. قياس لكل قناة بلا أي كود داخل التطبيق.</li>
+    <li><b>In-App Events:</b> "Moving to a new iPhone?" في سبتمبر، و"Back up before the holidays" في ديسمبر.</li>
+   </ul>
+  </div>
+ </div>
+ <h3>لوحة لقطات الشاشة</h3>
+ <div class="frames">
+  <div class="frame"><span class="no">01</span><span class="en-h">Your photos stay yours. Always.</span><span class="ar-h">صورك تبقى لك. دائمًا.</span><div class="scr">شبكة الصور + شارة "No ads · No tracking"</div></div>
+  <div class="frame"><span class="no">02</span><span class="en-h">Free forever: view, export, restore</span><span class="ar-h">مجانًا للأبد: العرض والتصدير والاسترجاع</span><div class="scr">شاشة "Your rights" بالحقوق الخمسة</div></div>
+  <div class="frame gate"><span class="no">03</span><span class="en-h">New iPhone? Bring your library.</span><span class="ar-h">هاتف جديد؟ مكتبتك معك.</span><div class="scr">شاشة حالة الاستمرارية</div></div>
+  <div class="frame"><span class="no">04</span><span class="en-h">Videos play. Originals stay untouched.</span><span class="ar-h">الفيديو يعمل. والأصل كما هو.</span><div class="scr">مشغل فيديو بشريط التقدم</div></div>
+  <div class="frame"><span class="no">05</span><span class="en-h">Folders, Trash, bulk select</span><span class="ar-h">مجلدات، سلة محذوفات، تحديد جماعي</span><div class="scr">تنظيم المكتبة</div></div>
+  <div class="frame"><span class="no">06</span><span class="en-h">Recovery you control</span><span class="ar-h">استرداد تتحكم فيه</span><div class="scr">جاهزية الاسترداد لكل خزنة</div></div>
+  <div class="frame"><span class="no">07</span><span class="en-h">What we protect, and what we don't</span><span class="ar-h">ما نحميه وما لا نحميه</span><div class="scr">ملخص الـ threat model</div></div>
+ </div>
+</section>
+
+<section id="content">
+ <h2>المحتوى وSEO</h2>
+ <p>محتوى قليل وعميق ودقيق يجيب على أسئلة المراجعات السلبية نفسها، بالإنجليزية والعربية وبمراجعة بشرية. لا صفحات مترجمة آليًا بالآلاف.</p>
+ <div class="split">
+  <div class="card"><div class="eyebrow">قبل الإطلاق · 12 أسبوعًا</div><p><b class="num">1</b> مقال عميق أسبوعيًا (12 إنجليزيًا) + ترجمة عربية لأهم 6.</p></div>
+  <div class="card"><div class="eyebrow">بعد الإطلاق · الأشهر 1–6</div><p><b class="num">2</b> مقالان أسبوعيًا (إنجليزي وعربي)، نحو 50 مقالًا.</p></div>
+ </div>
+ <div class="tbl wide"><table>
+  <thead><tr><th>المجموعة</th><th>أمثلة المقالات</th><th>كلمات مستهدفة</th><th>صعوبة تقديرية</th></tr></thead>
+  <tbody>
+   <tr><td class="app">تغيير الهاتف</td><td class="en">How to move a photo vault to a new iPhone · Do hidden photos transfer to a new iPhone? · Quick Start vs iCloud backup</td><td class="en">transfer photo vault to new iphone</td><td>متوسطة</td></tr>
+   <tr><td class="app">الاشتراك والاحتجاز</td><td class="en">What happens to your photos when a vault subscription expires? · Vault apps that don't paywall export</td><td class="en">photo vault no subscription · one time payment photo vault</td><td>متوسطة</td></tr>
+   <tr><td class="app">التصدير والنسخ</td><td class="en">Export photos from a vault at full quality · How iPhone backups handle vault apps</td><td class="en">export photos from vault app · photo vault backup</td><td>منخفضة–متوسطة</td></tr>
+   <tr><td class="app">الاسترداد</td><td class="en">Forgot your vault password: what can be recovered? · Recovery phrases explained</td><td class="en">forgot photo vault password</td><td>متوسطة</td></tr>
+   <tr><td class="app">الخصوصية الصادقة</td><td class="en">How to read an App Privacy label · Which photo vault apps track you? · What a vault can't protect you from</td><td class="en">are photo vault apps safe</td><td>منخفضة–متوسطة</td></tr>
+   <tr><td class="app">الفيديو</td><td class="en">Why some vault apps compress your videos · Playing large videos in a vault</td><td class="en">photo vault video quality</td><td>منخفضة</td></tr>
+   <tr><td class="app">أصل بيانات (PR)</td><td class="en">We read 1,429 reviews of 18 vault apps</td><td>روابط وإشارات صحفية</td><td>—</td></tr>
+  </tbody></table></div>
+ <p class="muted small">الحجم والصعوبة الدقيقان<span class="tag t-unk">غير معروف</span>: لا أداة مجانية بلا حساب. الخطوة: Google Keyword Planner وpopularity في Apple Ads وGoogle Search Console بعد إطلاق الموقع. صفحات الموقع: الرئيسية، Access Pledge، Security &amp; limits، Moving to a new iPhone، الأسعار، FAQ، الأدلة. التحليلات بأداة cookieless (Plausible أو Umami مستضافة ذاتيًا) مع إفصاح.</p>
+</section>
+
+<section id="paid">
+ <h2>القنوات المدفوعة</h2>
+ <p><b>التوصية:</b> Apple Search Ads وحدها في البداية. النية عالية، والتقارير في لوحة Apple Ads لا تحتاج SDK، وتعمل مع Custom Product Pages. Meta وTikTok يعتمد تحسين حملاتهما على أحداث داخل التطبيق، وبدونها نحصل على SKAN/AdAttributionKit بمستوى التثبيت فقط، مع خطر الظهور بجانب إعلانات "التلصص". نعيد التقييم في الشهر الرابع.</p>
+ <div class="tbl mid"><table>
+  <thead><tr><th>المرحلة</th><th class="n">الميزانية الشهرية</th><th>الأسواق</th><th>التوقع التقريبي</th></tr></thead>
+  <tbody>
+   <tr><td>قبل الإطلاق</td><td class="n">$0</td><td>—</td><td>إنشاء الحساب وقراءة popularity</td></tr>
+   <tr><td>شهر الإطلاق</td><td class="n">$1,500–3,000</td><td>US + السعودية أو الإمارات</td><td>بـ CPI بين 2.79$ و4.06$ ← نحو 400–1,000 تثبيت</td></tr>
+   <tr><td>الأشهر 2–3</td><td class="n">$1,500–4,000</td><td>+ UK</td><td>توسيع الكلمات الرابحة فقط</td></tr>
+   <tr><td>الأشهر 4–6</td><td class="n">$3,000–6,000</td><td>+ اختبار TikTok Spark Ads ‏(500–1,000$)</td><td>قرار حسب CPI والتقييمات</td></tr>
+  </tbody></table></div>
+ <p class="muted small">الميزانيات افتراضات تخطيط مبنية على المعايير أعلاه، لا وعود بنتائج.</p>
+ <div class="card">
+  <h3>خطة الاختبار</h3>
+  <ul class="plain small">
+   <li>أربع مجموعات: Brand، Category (photo vault)، Pain (no subscription، export، transfer)، Competitor (بأسماء المنافسين ككلمات فقط، لا في النص).</li>
+   <li>كل مجموعة مرتبطة بـ Custom Product Page خاصة.</li>
+   <li>Exact match أولًا، Search Match مطفأ، ثم Discovery بـ 20% من الميزانية.</li>
+   <li>قرار بعد 14 يومًا أو 100 تثبيت لكل مجموعة: CPI مقارنة بالمعيار، ثم TTR وCR والتقييمات.</li>
+   <li>Product Page Optimization: "Your photos stay yours" مقابل "No ads. No tracking."</li>
+  </ul>
+ </div>
+</section>
+
+<section id="influence">
+ <h2>المؤثرون وصناع المحتوى</h2>
+ <div class="split">
+  <div class="card">
+   <h3>الملف والمنصات والميزانية</h3>
+   <ul class="plain small">
+    <li>قنوات خصوصية وأمن على YouTube (20K–300K مشترك)</li>
+    <li>مراجعو iPhone ونصائح iOS، خاصة محتوى تغيير الهاتف</li>
+    <li>صناع محتوى تقني عربي على YouTube وInstagram وTikTok وX</li>
+    <li>مصورون وأهالٍ يتحدثون عن أرشفة الذكريات</li>
+    <li><b>الترتيب:</b> YouTube، ثم المقاطع القصيرة، ثم البودكاست</li>
+    <li><b>الميزانية:</b> 3,000–8,000$ للأشهر 1–3 مقابل 4–8 تعاونات (افتراض يجب التحقق منه بعروض أسعار فعلية). البداية بإرسال التطبيق دون شرط نشر.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>إرشادات الـ Brief</h3>
+   <ul class="plain small">
+    <li><b>قل:</b> "أصدّر كل شيء متى شئت، مجانًا". "جربت النقل لهاتف جديد" (بعد التحقق فقط). "يشرحون ما لا يحميه التطبيق".</li>
+    <li class="risk-h">لا تقل: "لا يمكن اختراقه"، "غير مرئي"، "أخفِ صورك عن شريكك/أهلك"، "اكتشف من يتلصص"، أي تلميح جنسي، خزنة وهمية أو كود طوارئ.</li>
+    <li><b>الإفصاح:</b> وسم paid promotion وإفصاح واضح.</li>
+    <li><b>القياس:</b> رابط App Store بـ <span class="en">ct</span> خاص لكل صانع محتوى.</li>
+    <li><b>المراجعة:</b> للدقة فقط، لا للمديح.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="pr">
+ <h2>المجتمع والعلاقات العامة</h2>
+ <div class="split">
+  <div class="card">
+   <h3>المجتمع</h3>
+   <ul class="plain small">
+    <li>Reddit بإفصاح كامل كمطور في r/iOSapps وr/apple (القواعد تتغير، تُقرأ قبل النشر). في r/privacy: إجابات فقط.</li>
+    <li>Hacker News: "Show HN" مع صفحة الـ threat model.</li>
+    <li>GitHub عام للأخطاء والطلبات، بلا بيانات مستخدمين.</li>
+    <li>قائمة انتظار بموافقة صريحة، وأداة بريد لا تتتبع الفتح والنقرات إن أمكن.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>العلاقات العامة</h3>
+   <ul class="plain small">
+    <li><b>الأصل الرئيسي:</b> "قرأنا 1,429 مراجعة لـ 18 تطبيق vault": 28.7% عن الدفع و12.5% عن فقدان دائم.</li>
+    <li><b>الزاوية الثانية:</b> تعهد الوصول (PD-18) وعدًا علنيًا مؤرخًا.</li>
+    <li>مواقع iOS المتخصصة، نشرات الخصوصية، مواقع وقنوات التقنية العربية.</li>
+    <li>Product Hunt وAlternativeTo يوم الإطلاق.</li>
+    <li>نموذج "Promote your app" في App Store Connect قبل 3 أسابيع على الأقل.</li>
+    <li>تدقيق أمني مستقل خلال 6 أشهر إن أمكن ماليًا.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="launch">
+ <h2>تسلسل الإطلاق</h2>
+ <div class="timeline">
+  <div class="step"><span class="when">T−12 → T−8 weeks</span><ul><li><b>شرط مسبق:</b> تحقق P-022 على أجهزة حقيقية قبل أي ادعاء عن نقل الهاتف.</li><li>الموقع، قائمة الانتظار، Access Pledge، Security &amp; limits.</li><li>حساب Apple Ads وقراءة popularity. أول 4 مقالات.</li></ul></div>
+  <div class="step"><span class="when">T−8 → T−4</span><ul><li>TestFlight عام (100–500 مختبر).</li><li>نشر تقرير الـ 1,429 مراجعة. التواصل مع 20–30 صانع محتوى.</li><li>لقطات الشاشة بالإنجليزية والعربية.</li></ul></div>
+  <div class="step"><span class="when">T−4 → T−1</span><ul><li>نموذج Apple Featuring. تجهيز Custom Product Pages وصفحة Product Hunt.</li><li>نسخ للصحفيين تحت حظر نشر.</li></ul></div>
+  <div class="step launch"><span class="when">T · Launch day</span><ul><li>التطبيق + Product Hunt + Show HN + رسالة قائمة الانتظار + بدء ASA.</li><li>رد على كل تعليق ومراجعة.</li></ul></div>
+  <div class="step"><span class="when">T+1 → T+4 weeks</span><ul><li>قراءة يومية للمراجعات بتصنيف بحثنا نفسه. إصلاح الأخطاء الأسرع.</li><li>أول 2–4 فيديوهات لصناع المحتوى.</li></ul></div>
+  <div class="step"><span class="when">Month 2 → 3</span><ul><li>Product Page Optimization. مقالان أسبوعيًا. توسيع ASA + UK.</li></ul></div>
+  <div class="step"><span class="when">Month 4 → 6</span><ul><li>In-App Event موسمي. قرار Meta/TikTok.</li><li>إعادة تحليل مراجعات المنافسين. التفكير في تدقيق أمني مستقل.</li></ul></div>
+ </div>
+</section>
+
+<section id="kpi">
+ <h2>مؤشرات الأداء بدون تتبع داخلي</h2>
+ <div class="tbl wide"><table>
+  <thead><tr><th>المؤشر</th><th>المصدر</th><th>ملاحظات</th></tr></thead>
+  <tbody>
+   <tr><td>Impressions، Page views، Conversion rate</td><td>App Store Connect · App Analytics</td><td>مجمعة من Apple؛ بلا كود داخل التطبيق</td></tr>
+   <tr><td>التنزيلات حسب المصدر</td><td>App Store Connect</td><td>Search، Browse، Web referrer، App referrer</td></tr>
+   <tr><td>التنزيلات حسب الحملة</td><td class="en">apps.apple.com/app/apple-store/id…?pt=…&amp;ct=…</td><td>لكل صانع محتوى ولكل مقال</td></tr>
+   <tr><td>أداء Custom Product Pages</td><td>App Store Connect</td><td>قياس القنوات بلا SDK</td></tr>
+   <tr><td>CPT، CPI، TTR، CR</td><td>لوحة Apple Ads</td><td>التقارير الأساسية بلا كود داخل التطبيق</td></tr>
+   <tr><td>تثبيتات Meta/TikTok إن جُرّبا</td><td>SKAdNetwork / AdAttributionKit</td><td>على مستوى التثبيت فقط؛ conversion values تحتاج كودًا، فلا نستخدمها إلا بعد مراجعة PD-16</td></tr>
+   <tr><td>الاحتفاظ والجلسات</td><td>App Store Connect</td><td>فقط من يشارك التحليلات مع المطورين؛ عينة منحازة، للاتجاه فقط</td></tr>
+   <tr><td>الأعطال</td><td>تقارير Apple في Xcode Organizer</td><td>آلية النظام للمستخدمين الموافقين؛ تُذكر في سياسة الخصوصية</td></tr>
+   <tr><td><b>نسبة المراجعات السلبية وأسبابها</b></td><td>المتجر + تصنيف يدوي</td><td><b>الهدف: أقل من 15%</b>، أي أفضل منافس في عينتنا</td></tr>
+   <tr><td>الإيرادات واسترداد الأموال</td><td>Sales &amp; Trends</td><td></td></tr>
+   <tr><td>تذاكر الدعم لكل 1,000 تنزيل</td><td>صندوق الدعم</td><td>يدوي</td></tr>
+   <tr><td>زيارات الموقع والاشتراك في القائمة</td><td>أداة cookieless مُفصح عنها</td><td></td></tr>
+  </tbody></table></div>
+ <div class="card">
+  <h3>المقايضات</h3>
+  <p class="small">لن نعرف رحلة كل مستخدم، ولا القيمة الدائمة (LTV) لكل قناة، ولا الشاشة التي يغادر عندها الناس. التعلم من الإعلانات سيكون أبطأ وأغلى قليلًا. التعويض: Custom Product Pages لكل قناة، وروابط campaign tokens، واختبارات جغرافية وزمنية (قناة تعمل في سوق ومطفأة في آخر)، والمراجعات والدعم كأهم إشارة جودة، واستبيان اختياري لا يرسل شيئًا تلقائيًا. هذا ثمن نقبله لأنه جزء من الوعد نفسه.</p>
+ </div>
+</section>
+
+<section id="risks">
+ <h2>المخاطر</h2>
+ <div class="tbl wide"><table>
+  <thead><tr><th>الخطر</th><th>الاحتمال</th><th>الأثر</th><th>التخفيف</th></tr></thead>
+  <tbody>
+   <tr><td><b>أن نُصنف مع تطبيقات "أخفِ صورك عن شريكك" والمحتوى الجنسي</b></td><td><span class="lvl h">عالٍ</span></td><td><span class="lvl h">عالٍ</span></td><td>لغة وصور مختلفة (عائلة، سفر، مستندات)؛ لا secret/decoy/intruder؛ إرشادات صارمة لصناع المحتوى</td></tr>
+   <tr><td>ادعاء "لا تخسر صورك عند تغيير الهاتف" قبل التحقق من P-022</td><td><span class="lvl m">متوسط</span></td><td><span class="lvl h">عالٍ جدًا</span></td><td>الادعاء مشروط بالتحقق؛ "designed to" قبل ذلك؛ ذكر حد iCloud ‏5 GB</td></tr>
+   <tr><td>Vaultaire أو PPV يتبنيان "مجاني دائمًا"</td><td><span class="lvl m">متوسط</span></td><td><span class="lvl m">متوسط</span></td><td>السبق بالتعهد العلني المؤرخ؛ التنفيذ هو الدليل</td></tr>
+   <tr><td>فقدان عبارة الاسترداد (33 كلمة SLIP-39) ومراجعات "locked out"</td><td><span class="lvl m">متوسط</span></td><td><span class="lvl h">عالٍ</span></td><td>إعداد أبسط، شاشة جاهزية، محتوى تعليمي، دعم سريع</td></tr>
+   <tr><td>بطء اكتشاف الأخطاء بلا telemetry</td><td><span class="lvl h">عالٍ</span></td><td><span class="lvl m">متوسط</span></td><td>TestFlight واسع، قراءة يومية للمراجعات، تصدير تشخيصي يدوي</td></tr>
+   <tr><td>ملصق "Data Not Collected" غير دقيق بسبب الدعم أو الموقع</td><td><span class="lvl l">منخفض</span></td><td><span class="lvl h">عالٍ</span></td><td>مراجعة قانونية للملصق قبل الإطلاق</td></tr>
+   <tr><td>تقييد إعلانات الفئة في Meta/TikTok</td><td><span class="lvl m">متوسط</span></td><td><span class="lvl l">منخفض</span></td><td>ASA أولًا</td></tr>
+   <tr><td>التسعير غير محدد (العمل المفتوح في PD-18)</td><td><span class="lvl h">عالٍ</span></td><td><span class="lvl m">متوسط</span></td><td>تحديد المدفوع قبل T−8 أسابيع</td></tr>
+   <tr><td>حساسية ثقافية في السوق العربي حول "الصور الخاصة"</td><td><span class="lvl m">متوسط</span></td><td><span class="lvl m">متوسط</span></td><td>التموضع حول الذكريات والمستندات وتغيير الهاتف</td></tr>
+   <tr><td>طلبات ميزات decoy/duress</td><td><span class="lvl h">عالٍ</span></td><td><span class="lvl l">منخفض</span></td><td>رد معد: هدف طويل المدى (PD-26) بلا وعد زمني</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="actions">
+ <h2>أهم 5 إجراءات</h2>
+ <ol class="actions">
+  <li><div><b>تحقق من P-022 على أجهزة حقيقية</b> قبل أي ادعاء عن النقل لهاتف جديد. هي الرسالة الأقوى والأخطر في آن واحد.</div></li>
+  <li><div><b>انشر "تعهد الوصول" (PD-18)</b> صفحةً عامة مؤرخة، واجعله أول لقطة شاشة وأول جملة في كل حملة.</div></li>
+  <li><div><b>أنشئ حساب Apple Ads الآن</b> لقراءة popularity الكلمات، وجهّز 4 Custom Product Pages.</div></li>
+  <li><div><b>حوّل بحث الـ 1,429 مراجعة إلى تقرير عام</b>، وابدأ مقالًا أسبوعيًا عن تغيير الهاتف والتصدير والاشتراكات.</div></li>
+  <li><div><b>اكتب دليل العلامة (Brand guardrails):</b> الكلمات والصور الممنوعة وإرشادات صناع المحتوى، قبل التواصل مع أي صانع محتوى.</div></li>
+ </ol>
+</section>
+
+<section id="sources">
+ <h2>المصادر</h2>
+ <details>
+  <summary>صفحات App Store (المتجر الأمريكي، 2026-11-28)</summary>
+  <ul>
+   <li><a href="https://apps.apple.com/us/app/id417571834">Private Photo Vault · id417571834</a></li>
+   <li><a href="https://apps.apple.com/us/app/id510873505">Keepsafe · id510873505</a></li>
+   <li><a href="https://apps.apple.com/us/app/id1186436980">Privault · id1186436980</a></li>
+   <li><a href="https://apps.apple.com/us/app/id1449239240">SPV · id1449239240</a></li>
+   <li><a href="https://apps.apple.com/us/app/id1174964304">Secret Photo Album SA · id1174964304</a></li>
+   <li><a href="https://apps.apple.com/us/app/id1195429570">Safe Lock · id1195429570</a></li>
+   <li><a href="https://apps.apple.com/us/app/id523488488">Hide it Pro · id523488488</a></li>
+   <li><a href="https://apps.apple.com/us/app/id471303390">KYMS · id471303390</a></li>
+   <li><a href="https://apps.apple.com/us/app/id6758529311">Vaultaire · id6758529311</a></li>
+   <li><a href="https://apps.apple.com/us/app/id398129933">Calculator₊ · id398129933</a></li>
+   <li><a href="https://apps.apple.com/us/app/id6759755376">Obscura</a> · <a href="https://apps.apple.com/us/app/inner-gallery/id6759598232">Inner Gallery</a> · <a href="https://apps.apple.com/app/id6748964835">LocalOne Vault</a></li>
+  </ul>
+ </details>
+ <details>
+  <summary>المواقع والـ sitemaps</summary>
+  <ul>
+   <li><a href="https://privatephotovault.com/">privatephotovault.com</a> · <a href="https://privatephotovault.com/sitemap.xml">sitemap</a> · <a href="https://privatephotovault.com/guides/">guides</a> · <a href="https://privatephotovault.com/news/">news</a></li>
+   <li><a href="https://www.getkeepsafe.com/">getkeepsafe.com</a> · <a href="https://www.getkeepsafe.com/sitemap-blog.xml">sitemap-blog</a> · <a href="https://www.getkeepsafe.com/blog/">blog</a> · <a href="https://www.getkeepsafe.com/robots.txt">robots.txt</a></li>
+   <li><a href="https://vaultaire.app/">vaultaire.app</a> · <a href="https://vaultaire.app/sitemap-1.xml">sitemap-1</a> · <a href="https://vaultaire.app/sitemap-2.xml">sitemap-2</a></li>
+   <li><a href="https://hideitpro.com/">hideitpro.com</a> · <a href="https://www.kyms-app.com/">kyms-app.com</a> · <a href="https://maplelabs.co/">maplelabs.co</a> · <a href="https://bpmobile.com/">bpmobile.com</a> · <a href="https://bpmobile.com/sitemap.xml">sitemap</a></li>
+  </ul>
+ </details>
+ <details>
+  <summary>الإعلانات (Google Ads Transparency Center)</summary>
+  <ul>
+   <li><a href="https://adstransparency.google.com/advertiser/AR07492544059592933377?region=anywhere">Keepsafe Software Inc.</a></li>
+   <li><a href="https://adstransparency.google.com/advertiser/AR04915114875090370561?region=anywhere">Legendary Software Labs LLC</a></li>
+   <li><a href="https://adstransparency.google.com/advertiser/AR05316397689645039617?region=anywhere">Maple Labs (Vietnam)</a></li>
+   <li><a href="https://adstransparency.google.com/advertiser/AR10436481821578362881?region=anywhere">IdeaSolutions Holding S.r.l.</a></li>
+   <li>فحص يدوي: <a href="https://www.facebook.com/ads/library/?q=keepsafe">Meta Ad Library</a> · <a href="https://ads.tiktok.com/business/creativecenter/inspiration/topads/">TikTok Top Ads</a></li>
+  </ul>
+ </details>
+ <details>
+  <summary>المعايير والصحافة وقنوات أخرى</summary>
+  <ul>
+   <li><a href="https://www.apptweak.com/en/aso-blog/apple-ads-benchmarks">AppTweak · Apple Ads benchmarks 2026</a></li>
+   <li><a href="https://www.apptweak.com/en/aso-blog/average-app-conversion-rate-per-category">AppTweak · Average app conversion rate per category</a></li>
+   <li><a href="https://www.mobileaction.co/report/apple-ads-2026-benchmark-report/conversion-rate-search-results-ads/">MobileAction · Apple Ads 2026 report</a></li>
+   <li><a href="https://splitmetrics.com/apple-ads-search-results-benchmarks-2026/benchmarks-by-app-categories">SplitMetrics · benchmarks by category</a></li>
+   <li><a href="https://adapty.io/blog/app-store-conversion-rate/">Adapty · App Store conversion rate</a></li>
+   <li><a href="https://developers.google.com/search/docs/essentials/spam-policies#scaled-content">Google · scaled content abuse policy</a></li>
+   <li><a href="https://techcrunch.com/2013/02/05/keepsafe/amp/">TechCrunch 2013-02</a> · <a href="https://techcrunch.com/2013/07/16/keepsafe-2/amp/">TechCrunch 2013-07</a></li>
+   <li><a href="https://bestforandroid.com/private-photo-vault-app-review/">bestforandroid · PPV review</a> · <a href="https://protectyoungeyes.com/content/private-photo-vault/">Protect Young Eyes</a></li>
+   <li><a href="https://www.producthunt.com/products/secret-photo-vault">Product Hunt · Keepsafe</a> · <a href="https://saascity.io/live/vaultaire">SaaSCity</a> · <a href="https://peerpush.com/p/vaultaire">PeerPush</a> · <a href="https://www.betterlaunch.co/product/vaultaire">BetterLaunch</a> · <a href="https://alternativeto.net/software/vaultaire/about">AlternativeTo</a></li>
+   <li><a href="https://techcrunch.com/2025/04/01/ente-wants-to-take-on-google-photos-with-its-privacy-first-photo-storage-service">TechCrunch · Ente</a> · <a href="https://www.producthunt.com/products/ente-photos/launches">Product Hunt · Ente</a> · <a href="https://github.com/ente-io/ente">GitHub · Ente</a></li>
+  </ul>
+ </details>
+</section>
+
+<footer>
+ <span>البيانات الخام: <span class="en">research/aegisvault-market/marketing/data/appstore_snapshot_2026-11-28.json</span> في مستودع khaed1/claude. النسخة النصية: <span class="en">MARKETING_PLAN.md</span>.</span>
+ <span>البحث من مصادر عامة فقط، مع احترام robots.txt. لا tokens خاصة ولا APIs غير موثقة.</span>
+</footer>
+
+</div>
