@@ -63,6 +63,9 @@ ol.findings b{font-weight:600}
 .t-obs{background:var(--pos-bg);color:var(--pos)}
 .t-est{background:var(--warn-bg);color:var(--warn)}
 .t-unk{background:var(--chip);color:var(--muted)}
+.t-am{background:var(--accent-soft);color:var(--accent)}
+.rng{font-family:var(--f-data);font-size:.78rem;color:var(--muted);direction:ltr;unicode-bidi:isolate;display:block}
+.new{background:var(--accent-soft)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);align-items:center}
 /* tables */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -145,26 +148,43 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
 <div class="wrap" dir="rtl" lang="ar">
 
 <header>
- <div class="eyebrow">AegisVault · بحث تسويق المنافسين وخطة التسويق · <span class="num">2026-11-28</span></div>
+ <div class="eyebrow">AegisVault · بحث تسويق المنافسين وخطة التسويق · <span class="num">2026-11-28</span> · محدّث ببيانات AppMonkey</div>
  <h1>صورك تبقى لك: خطة تسويق AegisVault</h1>
  <p class="lede">فحصت مواقع 9 منافسين، وصفحاتهم في App Store، ومحتواهم، وإعلاناتهم العامة. النتيجة: كل السوق يبيع "أخفِ صورك عن المتلصصين"، والمستخدمون يشتكون من شيء آخر، وهو احتجاز صورهم وفقدانها. هنا البحث، ثم خطة لما قبل الإطلاق والإطلاق والأشهر الستة الأولى، ضمن قيود المنتج (iOS فقط، بلا تتبع، ادعاءات صادقة).</p>
  <div class="legend">كل ادعاء عن منافس موسوم:
   <span class="tag t-obs">مُلاحَظ</span> رأيته في مصدر عام
   <span class="tag t-est">تقديري</span> محسوب والطريقة مذكورة
   <span class="tag t-unk">غير معروف</span> لا بيانات عامة، فلا تخمين
+  <span class="tag t-am">تقديري (AppMonkey)</span> نموذج AppMonkey، يُعرض كنطاق low / mid / high شهريًا
  </div>
  <nav class="toc" aria-label="المحتويات">
-  <a href="#summary">الخلاصة</a><a href="#web">المواقع</a><a href="#seo">المحتوى وSEO</a><a href="#ads">الإعلانات</a><a href="#creators">صناع المحتوى</a><a href="#aso">ASO</a><a href="#other">قنوات أخرى</a>
+  <a href="#appmonkey">ما تغيّر مع AppMonkey</a><a href="#market">حجم السوق</a><a href="#pricing">التسعير</a><a href="#summary">الخلاصة</a><a href="#web">المواقع</a><a href="#seo">المحتوى وSEO</a><a href="#ads">الإعلانات</a><a href="#creators">صناع المحتوى</a><a href="#aso">ASO</a><a href="#other">قنوات أخرى</a>
   <a href="#position">التموضع</a><a href="#aso-plan">ASO المقترح</a><a href="#content">خطة المحتوى</a><a href="#paid">المدفوع</a><a href="#influence">المؤثرون</a><a href="#pr">المجتمع وPR</a><a href="#launch">الإطلاق</a><a href="#kpi">المؤشرات</a><a href="#risks">المخاطر</a><a href="#actions">أهم 5 إجراءات</a>
  </nav>
 </header>
 
 <div class="kpis" role="list">
- <div class="kpi" role="listitem"><b>9</b><span>منافسين فُحصوا: مواقع، متجر، محتوى، إعلانات</span></div>
+ <div class="kpi" role="listitem"><b>$8.8M</b><span>إيرادات مجال "photo vault" الوسطى شهريًا، 121 تطبيقًا (AppMonkey)</span></div>
  <div class="kpi" role="listitem"><b>6 / 9</b><span>يحملون ملصق "Data Used to Track You"</span></div>
- <div class="kpi" role="listitem"><b>~200</b><span>إعلان Google لـ Keepsafe، المعلن الواضح الوحيد</span></div>
+ <div class="kpi" role="listitem"><b>~73%</b><span>حصة Private Photo Vault من المجال (AppMonkey)</span></div>
  <div class="kpi" role="listitem"><b>0 / 9</b><span>يعِدون كتابةً بالعرض والتصدير والنقل مجانًا للأبد</span></div>
 </div>
+
+<section id="appmonkey">
+ <h2>ما الذي تغيّر مع بيانات AppMonkey</h2>
+ <p class="muted small">63 استعلامًا من سقف 120، منها 4 ضائعة. كل الأرقام هنا<span class="tag t-am">تقديري (AppMonkey)</span> للمتجر الأمريكي في <span class="num">2026-11-28</span>، بصيغة low / <b>mid</b> / high شهريًا. السجل الكامل: <span class="en">data/appmonkey_ledger.md</span>.</p>
+ <ol class="findings">
+  <li><div><b>حجم السوق صار معروفًا تقريبًا.</b> مجال "photo vault" فيه 121 تطبيقًا، وإجمالي الإيرادات الوسطى نحو <span class="num">$8.8M</span> شهريًا، والتطبيق الوسيط يربح نحو <span class="num">$220</span>. مجموع المنافسين التسعة <span class="num">$3.3M / 8.1M / 20.2M</span>.</div></li>
+  <li><div><b>السوق شديد التركّز.</b> Private Photo Vault وحده <span class="num">$2.6M / 6.4M / 16M</span>، أي نحو 73%. مع Keepsafe يصل الاثنان إلى نحو 90%. الطبقة الوسطى (نحو 10 تطبيقات) تربح بين <span class="num">$28K</span> و<span class="num">$150K</span> لكل تطبيق.</div></li>
+  <li><div><b>"الخصوصية أولًا وبلا احتجاز" اليوم niche صغير، لا حصة سوقية.</b> Vaultaire وObscura وInner Gallery وLocalOne يربحون أقل من <span class="num">$3K</span> شهريًا مجتمعين. لكن الرائد نفسه يبيع "100% Private" و"Offline by default"، فالطلب على الثقة موجود. الرسالة وحدها لا تبيع.</div></li>
+  <li><div><b>منافسان فاتانا:</b> App Lock · Secret Photo Vault (<span class="num">$61K / 150K / 380K</span>، اشتراك أسبوعي <span class="num">$4.99</span>) وCalculator Lock من ZipoApps (<span class="num">$37K / 92K / 230K</span>).</div></li>
+  <li><div><b>Meta بقي غير معروف.</b> لا إعلانات مسجلة لأي من التسعة، والفحص الحي مستنفد هذا الشهر، ولا تطبيق vault في عينة الإعلانات. القرار: Meta وTikTok يبقيان مؤجلين للشهر 4، والميزانية بلا تغيير.<span class="tag t-unk">غير معروف</span></div></li>
+  <li><div><b>ASO:</b> الاسم الحالي لا يحتوي "photo vault" متصلة. الاسم الجديد <span class="en"><b>AegisVault: Photo Vault, Files</b></span> والعنوان الفرعي <span class="en"><b>Private photos, never lost</b></span>.</div></li>
+  <li><div><b>التسعير:</b> أكبر تطبيقين يبيعان سنويًا بين <span class="num">$23.99</span> و<span class="num">$35.99</span> ودائمًا بين <span class="num">$35.99</span> و<span class="num">$39.99</span>. أربعة خيارات لـ PD-18 بدل قرار.</div></li>
+  <li><div><b>تحذير من الجيران:</b> Obscura يكتب "Keep one as a decoy to open under pressure"، وInner Gallery يبيع "Panic PIN" بـ <span class="num">$9.99</span>. أقرب المنافسين لرسالتنا يسوّقون ما يمنعه PD-26.</div></li>
+ </ol>
+ <div class="note"><b>حدود البيانات.</b> تاريخ AppMonkey يبدأ في أغسطس 2026. أرقام التطبيق نفسه تختلف أحيانًا بين <span class="en">get_app</span> و<span class="en">analyze_niche</span> في اليوم نفسه (Privault <span class="num">41K</span> مقابل <span class="num">160K</span>، Hide it Pro <span class="num">84K</span> مقابل <span class="num">20K</span>)، فأستخدم <span class="en">get_app</span> لكل تطبيق والمجال للإجماليات فقط. قفزة PPV وKeepsafe في منتصف سبتمبر حدثت في الأسبوع نفسه للاثنين، والأرجح أنها تغيير في النموذج. AppMonkey لا يعرض الإنفاق الإعلاني، ولم أستنتجه.</div>
+</section>
 
 <div class="part">الجزء الأول · بحث تسويق المنافسين</div>
 
@@ -175,7 +195,7 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
   <li><div><b>زاوية "صورك لك" لم تعد فارغة تمامًا، لكن لا أحد يقدمها مجانًا كوعد.</b> Vaultaire يختم لقطاته بـ "A NEW PHONE. Same memories." وPrivate Photo Vault أضاف في 2026 دليل "move private photos to new phone". في المقابل يبيع Hide it Pro إعادة تعيين كلمة السر بـ <span class="num">4.99$</span>، والنسخة المجانية من PPV بلا نسخ احتياطي، وخطة Vaultaire المجانية محدودة بـ 100 صورة و10 فيديوهات.<span class="tag t-obs">مُلاحَظ</span></div></li>
   <li><div><b>التتبع هو القاعدة.</b> ستة من تسعة يحملون "Data Used to Track You". وحده Safe Lock يحمل "Data Not Collected".<span class="tag t-obs">مُلاحَظ</span></div></li>
   <li><div><b>القدامى ضعفاء في المحتوى، والجديد عدواني.</b> مدونة Keepsafe متوقفة منذ فبراير 2019. Vaultaire لديه نحو 7,667 رابطًا: 147 دليلًا إنجليزيًا و33 صفحة "vs" بأسماء المنافسين، مترجمة لنحو 30 لغة.<span class="tag t-obs">مُلاحَظ</span><span class="tag t-est">تقديري للوتيرة</span></div></li>
-  <li><div><b>الإنفاق المرئي محدود.</b> Keepsafe لديه ~200 إعلان على Google (آخر ظهور 27 نوفمبر 2026)، وPPV لديه 3 فقط آخرها ديسمبر 2025. Meta وTikTok وApple Search Ads لم أستطع فحصها آليًا.<span class="tag t-obs">مُلاحَظ</span><span class="tag t-unk">غير معروف</span></div></li>
+  <li><div><b>الإنفاق المرئي محدود.</b> Keepsafe لديه ~200 إعلان على Google (آخر ظهور 27 نوفمبر 2026)، وPPV لديه 3 فقط آخرها ديسمبر 2025. Meta وTikTok وApple Search Ads لم أستطع فحصها آليًا، وMeta ما زال بلا بيانات بعد فحص AppMonkey.<span class="tag t-obs">مُلاحَظ</span><span class="tag t-unk">غير معروف</span></div></li>
   <li><div><b>"الحي" الذي يجب تجنبه:</b> إعلانات Keepsafe فيها إيحاء جنسي ورسالة "يمنع الأشخاص غير المرغوب فيهم من التلصص على أشيائك"، ولقطات Safe Lock وPrivault تستخدم صور بيكيني وعارضات.<span class="tag t-obs">مُلاحَظ</span></div></li>
   <li><div><b>لا دليل عام على رعاية صناع محتوى</b> لأي منافس. الاستثناء إعلان فيديو عمودي لـ Keepsafe بأسلوب UGC.<span class="tag t-obs">مُلاحَظ للإعلان</span><span class="tag t-unk">غير معروف للرعايات</span></div></li>
  </ol>
@@ -204,6 +224,74 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
    <li><b>Calculator₊ (Impala، 1.7 مليون تقييم):</b> كان في القائمة الخام، لكنه اليوم آلة حاسبة عادية ("Basic, Scientific, Plus Calc")، فاستبعدته.<span class="tag t-obs">مُلاحَظ</span></li>
    <li><b>جدد بموقع "بلا اشتراك/بلا تتبع":</b> Obscura (شراء مرة واحدة)، Inner Gallery، LocalOne Vault ("no ads, no tracking")، Encamera (مفتوح المصدر). صغار اليوم، لكنهم ينافسون على رسالتنا نفسها.<span class="tag t-obs">مُلاحَظ</span></li>
    <li><b>Ente Photos (مجاور، سحابة E2EE):</b> أفضل مثال لتسويق "الخصوصية الصادقة": مفتوح المصدر، تدقيق من ثلاث جهات، TechCrunch في أبريل 2025، وإطلاق Product Hunt في يونيو 2025.<span class="tag t-obs">مُلاحَظ</span></li>
+   <li><b>تحديث AppMonkey للجدد:</b> Obscura <span class="num">$140 / 360 / 900</span> (اشتراك <span class="num">$6.99</span>/شهر و<span class="num">$29.99</span>/سنة بجانب <span class="num">$39.99</span> دائم، وهذا يضيف للملاحظة السابقة "شراء مرة واحدة")؛ Inner Gallery <span class="num">$31 / 77 / 190</span> (ميزات منفصلة منها Panic PIN)؛ LocalOne Vault صفر، ولقطاته صور TestFlight خام لكن "Export All Photos" ظاهرة.<span class="tag t-am">تقديري (AppMonkey)</span></li>
+  </ul>
+ </div>
+
+ <h3>الإيرادات والتنزيلات الشهرية<span class="tag t-am">تقديري (AppMonkey)</span></h3>
+ <div class="tbl wide"><table>
+  <thead><tr><th>التطبيق</th><th class="n">الإيرادات low / mid / high</th><th class="n">التنزيلات low / mid / high</th><th>الاتجاه (أغسطس–نوفمبر)</th><th>ملاحظة</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Private Photo Vault</td><td class="n">$2.6M / <b>6.4M</b> / 16M</td><td class="n">1.3M / <b>3.2M</b> / 8.0M</td><td>ثابت منذ 19 سبتمبر (قفزة من 4.4M، على الأرجح تغيير نموذج)</td><td>~73% من المجال</td></tr>
+   <tr><td class="app">Keepsafe</td><td class="n">$530K / <b>1.3M</b> / 3.3M</td><td class="n">340K / <b>840K</b> / 2.1M</td><td>ثابت منذ 19 سبتمبر (نفس القفزة)</td><td></td></tr>
+   <tr><td class="app">Safe Lock</td><td class="n">$34K / <b>85K</b> / 210K</td><td class="n">17K / <b>42K</b> / 100K</td><td>—</td><td></td></tr>
+   <tr><td class="app">Hide it Pro</td><td class="n">$34K / <b>84K</b> / 210K</td><td class="n">16K / <b>41K</b> / 100K</td><td>—</td><td>أقل الأرقام يقينًا (المجال يعطيه 20K)</td></tr>
+   <tr><td class="app">SPV</td><td class="n">$27K / <b>67K</b> / 170K</td><td class="n">17K / <b>44K</b> / 110K</td><td>هابط −33%، ثقة منخفضة</td><td></td></tr>
+   <tr><td class="app">Secret Photo Album SA</td><td class="n">$27K / <b>67K</b> / 170K</td><td class="n">13K / <b>34K</b> / 84K</td><td>—</td><td>0.2% من محفظة BP Mobile</td></tr>
+   <tr><td class="app">Privault</td><td class="n">$16K / <b>41K</b> / 100K</td><td class="n">18K / <b>45K</b> / 110K</td><td>هابط −40%، ثقة منخفضة</td><td>المجال يعطيه 160K</td></tr>
+   <tr><td class="app">KYMS</td><td class="n">$11K / <b>28K</b> / 69K</td><td class="n">5.5K / <b>14K</b> / 34K</td><td>—</td><td></td></tr>
+   <tr><td class="app">Vaultaire</td><td class="n">$960 / <b>2.4K</b> / 6K</td><td class="n">1.1K / <b>2.7K</b> / 6.8K</td><td>صاعد بسرعة من $230 في سبتمبر</td><td>انظر التناقض أدناه</td></tr>
+   <tr><td class="app">المجموع (9)</td><td class="n"><b>$3.3M / 8.1M / 20.2M</b></td><td class="n">—</td><td></td><td></td></tr>
+  </tbody></table></div>
+ <div class="alert"><b>تناقض مع ما هو مُلاحَظ:</b> Vaultaire يكتب "4.7 / 50K downloads" في أول لقطة شاشة<span class="tag t-obs">مُلاحَظ</span>، ونموذج AppMonkey يقدّر 1.1K–6.8K تنزيل شهريًا في المتجر الأمريكي منذ سبتمبر<span class="tag t-am">تقديري (AppMonkey)</span>. رقم Vaultaire قد يشمل كل الدول منذ مارس 2026. لا أستطيع التحقق من أيهما، فأبقي الاثنين.</div>
+
+ <h3>منافسون مهمون فاتتنا</h3>
+ <p class="small muted">القاعدة: تطبيق vault إيراداته الوسطى أعلى من أصغر منافس راسخ لدينا (KYMS، <span class="num">$28K</span>). Vaultaire أصغر لكنه باقٍ لأنه الأقرب لرسالتنا.</p>
+ <div class="tbl wide"><table>
+  <thead><tr><th>التطبيق</th><th class="n">App ID</th><th class="n">الإيرادات low / mid / high</th><th>التسعير</th><th>الزاوية</th></tr></thead>
+  <tbody>
+   <tr class="new"><td class="app">App Lock · Secret Photo Vault</td><td class="n">1335877157</td><td class="n">$61K / <b>150K</b> / 380K</td><td><span class="num">$4.99</span>/أسبوع، <span class="num">$24.99</span>/سنة</td><td>"Hide Photos, Videos, Passwords &amp; Contacts"، "Cloud Backup" مع صور بيكيني. 719 تقييمًا فقط</td></tr>
+   <tr class="new"><td class="app">Calculator Lock (ZipoApps)</td><td class="n">6446200267</td><td class="n">$37K / <b>92K</b> / 230K</td><td>لا IAP ظاهرة</td><td>آلة حاسبة مموهة؛ كان في عينة المراجعات</td></tr>
+   <tr><td class="app">Vault (NQ Mobile)</td><td class="n">513852898</td><td class="n">$14K / <b>34K</b> / 86K</td><td>—</td><td>hide (رقم المجال)</td></tr>
+   <tr><td class="app">PV - Secret Photo Album</td><td class="n">867586326</td><td class="n">$13K / <b>32K</b> / 81K</td><td>—</td><td>كان في عينة المراجعات (رقم المجال)</td></tr>
+   <tr><td class="app">Secret Safe Lock Vault Manager</td><td class="n">936358951</td><td class="n">$13K / <b>31K</b> / 78K</td><td>—</td><td>فئة Business (رقم المجال)</td></tr>
+  </tbody></table></div>
+ <p class="small">App Lock يربح أكثر من Privault بـ 719 تقييمًا فقط، عبر اشتراك أسبوعي وصور جنسية الإيحاء. هذا نموذج يربح، ونرفضه عمدًا (PD-26، P-PR-07). لم أضف Unlock وCalculator# (<span class="en">get_app</span> أعطاهما <span class="num">$3.9K</span> و<span class="num">$8.5K</span>)، ولا Phone Cleaner - Photo Vault (منظف ذاكرة بـ 31 تقييمًا).</p>
+</section>
+
+<section id="market">
+ <h2>حجم السوق والتركّز</h2>
+ <p class="muted small">من <span class="en">analyze_niche</span><span class="tag t-am">تقديري (AppMonkey)</span>، المتجر الأمريكي، <span class="num">2026-11-28</span>.</p>
+ <div class="tbl mid"><table>
+  <thead><tr><th>الكلمات</th><th class="n">تطبيقات</th><th class="n">الإجمالي الوسطي/شهر</th><th class="n">الأكبر</th><th class="n">الوسيط</th><th class="n">بلا تحديث 6 أشهر</th></tr></thead>
+  <tbody>
+   <tr><td class="en">photo vault</td><td class="n">121</td><td class="n"><b>$8.85M</b></td><td class="n">$6.5M</td><td class="n">$220</td><td class="n">43%</td></tr>
+   <tr><td class="en">private photo vault</td><td class="n">42</td><td class="n"><b>$6.83M</b></td><td class="n">$6.5M</td><td class="n">$92</td><td class="n">34%</td></tr>
+   <tr><td class="en">hide photos</td><td class="n">77</td><td class="n"><b>$0.62M</b></td><td class="n">$160K</td><td class="n">$340</td><td class="n">51%</td></tr>
+  </tbody></table></div>
+ <div class="chart" aria-label="الإيرادات الوسطى الشهرية لكل تطبيق">
+  <div class="eyebrow">الإيرادات الوسطى الشهرية · مقياس جذري تربيعي لتظهر التطبيقات الصغيرة · AppMonkey</div>
+  <div class="row"><span class="lbl">PPV</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">$6.4M</span></div>
+  <div class="row"><span class="lbl">Keepsafe</span><div class="track"><div class="fill" style="width:45.1%"></div></div><span class="v">$1.3M</span></div>
+  <div class="row"><span class="lbl">App Lock</span><div class="track"><div class="fill" style="width:15.3%"></div></div><span class="v">$150K</span></div>
+  <div class="row"><span class="lbl">Calc Lock</span><div class="track"><div class="fill" style="width:12.0%"></div></div><span class="v">$92K</span></div>
+  <div class="row"><span class="lbl">Safe Lock</span><div class="track"><div class="fill" style="width:11.5%"></div></div><span class="v">$85K</span></div>
+  <div class="row"><span class="lbl">Hide it Pro</span><div class="track"><div class="fill" style="width:11.5%"></div></div><span class="v">$84K</span></div>
+  <div class="row"><span class="lbl">SPV</span><div class="track"><div class="fill" style="width:10.2%"></div></div><span class="v">$67K</span></div>
+  <div class="row"><span class="lbl">SA</span><div class="track"><div class="fill" style="width:10.2%"></div></div><span class="v">$67K</span></div>
+  <div class="row"><span class="lbl">Privault</span><div class="track"><div class="fill" style="width:8.0%"></div></div><span class="v">$41K</span></div>
+  <div class="row"><span class="lbl">KYMS</span><div class="track"><div class="fill" style="width:6.6%"></div></div><span class="v">$28K</span></div>
+  <div class="row"><span class="lbl">Vaultaire</span><div class="track"><div class="fill low" style="width:1.9%"></div></div><span class="v">$2.4K</span></div>
+  <div class="row"><span class="lbl">Obscura</span><div class="track"><div class="fill low" style="width:0.8%"></div></div><span class="v">$360</span></div>
+ </div>
+ <p class="small">كل فئة Photo &amp; Video المتتبعة نحو <span class="num">$667M</span> شهريًا (<span class="num">−0.2%</span> في 30 يومًا)، وUtilities نحو <span class="num">$205M</span> (<span class="num">−1.35%</span>). مجال الخزائن نحو 1.3% من فئته، في فئة راكدة. لا تطبيق vault بين أكبر 50 تطبيقًا نموًا، ولا بطاقة خصوصية في Early Bird.<span class="tag t-am">تقديري (AppMonkey)</span></p>
+ <div class="card">
+  <h3>ماذا يعني هذا لموقعنا</h3>
+  <ul class="plain small">
+   <li><b>niche، لا حصة سوقية، اليوم.</b> من يبيع "privacy-first" صراحة يربح أقل من <span class="num">$3K</span> شهريًا مجتمعًا.</li>
+   <li><b>المال يذهب لمن يبيع الثقة والحجم.</b> PPV يتصدر بـ "100% Private" و"Offline by default"، لا بـ decoy أو intruder.</li>
+   <li><b>الهدف الواقعي للسنة الأولى هو الطبقة الوسطى</b> (<span class="num">$28K–150K</span> لكل تطبيق)، لا PPV. هذا وصف لما وصلت إليه تطبيقات موجودة، لا توقع لإيراداتنا.</li>
+   <li><b>"hide photos" أصغر بـ 14 مرة</b> من "photo vault"، فتجنب لغة "hide" في الواجهة الظاهرة لا يكلفنا كثيرًا.</li>
   </ul>
  </div>
 </section>
@@ -254,6 +342,18 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
   </tbody></table></div>
  <p class="muted small">البحث بالنطاق أعاد صفرًا للجميع، لأن إعلانات التثبيت تشير إلى المتجر لا إلى الموقع، فبحثت بأسماء المعلنين. المركز يعرض "آخر ظهور" فقط، فمدة التشغيل<span class="tag t-unk">غير معروف</span>. Meta وTikTok وApple Search Ads<span class="tag t-unk">غير معروف</span> للجميع.</p>
 
+ <h3>Meta عبر AppMonkey</h3>
+ <div class="tbl wide"><table>
+  <thead><tr><th>الاستعلام</th><th>النتيجة</th></tr></thead>
+  <tbody>
+   <tr><td class="en">app_ads × 9</td><td>"No ads are on file… AppMonkey has not looked" لكل منافس<span class="tag t-unk">غير معروف</span></td></tr>
+   <tr><td class="en">check_ads_now × 5</td><td>مرفوض: الحصة الشهرية المشتركة للفحص الحي مستنفدة</td></tr>
+   <tr><td class="en">ad_pressure × 2</td><td>PPV وKeepsafe خارج مجموعة التطبيقات المتتبعة؛ لم أطلب الباقين</td></tr>
+   <tr><td class="en">developer_apps × 5</td><td><span class="en">apps_advertising_on_meta_now = 0</span> للخمسة: لا شيء مسجل، لا "لا إعلانات"</td></tr>
+   <tr><td class="en">browse_ads × 3</td><td>لا إعلان لتطبيق vault. الأطول تشغيلًا في Utilities: ClapTrack ‏222 يومًا، فيديو UGC "You'll NEVER lose your phone again". الأقرب لنا: Swipewipe (تنظيف ألبوم الكاميرا) عبر web funnel</td></tr>
+  </tbody></table></div>
+ <p class="small">تصنيف الزوايا ممكن الآن من لقطات الشاشة فقط<span class="tag t-obs">مُلاحَظ</span>: SA (hide + "100% SECURE" + cloud backup بصورة زوجين وملف "Honeymoon.mp4")، App Lock (hide + sexualised + cloud backup)، Obscura (trust/open source + decoy)، Inner Gallery (hide + disguise). المدة والضغط الإعلاني<span class="tag t-unk">غير معروف</span>. الخطوة: الشهر القادم <span class="en">check_ads_now</span> لـ Keepsafe وPPV ثم <span class="en">app_ads</span> (4 استعلامات).</p>
+
  <h3>معايير الصناعة (Benchmarks)</h3>
  <div class="alert"><b>هذه ليست بيانات منافسين.</b> هي متوسطات صناعية منشورة، وتختلف بين المصادر كثيرًا. استخدمها كنطاق للتخطيط فقط. معدلات تحويل المنافسين غير منشورة<span class="tag t-unk">غير معروف</span>.</div>
  <div class="tbl mid"><table>
@@ -302,7 +402,7 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
    <tr><td class="app">Keepsafe</td><td class="en">Lock + hide private files, pic</td><td>Lock Private Photos · Trusted by millions · <b>Catch Intruders · Decoy Albums · Military-Grade</b></td><td>لا</td><td class="n">16</td><td class="n">$4.99–35.99</td></tr>
    <tr><td class="app">Privault</td><td class="en">Private vault lock secret pics</td><td>صورة عارضة · Safeguard your photos · Hide your privacy behind a safe</td><td>نعم</td><td class="n">12</td><td class="n">$3.49/mo · $45.99</td></tr>
    <tr><td class="app">SPV</td><td class="en">Hidden Calculator &amp; Video Safe</td><td>Protect Photo Vault · #1 Photo Privacy · Private browser · Change app icon</td><td>لا</td><td class="n">4</td><td class="n">$4.99–39.99</td></tr>
-   <tr><td class="app">SA</td><td class="en">Lock photos in Hidden Folder</td><td><span class="tag t-unk">غير معروف</span></td><td>لا</td><td class="n">12</td><td class="n">$1.99–51.99</td></tr>
+   <tr><td class="app">SA</td><td class="en">Lock photos in Hidden Folder</td><td>Hide Your Photos &amp; Videos · 100% SECURE · Cloud Backup (صورة زوجين) · Custom Icon<span class="tag t-obs">مُلاحَظ عبر AppMonkey</span></td><td>لا</td><td class="n">12</td><td class="n">$1.99–51.99</td></tr>
    <tr><td class="app">Safe Lock</td><td class="en">Secret Folder for Private Pics</td><td>NO services COLLECTING your DATA · REAL VAULT hidden with FAKE VAULT · CATCH INTRUDERS</td><td>لا</td><td class="n">13</td><td class="n">$4.99–29.99</td></tr>
    <tr><td class="app">Hide it Pro</td><td class="en">Hide photos, videos, apps</td><td>Hide your photos behind a lock · Enjoy your priceless moments in privacy</td><td>لا</td><td class="n">1</td><td class="n">Password Reset $4.99</td></tr>
    <tr><td class="app">KYMS</td><td class="en">Vault to hide and lock media</td><td>Hide and encrypt · Military grade encryption</td><td>نعم</td><td class="n">10</td><td class="n">$4.99</td></tr>
@@ -338,6 +438,15 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
   <div class="row"><span class="lbl">decoy</span><div class="track"><div class="fill low" style="width:0%"></div></div><span class="v">0</span></div>
   <p class="muted small">حجم البحث الفعلي<span class="tag t-unk">غير معروف</span>: Apple لا تنشره. الخطوة: حساب Apple Ads (مجاني) لقراءة popularity كل كلمة.</p>
  </div>
+ <p class="small">طُلب استبدال هذا المؤشر بدرجات <span class="en">analyze_keywords</span>. لم أستبدله: تلك الدرجات تقيس تكرار الكلمات داخل نصنا فقط، لا صعوبة البحث. المؤشر الأفضل من AppMonkey هو حجم كل عبارة كسوق:<span class="tag t-am">تقديري (AppMonkey)</span></p>
+ <div class="tbl mid"><table>
+  <thead><tr><th>العبارة</th><th class="n">بالاسم من 250</th><th class="n">تطبيقات في المجال</th><th class="n">الإيرادات الوسطى</th><th>القراءة</th></tr></thead>
+  <tbody>
+   <tr><td class="en">photo vault</td><td class="n">84</td><td class="n">121</td><td class="n">$8.85M</td><td>الأكبر والأكثر ازدحامًا؛ في الاسم</td></tr>
+   <tr><td class="en">private photo vault</td><td class="n">55*</td><td class="n">42</td><td class="n">$6.83M</td><td>نفس القيمة تقريبًا بثلث المنافسين؛ "private" في العنوان الفرعي</td></tr>
+   <tr><td class="en">hide photos</td><td class="n">25</td><td class="n">77</td><td class="n">$0.62M</td><td>صغير؛ "hide" في الحقل المخفي فقط</td></tr>
+  </tbody></table></div>
+ <p class="muted small">*عدد التطبيقات التي تحمل "private" وحدها.</p>
 </section>
 
 <section id="other">
@@ -390,22 +499,24 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
    <div class="listing" aria-label="معاينة صفحة المتجر">
     <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6L12 3Z"/><rect x="8.5" y="10" width="7" height="5.5" rx="1" fill="none"/><path d="m8.5 14 2-2 1.5 1.5 1.5-1 1.5 1.5"/></svg></div>
     <div style="min-width:0">
-     <div class="nm">AegisVault: Photo &amp; File Vault</div>
-     <div class="sb">Encrypted photos, never lost</div>
+     <div class="nm">AegisVault: Photo Vault, Files</div>
+     <div class="sb">Private photos, never lost</div>
      <div class="meta">Photo &amp; Video · No ads · Data Not Collected*</div>
     </div>
    </div>
    <div class="tbl"><table>
     <tbody>
-     <tr><td>الاسم</td><td class="n">AegisVault: Photo &amp; File Vault</td><td class="n">30/30</td></tr>
-     <tr><td>بديل</td><td class="n">AegisVault – Private Vault</td><td class="n">26/30</td></tr>
-     <tr><td>العنوان الفرعي (موصى)</td><td class="n">Encrypted photos, never lost</td><td class="n">28/30</td></tr>
-     <tr><td>بديل 1</td><td class="n">No ads. No tracking. Yours.</td><td class="n">27/30</td></tr>
-     <tr><td>بديل 2</td><td class="n">Private photos, video &amp; files</td><td class="n">29/30</td></tr>
+     <tr class="new"><td>الاسم (جديد)</td><td class="n">AegisVault: Photo Vault, Files</td><td class="n">30/30</td></tr>
+     <tr><td>بديل أقصر</td><td class="n">AegisVault: Photo Vault</td><td class="n">23/30</td></tr>
+     <tr><td>السابق</td><td class="n"><s>AegisVault: Photo &amp; File Vault</s></td><td class="n">30/30</td></tr>
+     <tr class="new"><td>العنوان الفرعي (جديد)</td><td class="n">Private photos, never lost</td><td class="n">26/30</td></tr>
+     <tr><td>بديل 1 (كان الموصى)</td><td class="n">Encrypted photos, never lost</td><td class="n">28/30</td></tr>
+     <tr><td>بديل 2 (لاختبار PPO)</td><td class="n">No ads. No tracking. Yours.</td><td class="n">27/30</td></tr>
     </tbody></table></div>
    <div>
-    <div class="eyebrow">حقل الكلمات المفتاحية · 94/100</div>
-    <div class="kw">private,album,video,backup,export,locker,storage,hide,safe,lock,offline,documents,audio,camera</div>
+    <div class="eyebrow">حقل الكلمات المفتاحية · 96/100 · محدّث</div>
+    <div class="kw">encrypted,album,video,backup,export,locker,storage,hide,safe,lock,offline,documents,audio,camera</div>
+    <p class="small muted">التغيير: "private" انتقلت إلى العنوان الفرعي، و"encrypted" دخلت الحقل. <span class="en">analyze_keywords</span> أظهر أن الاسم السابق لا يحتوي "photo vault" متصلة (ينتج "photo file" و"file vault"). لا نضع "Private Photo Vault" متصلة في الاسم: هي اسم المنافس الأكبر وموقعه يحمل ®.</p>
     <p class="small muted">"hide" و"lock" وصف صادق لما يفعله التطبيق. لا "secret" ولا "calculator" ولا "decoy" لأن التطبيق لا يقدمها (إرشادات Apple ‏2.3.7). *ملصق الخصوصية يُؤكد بعد مراجعة قانونية.</p>
    </div>
   </div>
@@ -467,6 +578,16 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
    <tr><td>الأشهر 4–6</td><td class="n">$3,000–6,000</td><td>+ اختبار TikTok Spark Ads ‏(500–1,000$)</td><td>قرار حسب CPI والتقييمات</td></tr>
   </tbody></table></div>
  <p class="muted small">الميزانيات افتراضات تخطيط مبنية على المعايير أعلاه، لا وعود بنتائج.</p>
+ <div class="card new">
+  <h3>بعد بيانات AppMonkey: القرار والميزانية بلا تغيير</h3>
+  <ul class="plain small">
+   <li>لا إعلان Meta مسجل لأي منافس vault، وهذا غير معروف لا "لا يعلنون"، فلا يبرر تقديم Meta ولا إلغاءه.</li>
+   <li>الدليل الوحيد على إعلانات منافس ما زال من Google (Keepsafe ‏~200 إعلان)، وزواياه هي ما نتجنبه.</li>
+   <li>أطول إعلان في Utilities (ClapTrack، 222 يومًا) فيديو UGC بوعد "You'll NEVER lose your phone again"، قريب من رسالتنا. يستحق الاختبار على TikTok Spark Ads في الشهر 4 كما هو مخطط.</li>
+   <li>المجال مجاني التحميل بالكامل والمال عند تطبيقين قديمين؛ ميزانية أكبر قبل إثبات التحويل في ASA شراء لتنزيلات في سوق راكد.</li>
+   <li><b>شرط الشهر 4 (جديد):</b> نتيجة فحص Meta لـ Keepsafe وPPV، وCPI من ASA أقل من <span class="num">$4.06</span> في US.</li>
+  </ul>
+ </div>
  <div class="card">
   <h3>خطة الاختبار</h3>
   <ul class="plain small">
@@ -477,6 +598,43 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
    <li>Product Page Optimization: "Your photos stay yours" مقابل "No ads. No tracking."</li>
   </ul>
  </div>
+</section>
+
+<section id="pricing">
+ <h2>مدخلات التسعير لـ PD-18</h2>
+ <p><b>خيارات، لا قرار.</b> الثابت في كل خيار: العرض والتصدير والاسترجاع والاسترداد والنقل لهاتف جديد مجانية دائمًا.</p>
+ <div class="tbl wide"><table>
+  <thead><tr><th>التطبيق</th><th>النموذج</th><th class="n">نقاط السعر<span class="tag t-obs">مُلاحَظ</span></th><th class="n">الإيرادات low / mid / high<span class="tag t-am">تقديري (AppMonkey)</span></th><th>ما يُحجب خلف الدفع</th></tr></thead>
+  <tbody>
+   <tr><td class="app">Private Photo Vault</td><td>اشتراك + دائم</td><td class="n">$6.99 · 12.99 · 35.99 · 39.99</td><td class="n">$2.6M / <b>6.4M</b> / 16M</td><td>النسخ الاحتياطي</td></tr>
+   <tr><td class="app">Keepsafe</td><td>اشتراك + دائم</td><td class="n">$9.99/mo · $23.99/yr · $35.99</td><td class="n">$530K / <b>1.3M</b> / 3.3M</td><td>السحابة؛ 62% سلبي في عينتنا</td></tr>
+   <tr><td class="app">App Lock</td><td>أسبوعي</td><td class="n">$4.99/wk · $24.99/yr</td><td class="n">$61K / <b>150K</b> / 380K</td><td>—</td></tr>
+   <tr><td class="app">Safe Lock</td><td>اشتراك/دائم</td><td class="n">$4.99 · 19.99 · 29.99</td><td class="n">$34K / <b>85K</b> / 210K</td><td>—</td></tr>
+   <tr><td class="app">Hide it Pro</td><td>دفعات صغيرة</td><td class="n">Reset $4.99 · Cloud $9.99</td><td class="n">$34K / <b>84K</b> / 210K</td><td><b>إعادة تعيين كلمة السر</b></td></tr>
+   <tr><td class="app">SPV</td><td>اشتراك + دائم</td><td class="n">$4.99–39.99</td><td class="n">$27K / <b>67K</b> / 170K</td><td>—</td></tr>
+   <tr><td class="app">SA</td><td>اشتراك + دائم</td><td class="n">$1.99–51.99</td><td class="n">$27K / <b>67K</b> / 170K</td><td>—</td></tr>
+   <tr><td class="app">Privault</td><td>اشتراك + دائم + إعلانات</td><td class="n">$3.49/mo · $24.99/yr · $45.99</td><td class="n">$16K / <b>41K</b> / 100K</td><td>—</td></tr>
+   <tr><td class="app">KYMS</td><td>دفعة واحدة + إعلانات</td><td class="n">$4.99 · ads $4.99</td><td class="n">$11K / <b>28K</b> / 69K</td><td>—</td></tr>
+   <tr><td class="app">Vaultaire</td><td>freemium بحد كمية</td><td class="n">$1.99/wk … $39.99 · family $99.99</td><td class="n">$960 / <b>2.4K</b> / 6K</td><td>أكثر من 100 صورة و10 فيديوهات</td></tr>
+   <tr><td class="app">Obscura</td><td>اشتراك + دائم</td><td class="n">$6.99/mo · $29.99/yr · $39.99</td><td class="n">$140 / <b>360</b> / 900</td><td>أكثر من 50 صورة</td></tr>
+   <tr><td class="app">Inner Gallery</td><td>à la carte</td><td class="n">$4.99–14.99 · $34.99 · $99.99</td><td class="n">$31 / <b>77</b> / 190</td><td>ميزات منفصلة، منها Panic PIN</td></tr>
+   <tr><td class="app">LocalOne Vault</td><td>مدفوع مقدمًا</td><td class="n">$0.99</td><td class="n">$0 / <b>0</b> / 0</td><td>—</td></tr>
+  </tbody></table></div>
+ <ul class="plain small">
+  <li>أكبر تطبيقين: سنوي <span class="num">$23.99–35.99</span> ودائم <span class="num">$35.99–39.99</span>. هذا السعر المرجعي الذي يعرفه المستخدم.</li>
+  <li>الأسبوعي يربح عند App Lock، وهو النمط الذي تشتكي منه 28.7% من المراجعات السلبية.</li>
+  <li>الدفعة الصغيرة الواحدة والمدفوع مقدمًا في أسفل الجدول.</li>
+  <li>Hide it Pro يربح ببيع إعادة تعيين كلمة السر، وهذا بالضبط ما يمنعه PD-18.</li>
+ </ul>
+ <div class="tbl wide"><table>
+  <thead><tr><th>الخيار</th><th>الوصف</th><th>لصالحه</th><th>ضده</th></tr></thead>
+  <tbody>
+   <tr><td class="app">أ. Freemium بسعر مرجعي</td><td>الأساسيات مجانية؛ Plus بنحو <span class="num">$19.99–24.99</span>/سنة أو <span class="num">$39.99</span> دائم لإضافات (خزائن متعددة، سعة، تنظيم متقدم)</td><td>يطابق ما يعرفه السوق؛ الدائم يرد على "no subscription"</td><td>الإضافات يجب أن تغري دون المس بالحقوق الخمسة</td></tr>
+   <tr><td class="app">ب. شراء لمرة واحدة فقط</td><td>فتح كامل بنحو <span class="num">$9.99–19.99</span></td><td>أقوى رسالة ضد الاشتراكات</td><td>سقف منخفض (KYMS، LocalOne)؛ لا دخل متكرر للدعم والتدقيق</td></tr>
+   <tr><td class="app">ج. سنوي + دائم فقط</td><td>نحو <span class="num">$24.99</span>/سنة أو <span class="num">$39.99</span> دائم، بلا أسبوعي ولا شهري</td><td>بسيط وصادق؛ يتجنب "trial → weekly"</td><td>قد يخفض التحويل الأولي</td></tr>
+   <tr><td class="app">د. مجاني + Supporter</td><td>كل شيء مجاني؛ دعم اختياري صغير</td><td>أقصى ثقة</td><td>لا نموذج عمل مثبت في هذا المجال</td></tr>
+  </tbody></table></div>
+ <p class="small muted">نقطة القرار قبل <span class="num">T−8</span> أسابيع. أيًا كان الخيار، سطر في صفحة Access Pledge: ما هو مدفوع، وما سيبقى مجانيًا دائمًا.</p>
 </section>
 
 <section id="influence">
@@ -562,6 +720,8 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
    <tr><td>الإيرادات واسترداد الأموال</td><td>Sales &amp; Trends</td><td></td></tr>
    <tr><td>تذاكر الدعم لكل 1,000 تنزيل</td><td>صندوق الدعم</td><td>يدوي</td></tr>
    <tr><td>زيارات الموقع والاشتراك في القائمة</td><td>أداة cookieless مُفصح عنها</td><td></td></tr>
+   <tr class="new"><td><b>موقعنا مقابل السوق (جديد)</b></td><td>AppMonkey شهريًا (≤10 استعلامات)</td><td>خارجي ومن نموذج؛ لا يحل محل App Store Connect. <b>الهدف بعد 6 أشهر:</b> دخول الطبقة الوسطى (≥ <span class="num">$28K</span> وسطيًا، مستوى KYMS). مرجع، لا وعد</td></tr>
+   <tr class="new"><td><b>مراقبة الجيران (جديد)</b></td><td>AppMonkey <span class="en">revenue_trend</span> لـ Vaultaire وObscura</td><td>هل تنمو رسالة "privacy-first" عند غيرنا؟</td></tr>
   </tbody></table></div>
  <div class="card">
   <h3>المقايضات</h3>
@@ -584,18 +744,26 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
    <tr><td>التسعير غير محدد (العمل المفتوح في PD-18)</td><td><span class="lvl h">عالٍ</span></td><td><span class="lvl m">متوسط</span></td><td>تحديد المدفوع قبل T−8 أسابيع</td></tr>
    <tr><td>حساسية ثقافية في السوق العربي حول "الصور الخاصة"</td><td><span class="lvl m">متوسط</span></td><td><span class="lvl m">متوسط</span></td><td>التموضع حول الذكريات والمستندات وتغيير الهاتف</td></tr>
    <tr><td>طلبات ميزات decoy/duress</td><td><span class="lvl h">عالٍ</span></td><td><span class="lvl l">منخفض</span></td><td>رد معد: هدف طويل المدى (PD-26) بلا وعد زمني</td></tr>
+   <tr class="new"><td><b>تركّز السوق:</b> PPV ‏~73%، ومع Keepsafe ‏~90% (جديد)</td><td><span class="lvl h">مؤكد</span></td><td><span class="lvl h">عالٍ</span></td><td>نستهدف الطبقة الوسطى والتطبيقات غير المحدّثة (43% من المجال)، لا حصة PPV</td></tr>
+   <tr class="new"><td><b>"privacy-first" لم تُثبت تجاريًا:</b> الجدد الأربعة &lt; <span class="num">$3K</span>/شهر (جديد)</td><td><span class="lvl h">عالٍ</span></td><td><span class="lvl h">عالٍ</span></td><td>نبيع "صورك لا تُحتجز ولا تضيع" (PD-18 + P-022)، لا الخصوصية وحدها</td></tr>
+   <tr class="new"><td>الجيران الأقرب يسوّقون decoy و"Panic PIN" (جديد)</td><td><span class="lvl h">مؤكد</span></td><td><span class="lvl m">متوسط</span></td><td>صفحة Security &amp; limits تشرح لماذا لا decoy الآن (PD-26)؛ بلا مقارنة بالأسماء</td></tr>
+   <tr class="new"><td>الأسبوعي يربح في المجال ويُغري بنسخه (جديد)</td><td><span class="lvl m">متوسط</span></td><td><span class="lvl h">عالٍ</span></td><td>خيارات التسعير تستبعد الأسبوعي صراحة</td></tr>
+   <tr class="new"><td>بيانات Meta ما زالت مجهولة (جديد)</td><td><span class="lvl h">مؤكد</span></td><td><span class="lvl l">منخفض</span></td><td>4 استعلامات الشهر القادم؛ القرار في الشهر 4</td></tr>
+   <tr class="new"><td>أرقام AppMonkey تختلف بين أداتين للتطبيق نفسه (جديد)</td><td><span class="lvl h">مؤكد</span></td><td><span class="lvl l">منخفض</span></td><td>نطاقات لا نقاط؛ لا قرار على فرق أقل من 2×</td></tr>
   </tbody></table></div>
 </section>
 
 <section id="actions">
  <h2>أهم 5 إجراءات</h2>
+ <p class="muted small">محدّثة في <span class="num">2026-11-28</span> بعد بيانات AppMonkey.</p>
  <ol class="actions">
-  <li><div><b>تحقق من P-022 على أجهزة حقيقية</b> قبل أي ادعاء عن النقل لهاتف جديد. هي الرسالة الأقوى والأخطر في آن واحد.</div></li>
-  <li><div><b>انشر "تعهد الوصول" (PD-18)</b> صفحةً عامة مؤرخة، واجعله أول لقطة شاشة وأول جملة في كل حملة.</div></li>
-  <li><div><b>أنشئ حساب Apple Ads الآن</b> لقراءة popularity الكلمات، وجهّز 4 Custom Product Pages.</div></li>
-  <li><div><b>حوّل بحث الـ 1,429 مراجعة إلى تقرير عام</b>، وابدأ مقالًا أسبوعيًا عن تغيير الهاتف والتصدير والاشتراكات.</div></li>
-  <li><div><b>اكتب دليل العلامة (Brand guardrails):</b> الكلمات والصور الممنوعة وإرشادات صناع المحتوى، قبل التواصل مع أي صانع محتوى.</div></li>
+  <li><div><b>تحقق من P-022 على أجهزة حقيقية</b> قبل أي ادعاء عن النقل لهاتف جديد. الرسالة الأقوى والأخطر، ومراجعة Vaultaire ("lost everything") تثبت ذلك.</div></li>
+  <li><div><b>قرر التسعير من الخيارات الأربعة قبل T−8 أسابيع</b>، واكتبه في صفحة "تعهد الوصول" (PD-18) مع الحقوق الخمسة المجانية. اجعل التعهد أول لقطة شاشة وأول جملة في كل حملة.</div></li>
+  <li><div><b>اعتمد ASO الجديد</b> (<span class="en">AegisVault: Photo Vault, Files</span> / <span class="en">Private photos, never lost</span>)، وأنشئ حساب Apple Ads الآن لقراءة popularity لـ "photo vault" و"private photo vault" و"hide photos"، وجهّز 4 Custom Product Pages.</div></li>
+  <li><div><b>استهدف الطبقة الوسطى لا PPV:</b> انشر تقرير الـ 1,429 مراجعة، واكتب مقالات تغيير الهاتف والتصدير والاشتراكات، وقِس موقعنا بعد الإطلاق بـ AppMonkey شهريًا مقابل KYMS وSafe Lock.</div></li>
+  <li><div><b>اكتب دليل العلامة (Brand guardrails)</b> قبل أي تواصل مع صناع محتوى: لا decoy، لا "Panic"، لا صور جنسية الإيحاء، لا اشتراك أسبوعي، لا مقارنة بأسماء المنافسين.</div></li>
  </ol>
+ <p class="small muted">متابعة صغيرة: الشهر القادم، 4 استعلامات AppMonkey لإعلانات Meta (Keepsafe وPPV).</p>
 </section>
 
 <section id="sources">
@@ -636,6 +804,14 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
   </ul>
  </details>
  <details>
+  <summary>AppMonkey (2026-11-28، 63 استعلامًا)</summary>
+  <ul>
+   <li>السجل: research/aegisvault-market/marketing/data/appmonkey_ledger.md</li>
+   <li>النتائج الخام: research/aegisvault-market/marketing/data/appmonkey/ (get_app، revenue_trend، find_competitors، analyze_niche، developer_apps، ad checks، browse_ads، screenshots، analyze_keywords، exploding_categories، revenue_movers، early_bird)</li>
+   <li>أرقام الإيرادات والتنزيلات تقديرات نموذج AppMonkey وليست أرقام الناشرين. AppMonkey لا يعرض إنفاقًا إعلانيًا.</li>
+  </ul>
+ </details>
+ <details>
   <summary>المعايير والصحافة وقنوات أخرى</summary>
   <ul>
    <li><a href="https://www.apptweak.com/en/aso-blog/apple-ads-benchmarks">AppTweak · Apple Ads benchmarks 2026</a></li>
@@ -654,7 +830,7 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
 
 <footer>
  <span>البيانات الخام: <span class="en">research/aegisvault-market/marketing/data/appstore_snapshot_2026-11-28.json</span> في مستودع khaed1/claude. النسخة النصية: <span class="en">MARKETING_PLAN.md</span>.</span>
- <span>البحث من مصادر عامة فقط، مع احترام robots.txt. لا tokens خاصة ولا APIs غير موثقة.</span>
+ <span>البحث من مصادر عامة فقط، مع احترام robots.txt. لا tokens خاصة ولا APIs غير موثقة. بيانات Meta والإيرادات والتنزيلات عبر AppMonkey فقط، لا scraping لـ facebook.com.</span>
 </footer>
 
 </div>
