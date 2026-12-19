@@ -104,7 +104,17 @@ Checks:
 The test signer had to be fixed, not the CLI: the SDK sends every Warm Storage type with each typed-data request,
 which `eth_account` cannot resolve; the signer now keeps only the types the primary type uses. Real wallets accept it.
 
-Not done: these manifests are not pinned or pushed on chain; the on-chain heads still point to the torrent bundles.
+**Pinned and pushed (third commits, both status 1).** Bundles pinned on Pinata (CIDs match the CLI's; the gateway
+serves them byte for byte), then pushed as each repo's new head:
+
+| Repo | Bundle CID | Tx | Block | Gas | New head |
+|---|---|---|---|---|---|
+| base | `bafkreihcggrcev3bpw5ngxdwgghsrbpwogym54skiudknbo6f77uo4ec2a` | `0xaacd2522d0ae2df06d9589273fbb9fd9271e805ba0d7b49e319cfc45fb1b9a97` (`pushCommit`) | 12,368,954 | 1,057,937 | `0x9d350d44e86be286516d0fee69b1ac6943cbedc31bc8c777a7a28b551a074cb4` |
+| ft | `bafkreicppm6kupbmg5slde4gjg3iwex7v6kpe5dqhej7hapy5ezxvj2j64` | `0x6c7de74ca0a33a4f3b51984a9eda69775c91d50d9be7c3c0dad1aa71a9252d74` (`pushCommitBySig`) | 12,368,955 | 1,080,516 | `0xd03ad2cd3044539fc7c9cfabac1c8df97d617a42bfebfbf223b6d4a2b26937c6` |
+
+Read back: `commitCount` = 3 for both, parents are the torrent commits, stored CIDs as above. The first try of the
+ft push was refused by the RPC ("replacement transaction underpriced": the test signer reused the nonce of the
+still-unseen base tx); nothing was sent, and the retry after the base tx confirmed went through.
 
 ## Issues found
 
