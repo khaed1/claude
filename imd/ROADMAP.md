@@ -17,6 +17,7 @@ and governance come in v2, after the archive has real usage and cost data.
 
 - [x] Goal 3 UI fixes (v2, 4056e5b): header readable, tabs styled, front matter hidden (hash still on original bytes), mobile badge fixed, entry bundle 399 kB.
 - [ ] Publish the web UI (IPFS / imd.site). Expected CID from release/manifest.json: `bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq`.
+- [ ] UI refinement pass with the imd `impeccable` skill (after the site is published).
 - [ ] Cleanup: remove `src/FrontMatter.sol` / `test/FrontMatter.t.sol` (added only to satisfy the contracts skill); fix `release/manifest.json` commit field (says 443cab6).
 - [ ] Review the Goal 4 result and run its end-to-end script on Calibration and Sepolia.
 - [ ] Run the archiver for a while on testnet with 10–20 small and medium models; measure cost per TB,
