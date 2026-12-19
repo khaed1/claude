@@ -44,6 +44,7 @@ SOURCE_TAG: Final = "modelhub"
 MIN_PIECE_BYTES: Final = 127
 MAX_PIECE_BYTES: Final = 68_182_605_824  # 64 GiB padded, fr32-adjusted (PDP limit)
 MAX_COPIES: Final = 8
+MAX_PARALLEL: Final = 16
 BRIDGE: Final = "filecoin_bridge.mjs"
 _PIECE_CID_RE: Final = re.compile(r"bafkzcib[a-z2-7]{20,200}")
 _BRIDGE_TIMEOUT_S: Final = 24 * 3600
@@ -193,6 +194,8 @@ def cmd_upload(args: argparse.Namespace) -> int:
         raise ValueError("--dry-run cannot be combined with --send")
     if not 1 <= args.copies <= MAX_COPIES:
         raise ValueError(f"--copies must be from 1 to {MAX_COPIES}")
+    if not 1 <= args.parallel <= MAX_PARALLEL:
+        raise ValueError(f"--parallel must be from 1 to {MAX_PARALLEL}")
     manifest_path = Path(args.manifest).resolve()
     root = mf._existing_dir(args.dir)
     doc = mf._load_json(manifest_path, mf.MAX_MANIFEST_BYTES, "manifest")
@@ -217,6 +220,7 @@ def cmd_upload(args: argparse.Namespace) -> int:
         "rpcUrl": _rpc_url(args.rpc_url),
         "from": validate_address(sender),
         "copies": args.copies,
+        "parallel": args.parallel,
         "fund": bool(args.fund),
         "source": SOURCE_TAG,
         "files": [{k: p[k] for k in ("label", "path", "sizeBytes")} for p in plan],
@@ -277,6 +281,8 @@ def register(subparsers: _SubParsersAction[argparse.ArgumentParser]) -> None:
     up.add_argument("--build", action="append", metavar="ID", help="only this build (repeatable)")
     up.add_argument("--network", choices=sorted(NETWORKS), default="calibration", help="default: calibration")
     up.add_argument("--copies", type=int, default=2, metavar="N", help="storage providers per piece (default 2)")
+    up.add_argument("--parallel", type=int, default=4, metavar="N",
+                    help="files uploaded at once (default 4); in-flight uploads share one on-chain commit")
     up.add_argument("--rpc-url", metavar="URL", help="Filecoin RPC whose wallet signs (or MODELHUB_FILECOIN_RPC_URL)")
     up.add_argument("--from", dest="sender", metavar="ADDRESS", help="payer address (or MODELHUB_FROM)")
     up.add_argument("--synapse-dir", metavar="DIR", help="folder with @filoz/synapse-sdk installed (or MODELHUB_SYNAPSE_DIR)")

@@ -18,9 +18,10 @@ Source: github.com/identity-md-launches/goal-3795-build-python-3-11-cli @ 48cec2
 | tests/test_filecoin.py, tests/test_cli.py, tests/test_package.py | 20 tests with a fake bridge shaped like the real Calibration result; module list and package data updated | Offline coverage of planning, funding refusal, partial uploads and the manifest update. |
 | src/modelhub_cli/hf.py, cli.py, docs/hf.md | New `hf import OWNER/NAME[@REV]`: resolves to a commit, licence allowlist, file selection (duplicate weight formats dropped), GGUF/main build grouping; preview by default, `--download` fetches from that commit, verifies every file against HF's SHA-256 or git blob id, and writes a manifest under `archive/<owner>/<name>` with a `source` link | First step of archiving open models from Hugging Face; feeds `torrent create` and `filecoin upload`. |
 | tests/test_hf.py | 31 tests against a fake Hugging Face API | Offline coverage of policy, verification, resume and refusals. |
+| src/modelhub_cli/js/filecoin_bridge.mjs, filecoin.py | `filecoin upload --parallel N` (default 4): files upload concurrently so the SDK batches their on-chain commits; failures are collected and reported together | 15 files went from about 24 minutes (one commit wait per file) to 5.5 minutes on Calibration. |
 | src/modelhub_cli/staking.py | `help=` text on `staking` and both frozen write commands; `warning` field in `staking status` JSON | The frozen state now shows in `--help` and in machine-readable output, not only on stderr. |
 
-Checks (Python 3.13, offline): `pytest tests checks` 783 passed, 0 failed; `mypy --strict src/modelhub_cli` no issues.
+Checks (Python 3.13, offline): `pytest tests checks` 785 passed, 0 failed; `mypy --strict src/modelhub_cli` no issues.
 Live read: `modelhub-cli staking status --rpc-url <sepolia rpc>` returns the deployed owner/treasury, no resolver, 0 tokens.
 
 Live check on Sepolia: a duplicate slug now reports `RepoAlreadyExists` with nothing sent. The end-to-end write test is in `../imd/e2e-sepolia/REPORT.md`.

@@ -70,28 +70,44 @@ async function main() {
     fundingTx = done.hash
   }
 
-  const files = []
-  for (const file of job.files) {
-    const info = await stat(file.path)
-    if (info.size !== file.sizeBytes) throw new Error(`${file.label} changed size since it was verified`)
-    note(`uploading ${file.label} (${file.sizeBytes} bytes)`)
-    const result = await synapse.storage.upload(createReadStream(file.path), {
-      contexts,
-      pieceMetadata: { path: file.label.slice(0, 64) },
-    })
-    files.push({
-      label: file.label,
-      pieceCid: result.pieceCid.toString(),
-      size: result.size,
-      complete: result.complete,
-      requestedCopies: result.requestedCopies,
-      copies: result.copies.map((c) => ({
-        providerId: c.providerId, dataSetId: c.dataSetId, pieceId: c.pieceId, role: c.role, retrievalUrl: c.retrievalUrl,
-      })),
-      failedAttempts: result.failedAttempts.map((f) => ({ providerId: f.providerId, role: f.role, error: describe(f.error, job.rpcUrl) })),
-    })
-    note(`stored ${file.label} as ${result.pieceCid} on ${result.copies.length}/${result.requestedCopies} providers`)
+  // Uploads run `parallel` at a time. While any upload is still in flight, the SDK's piece
+  // batcher keeps the addPieces window open, so finished pieces share one on-chain commit
+  // instead of paying one commit (and its confirmation wait) each.
+  const parallel = Math.max(1, Math.min(16, Number(job.parallel) || 1))
+  const files = new Array(job.files.length)
+  const failures = []
+  let next = 0
+  async function worker() {
+    while (next < job.files.length) {
+      const index = next++
+      const file = job.files[index]
+      try {
+        const info = await stat(file.path)
+        if (info.size !== file.sizeBytes) throw new Error(`${file.label} changed size since it was verified`)
+        note(`uploading ${file.label} (${file.sizeBytes} bytes)`)
+        const result = await synapse.storage.upload(createReadStream(file.path), {
+          contexts,
+          pieceMetadata: { path: file.label.slice(0, 64) },
+        })
+        files[index] = {
+          label: file.label,
+          pieceCid: result.pieceCid.toString(),
+          size: result.size,
+          complete: result.complete,
+          requestedCopies: result.requestedCopies,
+          copies: result.copies.map((c) => ({
+            providerId: c.providerId, dataSetId: c.dataSetId, pieceId: c.pieceId, role: c.role, retrievalUrl: c.retrievalUrl,
+          })),
+          failedAttempts: result.failedAttempts.map((f) => ({ providerId: f.providerId, role: f.role, error: describe(f.error, job.rpcUrl) })),
+        }
+        note(`stored ${file.label} as ${result.pieceCid} on ${result.copies.length}/${result.requestedCopies} providers`)
+      } catch (error) {
+        failures.push(`${file.label}: ${describe(error, job.rpcUrl)}`)
+      }
+    }
   }
+  await Promise.all(Array.from({ length: Math.min(parallel, job.files.length) }, worker))
+  if (failures.length > 0) throw new Error(`${failures.length} upload(s) failed: ${failures.join('; ')}`)
   out({ ok: true, chainId, payer: synapse.client.account.address, providers, funding, fundingTx, files })
   return 0
 }

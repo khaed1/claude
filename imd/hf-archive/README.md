@@ -37,7 +37,9 @@ Every shard in the final manifest has four sources: the magnet (`&so=<index>`), 
 provider https URLs. The manifest links to `huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f7…`.
 
 Timing: the Filecoin step took about 26 minutes, nearly all of it waiting for one on-chain commit per file
-(the 269 MB upload itself took a few minutes). The bridge uploads files one at a time; uploading them
-concurrently would let the SDK batch the commits. Not seeded by BitTorrent (no peer yet).
+(the 269 MB upload itself took a few minutes). Since fixed: `filecoin upload --parallel 4` (the default) uploads
+files concurrently so commits are batched; a 15-file test model (20 MB + 14 small files, random data) then took
+5.5 minutes, all 15 complete on both providers, weights re-downloaded with the right SHA-256. Not seeded by
+BitTorrent (no peer yet).
 
 Files here: the manifests at each stage, the bundle that is on chain, the `.torrent`, and the Filecoin upload result.

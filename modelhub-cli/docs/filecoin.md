@@ -33,6 +33,10 @@ modelhub filecoin upload manifest.json ./my-model --send \
   uploaded shard; the ref is the PieceCID (v2, `bafkzcib…`). `--https-mirrors` also adds each
   provider's `https://` retrieval URL as an `https` source. Existing sources are kept; the input
   manifest is never changed. The new manifest has a new CID: pin it and push a new commit.
+- **Parallel uploads.** `--parallel N` (default 4, at most 16) files are uploaded at once. While any
+  upload is in flight the SDK keeps the add-pieces window open, so finished pieces share one on-chain
+  commit instead of waiting for one commit each. On Calibration, 15 files took 5.5 minutes with
+  `--parallel 4`, against about 1.5 minutes per file one at a time.
 - **Data sets.** Uploads are tagged with source `modelhub`, so later uploads from the same payer
   reuse the same data sets.
 - Configuration: `--rpc-url` / `MODELHUB_FILECOIN_RPC_URL`, `--from` / `MODELHUB_FROM`,

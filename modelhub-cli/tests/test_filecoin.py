@@ -164,6 +164,7 @@ def test_send_writes_manifest(manifest_file: Path, model: Path, tmp_path: Path, 
                      "--copies", "3", "--write-manifest", str(target)])
     assert code == 0 and out["ok"] is True and out["sent"] is True
     job = jobs[0]
+    assert job["parallel"] == 4
     assert job["from"] == PAYER and job["copies"] == 3 and job["fund"] is False and job["network"] == "calibration"
     assert [f["label"] for f in job["files"]] == ["m/sub/b.bin"]
     assert Path(job["files"][0]["path"]).is_absolute()
@@ -205,6 +206,7 @@ def test_bridge_error_is_reported(manifest_file: Path, model: Path, env: Path, m
 @pytest.mark.parametrize(("unset", "flag_args"), [
     ("MODELHUB_FROM", []), ("MODELHUB_FILECOIN_RPC_URL", []), ("MODELHUB_SYNAPSE_DIR", []),
     (None, ["--rpc-url", "ftp://x"]), (None, ["--from", "0x1234"]), (None, ["--copies", "0"]),
+    (None, ["--parallel", "0"]), (None, ["--parallel", "17"]),
     (None, ["--dry-run"]),
 ])
 def test_send_preconditions(manifest_file: Path, model: Path, env: Path, monkeypatch: pytest.MonkeyPatch,
