@@ -1,6 +1,10 @@
 Build modelhub-archiver: a Python 3.11 service that mirrors popular open models from Hugging Face into the non-KYC model hub on autopilot, using modelhub-cli for every step.
 
-CLI: pip install "git+https://github.com/khaed1/claude@52fa7147737b82518e279953b16fff5dee46dcd4#subdirectory=modelhub-cli". Call it as a subprocess and parse its JSON stdout; read docs/hf.md, torrent.md, filecoin.md, pin.md. Don't fork or reimplement it.
+CLI: pip install "git+https://github.com/khaed1/claude@52fa7147737b82518e279953b16fff5dee46dcd4#subdirectory=modelhub-cli". Call it as a subprocess and parse its JSON stdout. Don't fork or reimplement it.
+
+References (same commit):
+- CLI docs: https://github.com/khaed1/claude/tree/52fa7147737b82518e279953b16fff5dee46dcd4/modelhub-cli/docs
+- Full manual run on SmolLM2-135M (commands, CIDs, txs, timings): https://github.com/khaed1/claude/blob/52fa7147737b82518e279953b16fff5dee46dcd4/imd/hf-archive/README.md
 
 Pipeline per model, each stage recorded so a crash resumes where it stopped:
 1. Discover: HF /api/models sorted by downloads (config: limit, pipeline tags, min downloads, max bytes per repo).
