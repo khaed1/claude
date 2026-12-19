@@ -9,13 +9,13 @@ and governance come in v2, after the archive has real usage and cost data.
 |---|---|---|
 | Contracts (ModelRegistry, AgentReputationAdapter, SecurityStaking) | Sepolia, from `identity-md-launches/launch-3792-…` @ 26d45bc | Deployed and tested end to end (`e2e-sepolia/REPORT.md`). Staking frozen by design. |
 | CLI (`modelhub-cli/`, patched goal-3795) | this repo | manifest, pin, repo/commit (direct + EIP-712), torrent, Filecoin (Calibration), `hf import`. 785 tests, mypy strict. |
-| Web UI (Goal 3, 489c3d9c) | `identity-md-launches/goal-3809-…` @ 443cab6 | All views built; 637 tests; reads live Sepolia with no errors. Waiting for the judge. |
-| Archiver (Goal 4) | imd.fun | Submitted (`goal4-objective.md`). |
+| Web UI (Goal 3, 489c3d9c) | `identity-md-launches/goal-3809-…` @ 443cab6 | Completed, judge accepted. All views built; 637 tests; reads live Sepolia with no errors. Three UI bugs remain (below). |
+| Archiver (Goal 4, d8424b59) | `identity-md-launches/goal-3813-…` | In progress: 7 of 19 items accepted; layout, config, systemd and Dockerfile done; core being built. |
 | Archive pilot | `hf-archive/` | SmolLM2-135M archived through the full pipeline; registered as `archive/huggingfacetb/smollm2-135m-instruct`. |
 
 ### Open items in phase 1
 
-- [ ] Goal 3 UI fixes, if the judge doesn't catch them:
+- [ ] Goal 3 UI fixes (the judge accepted without them; still present at 443cab6):
   - [ ] Model card header: slug, owner and "slugs prove nothing" text squashed and unreadable.
   - [ ] Tabs (Model card / Files / Reputation) unstyled.
   - [ ] README YAML front matter shown as text.
