@@ -47,8 +47,14 @@ CIDv1 of those bundle files, so pinning the files here reproduces them exactly:
 | `base.bundle.json` | `bafkreic3r7ju4jdqtgjawelc2oiucj3xxlktffljdh7kyypkwirzjazltq` |
 | `ft.bundle.json` | `bafkreiaftlfsi4bvsznd42jf3hefhe646zgi4xgsz4vlshn53474aw6cw4` |
 
-They were **not** uploaded: no IPFS endpoint was available. Until someone pins them, the frontend cannot fetch them.
-Pin with raw leaves so the CID matches, e.g. `ipfs add --cid-version 1 --raw-leaves base.bundle.json`.
+**Pinned on Pinata (2026-12-19)** with `pinFileToIPFS` and `cidVersion: 1`. Pinata returned exactly these CIDs,
+so no CAR upload was needed. Checks:
+- `gateway.pinata.cloud/ipfs/<CID>` serves both files byte for byte.
+- Fetched as raw blocks (`?format=raw`) and the CID recomputed locally: both verified.
+- `ipfs.io`, `dweb.link` and `w3s.link` answered 429 (rate limit on the test machine's shared IP), not a content error.
+
+Pinata is a single company-run copy. For resilience also pin them elsewhere, e.g. from your own machine:
+`ipfs add --cid-version 1 --raw-leaves base.bundle.json`.
 
 ## Issues found
 
