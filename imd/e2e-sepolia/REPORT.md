@@ -56,6 +56,24 @@ so no CAR upload was needed. Checks:
 Pinata is a single company-run copy. For resilience also pin them elsewhere, e.g. from your own machine:
 `ipfs add --cid-version 1 --raw-leaves base.bundle.json`.
 
+## Torrents (2026-12-19)
+
+`modelhub torrent create` run on both test models (trackers: opentrackr, demonii), with `--write-manifest`.
+Files are in `torrent/`.
+
+| Model | Info hash (v1) | New bundle CID (pinned on Pinata) |
+|---|---|---|
+| base `model-q8_0.gguf` | `756cd430468be2f580f035d93b5b1b27ca232c86` | `bafkreigzbgvrbe3wqbtiv4s5vg3ldn6ovjocfiadj3bcc3l2odytarxqmy` |
+| ft `model-q4_k_m.gguf` | `c31db97550b90379dca4c018eecdde4ad8b0d69a` | `bafkreiajmbcvp3fkknzbqapvypxgf6tx2445g5i7nytgq5th5m3y5h2fva` |
+
+Checks:
+- `manifest verify` passes on both new manifests.
+- `torf` reads both torrents with the same info hash, and `verify` against the files is True.
+- Pinata returned the CIDs the CLI computed; the Pinata gateway serves both bundles byte for byte.
+
+Not done: no seeding (the files exist only on the test machine, so the magnets have no peers yet), and the new
+CIDs are not pushed on chain: the on-chain commits still point to the old bundles.
+
 ## Issues found
 
 1. ~~Reverts are not decoded~~ **Fixed:** a duplicate slug now reports `RepoAlreadyExists` and says nothing was sent.
