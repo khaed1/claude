@@ -10,7 +10,7 @@ and governance come in v2, after the archive has real usage and cost data.
 | Contracts (ModelRegistry, AgentReputationAdapter, SecurityStaking) | Sepolia, from `identity-md-launches/launch-3792-…` @ 26d45bc | Deployed and tested end to end (`e2e-sepolia/REPORT.md`). Staking frozen by design. |
 | CLI (`modelhub-cli/`, patched goal-3795) | this repo | manifest, pin, repo/commit (direct + EIP-712), torrent, Filecoin (Calibration), `hf import`. 785 tests, mypy strict. |
 | Web UI (Goal 3, 489c3d9c; change f89494b6) | `identity-md-launches/goal-3809-…` @ 4056e5b | Completed. UI fixes merged in v2: 704 tests pass, build reproduces the committed dist/ byte for byte, release/verify.mjs OK, live Sepolia checked with no errors. Not published yet. |
-| Archiver (Goal 4, d8424b59) | `identity-md-launches/goal-3813-…` | In progress: 7 of 19 items accepted; layout, config, systemd and Dockerfile done; core being built. |
+| Archiver (Goal 4, d8424b59) | `identity-md-launches/goal-3813-…` @ 06918c0 | Completed, judge accepted (1 info). 563 tests pass. Live e2e passed on Calibration + Sepolia: 2 models archived and registered (`goal4-e2e/REPORT.md`). |
 | Archive pilot | `hf-archive/` | SmolLM2-135M archived through the full pipeline; registered as `archive/huggingfacetb/smollm2-135m-instruct`. |
 
 ### Open items in phase 1
@@ -19,7 +19,13 @@ and governance come in v2, after the archive has real usage and cost data.
 - [ ] Publish the web UI (IPFS / imd.site). Expected CID from release/manifest.json: `bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq`.
 - [ ] UI refinement pass with the imd `impeccable` skill (after the site is published).
 - [ ] Cleanup: remove `src/FrontMatter.sol` / `test/FrontMatter.t.sol` (added only to satisfy the contracts skill); fix `release/manifest.json` commit field (says 443cab6).
-- [ ] Review the Goal 4 result and run its end-to-end script on Calibration and Sepolia.
+- [x] Review the Goal 4 result and run its end-to-end script on Calibration and Sepolia (passed; see `goal4-e2e/REPORT.md`).
+- [ ] Archiver setup before a scheduled run:
+  - [ ] Dedicated archive wallet (its own key, used by nothing else), funded with less than the budget caps:
+        USDFC balance + Filecoin Pay deposit below `usdfc_per_month`, ETH below `eth_gas_per_day`. Top it up on a schedule.
+  - [ ] Monitor the JSON `report` after every pass and re-arm failed revisions with `retry` (Filecoin copies can fail).
+  - [ ] Expect one Sepolia write at a time: N new models need about N rounds of receipt waits.
+  - [ ] Do not enable the shipped timer (`run --send`) until the above is in place.
 - [ ] Run the archiver for a while on testnet with 10–20 small and medium models; measure cost per TB,
       time per GB and failure rate.
 - [ ] Seed the test torrents from a machine that stays on (home PC or seedbox).
