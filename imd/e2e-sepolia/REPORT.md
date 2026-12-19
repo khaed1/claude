@@ -71,8 +71,17 @@ Checks:
 - `torf` reads both torrents with the same info hash, and `verify` against the files is True.
 - Pinata returned the CIDs the CLI computed; the Pinata gateway serves both bundles byte for byte.
 
-Not done: no seeding (the files exist only on the test machine, so the magnets have no peers yet), and the new
-CIDs are not pushed on chain: the on-chain commits still point to the old bundles.
+**Second commits on chain (block 12,368,785, both status 1):** each repo's head now points to its torrent bundle.
+
+| Repo | Method | Tx | Gas | New head (parent = first commit) |
+|---|---|---|---|---|
+| base | `pushCommit` | `0x5a055a1fee3a9404e564348aa1019c7da74c45b992032163b2dd70086fe9c1d4` | 1,057,937 | `0x4e8e781d0a205c71318d535e738fd3b1faaa5d76aa23ff42116557fe4e3bc750` |
+| ft | `pushCommitBySig` | `0x6b00d7ca29271269ddb1327dc83d2a70dbf47e26320307af94d240d4f354d0c4` | 1,080,528 | `0x92124bec548e72612dee95be858e763e6f3ff2ddc5d4c8ba6ae9b1f924efa1ba` |
+
+Read back on the public RPC: `commitCount` = 2 for both, parents are the first commits
+(`0xca96dd22…51c3`, `0x563b24e2…0165`), the stored CIDs are the Pinata ones above.
+
+Not done: no seeding (the files exist only on the test machine, so the magnets have no peers yet).
 
 ## Issues found
 
@@ -85,4 +94,4 @@ CIDs are not pushed on chain: the on-chain commits still point to the old bundle
 Not tested: the adapter (`attest`, `submitBenchmark` need an ERC-8004 agent), ERC-1271 wallets, real IPFS/Arweave uploads,
 staking writes (frozen by design).
 
-Wallet balance after the test: about 7.795 Sepolia ETH.
+Wallet balance after both rounds: about 7.795 Sepolia ETH (gas price was near zero).
