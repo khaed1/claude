@@ -16,7 +16,9 @@ and governance come in v2, after the archive has real usage and cost data.
 ### Open items in phase 1
 
 - [x] Goal 3 UI fixes (v2, 4056e5b): header readable, tabs styled, front matter hidden (hash still on original bytes), mobile badge fixed, entry bundle 399 kB.
-- [ ] Publish the web UI (IPFS / imd.site). Expected CID from release/manifest.json: `bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq`.
+- [x] Publish the web UI on IPFS: pinned on Pinata, CID `bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq` (matches release/manifest.json).
+      Working link: https://bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq.ipfs.dweb.link/ (explorer, model card, files checked on live Sepolia, 1280px and 390px, no console errors).
+- [ ] `modelhub.imd.site`: still 404. The imd website job ran without the `ipfs` field; asked the imd dev.
 - [ ] UI refinement pass with the imd `impeccable` skill (after the site is published).
 - [ ] Cleanup: remove `src/FrontMatter.sol` / `test/FrontMatter.t.sol` (added only to satisfy the contracts skill); fix `release/manifest.json` commit field (says 443cab6).
 - [x] Review the Goal 4 result and run its end-to-end script on Calibration and Sepolia (passed; see `goal4-e2e/REPORT.md`).
@@ -42,6 +44,9 @@ and governance come in v2, after the archive has real usage and cost data.
 
 **Storage and distribution**
 - [ ] Filecoin mainnet: payer wallet, USDFC funding plan, a monthly budget cap, and a runway in stablecoins.
+- [ ] Decide the archiver's mainnet spending limits: how much it may spend per day (ETH gas) and per month (USDFC).
+      The archiver refuses to run if its wallet holds more than the remaining budget, so these caps also set how much
+      the dedicated archive wallet may hold and how often it must be topped up from the treasury.
 - [ ] At least one always-on seeder; a second pinning service besides Pinata.
 - [ ] Ask about Filecoin Plus (datacap for open public data), which could make storage almost free.
 
