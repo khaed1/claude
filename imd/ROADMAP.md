@@ -9,17 +9,15 @@ and governance come in v2, after the archive has real usage and cost data.
 |---|---|---|
 | Contracts (ModelRegistry, AgentReputationAdapter, SecurityStaking) | Sepolia, from `identity-md-launches/launch-3792-…` @ 26d45bc | Deployed and tested end to end (`e2e-sepolia/REPORT.md`). Staking frozen by design. |
 | CLI (`modelhub-cli/`, patched goal-3795) | this repo | manifest, pin, repo/commit (direct + EIP-712), torrent, Filecoin (Calibration), `hf import`. 785 tests, mypy strict. |
-| Web UI (Goal 3, 489c3d9c) | `identity-md-launches/goal-3809-…` @ 443cab6 | Completed, judge accepted. All views built; 637 tests; reads live Sepolia with no errors. Three UI bugs remain (below). |
+| Web UI (Goal 3, 489c3d9c; change f89494b6) | `identity-md-launches/goal-3809-…` @ 4056e5b | Completed. UI fixes merged in v2: 704 tests pass, build reproduces the committed dist/ byte for byte, release/verify.mjs OK, live Sepolia checked with no errors. Not published yet. |
 | Archiver (Goal 4, d8424b59) | `identity-md-launches/goal-3813-…` | In progress: 7 of 19 items accepted; layout, config, systemd and Dockerfile done; core being built. |
 | Archive pilot | `hf-archive/` | SmolLM2-135M archived through the full pipeline; registered as `archive/huggingfacetb/smollm2-135m-instruct`. |
 
 ### Open items in phase 1
 
-- [ ] Goal 3 UI fixes (the judge accepted without them; still present at 443cab6):
-  - [ ] Model card header: slug, owner and "slugs prove nothing" text squashed and unreadable.
-  - [ ] Tabs (Model card / Files / Reputation) unstyled.
-  - [ ] README YAML front matter shown as text.
-  - [ ] Minor: chain badge clipped on mobile; JS bundle over 500 kB.
+- [x] Goal 3 UI fixes (v2, 4056e5b): header readable, tabs styled, front matter hidden (hash still on original bytes), mobile badge fixed, entry bundle 399 kB.
+- [ ] Publish the web UI (IPFS / imd.site). Expected CID from release/manifest.json: `bafybeih2up7nbko4fpad6ffaixzua76mvivjk34fjskaa5blwgcoxcfckq`.
+- [ ] Cleanup: remove `src/FrontMatter.sol` / `test/FrontMatter.t.sol` (added only to satisfy the contracts skill); fix `release/manifest.json` commit field (says 443cab6).
 - [ ] Review the Goal 4 result and run its end-to-end script on Calibration and Sepolia.
 - [ ] Run the archiver for a while on testnet with 10–20 small and medium models; measure cost per TB,
       time per GB and failure rate.
