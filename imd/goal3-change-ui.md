@@ -18,7 +18,7 @@ Minor:
 Build defaults (both tested on live Sepolia: the site reads the registry and shows "Manifest verified" with them):
 - Default VITE_RPC_URL to https://ethereum-sepolia-rpc.publicnode.com (the current default gets rate-limited).
 - Default VITE_IPFS_GATEWAY_URL to https://gateway.pinata.cloud/ipfs/ (ipfs.io returned 429; the gateway must serve CAR responses for manifest verification).
-- Keep both overridable via env and the in-app settings, and document them in the README and .env.example.
+- Keep both overridable via env, and document them in the README and .env.example.
 - For release: build with these values, run release/verify.mjs before pinning, pin dist/ as CIDv1, and report the CID and a gateway link.
 
 Tests:
