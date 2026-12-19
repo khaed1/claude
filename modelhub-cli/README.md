@@ -35,6 +35,7 @@ to stdout and warnings to stderr.
 ## Sepolia workflow (offline examples)
 
 ```sh
+modelhub hf import Owner/Model --download --out-dir ./my-model --manifest-out manifest.json   # archive from Hugging Face
 modelhub manifest build ./my-model --out manifest.json --slug acme/base-model --spec spec.json
 modelhub manifest verify manifest.json ./my-model
 modelhub torrent create manifest.json ./my-model --out-dir ./torrents --write-manifest manifest.bt.json
@@ -70,6 +71,7 @@ SecurityStaking `0xbdff2623234cc113f38011cffd5b0eb2c42a5ad5`.
 - [docs/pin.md](docs/pin.md)
 - [docs/torrent.md](docs/torrent.md)
 - [docs/filecoin.md](docs/filecoin.md)
+- [docs/hf.md](docs/hf.md)
 - [docs/registry.md](docs/registry.md)
 - [docs/eip712.md](docs/eip712.md)
 - [docs/adapter.md](docs/adapter.md)

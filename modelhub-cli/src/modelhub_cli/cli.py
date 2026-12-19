@@ -26,6 +26,7 @@ FEATURE_MODULES: tuple[str, ...] = (
     "modelhub_cli.manifest",
     "modelhub_cli.torrent",
     "modelhub_cli.filecoin",
+    "modelhub_cli.hf",
     "modelhub_cli.pin",
     "modelhub_cli.registry",
     "modelhub_cli.adapter",

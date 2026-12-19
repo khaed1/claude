@@ -16,9 +16,11 @@ Source: github.com/identity-md-launches/goal-3795-build-python-3-11-cli @ 48cec2
 | tests/test_torrent.py | 22 tests; info hashes pinned to values computed independently with `torf` | Byte-exact compatibility with other BitTorrent tools. |
 | src/modelhub_cli/filecoin.py, js/filecoin_bridge.mjs, cli.py, pyproject.toml, docs/filecoin.md | New `filecoin upload MANIFEST DIR`: offline preview by default; with `--send` re-checks shards, then uploads through the Synapse SDK via a Node bridge (no key in the CLI: the `--rpc-url` wallet signs), stops before paying unless `--fund`, and `--write-manifest` adds `filecoin` PieceCID sources (plus provider `https` URLs with `--https-mirrors`) | Gives the manifest's `filecoin` source type a producer: paid, provable storage for large weights. Tested live on Calibration (see `../imd/e2e-sepolia/REPORT.md`). |
 | tests/test_filecoin.py, tests/test_cli.py, tests/test_package.py | 20 tests with a fake bridge shaped like the real Calibration result; module list and package data updated | Offline coverage of planning, funding refusal, partial uploads and the manifest update. |
+| src/modelhub_cli/hf.py, cli.py, docs/hf.md | New `hf import OWNER/NAME[@REV]`: resolves to a commit, licence allowlist, file selection (duplicate weight formats dropped), GGUF/main build grouping; preview by default, `--download` fetches from that commit, verifies every file against HF's SHA-256 or git blob id, and writes a manifest under `archive/<owner>/<name>` with a `source` link | First step of archiving open models from Hugging Face; feeds `torrent create` and `filecoin upload`. |
+| tests/test_hf.py | 31 tests against a fake Hugging Face API | Offline coverage of policy, verification, resume and refusals. |
 | src/modelhub_cli/staking.py | `help=` text on `staking` and both frozen write commands; `warning` field in `staking status` JSON | The frozen state now shows in `--help` and in machine-readable output, not only on stderr. |
 
-Checks (Python 3.13, offline): `pytest tests checks` 752 passed, 0 failed; `mypy --strict src/modelhub_cli` no issues.
+Checks (Python 3.13, offline): `pytest tests checks` 783 passed, 0 failed; `mypy --strict src/modelhub_cli` no issues.
 Live read: `modelhub-cli staking status --rpc-url <sepolia rpc>` returns the deployed owner/treasury, no resolver, 0 tokens.
 
 Live check on Sepolia: a duplicate slug now reports `RepoAlreadyExists` with nothing sent. The end-to-end write test is in `../imd/e2e-sepolia/REPORT.md`.
