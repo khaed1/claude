@@ -1,0 +1,45 @@
+{
+  "chainId": 314159,
+  "copies": 2,
+  "files": [
+    {
+      "complete": true,
+      "copies": [
+        {
+          "dataSetId": "63943",
+          "pieceId": "1",
+          "providerId": "9",
+          "retrievalUrl": "https://calib.ezpdpz.net/public/bafkzcibdybhayyszthwvxhp56peylcobowxbpxljx6nxypx2bbaebv62p567j2aq",
+          "role": "primary"
+        },
+        {
+          "dataSetId": "63944",
+          "pieceId": "1",
+          "providerId": "2",
+          "retrievalUrl": "https://calib2.ezpdpz.net/public/bafkzcibdybhayyszthwvxhp56peylcobowxbpxljx6nxypx2bbaebv62p567j2aq",
+          "role": "secondary"
+        }
+      ],
+      "failedAttempts": [],
+      "label": "model-q4_k_m.gguf/model-q4_k_m.gguf",
+      "pieceCid": "bafkzcibdybhayyszthwvxhp56peylcobowxbpxljx6nxypx2bbaebv62p567j2aq",
+      "requestedCopies": 2,
+      "size": 120000
+    }
+  ],
+  "fundingTx": "0x1427888ce0c48fc2204040af2b1e70c6dac83463b416c6dc7506b9a99c7602b5",
+  "network": "calibration",
+  "ok": true,
+  "payer": "0x4b91078b2374c956A65F7Af0999CaE0a935E6821",
+  "sent": true,
+  "shards": [
+    {
+      "label": "model-q4_k_m.gguf/model-q4_k_m.gguf",
+      "sha256": "83c6eabe8475820ae1012457782b0ce6a020d243448aa123a8e36be3e3d1f22e",
+      "sizeBytes": 120000
+    }
+  ],
+  "totalBytes": 120000,
+  "writtenManifest": "/tmp/claude-0/s/737402252396/scratchpad/e2e/fc/ft.fc.manifest.json",
+  "writtenManifestSha256": "9cd2aac8d2fbf468f15c0e4e22a9bab938fbdb5d9f3030d6a3396500cf9e2fd4"
+}

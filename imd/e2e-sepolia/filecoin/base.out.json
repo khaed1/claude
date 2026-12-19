@@ -1,0 +1,45 @@
+{
+  "chainId": 314159,
+  "copies": 2,
+  "files": [
+    {
+      "complete": true,
+      "copies": [
+        {
+          "dataSetId": "63943",
+          "pieceId": "0",
+          "providerId": "9",
+          "retrievalUrl": "https://calib.ezpdpz.net/public/bafkzcibeydkqgdot4pkhcdodup25fy4pxjcckdrwwvdwfyo7trpywa37xapjuc4ug4",
+          "role": "primary"
+        },
+        {
+          "dataSetId": "63944",
+          "pieceId": "0",
+          "providerId": "2",
+          "retrievalUrl": "https://calib2.ezpdpz.net/public/bafkzcibeydkqgdot4pkhcdodup25fy4pxjcckdrwwvdwfyo7trpywa37xapjuc4ug4",
+          "role": "secondary"
+        }
+      ],
+      "failedAttempts": [],
+      "label": "model-q8_0.gguf/model-q8_0.gguf",
+      "pieceCid": "bafkzcibeydkqgdot4pkhcdodup25fy4pxjcckdrwwvdwfyo7trpywa37xapjuc4ug4",
+      "requestedCopies": 2,
+      "size": 200000
+    }
+  ],
+  "fundingTx": "0xdadc73b5dab2273463939c12ef8fcab83ad0da02ac9abc01972f1568bbe6b36e",
+  "network": "calibration",
+  "ok": true,
+  "payer": "0x4b91078b2374c956A65F7Af0999CaE0a935E6821",
+  "sent": true,
+  "shards": [
+    {
+      "label": "model-q8_0.gguf/model-q8_0.gguf",
+      "sha256": "fcee6dd93378cf2842d5bee2d2074d2b7f797b59f91bf7ba627d97e570dd3a23",
+      "sizeBytes": 200000
+    }
+  ],
+  "totalBytes": 200000,
+  "writtenManifest": "/tmp/claude-0/s/737402252396/scratchpad/e2e/fc/base.fc.manifest.json",
+  "writtenManifestSha256": "9877f688e429572609adb30ba872f7f9f688477eccb79e6d89295d0a4c7d8fd2"
+}

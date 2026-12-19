@@ -38,6 +38,7 @@ to stdout and warnings to stderr.
 modelhub manifest build ./my-model --out manifest.json --slug acme/base-model --spec spec.json
 modelhub manifest verify manifest.json ./my-model
 modelhub torrent create manifest.json ./my-model --out-dir ./torrents --write-manifest manifest.bt.json
+modelhub filecoin upload manifest.json ./my-model   # preview; --send uploads to Filecoin
 modelhub pin manifest.json --provider dry-run --readme ./my-model/README.md
 modelhub repo create --slug acme/base-model --relation BASE
 modelhub staking status
@@ -68,6 +69,7 @@ SecurityStaking `0xbdff2623234cc113f38011cffd5b0eb2c42a5ad5`.
 - [docs/manifest.md](docs/manifest.md)
 - [docs/pin.md](docs/pin.md)
 - [docs/torrent.md](docs/torrent.md)
+- [docs/filecoin.md](docs/filecoin.md)
 - [docs/registry.md](docs/registry.md)
 - [docs/eip712.md](docs/eip712.md)
 - [docs/adapter.md](docs/adapter.md)

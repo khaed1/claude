@@ -74,7 +74,7 @@ def test_package_discovery_and_resources(config: dict[str, Any]) -> None:
         "namespaces": False,
     }
     assert set(setuptools["package-data"]["modelhub_cli"]) == {
-        "py.typed", "abis/*.json", "abis/SHA256SUMS"
+        "py.typed", "abis/*.json", "abis/SHA256SUMS", "js/*.mjs"
     }
     assert (ROOT / "src/modelhub_cli/py.typed").is_file()
 

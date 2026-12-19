@@ -42,7 +42,7 @@ include = ["modelhub_cli", "modelhub_cli.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-modelhub_cli = ["py.typed", "abis/*.json", "abis/SHA256SUMS"]
+modelhub_cli = ["py.typed", "abis/*.json", "abis/SHA256SUMS", "js/*.mjs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

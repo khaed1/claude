@@ -83,6 +83,29 @@ Read back on the public RPC: `commitCount` = 2 for both, parents are the first c
 
 Not done: no seeding (the files exist only on the test machine, so the magnets have no peers yet).
 
+## Filecoin Onchain Cloud on Calibration (2026-12-19)
+
+`modelhub filecoin upload ... --send --fund --https-mirrors --write-manifest` on both test models (input: the
+torrent manifests), test wallet as payer, signing through `signing-proxy.py` with `PROXY_CHAIN_ID=314159`.
+Funding came from the ChainSafe Calibration faucet (100 tFIL, 15 USDFC). Files are in `filecoin/`.
+
+| Model | PieceCID | Providers (data sets) | Funding tx |
+|---|---|---|---|
+| base | `bafkzcibeydkqgdot4pkhcdodup25fy4pxjcckdrwwvdwfyo7trpywa37xapjuc4ug4` | 9 (63943), 2 (63944) | `0xdadc73b5dab2273463939c12ef8fcab83ad0da02ac9abc01972f1568bbe6b36e` (deposit 1.2407 USDFC + operator approval) |
+| ft | `bafkzcibdybhayyszthwvxhp56peylcobowxbpxljx6nxypx2bbaebv62p567j2aq` | 9 (63943), 2 (63944) | `0x1427888ce0c48fc2204040af2b1e70c6dac83463b416c6dc7506b9a99c7602b5` (top-up 0.0000000015 USDFC) |
+
+Checks:
+- Without `--fund` both runs stopped before uploading and named the deposit needed.
+- Both copies of each file downloaded from the providers' retrieval URLs have the manifest's SHA-256.
+- `manifest verify` passes on both new manifests; each shard now has bittorrent-v1, filecoin and two https sources.
+- The second upload reused the same two data sets (source tag `modelhub`).
+- Cost of the run: about 0.0001 tFIL gas and 1.24 USDFC moved into Filecoin Pay (mostly lockup, not spent).
+
+The test signer had to be fixed, not the CLI: the SDK sends every Warm Storage type with each typed-data request,
+which `eth_account` cannot resolve; the signer now keeps only the types the primary type uses. Real wallets accept it.
+
+Not done: these manifests are not pinned or pushed on chain; the on-chain heads still point to the torrent bundles.
+
 ## Issues found
 
 1. ~~Reverts are not decoded~~ **Fixed:** a duplicate slug now reports `RepoAlreadyExists` and says nothing was sent.

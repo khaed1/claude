@@ -68,7 +68,7 @@ def setup_function():
 
 def test_default_modules_list():
     assert cli.FEATURE_MODULES == (
-        "modelhub_cli.manifest", "modelhub_cli.torrent", "modelhub_cli.pin", "modelhub_cli.registry",
+        "modelhub_cli.manifest", "modelhub_cli.torrent", "modelhub_cli.filecoin", "modelhub_cli.pin", "modelhub_cli.registry",
         "modelhub_cli.adapter", "modelhub_cli.staking",
     )
 
