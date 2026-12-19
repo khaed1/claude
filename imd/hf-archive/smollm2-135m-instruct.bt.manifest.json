@@ -1,0 +1,214 @@
+{
+  "builds": [
+    {
+      "bittorrent": {
+        "infoHash": "c71b62554f5ffc78567a896f359d8356d6b62e3c"
+      },
+      "format": "safetensors",
+      "id": "main",
+      "sha256": "984b5ab8bafecd2963dcbaa3c86f0841c00f934ec395542d750cd6413ca5de59",
+      "shards": [
+        {
+          "index": 0,
+          "path": "model.safetensors",
+          "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+          "sizeBytes": 269060552,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=0",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "path": "training_args.bin",
+          "sha256": "90f508e5769b31070c2c8f82e7ecdce816d610763df89479b5258bc66ee8b357",
+          "sizeBytes": 6520,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=1",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "path": "all_results.json",
+          "sha256": "1f68a2e167194d764c414643b54f0960945dc3f46bc47ec53b02475df527f376",
+          "sizeBytes": 783,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=2",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "path": "config.json",
+          "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+          "sizeBytes": 861,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=3",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "path": "eval_results.json",
+          "sha256": "6c7ecd0c2c0e8f6af8cbb34065fb2d5eb4c504febf2e266a7c7f948f13c70b7c",
+          "sizeBytes": 586,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=4",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "path": "generation_config.json",
+          "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+          "sizeBytes": 132,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=5",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "path": "merges.txt",
+          "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+          "sizeBytes": 466391,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=6",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "path": "runs/Oct31_10-14-22_ip-26-0-174-36/events.out.tfevents.1730370128.ip-26-0-174-36.3239327.0",
+          "sha256": "774faae98f36baa1ee525b594023c5fc25b4ad9249e04ccdf4cba9ee4f4585fd",
+          "sizeBytes": 78157,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=7",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "path": "runs/Oct31_10-14-22_ip-26-0-174-36/events.out.tfevents.1730376056.ip-26-0-174-36.3239327.1",
+          "sha256": "043a35029ecb401ef0df75148304075329cd444faf2097b0316e9200018fea5c",
+          "sizeBytes": 828,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=8",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "path": "special_tokens_map.json",
+          "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+          "sizeBytes": 655,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=9",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "path": "tokenizer.json",
+          "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "sizeBytes": 2104556,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=10",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "path": "tokenizer_config.json",
+          "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+          "sizeBytes": 3764,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=11",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "path": "train_results.json",
+          "sha256": "713996ce10b9d99a440fec73c0f3bdb2f3c4db6adba3d027bdaa40796f059b2d",
+          "sizeBytes": 232,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=12",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "path": "trainer_state.json",
+          "sha256": "9664b2f12a8a29cad27a12da7b0d3a1081c8ba1392bcec71fa3bfd4fafc11284",
+          "sizeBytes": 57225,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=13",
+              "type": "bittorrent-v1"
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "path": "vocab.json",
+          "sha256": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79",
+          "sizeBytes": 800662,
+          "sources": [
+            {
+              "ref": "magnet:?xt=urn:btih:c71b62554f5ffc78567a896f359d8356d6b62e3c&so=14",
+              "type": "bittorrent-v1"
+            }
+          ]
+        }
+      ],
+      "sizeBytes": 272581904
+    }
+  ],
+  "hardware": {
+    "accelerators": [],
+    "minRamGb": null,
+    "minVramGb": null,
+    "notes": ""
+  },
+  "license": "apache-2.0",
+  "links": [
+    {
+      "href": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "rel": "source"
+    }
+  ],
+  "name": "archive/huggingfacetb/smollm2-135m-instruct",
+  "readme": {
+    "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4",
+    "uri": "README.md"
+  },
+  "schema": "modelhub.manifest/1"
+}
