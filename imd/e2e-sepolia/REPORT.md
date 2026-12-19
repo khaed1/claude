@@ -58,8 +58,8 @@ Pinata is a single company-run copy. For resilience also pin them elsewhere, e.g
 
 ## Issues found
 
-1. Reverts are not decoded: a duplicate slug shows a generic, misleading error.
-2. `--via-eip712 --send` ignores `MODELHUB_FROM` and needs `--from`; direct sends read the variable.
+1. ~~Reverts are not decoded~~ **Fixed:** a duplicate slug now reports `RepoAlreadyExists` and says nothing was sent.
+2. ~~`--via-eip712 --send` ignores `MODELHUB_FROM`~~ **Fixed:** it now uses `--from`, else `MODELHUB_FROM`.
 3. Gas is high for string storage: a commit with a 59-byte CID and 66-byte changelog URI used 1.59M gas.
    Fine on Sepolia; on mainnet, an L2 or shorter fields matter.
 4. Goal 3 note: the on-chain CID points to the bundle, whose `readme` also has a `content` field.
