@@ -12,9 +12,11 @@ Source: github.com/identity-md-launches/goal-3795-build-python-3-11-cli @ 48cec2
 | src/modelhub_cli/chain.py | Decode contract custom errors from the pinned ABI when the pre-send `eth_call` (or a read) reverts: "Preflight refused, nothing was sent: the contract would revert with RepoAlreadyExists(…)". Unknown selectors are named by hex; raw RPC text is never echoed. | Found in the Sepolia e2e test: a duplicate slug showed a generic, misleading "a wallet request may have completed". |
 | src/modelhub_cli/eip712.py, chain.py | `commit push --via-eip712 --send` takes the sender from `--from`, else `MODELHUB_FROM`, same as direct sends | Found in the Sepolia e2e test: the signed path ignored `MODELHUB_FROM`. |
 | tests/test_chain.py, tests/test_eip712.py | 5 tests: decoded custom error with nothing sent, unknown selector, decoded read revert, sender from the environment, no sender refused | Regression coverage for the two fixes above. |
+| src/modelhub_cli/torrent.py, cli.py, docs/torrent.md | New `torrent create MANIFEST DIR --out-dir DIR`: one deterministic BitTorrent v1 torrent per build, shards re-checked (size + SHA-256) against the manifest; `--tracker`, `--web-seed`, `--piece-size`, `--build`; `--write-manifest` sets `bittorrent.infoHash` and per-shard `bittorrent-v1` magnet sources (`so=` for multi-file) | Gives the manifest's `bittorrent-v1` sources a real producer, so large weights can be shared peer to peer instead of only pinned. |
+| tests/test_torrent.py | 22 tests; info hashes pinned to values computed independently with `torf` | Byte-exact compatibility with other BitTorrent tools. |
 | src/modelhub_cli/staking.py | `help=` text on `staking` and both frozen write commands; `warning` field in `staking status` JSON | The frozen state now shows in `--help` and in machine-readable output, not only on stderr. |
 
-Checks (Python 3.13, offline): `pytest tests checks` 710 passed, 0 failed; `mypy --strict src/modelhub_cli` no issues.
+Checks (Python 3.13, offline): `pytest tests checks` 732 passed, 0 failed; `mypy --strict src/modelhub_cli` no issues.
 Live read: `modelhub-cli staking status --rpc-url <sepolia rpc>` returns the deployed owner/treasury, no resolver, 0 tokens.
 
 Live check on Sepolia: a duplicate slug now reports `RepoAlreadyExists` with nothing sent. The end-to-end write test is in `../imd/e2e-sepolia/REPORT.md`.

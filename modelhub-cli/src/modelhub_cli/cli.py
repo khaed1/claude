@@ -24,6 +24,7 @@ EXIT_INTERRUPTED = 130
 
 FEATURE_MODULES: tuple[str, ...] = (
     "modelhub_cli.manifest",
+    "modelhub_cli.torrent",
     "modelhub_cli.pin",
     "modelhub_cli.registry",
     "modelhub_cli.adapter",
