@@ -1,0 +1,64 @@
+# modelhub-cli end-to-end test on Ethereum Sepolia
+
+Date: 2026-12-19. CLI: patched goal-3795 (`modelhub-cli/` in this repo). Registry:
+`0x733e096be00cd6c20ef0ee06258f4bf48ff3324b`. Test wallet: `0x4b91078b2374c956A65F7Af0999CaE0a935E6821`
+(key read from `$TESTNET_KEY`, never written anywhere).
+
+The CLI never holds a key: on `--send` it asks the RPC endpoint's wallet (`eth_sendTransaction`,
+`eth_signTypedData_v4`). For this test `signing-proxy.py` played that wallet on 127.0.0.1, signing with
+`$TESTNET_KEY` and forwarding everything else to a public Sepolia RPC. The CLI ran unchanged.
+
+## Transactions (all status 1)
+
+| Step | CLI command | Tx | Block | Gas |
+|---|---|---|---|---|
+| Create BASE repo `e2e-test/demo-base` | `repo create --relation BASE --send` | `0x80d18c14f252a041f88046f153707c1a025b5c7bb78190c1560d27e92f4d6ddc` | 12,368,637 | 693,426 |
+| First commit, direct | `commit push --send` | `0x51a0306e6851e3e0a17fd1a2614196c1aae07d470c1b2ca13598f9ae32b61cdc` | 12,368,638 | 1,585,744 |
+| Create FINETUNE `e2e-test/demo-ft` on the base | `repo create --relation FINETUNE --base-repo-id … --send` | `0x31375230ecf0f62e5d6d752f5d57eac1a0424a361b32341b26ba77a4372ff4d0` | 12,368,639 | 925,293 |
+| First commit, EIP-712 signed | `commit push --via-eip712 --send` (`pushCommitBySig`) | `0x8a5af44a0ebb220e5de84dee1d6e7f7f2efd899da148368d8a0444aebaa690c8` | 12,368,643 | 1,265,984 |
+
+Repo ids: base `0xe1b064dcb2873dcd9484ec1a02799142639cd1deb1830fde5a6b95e12efb4687`,
+fine-tune `0x99c267b892ba5b1a6c1c9928e13cd016aec9d5e9182a30fca8512fddf9247864`.
+
+## Read back from the chain (public RPC, not the proxy)
+
+- `repoCount` = 2; `repoIdsPage` lists both.
+- Base: owner = test wallet, relation BASE, 1 commit, `derivativesPage` = [fine-tune].
+- Fine-tune: relation FINETUNE, `baseRepoId` = base, 1 commit, signer nonce advanced 0 → 1.
+- Head commits store the exact manifest CIDs below, author = test wallet, parent = zero.
+- Before signing, the CLI's EIP-712 digest was compared with the contract's `hashPushCommit`: identical
+  (`0x7c9f2325…0b34`).
+
+## Refused without sending (no gas spent)
+
+| Input | Result |
+|---|---|
+| Same slug again | refused by preflight `eth_call`, but with a generic message ("a wallet request may have completed") instead of `RepoAlreadyExists` |
+| Stale `--parent-hash` | refused: "stale --parent-hash … current head is …" |
+| `ipns://` manifest CID | refused: mutable names are not accepted |
+
+## Manifests and CIDs
+
+`pin` hashes a bundle (the manifest with the README text embedded), not the bare manifest. The CIDs are raw-codec
+CIDv1 of those bundle files, so pinning the files here reproduces them exactly:
+
+| File | CID on chain |
+|---|---|
+| `base.bundle.json` | `bafkreic3r7ju4jdqtgjawelc2oiucj3xxlktffljdh7kyypkwirzjazltq` |
+| `ft.bundle.json` | `bafkreiaftlfsi4bvsznd42jf3hefhe646zgi4xgsz4vlshn53474aw6cw4` |
+
+They were **not** uploaded: no IPFS endpoint was available. Until someone pins them, the frontend cannot fetch them.
+Pin with raw leaves so the CID matches, e.g. `ipfs add --cid-version 1 --raw-leaves base.bundle.json`.
+
+## Issues found
+
+1. Reverts are not decoded: a duplicate slug shows a generic, misleading error.
+2. `--via-eip712 --send` ignores `MODELHUB_FROM` and needs `--from`; direct sends read the variable.
+3. Gas is high for string storage: a commit with a 59-byte CID and 66-byte changelog URI used 1.59M gas.
+   Fine on Sepolia; on mainnet, an L2 or shorter fields matter.
+4. Goal 3 note: the on-chain CID points to the bundle, whose `readme` also has a `content` field.
+
+Not tested: the adapter (`attest`, `submitBenchmark` need an ERC-8004 agent), ERC-1271 wallets, real IPFS/Arweave uploads,
+staking writes (frozen by design).
+
+Wallet balance after the test: about 7.795 Sepolia ETH.
