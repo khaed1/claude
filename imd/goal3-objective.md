@@ -16,4 +16,4 @@ Views:
 4. Reputation: attestations and benchmarks per commit, grouped by registry address, warning that anyone can deploy a registry and records are claims, not audits.
 5. Staking: owner, treasury, disputeResolver, disputeThreshold, supported tokens, and a permanent "Frozen (v1 held): REL-01, same-commit voting, SS-02, SS-06" banner.
 
-Deliverables: typed code, unit tests (manifest validator, CID checks, ABI decoding, mocked RPC), a production build, and docs/IPFS_DEPLOY.md (pinning dist/, ENS contenthash).
+Deliver: typed code, unit tests (manifest validator, CID checks, ABI decoding, mocked RPC), a production build, and docs/IPFS_DEPLOY.md (pinning dist/, ENS contenthash).
