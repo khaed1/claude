@@ -80,6 +80,12 @@ def _effective(args: Any, option: str, default: Any = None) -> Any:
     return os.environ.get(env, default)
 
 
+def sender(args: Any) -> str | None:
+    """The sending account: ``--from``, else ``MODELHUB_FROM``, else None."""
+    value = _effective(args, "sender")
+    return value if isinstance(value, str) and value else None
+
+
 def _address(args: Any, name: str) -> str:
     from .validation import validate_address
 
@@ -141,6 +147,44 @@ def _function(w3: Any, target: str, name: str, method: str,
     return contract, function
 
 
+def _revert_data(exc: Exception) -> bytes | None:
+    """The raw revert payload carried by a web3 contract error, if any."""
+    data = getattr(exc, "data", None)
+    if isinstance(data, dict):
+        data = data.get("data")
+    if isinstance(data, str) and data.startswith("0x"):
+        try:
+            return bytes.fromhex(data[2:])
+        except ValueError:
+            return None
+    return None
+
+
+def _describe_revert(name: str, exc: Exception) -> str:
+    """Name the contract's custom error from the pinned ABI; never echo raw RPC text."""
+    from eth_abi.abi import decode
+    from eth_utils.crypto import keccak
+
+    from .abi import load_abi
+
+    data = _revert_data(exc)
+    if data is None or len(data) < 4:
+        return "the contract would revert (no error data returned)"
+    for entry in load_abi(name):
+        if entry.get("type") != "error":
+            continue
+        types = [i["type"] for i in entry.get("inputs", [])]
+        if keccak(text=f"{entry['name']}({','.join(types)})")[:4] != data[:4]:
+            continue
+        try:
+            values = decode(types, data[4:])
+        except Exception:
+            return f"the contract would revert with {entry['name']}"
+        shown = ", ".join("0x" + v.hex() if isinstance(v, bytes) else str(v) for v in values)
+        return f"the contract would revert with {entry['name']}({shown})"
+    return "the contract would revert with unknown error 0x" + data[:4].hex()
+
+
 @_sanitized
 def call(args: Any, name: str, method: str, params: tuple[Any, ...]) -> Any:
     """Read a view/pure function, returning a decoded scalar or output tuple."""
@@ -150,7 +194,12 @@ def call(args: Any, name: str, method: str, params: tuple[Any, ...]) -> Any:
     if function.abi.get("stateMutability") not in ("view", "pure"):
         raise _Refusal("Reads require a view or pure ABI function.")
     _checked(w3, args, (name,))
-    result = function.call()
+    from web3.exceptions import ContractLogicError
+
+    try:
+        result = function.call()
+    except ContractLogicError as exc:
+        raise _Refusal("Read failed: " + _describe_revert(name, exc) + ".") from None
     return tuple(result) if len(function.abi.get("outputs", [])) != 1 else result
 
 
@@ -185,10 +234,19 @@ def submit(args: Any, name: str, method: str, params: tuple[Any, ...]) -> dict[s
         return {"sent": False, "to": target, "method": method, "data": data}
     from .validation import validate_address
 
-    sender = validate_address(_effective(args, "sender"))
+    account = sender(args)
+    if account is None:
+        raise _Refusal("A sender is required to send (--from or MODELHUB_FROM).")
+    account = validate_address(account)
     _checked(w3, args, tuple(_OPTIONS))
-    transaction = {"from": sender, "to": target, "data": data, "chainId": hex(CHAIN_ID)}
-    w3.eth.call(dict(transaction))
+    transaction = {"from": account, "to": target, "data": data, "chainId": hex(CHAIN_ID)}
+    from web3.exceptions import ContractLogicError
+
+    try:
+        w3.eth.call(dict(transaction))
+    except ContractLogicError as exc:
+        raise _Refusal("Preflight refused, nothing was sent: "
+                       + _describe_revert(name, exc) + ".") from None
     # Dispatch directly to the provider: manager dispatch still runs middleware
     # which can estimate gas or add fields. The wallet owns these decisions.
     tx_hash = _wallet_request(w3, "eth_sendTransaction", [transaction])

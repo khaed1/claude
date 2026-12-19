@@ -1,6 +1,7 @@
 """Preview or relay a ModelRegistry v1 PushCommit authorization on Sepolia."""
 
 from argparse import Namespace
+import os
 from time import time
 from typing import Any
 
@@ -71,9 +72,10 @@ def push_by_sig(
     from . import chain
 
     send = getattr(args, "send", False) is True and not getattr(args, "dry_run", False)
-    sender = getattr(args, "sender", None)
+    # Same rule as direct sends in chain.submit: --from, else MODELHUB_FROM.
+    sender = getattr(args, "sender", None) or os.environ.get("MODELHUB_FROM") or None
     if send and sender is None:
-        raise ValueError("--from is required to send")
+        raise ValueError("--from (or MODELHUB_FROM) is required to send")
     if sender is not None:
         sender = validation.validate_address(sender)
     signer = getattr(args, "signer", None)

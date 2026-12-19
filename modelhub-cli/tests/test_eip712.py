@@ -255,3 +255,23 @@ def test_preview_refreshes_state(args, chain):
     assert first["digest"] != second["digest"]
     assert second["typedData"]["message"]["nonce"] == 8
     assert second["typedData"]["message"]["roleEpoch"] == 4
+
+
+def test_send_reads_sender_from_environment(args, chain, wallet, monkeypatch):
+    """--via-eip712 --send uses MODELHUB_FROM when --from is absent, like direct sends."""
+    monkeypatch.setenv("MODELHUB_FROM", args.sender)
+    args.sender = None
+    args.deadline = NOW + 100
+    chain.submit.return_value = {"sent": True}
+    assert eip712.push_by_sig(args, *COMMIT) == {"sent": True}
+    wallet.assert_called_once()
+    chain.submit.assert_called_once()
+
+
+def test_send_without_any_sender_is_refused(args, chain, wallet, monkeypatch):
+    monkeypatch.delenv("MODELHUB_FROM", raising=False)
+    args.sender = None
+    with pytest.raises(ValueError, match="MODELHUB_FROM"):
+        eip712.push_by_sig(args, *COMMIT)
+    wallet.assert_not_called()
+    chain.submit.assert_not_called()

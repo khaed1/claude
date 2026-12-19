@@ -18,6 +18,8 @@ import pytest
 from web3 import Web3
 from web3.providers import BaseProvider
 
+from eth_utils.crypto import keccak
+
 from modelhub_cli import chain
 from modelhub_cli.validation import validate_address, raw_cid
 
@@ -36,7 +38,8 @@ ABI = [fn("createRepo", ["string", "bytes32", "uint8"]),
        fn("owner", [], ["address"], "view"),
        fn("pair", [], ["uint256", "bool"], "pure"),
        fn("array", [], ["uint256[]"], "view"),
-       fn("forbidden", ["uint256"])]
+       fn("forbidden", ["uint256"]),
+       {"type": "error", "name": "RepoAlreadyExists", "inputs": [{"name": "repoId", "type": "bytes32"}]}]
 
 
 class Transport(BaseProvider):
@@ -49,6 +52,7 @@ class Transport(BaseProvider):
         self.output = encode(["address"], [chain.DEFAULT_ADDRESSES["ModelRegistry"]])
         self.signature = "0x" + bytes(range(65)).hex()
         self.tx_hash = "0x" + bytes(range(32)).hex()
+        self.revert: str | None = None
 
     def make_request(self, method: str, params: Any) -> Any:
         self.requests.append((method, copy.deepcopy(params)))
@@ -59,6 +63,9 @@ class Transport(BaseProvider):
             result = hex(self.chain_id)
         elif method == "eth_getCode":
             result = "0x" if params[0] in self.missing else "0x6000"
+        elif method == "eth_call" and self.revert is not None:
+            return {"jsonrpc": "2.0", "id": 1, "error": {
+                "code": 3, "message": "execution reverted: secret-provider-token", "data": self.revert}}
         elif method == "eth_call":
             result = "0x" + self.output.hex()
         elif method == "eth_sendTransaction":
@@ -463,3 +470,30 @@ def test_other_contract_send(transport: Transport, name: str, method: str) -> No
     assert result["sent"] is True
     assert wallet_requests(transport)[0][1][0]["to"] == chain.address(args(), name)
     assert len(wallet_requests(transport)) == 1
+
+
+def test_preflight_revert_names_custom_error_and_sends_nothing(transport: Transport) -> None:
+    repo_id = bytes(range(32))
+    selector = keccak(text="RepoAlreadyExists(bytes32)")[:4]
+    transport.revert = "0x" + (selector + repo_id).hex()
+    with pytest.raises(ValueError) as error:
+        chain.submit(args(send=True, sender=sender()), "ModelRegistry", "createRepo", repo_params())
+    message = str(error.value)
+    assert "RepoAlreadyExists(0x" + repo_id.hex() + ")" in message
+    assert "nothing was sent" in message
+    assert "secret-provider-token" not in message
+    assert not wallet_requests(transport)
+
+
+def test_preflight_revert_with_unknown_selector(transport: Transport) -> None:
+    transport.revert = "0xdeadbeef"
+    with pytest.raises(ValueError, match="unknown error 0xdeadbeef"):
+        chain.submit(args(send=True, sender=sender()), "ModelRegistry", "createRepo", repo_params())
+    assert not wallet_requests(transport)
+
+
+def test_read_revert_names_custom_error(transport: Transport) -> None:
+    selector = keccak(text="RepoAlreadyExists(bytes32)")[:4]
+    transport.revert = "0x" + (selector + bytes(32)).hex()
+    with pytest.raises(ValueError, match="Read failed: the contract would revert with RepoAlreadyExists"):
+        chain.call(args(), "ModelRegistry", "owner", ())
