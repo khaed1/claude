@@ -85,10 +85,9 @@ The four detailed reports are in this folder:
 2. **Phase 2 – publish, edit, profiles.** Deploy `TesseraPointers`, web publish wizard, ModelEdit, profiles, a first indexer.
 3. **Phase 3 – community and paid storage.** Nostr-based discussions, `StorageFund` on Filecoin EVM, sponsor/renew, claims through a multisig or `ClaimEscrow`, bonds once staking is configured.
 
-## Decisions for the owner
+## Decisions (approved 19 Dec 2026)
 
-1. Deploy one new `TesseraPointers` contract, or keep details and profiles fully off-chain (free, but harder to discover)?
-2. Is Nostr acceptable for community posts?
-3. Should the archive owner be a multisig, or should we build `ClaimEscrow`?
-4. Should the PyPI name be `tessera-hub`?
-5. Start Phase 1 now?
+1. **Details and profiles: hybrid.** Every edit is a free signed document on IPFS. One small ownerless contract, `TesseraPointers`, holds three things: the write-once model/dataset type, periodic anchors posted by indexers, and an optional on-chain pointer for anyone who wants one.
+2. **Community: Nostr**, with indexers keeping copies on IPFS. Phase 3.
+3. **Archive ownership:** a multisig (Safe) owns the archive repos and the bot is only a maintainer. Build `ClaimEscrow` later and move ownership to it.
+4. **PyPI: `tessera-hub`** (installs the `tessera` command). File a PEP 541 request for `tessera` alongside it.

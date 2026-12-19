@@ -82,3 +82,8 @@ and governance come in v2, after the archive has real usage and cost data.
 - 2026-12-19: token and governance moved to v2; finish testnet testing first.
 - 2026-12-19: archive under `archive/<owner>/<name>`, never the original name; mirror only allowlisted licences.
 - 2026-12-19: storage strategy is torrent (free, needs seeders) + Filecoin (paid, provable) + IPFS for manifests.
+- 2026-12-19: brand is **Tessera**; redesign canvas and design system approved as the base.
+- 2026-12-19: model details and profiles are hybrid: free signed IPFS docs, plus a small ownerless `TesseraPointers` contract for the write-once model/dataset type, indexer anchors and an optional on-chain pointer.
+- 2026-12-19: community discussions run on Nostr, with indexers keeping copies on IPFS (Phase 3).
+- 2026-12-19: archive repos are owned by a multisig (Safe) and the bot is only a maintainer; `ClaimEscrow` comes later.
+- 2026-12-19: PyPI name is `tessera-hub` (it installs the `tessera` command); a PEP 541 request for `tessera` runs alongside.
