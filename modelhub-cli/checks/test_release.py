@@ -1,4 +1,4 @@
-"""Offline release check for the assembled ``modelhub-cli`` distribution.
+"""Offline release check for the assembled ``tessera-hub`` distribution (formerly ``modelhub-cli``).
 
 Run explicitly after the wave is merged::
 
@@ -40,8 +40,8 @@ import pytest
 
 ROOT = Path(os.environ.get("MODELHUB_RELEASE_SOURCE") or Path(__file__).resolve().parents[1])
 PACKAGE = "modelhub_cli"
-DIST_NAME = "modelhub_cli"
-SCRIPTS = ("modelhub", "modelhub-cli")
+DIST_NAME = "tessera_hub"
+SCRIPTS = ("tessera", "modelhub", "modelhub-cli")
 RUNTIME_REQUIREMENTS = (
     "web3<8,>=7",
     "eth-account<0.14,>=0.13.6",
@@ -260,7 +260,7 @@ def test_foundation_wheel_metadata(project: dict[str, Any], wheel_names: set[str
     with zipfile.ZipFile(dists["wheel"]) as zf:
         metadata = zf.read(f"{dist_info}/METADATA").decode("utf-8")
     headers = [line for line in metadata.split("\n\n", 1)[0].splitlines()]
-    assert "Name: modelhub-cli" in headers
+    assert "Name: tessera-hub" in headers
     assert f"Version: {version}" in headers
     assert "Requires-Python: >=3.11" in headers
     requires = {h.split(": ", 1)[1] for h in headers if h.startswith("Requires-Dist: ")}
@@ -346,7 +346,7 @@ def test_integration_load_abi(installed: dict[str, Path]) -> None:
     assert {"createRepo", "pushCommit", "pushCommitBySig"} <= registry
 
 
-@pytest.mark.parametrize("how", ["modelhub", "modelhub-cli", "-m"])
+@pytest.mark.parametrize("how", ["tessera", "modelhub", "modelhub-cli", "-m"])
 def test_integration_entry_points_help(installed: dict[str, Path], how: str) -> None:
     if how == "-m":
         cmd = [sys.executable, "-m", PACKAGE, "--help"]

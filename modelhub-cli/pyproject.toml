@@ -3,17 +3,25 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "modelhub-cli"
-version = "0.1.0"
-description = "Python CLI for the non-KYC AI model hub on Ethereum Sepolia"
+name = "tessera-hub"
+version = "0.2.0"
+description = "Tessera: download, check and publish open AI models from a decentralized registry"
 readme = "README.md"
 requires-python = ">=3.11"
+keywords = ["ai", "models", "ipfs", "filecoin", "bittorrent", "ethereum", "registry", "decentralized"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Archiving :: Mirroring",
     "Typing :: Typed",
 ]
 dependencies = [
@@ -28,7 +36,15 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest>=8", "build>=1.2"]
 
+[project.urls]
+Homepage = "https://github.com/khaed1/claude"
+Source = "https://github.com/khaed1/claude/tree/main/modelhub-cli"
+Documentation = "https://github.com/khaed1/claude/tree/main/modelhub-cli/docs"
+Issues = "https://github.com/khaed1/claude/issues"
+
 [project.scripts]
+tessera = "modelhub_cli.cli:main"
+# Old names, kept so existing scripts keep working.
 modelhub = "modelhub_cli.cli:main"
 modelhub-cli = "modelhub_cli.cli:main"
 
@@ -38,11 +54,12 @@ include-package-data = false
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["modelhub_cli", "modelhub_cli.*"]
+include = ["modelhub_cli", "modelhub_cli.*", "tessera"]
 namespaces = false
 
 [tool.setuptools.package-data]
 modelhub_cli = ["py.typed", "abis/*.json", "abis/SHA256SUMS", "js/*.mjs"]
+tessera = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

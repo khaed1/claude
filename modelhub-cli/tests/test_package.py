@@ -23,7 +23,7 @@ def config() -> dict[str, Any]:
 
 def test_project_metadata(config: dict[str, Any]) -> None:
     project = config["project"]
-    assert project["name"] == "modelhub-cli"
+    assert project["name"] == "tessera-hub"
     assert project["requires-python"] == ">=3.11"
     assert project["readme"] == "README.md"
     assert (ROOT / project["readme"]).is_file()
@@ -59,7 +59,7 @@ def test_build_and_test_dependencies(config: dict[str, Any]) -> None:
     ]
 
 
-@pytest.mark.parametrize("script", ["modelhub", "modelhub-cli"])
+@pytest.mark.parametrize("script", ["tessera", "modelhub", "modelhub-cli"])
 def test_console_entry_points(config: dict[str, Any], script: str) -> None:
     assert config["project"]["scripts"][script] == "modelhub_cli.cli:main"
 
@@ -70,13 +70,20 @@ def test_package_discovery_and_resources(config: dict[str, Any]) -> None:
     assert setuptools["include-package-data"] is False
     assert setuptools["packages"]["find"] == {
         "where": ["src"],
-        "include": ["modelhub_cli", "modelhub_cli.*"],
+        "include": ["modelhub_cli", "modelhub_cli.*", "tessera"],
         "namespaces": False,
     }
     assert set(setuptools["package-data"]["modelhub_cli"]) == {
         "py.typed", "abis/*.json", "abis/SHA256SUMS", "js/*.mjs"
     }
+    assert setuptools["package-data"]["tessera"] == ["py.typed"]
     assert (ROOT / "src/modelhub_cli/py.typed").is_file()
+    assert (ROOT / "src/tessera/py.typed").is_file()
+
+
+def test_project_urls_point_to_repository(config: dict[str, Any]) -> None:
+    urls = config["project"]["urls"]
+    assert all(u.startswith("https://github.com/khaed1/claude") for u in urls.values())
 
 
 def test_pytest_paths(config: dict[str, Any]) -> None:
@@ -98,7 +105,9 @@ def run_isolated(code: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-@pytest.mark.parametrize("module", ["modelhub_cli", "modelhub_cli.__main__"])
+@pytest.mark.parametrize(
+    "module", ["modelhub_cli", "modelhub_cli.__main__", "tessera", "tessera.__main__"]
+)
 def test_imports_without_cli_or_runtime_dependencies(module: str) -> None:
     result = run_isolated(f"""
 class BlockRuntimeImports:
@@ -132,3 +141,35 @@ runpy.run_module('modelhub_cli', run_name='__main__')
     assert result.returncode == 23, result.stderr
     assert result.stdout == "CLI main called\n"
     assert result.stderr == ""
+
+
+def test_tessera_reexports_version_and_submodules() -> None:
+    result = run_isolated("""
+import tessera, modelhub_cli
+assert tessera.__version__ == modelhub_cli.__version__
+import modelhub_cli.abi as v
+assert tessera.abi is v
+from tessera import abi
+assert abi is v
+try:
+    tessera.nonexistent
+except AttributeError:
+    pass
+else:
+    raise SystemExit('expected AttributeError')
+print('ok')
+""")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "ok\n"
+
+
+def test_tessera_module_invocation_delegates_to_cli() -> None:
+    result = run_isolated("""
+import runpy
+from types import ModuleType
+fake_cli = ModuleType('modelhub_cli.cli')
+fake_cli.main = lambda: 29
+sys.modules['modelhub_cli.cli'] = fake_cli
+runpy.run_module('tessera', run_name='__main__')
+""")
+    assert result.returncode == 29, result.stderr
