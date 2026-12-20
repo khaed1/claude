@@ -1,7 +1,6 @@
 /*
  * App-level additions on top of tessera.css: the live header (form, phone
- * menu, skip link), shared page pieces and the bridge that lets the older
- * model views (ui-* kit, card/files/reputation) render on the new tokens.
+ * menu, skip link) and shared page pieces.
  */
 
 /* Page ground */
@@ -72,12 +71,6 @@ body { margin: 0; min-width: 320px; background: var(--bg); }
 .p-host { font-family: var(--font-mono); font-size: 13px; }
 .m-note { font: 400 13px/1.45 var(--font-sans); color: var(--ink-3); }
 
-/* Older model views: pages the next restyle replaces. They keep their own
-   classes and read the new tokens through these names. */
-:root { --lime: var(--lapis); --muted: var(--ink-3); --panel: var(--surface); }
-.model-page { padding-top: 28px; }
-.model-tabs { margin-bottom: 4px; }
-.staking-page { padding-top: 40px; max-width: 880px; }
-.ui-kit, .model-card-view, .files-view, .reputation-view { color: var(--ink); }
-.ui-button { color: var(--ink); }
+/* Staking snapshot page */
+.p-staking { padding-top: 40px; max-width: 880px; }
 .tsr .c-page:focus, .tsr .c-page:focus-visible { outline: none; }

@@ -113,7 +113,7 @@ describe('models list (#/models)', () => {
 describe('readable model addresses', () => {
   it('opens a model by name and rewrites old id links to the name', async () => {
     await renderAt('#/m/alpha-base');
-    expect(await screen.findByText(/Verified README text/)).toBeTruthy();
+    expect(await screen.findAllByText(/Verified README text/)).not.toHaveLength(0);
     cleanup();
     await renderAt(`#/model/${IDS.repoA}/files`);
     await waitFor(() => expect(window.location.hash).toBe('#/m/alpha-base/files'));
@@ -121,73 +121,87 @@ describe('readable model addresses', () => {
 });
 
 describe('model card (#/model/<repoId>)', () => {
-  it('renders the verified README, lineage, history and the ownerless warnings', async () => {
+  it('shows the header, the verified README and the Get it panel', async () => {
     await renderAt(`#/model/${IDS.repoA}`);
-    expect(await screen.findByText(/Verified README text/)).toBeTruthy();
-    expect(await screen.findByText('Commit history')).toBeTruthy();
-    expect(screen.getAllByText('registry: ownerless').length).toBeGreaterThan(0);
-    expect(await screen.findAllByText(/alpha-finetune/)).not.toHaveLength(0);
-    expect(screen.getByText(/a parent never endorses a derivative/)).toBeTruthy();
-    expect(screen.getByText(/mergeParents are unverified claims/)).toBeTruthy();
-    expect(screen.getAllByText(/slugs are first-come and prove nothing/).length).toBeGreaterThan(0);
-    expect(screen.getByText('Maintainer')).toBeTruthy();
-    expect(screen.getByText(/role ?epoch/i)).toBeTruthy();
-    expect(pageText()).toContain(OWNERS.alpha);
-    expect(pageText()).toContain(OWNERS.maintainer);
-    expect(pageText()).toContain(IDS.commitA1);
+    expect(await screen.findAllByText(/Verified README text/)).not.toHaveLength(0);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('alpha-base');
+    expect(screen.getAllByText('Verified').length).toBeGreaterThan(0);
+    expect(screen.getByText('Matches what the publisher signed')).toBeTruthy();
+    expect(screen.getByText('Text generation')).toBeTruthy();
+    expect(screen.getByText('Apache-2.0')).toBeTruthy();
+    const sections = screen.getByRole('navigation', { name: 'Model sections' });
+    expect(within(sections).getAllByRole('link').map(link => link.textContent)).toEqual(['Model card', 'Files1', 'Versions2']);
+    expect(screen.getAllByRole('button', { name: /Download model · 3 B/ }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { name: 'Where it lives' })).toBeTruthy();
+    expect(pageText()).toContain('Version 2');
+    expect(pageText()).not.toMatch(/pulls|likes/i);
+    expect(pageText()).not.toContain('fixture-front-matter-tag');
   });
 
-  it('keeps the registry facts but no README when the gateway fails', async () => {
+  it('does not claim verification when the gateway fails', async () => {
     await renderAt(`#/model/${IDS.repoA}`, { gatewayFail: true });
-    expect(await screen.findByText(/could not be verified/)).toBeTruthy();
-    expect(pageText()).toContain(OWNERS.alpha);
+    expect(await screen.findAllByText(/could not be checked/)).not.toHaveLength(0);
+    expect(screen.getByText('Not checked')).toBeTruthy();
     expect(screen.queryByText(/Verified README text/)).toBeNull();
   });
 
-  it('shows the pending owner on a repository that has one', async () => {
+  it('shows what a fine-tune was trained from', async () => {
     await renderAt(`#/model/${IDS.repoB}`);
-    expect(await screen.findAllByText(/Pending owner/)).not.toHaveLength(0);
-    expect(pageText()).toContain(OWNERS.pending);
+    expect(await screen.findByText('Fine-tuned from')).toBeTruthy();
+    const tree = screen.getByRole('heading', { name: 'Model tree' }).closest('section') as HTMLElement;
+    expect(within(tree).getByRole('link').getAttribute('href')).toBe('#/m/alpha-base');
   });
 
-  it('selects a commit from the ?commit= deep link', async () => {
+  it('shows an older version from the ?commit= deep link', async () => {
     await renderAt(`#/model/${IDS.repoA}?commit=${IDS.commitA1}`);
-    expect(await screen.findAllByText(/Selected commit/)).not.toHaveLength(0);
-    expect(pageText()).toContain(IDS.commitA1);
+    expect(await screen.findByText(/You are looking at Version 1/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Go to the latest, Version 2/ })).toBeTruthy();
   });
 
-  it('shows the RPC failure state', async () => {
+  it('shows the registry error when the RPC fails', async () => {
     await renderAt(`#/model/${IDS.repoA}`, { rpcFail: true });
-    expect(await screen.findAllByText(/Unable to load data|Could not load/)).not.toHaveLength(0);
+    expect(await screen.findByText(/Couldn't reach the registry/)).toBeTruthy();
   });
 });
 
 describe('files (#/model/<repoId>/files)', () => {
-  it('lists verified builds, magnet links, the sources and the CLI verify command', async () => {
+  it('lists the files and opens a file with where it lives, a local check and proof', async () => {
     await renderAt(`#/model/${IDS.repoA}/files`);
-    expect(await screen.findByText(/Manifest verified/)).toBeTruthy();
-    await waitFor(() => expect(document.querySelector('a[href^="magnet:?xt=urn:btih:"]')).not.toBeNull());
-    expect(await screen.findAllByText(/modelhub-cli manifest verify/)).not.toHaveLength(0);
-    expect(pageText()).toContain('Q4_K_M');
-    expect(screen.getByRole('tab', { name: /q4/ })).toBeTruthy();
-    expect(pageText()).toContain(sha256HexOfText('abc'));
-    expect(pageText()).toContain('swarm-ref-1');
-    expect(pageText()).toMatch(/under 2 GB/);
+    const name = await screen.findByRole('button', { name: 'alpha-q4.gguf' });
+    expect(pageText()).toContain('1 file · 3 B in 1 build');
+    expect(screen.getByRole('combobox', { name: 'Version' })).toBeTruthy();
+    expect(pageText()).toContain('2 of 5');
+    fireEvent.click(name);
+    expect(await screen.findByRole('heading', { name: 'Where this file lives' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Check your copy' })).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Show proof' })[0]);
+    expect(screen.getByText('Fingerprint')).toBeTruthy();
+    expect(screen.getByTitle(sha256HexOfText('abc'))).toBeTruthy();
   });
 
-  it('keeps the selected commit on the links between the model tabs', async () => {
+  it('keeps the selected version on the links between the model tabs', async () => {
     await renderAt(`#/model/${IDS.repoA}/files?commit=${IDS.commitA1}`);
-    const sections = screen.queryByRole('navigation', { name: 'Model sections' })
-      ?? await screen.findByRole('navigation', { name: 'Model sections' });
-    fireEvent.click(within(sections).getByRole('link', { name: 'Reputation' }));
-    await waitFor(() => expect(window.location.hash).toBe(`#/m/alpha-base/reputation?commit=${IDS.commitA1}`));
-    expect(await screen.findByText('No attestations or benchmarks for this commit.')).toBeTruthy();
+    const sections = await screen.findByRole('navigation', { name: 'Model sections' });
+    fireEvent.click(within(sections).getByRole('link', { name: /Versions/ }));
+    await waitFor(() => expect(window.location.hash).toBe(`#/m/alpha-base/versions?commit=${IDS.commitA1}`));
+    expect(await screen.findByText('tessera pull alpha-base@v1')).toBeTruthy();
   });
 
-  it('does not claim verification when the gateway fails', async () => {
+  it('does not list files when the gateway fails', async () => {
     await renderAt(`#/model/${IDS.repoA}/files`, { gatewayFail: true });
-    await waitFor(() => expect(pageText()).toMatch(/could not be (verified|retrieved|loaded)|Unable to load/i));
-    expect(screen.queryByText(/Manifest verified/)).toBeNull();
+    expect(await screen.findByText(/The file list could not be checked just now/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'alpha-q4.gguf' })).toBeNull();
+  });
+});
+
+describe('versions (#/m/<slug>/versions)', () => {
+  it('lists every version newest first with what changed and a pinned pull command', async () => {
+    await renderAt('#/m/alpha-base/versions');
+    const headings = await screen.findAllByRole('heading', { level: 3, name: /^Version \d$/ });
+    expect(headings.map(h => h.textContent)).toEqual(['Version 2', 'Version 1']);
+    expect(await screen.findByText('Initial upload')).toBeTruthy();
+    expect(screen.getByText('tessera pull alpha-base@v2')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'About this history' })).toBeTruthy();
   });
 });
 
@@ -199,17 +213,17 @@ describe('reputation (#/model/<repoId>/reputation)', () => {
     await waitFor(() => expect(pageText()).toContain(OWNERS.registry));
   });
 
-  it('shows the RPC failure state for the reputation tab', async () => {
+  it('shows the registry error when the RPC fails', async () => {
     await renderAt(`#/model/${IDS.repoA}/reputation`, { rpcFail: true });
-    expect(await screen.findAllByText(/Unable to load data|Could not load/)).not.toHaveLength(0);
+    expect(await screen.findByText(/Couldn't reach the registry/)).toBeTruthy();
   });
 });
 
 describe('commit route (#/commit/<hash>)', () => {
-  it('resolves a commit to its repository and selects it', async () => {
-    await renderAt(`#/commit/${IDS.commitA2}`);
-    expect(await screen.findAllByText(/alpha-base/)).not.toHaveLength(0);
-    expect(await screen.findAllByText(/Selected commit/)).not.toHaveLength(0);
+  it('opens the version the commit names on its model page', async () => {
+    await renderAt(`#/commit/${IDS.commitA1}`);
+    await waitFor(() => expect(window.location.hash).toBe(`#/m/alpha-base?commit=${IDS.commitA1}`));
+    expect(await screen.findByText(/You are looking at Version 1/)).toBeTruthy();
   });
 });
 

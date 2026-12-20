@@ -4,7 +4,7 @@ import { createHub, HubProvider, useLoad, type Hub } from './data';
 import { rpcCandidates, settings as defaultSettings, type Settings } from './settings';
 import { openCache, type Cache } from './storage';
 import {
-  AsyncState, formatRoute, isLegacyHash, navigate, Notice, useRoute, MODEL_TABS, type ModelTab, type Route,
+  AsyncState, formatRoute, isLegacyHash, navigate, Notice, useRoute, type Route,
 } from './ui';
 import { Footer, Header, RpcProvider, type RpcChoice } from './shell/Shell';
 import HomeView from './views/home';
@@ -14,10 +14,8 @@ import { DatasetsView, PublishView } from './views/pages';
 // Pages away from Home and the list load on first visit, so the first paint stays small.
 const DocsView = lazy(() => import('./views/docs'));
 const StorageView = lazy(() => import('./views/storage'));
-const ModelCardView = lazy(() => import('./views/card'));
-const CommitView = lazy(() => import('./views/card').then(module => ({ default: module.CommitView })));
-const FilesView = lazy(() => import('./views/files'));
-const ReputationView = lazy(() => import('./views/reputation'));
+const ModelView = lazy(() => import('./views/model'));
+const CommitRedirect = lazy(() => import('./views/model').then(module => ({ default: module.CommitRedirect })));
 const StakingView = lazy(() => import('./views/staking'));
 
 /**
@@ -33,8 +31,6 @@ export interface AppOptions {
 }
 
 type HubState = { status: 'opening' } | { status: 'ready'; hub: Hub } | { status: 'failed' };
-
-const TAB_LABELS: Record<ModelTab, string> = { card: 'Model card', files: 'Files', reputation: 'Reputation' };
 
 /** Open the cache and build the hub once per option set. Closes a cache it opened. */
 function useHubState({ transport, fetch, cache, settings: config = defaultSettings }: AppOptions): HubState {
@@ -85,21 +81,7 @@ function useReadableModelUrl(route: Extract<Route, { kind: 'model' }>) {
 function ModelPage({ route }: { route: Extract<Route, { kind: 'model' }> }) {
   const { repoId, tab, commit } = route;
   const slug = useReadableModelUrl(route);
-  return (
-    <section className="model-page c-wrap" aria-label="Model">
-      <nav aria-label="Model sections" className="ui-kit ui-tablist model-tabs">
-        {MODEL_TABS.map(id => (
-          <a key={id} className="ui-tab" href={formatRoute({ kind: 'model', repoId, slug, tab: id, commit })}
-            aria-current={id === tab ? 'page' : undefined}>
-            {TAB_LABELS[id]}
-          </a>
-        ))}
-      </nav>
-      {tab === 'card' && <ModelCardView repoId={repoId} commit={commit} />}
-      {tab === 'files' && <FilesView repoId={repoId} commit={commit} />}
-      {tab === 'reputation' && <ReputationView repoId={repoId} commit={commit} />}
-    </section>
-  );
+  return <ModelView repoId={repoId} slug={slug} tab={tab} commit={commit} />;
 }
 
 function NotFound({ hash }: { hash: string }) {
@@ -124,7 +106,7 @@ function Page({ route }: { route: Route }) {
     case 'model':
       return <ModelPage route={route} />;
     case 'commit':
-      return <div className="c-wrap model-page"><CommitView commitHash={route.commitHash} /></div>;
+      return <CommitRedirect commitHash={route.commitHash} />;
     case 'datasets':
       return <DatasetsView />;
     case 'storage':
@@ -134,7 +116,7 @@ function Page({ route }: { route: Route }) {
     case 'publish':
       return <PublishView />;
     case 'staking':
-      return <div className="c-wrap staking-page"><StakingView /></div>;
+      return <div className="c-wrap p-staking"><StakingView /></div>;
     case 'notFound':
       return <NotFound hash={route.hash} />;
   }

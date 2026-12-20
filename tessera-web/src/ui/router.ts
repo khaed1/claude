@@ -23,8 +23,8 @@ export interface ModelsQuery {
 }
 
 /** Model subviews; the card occupies the bare model route. */
-export type ModelTab = 'card' | 'files' | 'reputation';
-export const MODEL_TABS: readonly ModelTab[] = Object.freeze(['card', 'files', 'reputation']);
+export type ModelTab = 'card' | 'files' | 'versions' | 'reputation';
+export const MODEL_TABS: readonly ModelTab[] = Object.freeze(['card', 'files', 'versions', 'reputation']);
 
 /** All application routes. Unknown/malformed hashes retain their original text. */
 export type Route =
@@ -163,8 +163,8 @@ export function parseHash(hash: string): Route {
     return query ? { kind: 'models', query } : notFound;
   }
 
-  const model = /^\/model\/(0x[0-9a-fA-F]{64})(?:\/(files|reputation))?$/.exec(path)
-    ?? /^\/m\/(.+?)(?:\/(files|reputation))?$/.exec(path);
+  const model = /^\/model\/(0x[0-9a-fA-F]{64})(?:\/(files|versions|reputation))?$/.exec(path)
+    ?? /^\/m\/(.+?)(?:\/(files|versions|reputation))?$/.exec(path);
   if (model) {
     const params = readQuery(rawQuery, new Set(['commit']));
     if (!params) return notFound;

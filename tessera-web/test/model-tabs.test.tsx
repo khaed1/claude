@@ -31,36 +31,36 @@ async function renderAt(hash: string) {
 }
 
 describe('model route tabs', () => {
-  it('renders three separate, styled tab links with the model card marked active', async () => {
+  it('renders three design-system tab links with the model card marked active', async () => {
     const nav = await renderAt(`#/model/${IDS.repoA}`);
-    expect(nav.classList.contains('ui-tablist')).toBe(true);
-    expect(nav.classList.contains('ui-kit')).toBe(true);
-
+    expect(nav.classList.contains('t-tabs')).toBe(true);
     const tabs = within(nav).getAllByRole('link');
-    expect(tabs.map((tab) => tab.textContent)).toEqual(['Model card', 'Files', 'Reputation']);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(['Model card', 'Files1', 'Versions2']);
     for (const tab of tabs) {
-      expect(tab.classList.contains('ui-tab')).toBe(true);
+      expect(tab.classList.contains('t-tab')).toBe(true);
       // Real links: reachable with Tab and activated with Enter, no tabindex tricks.
-      expect(tab.getAttribute('href')).toMatch(/^#\/model\/0x[0-9a-f]{64}/);
+      expect(tab.getAttribute('href')).toMatch(/^#\/m\/alpha-base/);
       expect(tab.hasAttribute('tabindex')).toBe(false);
     }
     expect(tabs.map((tab) => tab.getAttribute('aria-current'))).toEqual(['page', null, null]);
+    expect(within(tabs[1]).getByText('1').className).toBe('count');
   });
 
   it.each([
-    ['files', 'Files'],
-    ['reputation', 'Reputation'],
-  ])('marks only the %s tab on its route and keeps the selected commit in every link', async (path, label) => {
+    ['files', /^Files/],
+    ['versions', /^Versions/],
+  ])('marks only the %s tab on its route and keeps the selected version in every link', async (path, label) => {
     const nav = await renderAt(`#/model/${IDS.repoA}/${path}?commit=${IDS.commitA1}`);
     const tabs = within(nav).getAllByRole('link');
     const current = tabs.filter((tab) => tab.getAttribute('aria-current') === 'page');
-    expect(current.map((tab) => tab.textContent)).toEqual([label]);
+    expect(current).toHaveLength(1);
+    expect(current[0].textContent).toMatch(label);
     for (const tab of tabs) expect(tab.getAttribute('href')).toContain(`commit=${IDS.commitA1}`);
   });
 
   it('can be focused from the keyboard', async () => {
     const nav = await renderAt(`#/model/${IDS.repoA}/files`);
-    const files = within(nav).getByRole('link', { name: 'Files' });
+    const files = within(nav).getByRole('link', { name: /Files/ });
     files.focus();
     expect(document.activeElement).toBe(files);
   });
@@ -73,50 +73,35 @@ describe('model route tabs', () => {
 });
 
 describe('model route tab styles', () => {
-  it('lays the tabs out in a row with a gap, so the labels cannot run together', () => {
-    const list = declarations('src/ui/ui.css', '.ui-tablist');
-    expect(list.display).toBe('flex');
-    expect(list.gap).toBe('.375rem');
-    const tab = declarations('src/ui/ui.css', '.ui-tab');
-    expect(tab.border).toContain('1px solid');
-    expect(tab.padding).toBeTruthy();
-    expect(tab['min-height']).toBe('44px');
-    expect(declarations('src/ui/ui.css', 'a.ui-tab').display).toBe('inline-flex');
+  it('marks the current tab with the lapis underline and scrolls sideways on phones', () => {
+    expect(declarations('src/styles/tessera.css', '.t-tab[aria-current="page"]')['border-bottom-color']).toBe('var(--lapis)');
+    const tabs = declarations('src/views/model/model.css', '.md-tabs');
+    expect(tabs['overflow-x']).toBe('auto');
+    expect(tabs['flex-wrap']).toBe('nowrap');
+    expect(declarations('src/views/model/model.css', '.md-tabs .t-tab').flex).toBe('none');
   });
 
-  it('marks the active route tab exactly like a selected ui-tabs tab', () => {
-    const selected = declarations('src/ui/ui.css', ".ui-tab[aria-selected='true']");
-    const current = declarations('src/ui/ui.css', ".ui-tab[aria-current='page']");
-    expect(current).toEqual(selected);
-    expect(current['border-color']).toBe('var(--lime)');
-    expect(current['box-shadow']).toContain('var(--lime)');
-  });
-
-  it('draws a visible focus ring that fits inside the tab list padding', () => {
-    const focus = declarations('src/ui/ui.css', '.ui-tablist .ui-tab:focus-visible');
-    expect(focus.outline).toBe('2px solid var(--lime)');
-    expect(focus['outline-offset']).toBe('2px');
-    // 2px ring + 2px offset = 4px, inside the 6px (.375rem) padding of the scrolling list.
-    expect(declarations('src/ui/ui.css', '.ui-tablist').padding).toMatch(/^\.375rem/);
+  it('draws a visible focus ring on the tabs', () => {
+    expect(declarations('src/views/model/model.css', '.md-tabs .t-tab:focus-visible').outline).toBe('2px solid var(--lapis)');
   });
 });
 
 describe('model card README through the app', () => {
-  it('verifies the README with its front matter and renders only the body', async () => {
+  it('verifies the README with its front matter and renders only the body, one level down', async () => {
     await renderAt(`#/model/${IDS.repoA}`);
-    expect(await screen.findByRole('heading', { name: 'Alpha base' })).toBeTruthy();
-    expect(screen.getByText(/Verified README text/)).toBeTruthy();
-    expect(screen.getByText(/Verified against the manifest's README SHA-256/)).toBeTruthy();
-    expect(screen.getByText(/YAML front matter is hidden/)).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Alpha base' })).toBeTruthy();
+    expect(screen.getByText('Matches what the publisher signed')).toBeTruthy();
+    expect(screen.getByText(/metadata block is hidden/)).toBeTruthy();
     const page = document.body.textContent ?? '';
     expect(readmeAlpha.startsWith(README_ALPHA_FRONT_MATTER)).toBe(true);
     expect(page).not.toContain('fixture-front-matter-tag');
     expect(page).not.toContain('pipeline_tag');
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
   it('does not claim hidden front matter for a README without any', async () => {
     await renderAt(`#/model/${IDS.repoB}`);
     expect(await screen.findByRole('heading', { name: 'Alpha finetune' })).toBeTruthy();
-    expect(screen.queryByText(/YAML front matter is hidden/)).toBeNull();
+    expect(screen.queryByText(/metadata block is hidden/)).toBeNull();
   });
 });

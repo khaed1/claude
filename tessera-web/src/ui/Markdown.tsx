@@ -8,6 +8,11 @@ import { stripFrontMatter } from './frontMatter';
 export interface MarkdownProps {
   readonly children: string;
   readonly className?: string;
+  /**
+   * Render every heading one level lower (h1 as h2 … h5 as h6), for a README
+   * shown under a page that already has its own h1.
+   */
+  readonly demoteHeadings?: boolean;
 }
 
 function safeUrl(value: string): string | undefined {
@@ -71,10 +76,19 @@ const components: Components = {
  * not rendered; callers verify digests on the original text before passing it.
  * No caller-supplied plugins or raw-HTML rendering hooks are exposed.
  */
-export function Markdown({ children, className = '' }: MarkdownProps) {
+const demoted: Components = {
+  ...components,
+  h1: ({ children }) => <h2>{children}</h2>,
+  h2: ({ children }) => <h3>{children}</h3>,
+  h3: ({ children }) => <h4>{children}</h4>,
+  h4: ({ children }) => <h5>{children}</h5>,
+  h5: ({ children }) => <h6>{children}</h6>,
+};
+
+export function Markdown({ children, className = '', demoteHeadings = false }: MarkdownProps) {
   return (
     <div className={`ui-kit ui-markdown ${className}`}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml urlTransform={safeUrl} components={components}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml urlTransform={safeUrl} components={demoteHeadings ? demoted : components}>
         {stripFrontMatter(children)}
       </ReactMarkdown>
     </div>

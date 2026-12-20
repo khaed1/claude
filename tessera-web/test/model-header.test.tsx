@@ -54,7 +54,8 @@ describe('model card header styles', () => {
     expect(declarations('src/ui/ui.css', '.ui-kit')['letter-spacing']).toBe('normal');
     expect(declarations('src/ui/ui.css', '.ui-slug-line')['letter-spacing']).toBe('normal');
     expect(declarations('src/ui/ui.css', '.ui-slug-line').font).toBe('inherit');
-    expect(declarations('src/views/card/card.css', '.model-card-title')['letter-spacing']).toBe('normal');
+    // The model page h1 keeps the design's tracking but wraps a long name anywhere.
+    expect(declarations('src/views/model/model.css', '.md-h1')['overflow-wrap']).toBe('anywhere');
   });
 
   it('lets the slug wrap', () => {
