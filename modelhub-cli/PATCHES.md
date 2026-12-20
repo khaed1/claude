@@ -20,8 +20,11 @@ Source: github.com/identity-md-launches/goal-3795-build-python-3-11-cli @ 48cec2
 | tests/test_hf.py | 31 tests against a fake Hugging Face API | Offline coverage of policy, verification, resume and refusals. |
 | src/modelhub_cli/js/filecoin_bridge.mjs, filecoin.py | `filecoin upload --parallel N` (default 4): files upload concurrently so the SDK batches their on-chain commits; failures are collected and reported together | 15 files went from about 24 minutes (one commit wait per file) to 5.5 minutes on Calibration. |
 | src/modelhub_cli/staking.py | `help=` text on `staking` and both frozen write commands; `warning` field in `staking status` JSON | The frozen state now shows in `--help` and in machine-readable output, not only on stderr. |
+| src/modelhub_cli/{regread,ipfs,download,pull}.py, cli.py, docs/pull.md | New `pull NAME[@vN]` and `verify PATH [--proof]`: registry lookup (lower-case names, `archive/` fallback, `@vN` = commit N-1), manifest from IPFS gateways with every block hash-checked against the CID, per-file SHA-256 while streaming from HTTPS / Filecoin provider / Arweave / IPFS sources with fallback, `.part` + `Range` resume, `.tessera.json` record, exit codes 3-7. `--help` grouped (Download / Publish / Archive / advanced) | The CLI could not download anything; Tessera Phase 1 needs `pull` and `verify`. |
+| pyproject.toml, src/tessera/, src/modelhub_cli/__init__.py | Distribution renamed `tessera-hub` 0.2.0, console script `tessera` (`modelhub`, `modelhub-cli` kept), thin `tessera` import package re-exporting `modelhub_cli` | Approved Tessera naming; `tessera` is taken on PyPI. |
+| tests/test_pull.py, tests/test_cli.py, tests/test_package.py, checks/test_release.py | 43 offline tests (fake registry, gateways, mirrors: corrupted mirror, resume, dropped connection, `@vN`, bad manifest, verify, proof); metadata checks follow the rename | Coverage for the above. |
 
-Checks (Python 3.13, offline): `pytest tests checks` 785 passed, 0 failed; `mypy --strict src/modelhub_cli` no issues.
+Checks (Python 3.13, offline): `pytest tests checks` 835 passed (821 + 14 release checks), 0 failed; `mypy --strict src/modelhub_cli src/tessera` no issues.
 Live read: `modelhub-cli staking status --rpc-url <sepolia rpc>` returns the deployed owner/treasury, no resolver, 0 tokens.
 
 Live check on Sepolia: a duplicate slug now reports `RepoAlreadyExists` with nothing sent. The end-to-end write test is in `../imd/e2e-sepolia/REPORT.md`.
