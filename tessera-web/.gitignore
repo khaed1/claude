@@ -4,3 +4,4 @@ node_modules/
 /test/scratch/
 node_modules/
 dist/
+*.tsbuildinfo

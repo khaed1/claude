@@ -125,11 +125,22 @@ export function VersionsTab({ ctx }: { ctx: ModelContext }) {
             {first && <div><dt>First release</dt><dd>{formatDate(first.timestamp)}</dd></div>}
             {head && <div><dt>Latest</dt><dd>Version {Number(head.index) + 1} · {formatDate(head.timestamp)}</dd></div>}
             <div><dt>Publisher</dt><dd className="md-mono" title={ctx.row.repo.owner}>{shortHex(ctx.row.repo.owner)}</dd></div>
+            {hasAddress(ctx.row.repo.maintainer) && <div><dt>Maintainer</dt><dd className="md-mono" title={ctx.row.repo.maintainer}>{shortHex(ctx.row.repo.maintainer)}</dd></div>}
+            {hasAddress(ctx.row.repo.pendingOwner) && <div><dt>Handing over to</dt><dd className="md-mono" title={ctx.row.repo.pendingOwner}>{shortHex(ctx.row.repo.pendingOwner)}</dd></div>}
             <div><dt>Registry</dt><dd>Sepolia testnet</dd></div>
           </dl>
           <p className="md-note md-kv-note">Only the publisher, or a maintainer they name, can add a version. Nobody can edit or delete one.</p>
+          <p className="md-note md-kv-note">{hasAddress(ctx.row.repo.pendingOwner)
+            ? 'When the new owner accepts, the current maintainer loses access. The new owner names a maintainer again if they want one.'
+            : 'Handing the repository to a new owner removes its maintainer once they accept.'}</p>
         </section>
       </aside>
     </div>
   );
+}
+
+const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
+
+function hasAddress(value: string | undefined): value is string {
+  return typeof value === 'string' && value.toLowerCase() !== ZERO_ADDRESS;
 }

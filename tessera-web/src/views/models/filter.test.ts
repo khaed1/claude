@@ -218,3 +218,13 @@ describe('sorting', () => {
     expect(names(rows)[0]).toBe('e2e-test/demo-base');
   });
 });
+
+describe('language labels', () => {
+  it('names many-language models once and spells out codes it has no table entry for', async () => {
+    const { labelOf: label, MULTILINGUAL } = await import('./filter');
+    const { languageName } = await import('../../model/details');
+    expect(label('lang', MULTILINGUAL)).toBe('Multilingual (10+ languages)');
+    expect(languageName('is')).toBe('Icelandic');
+    expect(languageName('zz-not-a-code')).toBe('zz-not-a-code');
+  });
+});

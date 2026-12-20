@@ -122,8 +122,19 @@ const LANGUAGES: Record<string, string> = {
 };
 
 /** A language code ("ar") named in English ("Arabic"); unknown codes stay as written. */
+let displayNames: Intl.DisplayNames | null | undefined;
+
 export function languageName(code: string): string {
-  return LANGUAGES[code.toLowerCase()] ?? code;
+  const known = LANGUAGES[code.toLowerCase()];
+  if (known) return known;
+  if (displayNames === undefined) {
+    try { displayNames = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' }); } catch { displayNames = null; }
+  }
+  try {
+    return displayNames?.of(code) ?? code;
+  } catch {
+    return code;
+  }
 }
 
 /** Language codes listed in the README's front matter (`language:`), lowercased. */

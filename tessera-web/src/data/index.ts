@@ -152,10 +152,13 @@ function pageNumber(value: number | bigint) {
 }
 
 // Bound concurrent gateway and RPC requests while retaining registry order.
+const ROW_GROUP = 20;
+
 async function mapRows<T, R>(items: readonly T[], load: (item: T) => Promise<R>): Promise<R[]> {
   const rows: R[] = [];
-  for (let i = 0; i < items.length; i += 4) {
-    rows.push(...await Promise.all(items.slice(i, i + 4).map(load)));
+  // The RPC transport batches calls, so a larger group costs few requests.
+  for (let i = 0; i < items.length; i += ROW_GROUP) {
+    rows.push(...await Promise.all(items.slice(i, i + ROW_GROUP).map(load)));
   }
   return rows;
 }

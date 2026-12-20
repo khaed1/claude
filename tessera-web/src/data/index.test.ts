@@ -189,7 +189,7 @@ it('reports cycles without returning incomplete history', async () => {
   expect(await hub.history(id)).toMatchObject({ ok: false, error: { code: 'READ_FAILED' } });
 });
 
-it('reuses chain reads across hubs and requires a new gateway proof even with stored metadata', async () => {
+it('reuses chain reads across hubs and reuses kept manifest bytes only after hashing them again', async () => {
   const { hub, calls, options, fetch, commit } = await setup();
   expect(data(await hub.repo(id)).manifest?.ok).toBe(true);
   const count = calls.length;
@@ -198,9 +198,10 @@ it('reuses chain reads across hubs and requires a new gateway proof even with st
   expect(calls).toHaveLength(count);
   expect(data(await second.manifest(commit.manifestCID))).toMatchObject({ verification: 'verified', manifest });
   fetch.mockRejectedValue(new Error('offline'));
-  expect(await hub.manifest(commit.manifestCID)).toMatchObject({ ok: false, error: { code: 'HTTP_ERROR' } });
-  expect(data(await hub.repo(id)).manifest).toMatchObject({ ok: false, code: 'HTTP_ERROR' });
-  expect(fetch).toHaveBeenCalledTimes(5);
+  // Raw manifests kept from the first read are hashed again and used without the gateway.
+  expect(data(await hub.manifest(commit.manifestCID))).toMatchObject({ retrieval: 'cache', verification: 'verified', manifest });
+  expect(data(await hub.repo(id)).manifest).toMatchObject({ ok: true, retrieval: 'cache' });
+  expect(fetch).toHaveBeenCalledTimes(1);
 });
 
 it('groups by identity registry, including benchmark-only groups, and reports failed indexes', async () => {

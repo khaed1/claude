@@ -72,8 +72,23 @@ function Header({ ctx, tab }: { ctx: ModelContext; tab: ModelTab }) {
         <a className="t-tab" href={link('card')} aria-current={tab === 'card' ? 'page' : undefined}>Model card</a>
         <a className="t-tab" href={link('files')} aria-current={tab === 'files' ? 'page' : undefined}>Files{files !== null && <span className="count">{files}</span>}</a>
         <a className="t-tab" href={link('versions')} aria-current={tab === 'versions' ? 'page' : undefined}>Versions<span className="count">{ctx.latest}</span></a>
+        <EvaluationsTab ctx={ctx} tab={tab} href={link('reputation')} />
       </nav>
     </section>
+  );
+}
+
+/** Shown once this version has signed records, or while it is open. */
+function EvaluationsTab({ ctx, tab, href }: { ctx: ModelContext; tab: ModelTab; href: string }) {
+  const state = useLoad(hub => hub.reputation(ctx.commit.commitHash as Hex), [ctx.commit.commitHash]);
+  const count = state.status === 'success'
+    ? state.data.groups.reduce((n, group) => n + group.attestations.length + group.benchmarks.length, 0)
+    : null;
+  if (tab !== 'reputation' && !count) return null;
+  return (
+    <a className="t-tab" href={href} aria-current={tab === 'reputation' ? 'page' : undefined}>
+      Evaluations{count ? <span className="count">{count}</span> : null}
+    </a>
   );
 }
 

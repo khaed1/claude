@@ -10,7 +10,7 @@ import { sha256, sha512 } from 'multiformats/hashes/sha2';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { contentKey, openCache } from '../cache';
 import { sha256HexOfText } from '../manifest';
-import { CONTENT_VERIFIER_REVISION, createContentLoader } from './index';
+import { bytesKey, CONTENT_VERIFIER_REVISION, createContentLoader } from './index';
 
 // Synthetic test data only. Neither gateway contacts the network.
 const settings = {
@@ -136,7 +136,7 @@ describe('verified content', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it('persists only metadata and never renders forged cache entries, even offline', async () => {
+  it('never renders forged cache entries, and reuses kept bytes only when they hash to the CID', async () => {
     const { id, fetch } = await car();
     const name = 'content-test';
     const key = contentKey('ipfs', id, CONTENT_VERIFIER_REVISION);
@@ -153,12 +153,19 @@ describe('verified content', () => {
         readmeStatus: 'verified', verifiedAt: expect.any(Number),
       });
       await cache.set(key, { verified: true, manifest: { ...manifest, name: 'forged' } });
+      // Kept bytes that no longer hash to the CID are refused; the gateway is asked again.
+      await cache.set(bytesKey(id), new TextEncoder().encode(JSON.stringify({ ...manifest, name: 'forged' })));
       const load = createContentLoader({ settings, cache, fetch });
       fetch.mockRejectedValueOnce(new Error('offline'));
       expect(await load(id)).toMatchObject({ ok: false, code: 'HTTP_ERROR' });
-      expect(await load('ipfs://' + id)).toMatchObject({ ok: true, manifest });
+      expect(await load('ipfs://' + id)).toMatchObject({ ok: true, retrieval: 'gateway', manifest });
       expect(fetch).toHaveBeenCalledTimes(3);
       expect(await cache.get(key)).not.toHaveProperty('manifest');
+      // Now the kept bytes match the CID, so an offline visit still renders the proven manifest.
+      await new Promise(resolve => setTimeout(resolve, 0));
+      fetch.mockRejectedValueOnce(new Error('offline'));
+      expect(await load(id)).toMatchObject({ ok: true, retrieval: 'cache', verification: 'verified', manifest });
+      expect(fetch).toHaveBeenCalledTimes(3);
     } finally {
       cache.close();
     }
@@ -174,7 +181,8 @@ describe('verified content', () => {
     const pending = load(id, controller.signal);
     controller.abort();
     expect(await pending).toMatchObject({ ok: false, code: 'ABORTED' });
-    expect(fetch.mock.calls[0][1]?.signal?.aborted).toBe(true);
+    // Cancelled before the request went out, or the request itself was cancelled.
+    for (const call of fetch.mock.calls) expect(call[1]?.signal?.aborted).toBe(true);
   });
 
   it('returns fresh verified content even if the metadata write stalls', async () => {

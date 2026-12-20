@@ -4,6 +4,7 @@ import { base36, base36upper } from 'multiformats/bases/base36';
 import { base58btc } from 'multiformats/bases/base58';
 import { base64url } from 'multiformats/bases/base64';
 import { CID } from 'multiformats/cid';
+import { sha256 } from '@noble/hashes/sha2.js';
 import { ArweaveVerifyError, fetchVerifiedArweaveData, type ArweaveVerifyErrorCode } from '../arweave';
 import { contentKey, type Cache } from '../cache';
 import { fetchVerifiedIpfsFile, IpfsVerifyError, type IpfsVerifyCode } from '../ipfs';
@@ -17,14 +18,15 @@ export const CONTENT_VERIFIER_REVISION = 1;
 
 export interface ContentOptions {
   settings: Pick<Settings, 'ipfsGatewayUrl' | 'arweaveGatewayUrl'>;
-  cache: Pick<Cache, 'set'>;
+  cache: Pick<Cache, 'set'> & Partial<Pick<Cache, 'get'>>;
   fetch?: typeof globalThis.fetch;
 }
 
 export type ContentSuccess = {
   ok: true;
   identifier: ImmutableId;
-  retrieval: 'gateway';
+  /** `cache`: bytes kept from an earlier visit, hashed again against the CID before use. */
+  retrieval: 'gateway' | 'cache';
   verification: 'verified';
   manifest: Manifest;
   readme: { status: 'verified'; text: string } | { status: 'absent' | 'unavailable' };
@@ -69,9 +71,39 @@ function waitForMetadata(write: Promise<void>, signal?: AbortSignal): Promise<vo
   });
 }
 
+const RAW_CODEC = 0x55;
+const SHA2_256 = 0x12;
+
+/** Where the bytes of a raw SHA-256 manifest are kept between visits. */
+export function bytesKey(id: string): string {
+  return contentKey('ipfs-bytes', id, CONTENT_VERIFIER_REVISION);
+}
+
 /**
- * Every load requires verified retrieval, including after a prior successful load.
- * Metadata in the caller's IndexedDB cache contains no proof and cannot enable offline rendering.
+ * Bytes kept from an earlier visit, only when the CID is a raw SHA-256 block
+ * and the bytes still hash to it. The CID is the proof, so nothing else is trusted.
+ */
+async function keptBytes(cache: ContentOptions['cache'], id: string): Promise<Uint8Array | null> {
+  if (!cache.get) return null;
+  let cid: CID;
+  try { cid = CID.parse(id); } catch { return null; }
+  if (cid.code !== RAW_CODEC || cid.multihash.code !== SHA2_256) return null;
+  try {
+    const kept = await cache.get<unknown>(bytesKey(id));
+    if (!(kept instanceof Uint8Array) || kept.byteLength > MAX_MANIFEST_BYTES) return null;
+    const digest = sha256(kept);
+    const want = cid.multihash.digest;
+    if (digest.length !== want.length || digest.some((byte, i) => byte !== want[i])) return null;
+    return kept;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Every load is verified. A raw SHA-256 manifest kept from an earlier visit is hashed
+ * again against its CID and used without the gateway; anything else is fetched and proved.
+ * Metadata in the caller's IndexedDB cache contains no proof and is never used to render.
  * Metadata writes are best effort and may finish after the loader returns.
  * ABORTED denotes caller cancellation. Verifier deadlines return TIMEOUT.
  */
@@ -91,9 +123,11 @@ export function createContentLoader({ settings, cache, fetch }: ContentOptions):
     const { kind, id } = identifier;
     const options = { maxBytes: MAX_MANIFEST_BYTES, signal, fetch };
     try {
-      const bytes = kind === 'ipfs'
+      const kept = kind === 'ipfs' ? await keptBytes(cache, id) : null;
+      if (signal?.aborted) return cancelled();
+      const bytes = kept ?? (kind === 'ipfs'
         ? await fetchVerifiedIpfsFile({ ...options, cid: id, gatewayUrl: settings.ipfsGatewayUrl })
-        : await fetchVerifiedArweaveData({ ...options, id, gatewayUrl: settings.arweaveGatewayUrl });
+        : await fetchVerifiedArweaveData({ ...options, id, gatewayUrl: settings.arweaveGatewayUrl }));
       if (signal?.aborted) return cancelled();
 
       const manifest = parseManifestBytes(bytes);
@@ -112,11 +146,12 @@ export function createContentLoader({ settings, cache, fetch }: ContentOptions):
           readmeStatus: readme.status, verifiedAt: Date.now(),
         });
         await waitForMetadata(write, signal);
+        if (!kept && kind === 'ipfs' && cache.get) void cache.set(bytesKey(id), bytes).catch(() => undefined);
       } catch {
         // A closed or unavailable metadata store does not invalidate fresh proof.
       }
       if (signal?.aborted) return cancelled();
-      return { ok: true, identifier, retrieval: 'gateway', verification: 'verified', manifest, readme };
+      return { ok: true, identifier, retrieval: kept ? 'cache' : 'gateway', verification: 'verified', manifest, readme };
     } catch (error) {
       if (signal?.aborted) return cancelled();
       if (error instanceof ManifestError) {

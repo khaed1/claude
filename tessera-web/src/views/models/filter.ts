@@ -17,6 +17,10 @@ import { byRecent, manifestOf, type ManifestState } from '../../model/registry';
 type Manifests = ReadonlyMap<string, ManifestState>;
 
 /** Filter groups, in rail order. */
+/** More languages than this and a model is filed under {@link MULTILINGUAL} instead of each one. */
+export const MULTILINGUAL_AFTER = 9;
+export const MULTILINGUAL = 'multilingual';
+
 export const GROUPS = ['task', 'mem', 'params', 'format', 'license', 'lang', 'relation', 'net', 'copies'] as const;
 export type Group = (typeof GROUPS)[number];
 
@@ -64,7 +68,8 @@ export function valuesOf(group: Group, row: RepoSummary, facts: CatalogFacts | n
     case 'license':
       return facts.licenseKey ? [facts.licenseKey] : [];
     case 'lang':
-      return [...facts.languages];
+      // A model listing dozens of languages (Whisper lists 99) would bury the rest; it gets one value.
+      return facts.languages.length > MULTILINGUAL_AFTER ? [MULTILINGUAL] : [...facts.languages];
     case 'net':
       return [...facts.networks];
     case 'copies':
@@ -217,7 +222,7 @@ export function labelOf(group: Group, value: string): string {
     case 'params': return PARAM_RANGE_LABELS[value as ParamRange] ?? value;
     case 'format': return formatLabel(value);
     case 'license': return licenseLabel(value) ?? value;
-    case 'lang': return languageName(value);
+    case 'lang': return value === MULTILINGUAL ? 'Multilingual (10+ languages)' : languageName(value);
     case 'relation': return RELATION_FILTER_LABELS[value as ModelRelation] ?? value;
     case 'net': return `Kept on ${NETWORK_LABELS[value as Network] ?? value}`;
     case 'copies': return `On ${value}+ networks`;

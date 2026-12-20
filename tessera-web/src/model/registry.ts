@@ -51,7 +51,7 @@ function sessionOf(hub: Hub): Map<string, ManifestState> {
 }
 
 /** How many manifests are read at once. */
-export const MANIFEST_CONCURRENCY = 4;
+export const MANIFEST_CONCURRENCY = 8;
 
 /**
  * Load the head manifests of `rows`, {@link MANIFEST_CONCURRENCY} at a time in
