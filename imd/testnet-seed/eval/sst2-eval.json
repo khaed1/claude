@@ -1,0 +1,26 @@
+{
+  "accuracy": 0.9105504587155964,
+  "chainId": 11155111,
+  "commitHash": "0x5bc5ead66be6ce68678e3dbec31b09d3648dc781993253d7b22d543f4912cf92",
+  "correct": 794,
+  "dataset": "stanfordnlp/sst2@8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb data/validation-00000-of-00001.parquet",
+  "datasetSha256": "fb00fe008f6828f86ba2beda8415a4cf5da0c884f21c5f238c87131b5aa19529",
+  "date": "2026-12-20",
+  "evaluator": {
+    "agentId": 12938,
+    "identityRegistry": "0x8004A818BFB912233c491871b3d84c89A494BD9e"
+  },
+  "examples": 872,
+  "latencyMsMean": 357.5844820332552,
+  "latencyMsMedian": 359.87217449996933,
+  "manifestCID": "bafkreigs2gigxk6qqu5wgcrjmtivxvkpf364wxvch2phcszqljqg7ihhri",
+  "method": "forward pass written in numpy from the safetensors weights; argmax of logits; label mapping from config.id2label",
+  "modelSha256": "7c3919835e442510166d267fe7cbe847e0c51cd26d9ba07b89a57b952b49b8aa",
+  "note": "Tessera testnet evaluation. Files were downloaded with `tessera pull` and checked against the registry record before the run.",
+  "registry": "0x733E096BE00CD6c20EF0Ee06258F4Bf48FF3324B",
+  "runtime": "numpy 2.5.5 float32, single thread batch 1, x86_64, python 3.13.18",
+  "schema": "tessera.eval/1",
+  "slug": "archive/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "task": "sst2-validation-accuracy",
+  "version": 1
+}

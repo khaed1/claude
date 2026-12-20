@@ -1,0 +1,1 @@
+{"type":"https://eips.ethereum.org/EIPS/eip-8004#registration-v1","name":"Tessera testnet evaluator","description":"Test agent for the Tessera testnet. It records evaluation results for model versions on the Tessera AgentReputationAdapter (Sepolia). Results are measured runs; each result file says how.","image":"","services":[],"active":true,"supportedTrust":["reputation"]}

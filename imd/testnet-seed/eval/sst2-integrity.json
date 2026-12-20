@@ -1,0 +1,29 @@
+{
+  "chainId": 11155111,
+  "claim": "Every file of build main was downloaded from its listed sources and matches the SHA-256 in the manifest the registry points to.",
+  "commitHash": "0x5bc5ead66be6ce68678e3dbec31b09d3648dc781993253d7b22d543f4912cf92",
+  "date": "2026-12-20",
+  "evaluator": {
+    "agentId": 12938,
+    "identityRegistry": "0x8004A818BFB912233c491871b3d84c89A494BD9e"
+  },
+  "manifestCID": "bafkreigs2gigxk6qqu5wgcrjmtivxvkpf364wxvch2phcszqljqg7ihhri",
+  "note": "Tessera testnet evaluation. Files were downloaded with `tessera pull` and checked against the registry record before the run.",
+  "pullLog": [
+    "manifest from gateway.pinata.cloud (hash checked)",
+    "[1/5] model.safetensors  267.8 MB  from Filecoin provider calib.ezpdpz.net  52.4s 5.1 MB/s  ok",
+    "[2/5] config.json  629 B  from Filecoin provider calib.ezpdpz.net  0.1s 5.5 KB/s  ok",
+    "[3/5] map.jpeg  81.6 KB  from Filecoin provider calib.ezpdpz.net  0.1s 614.3 KB/s  ok",
+    "[4/5] tokenizer_config.json  48 B  from IPFS gateway gateway.pinata.cloud  5.8s 8 B/s  ok",
+    "[5/5] vocab.txt  231.5 KB  from Filecoin provider calib.ezpdpz.net  0.5s 499.3 KB/s  ok",
+    "done: 5 of 5 files match the registry record (268.1 MB, 268.1 MB downloaded in 66.1s)"
+  ],
+  "registry": "0x733E096BE00CD6c20EF0Ee06258F4Bf48FF3324B",
+  "schema": "tessera.integrity/1",
+  "slug": "archive/distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "verify": {
+    "files": 6,
+    "ok": true
+  },
+  "version": 1
+}
