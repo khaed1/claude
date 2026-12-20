@@ -1,4 +1,4 @@
-import { createPublicClient, http, zeroHash, type Address, type Hex, type Transport } from 'viem';
+import { createPublicClient, http, parseAbiItem, zeroHash, type Address, type Hex, type Transport } from 'viem';
 import { cached, chainKey, type Cache } from '../cache';
 import { createRegistryReader } from '../chain/registry';
 import {
@@ -93,6 +93,17 @@ export interface Hub {
   manifest(manifestCID: string): Read<ContentSuccess>;
   reputation(commitHash: Hex): Read<Reputation>;
   staking(): Read<StakingSnapshot>;
+  /**
+   * Where the registry recorded a commit: its block and transaction. Reads two
+   * or three blocks near the commit's timestamp and that block's CommitPushed
+   * log. Opened on demand (Show proof), never on page load.
+   */
+  record(commit: Pick<Commit, 'repoId' | 'commitHash' | 'timestamp'>): Read<RegistryRecord>;
+}
+
+export interface RegistryRecord {
+  blockNumber: bigint;
+  transactionHash: Hex;
 }
 
 export interface HubOptions {
@@ -101,6 +112,10 @@ export interface HubOptions {
   transport?: Transport;
   fetch?: typeof globalThis.fetch;
 }
+
+const COMMIT_PUSHED = parseAbiItem(
+  'event CommitPushed(bytes32 indexed repoId, bytes32 indexed commitHash, bytes32 indexed parentHash, address author, uint64 index, uint64 timestamp, string manifestCID, string changelogURI)',
+);
 
 class ReadError extends Error {
   constructor(readonly code: 'NOT_FOUND' | 'INVALID_INPUT', message: string) {
@@ -317,5 +332,31 @@ export function createHub({ settings, cache, transport, fetch }: HubOptions): Hu
       });
     }),
     staking: () => read(() => chain(staking.address, 'snapshot', [], () => staking.snapshot())),
+    record: commit => read(async () => {
+      const hash = bytes32(commit.commitHash);
+      const repoId = bytes32(commit.repoId);
+      return chain(address, 'record', [hash], async () => {
+        const target = BigInt(commit.timestamp);
+        // Slots are 12 s apart; empty slots only make blocks rarer, so a few
+        // corrections from the latest block land on the block with this timestamp.
+        const latest = await client.getBlock();
+        let guess = latest.number - (latest.timestamp - target) / 12n;
+        for (let i = 0; i < 8; i += 1) {
+          if (guess > latest.number) guess = latest.number;
+          if (guess < 0n) guess = 0n;
+          const block = await client.getBlock({ blockNumber: guess });
+          const step = (target - block.timestamp) / 12n;
+          if (block.timestamp === target) break;
+          guess += step === 0n ? (target > block.timestamp ? 1n : -1n) : step;
+        }
+        const logs = await client.getLogs({
+          address, event: COMMIT_PUSHED,
+          args: { repoId, commitHash: hash }, fromBlock: guess - 8n > 0n ? guess - 8n : 0n, toBlock: guess + 8n,
+        });
+        const log = logs.find(entry => entry.transactionHash && entry.blockNumber !== null);
+        if (!log?.transactionHash || log.blockNumber === null) throw new ReadError('NOT_FOUND', 'Registry record not found');
+        return { blockNumber: log.blockNumber, transactionHash: log.transactionHash };
+      }, true);
+    }),
   };
 }
