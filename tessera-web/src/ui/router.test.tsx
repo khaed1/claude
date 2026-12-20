@@ -1,7 +1,9 @@
 import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StrictMode } from 'react';
-import { MODEL_RELATIONS, NETWORKS, formatRoute, isLegacyHash, modelHref, navigate, parseHash, repoIdOfSlug, useRoute } from './index';
+import {
+  MEMORY_SIZES, MODEL_RELATIONS, MODEL_SORTS, NETWORKS, PARAM_RANGES, formatRoute, isLegacyHash, modelHref, navigate, parseHash, repoIdOfSlug, useRoute,
+} from './index';
 import type { Bytes32, Route } from './index';
 import '../../test/patience';
 
@@ -31,6 +33,16 @@ const routes: Route[] = [
   ...MODEL_RELATIONS.map((relation): Route => ({ kind: 'models', query: { relation: [relation] } })),
   ...NETWORKS.map((net): Route => ({ kind: 'models', query: { net: [net] } })),
   { kind: 'models', query: { q: '<script>javascript:alert(1)</script>' } },
+  {
+    kind: 'models',
+    query: {
+      q: 'chat', task: ['text-generation', 'image-classification'], mem: 16, params: ['0-1', '70-'], format: ['gguf', 'onnx'],
+      license: ['apache-2.0', 'llama3.1'], lang: ['en', 'zh-cn'], relation: ['ADAPTER'], net: ['arweave', 'ipfs'], copies: 3, sort: 'copies',
+    },
+  },
+  ...MEMORY_SIZES.map((mem): Route => ({ kind: 'models', query: { mem } })),
+  ...PARAM_RANGES.map((range): Route => ({ kind: 'models', query: { params: [range] } })),
+  ...MODEL_SORTS.filter(sort => sort !== 'updated').map((sort): Route => ({ kind: 'models', query: { sort } })),
   { kind: 'model', repoId, tab: 'card' },
   { kind: 'model', repoId, tab: 'files' },
   { kind: 'model', repoId, tab: 'reputation' },
@@ -56,7 +68,9 @@ describe('route serialization', () => {
   });
 
   it('uses only hash paths and serializes filters in a stable order', () => {
-    expect(formatRoute(routes[2])).toBe('#/models?q=a%2Fb+%2B+caf%C3%A9+%26+%3D+%3F+%23+%25&relation=FINETUNE,MERGE&net=filecoin&format=gguf&sort=name');
+    expect(formatRoute(routes[2])).toBe('#/models?q=a%2Fb+%2B+caf%C3%A9+%26+%3D+%3F+%23+%25&format=gguf&relation=FINETUNE,MERGE&net=filecoin&sort=name');
+    expect(formatRoute({ kind: 'models', query: { mem: 8, task: ['text-generation'], copies: 3, lang: ['ar'] } }))
+      .toBe('#/models?task=text-generation&lang=ar&mem=8&copies=3');
     expect(formatRoute({ kind: 'model', repoId, tab: 'files', commit: commitHash })).toBe(`#/model/${repoId}/files?commit=${commitHash}`);
     expect(formatRoute({ kind: 'model', repoId: slugId, slug, tab: 'files' })).toBe(`#/m/${slug}/files`);
     expect(modelHref(slug)).toBe(`#/m/${slug}`);
@@ -70,6 +84,19 @@ describe('route serialization', () => {
     expect(parseHash('#/models?q=&relation=&net=&format=&sort=')).toEqual({ kind: 'models', query: {} });
     expect(parseHash('#/models?sort=updated')).toEqual({ kind: 'models', query: {} });
     expect(formatRoute({ kind: 'models', query: { sort: 'updated', relation: [] } })).toBe('#/models');
+    expect(parseHash('#/models?task=&mem=&params=&license=&lang=&copies=')).toEqual({ kind: 'models', query: {} });
+  });
+
+  it('reads list filters case-insensitively and refuses values outside each filter', () => {
+    expect(parseHash('#/models?license=Apache-2.0&lang=AR&task=Text-Generation')).toEqual({
+      kind: 'models', query: { task: ['text-generation'], license: ['apache-2.0'], lang: ['ar'] },
+    });
+    for (const bad of ['mem=12', 'mem=08', 'mem=1e1', 'copies=1', 'copies=9', 'params=1-2', 'sort=trending', 'task=a%20b', 'lang=e_n']) {
+      expect(parseHash(`#/models?${bad}`)).toEqual({ kind: 'notFound', hash: `#/models?${bad}` });
+    }
+    expect(() => formatRoute({ kind: 'models', query: { mem: 12 } } as unknown as Route)).toThrow(TypeError);
+    expect(() => formatRoute({ kind: 'models', query: { copies: 1 } })).toThrow(TypeError);
+    expect(() => formatRoute({ kind: 'models', query: { license: ['a b'] } })).toThrow(TypeError);
   });
 
   it('reads named model routes as keccak256 of the slug, the registry repoId', () => {

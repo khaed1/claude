@@ -20,8 +20,9 @@ export { MODEL_RELATIONS } from './types';
 export type { Bytes32, ModelRelation } from './types';
 export {
   parseHash, formatRoute, navigate, useRoute, isLegacyHash, isSlug, repoIdOfSlug, modelHref, MODEL_TABS, NETWORKS,
+  MODEL_SORTS, MEMORY_SIZES, PARAM_RANGES,
 } from './router';
-export type { ModelsQuery, ModelSort, ModelTab, Network, Route } from './router';
+export type { ModelsQuery, ModelSort, ModelTab, Network, Route, MemorySize, ParamRange } from './router';
 export { CopyButton } from './CopyButton';
 export type { CopyButtonProps } from './CopyButton';
 export { Address, HashText, SlugWithOwner, RelationBadge, RegistryLabel } from './Identity';

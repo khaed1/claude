@@ -8,17 +8,35 @@ export const NETWORKS = Object.freeze(['bittorrent', 'filecoin', 'arweave', 'ipf
 export type Network = (typeof NETWORKS)[number];
 
 /** Sort orders on the models list. `updated` is the default and is never written to the hash. */
-export type ModelSort = 'updated' | 'name';
+export const MODEL_SORTS = Object.freeze(['updated', 'name', 'copies', 'largest', 'smallest'] as const);
+export type ModelSort = (typeof MODEL_SORTS)[number];
+
+/** "Runs on" memory sizes in GB. 80 stands for "80 GB or more". */
+export const MEMORY_SIZES = Object.freeze([8, 16, 24, 48, 80] as const);
+export type MemorySize = (typeof MEMORY_SIZES)[number];
+
+/** Parameter count ranges: `0-1` is under 1B, `70-` is 70B and over. */
+export const PARAM_RANGES = Object.freeze(['0-1', '1-7', '7-15', '15-70', '70-'] as const);
+export type ParamRange = (typeof PARAM_RANGES)[number];
 
 /**
- * Models list state. `q` filters by name in the browser. The list facets are
- * multi-select; an empty or missing list means "any".
+ * Models list state. `q` searches in the browser. The list facets are
+ * multi-select (a model matches any selected value) except `net`, where every
+ * selected network must hold a copy, and the single values `mem` (fits in
+ * that much memory) and `copies` (at least that many networks). An empty or
+ * missing value means "any".
  */
 export interface ModelsQuery {
   readonly q?: string;
+  readonly task?: readonly string[];
+  readonly mem?: MemorySize;
+  readonly params?: readonly ParamRange[];
+  readonly format?: readonly string[];
+  readonly license?: readonly string[];
+  readonly lang?: readonly string[];
   readonly relation?: readonly ModelRelation[];
   readonly net?: readonly Network[];
-  readonly format?: readonly string[];
+  readonly copies?: number;
   readonly sort?: ModelSort;
 }
 
@@ -52,7 +70,10 @@ const controlCharacters = /[\u0000-\u001f\u007f-\u009f]/u;
 const slugPattern = /^[A-Za-z0-9](?:[A-Za-z0-9._/-]{1,94})[A-Za-z0-9]$/;
 const sectionPattern = /^[a-z][a-z0-9-]{0,31}$/;
 const formatPattern = /^[A-Za-z0-9._+-]{1,32}$/;
-const modelsKeys = new Set(['q', 'relation', 'net', 'format', 'sort']);
+const taskPattern = /^[a-z0-9][a-z0-9-]{0,47}$/;
+const licensePattern = /^[a-z0-9][a-z0-9._+-]{0,63}$/;
+const langPattern = /^[a-z0-9][a-z0-9-]{0,23}$/;
+const modelsKeys = new Set(['q', 'task', 'mem', 'params', 'format', 'license', 'lang', 'relation', 'net', 'copies', 'sort']);
 /** Keys of the old explorer (`#/?q=&relation=&format=&quant=&vram=`), still accepted. */
 const legacyKeys = new Set(['q', 'relation', 'format', 'quant', 'vram']);
 const STATIC: Record<string, Route> = {
@@ -109,17 +130,32 @@ function list<T extends string>(raw: string | null, accept: (item: string) => it
 const isRelation = (item: string): item is ModelRelation => (MODEL_RELATIONS as readonly string[]).includes(item);
 const isNetwork = (item: string): item is Network => (NETWORKS as readonly string[]).includes(item);
 const isFormat = (item: string): item is string => formatPattern.test(item);
+const isTask = (item: string): item is string => taskPattern.test(item);
+const isLicense = (item: string): item is string => licensePattern.test(item);
+const isLang = (item: string): item is string => langPattern.test(item);
+const isParamRange = (item: string): item is ParamRange => (PARAM_RANGES as readonly string[]).includes(item);
+const isSort = (item: string): item is ModelSort => (MODEL_SORTS as readonly string[]).includes(item);
+const isMemory = (value: number): value is MemorySize => (MEMORY_SIZES as readonly number[]).includes(value);
+const isCopies = (value: number) => Number.isInteger(value) && value >= 2 && value <= NETWORKS.length;
+
+type MutableQuery = { -readonly [K in keyof ModelsQuery]: ModelsQuery[K] extends readonly (infer T)[] | undefined ? T[] : ModelsQuery[K] };
+
+/** A whole number written plainly (no sign, leading zero or exponent). */
+function plainNumber(raw: string | null): number | undefined | null {
+  if (raw === null || raw === '') return undefined;
+  return /^[1-9]\d{0,2}$/.test(raw) ? Number(raw) : null;
+}
 
 function parseModelsQuery(params: URLSearchParams, legacy: boolean): ModelsQuery | null {
-  const query: { q?: string; relation?: ModelRelation[]; net?: Network[]; format?: string[]; sort?: ModelSort } = {};
+  const query: MutableQuery = {};
   const q = params.get('q');
   if (q) query.q = q;
   const relation = list(params.get('relation'), isRelation);
   if (relation === null) return null;
   if (relation) query.relation = relation;
-  const format = list(params.get('format'), isFormat);
+  const format = list(params.get('format')?.toLowerCase() ?? null, isFormat);
   if (format === null) return null;
-  if (format) query.format = format.map(item => item.toLowerCase());
+  if (format) query.format = format;
   if (legacy) {
     // The old explorer took one relation and a decimal VRAM limit. VRAM and
     // quantization are not list facets any more; valid values are dropped.
@@ -128,13 +164,30 @@ function parseModelsQuery(params: URLSearchParams, legacy: boolean): ModelsQuery
     if (vram !== null && vram !== '' && !/^\d+(?:\.\d+)?$/.test(vram)) return null;
     return query;
   }
+  const lists = [
+    ['task', isTask], ['license', isLicense], ['lang', isLang],
+  ] as const;
+  for (const [key, accept] of lists) {
+    const values = list(params.get(key)?.toLowerCase() ?? null, accept);
+    if (values === null) return null;
+    if (values) query[key] = values;
+  }
+  const ranges = list(params.get('params'), isParamRange);
+  if (ranges === null) return null;
+  if (ranges) query.params = ranges;
   const net = list(params.get('net'), isNetwork);
   if (net === null) return null;
   if (net) query.net = net;
+  const mem = plainNumber(params.get('mem'));
+  if (mem === null || (mem !== undefined && !isMemory(mem))) return null;
+  if (mem !== undefined) query.mem = mem as MemorySize;
+  const copies = plainNumber(params.get('copies'));
+  if (copies === null || (copies !== undefined && !isCopies(copies))) return null;
+  if (copies !== undefined) query.copies = copies;
   const sort = params.get('sort');
   if (sort !== null && sort !== '') {
-    if (sort !== 'name' && sort !== 'updated') return null;
-    if (sort === 'name') query.sort = 'name';
+    if (!isSort(sort)) return null;
+    if (sort !== 'updated') query.sort = sort;
   }
   return query;
 }
@@ -210,17 +263,29 @@ function formatModelsQuery(query: ModelsQuery): string {
     params.set('q', query.q);
   }
   const lists: [string, readonly string[] | undefined, (item: string) => boolean][] = [
+    ['task', query.task, isTask],
+    ['params', query.params, isParamRange],
+    ['format', query.format, isFormat],
+    ['license', query.license, isLicense],
+    ['lang', query.lang, isLang],
     ['relation', query.relation, isRelation],
     ['net', query.net, isNetwork],
-    ['format', query.format, isFormat],
   ];
   for (const [key, values, accept] of lists) {
     if (!values || values.length === 0) continue;
     if (!values.every(accept)) throw new TypeError(`Invalid ${key} filter.`);
     params.set(key, values.join(','));
   }
+  if (query.mem !== undefined) {
+    if (!isMemory(query.mem)) throw new TypeError('Invalid memory filter.');
+    params.set('mem', String(query.mem));
+  }
+  if (query.copies !== undefined) {
+    if (!isCopies(query.copies)) throw new TypeError('Invalid copies filter.');
+    params.set('copies', String(query.copies));
+  }
   if (query.sort !== undefined && query.sort !== 'updated') {
-    if (query.sort !== 'name') throw new TypeError('Invalid sort.');
+    if (!isSort(query.sort)) throw new TypeError('Invalid sort.');
     params.set('sort', query.sort);
   }
   // Commas are safe in a hash; keep lists readable.
