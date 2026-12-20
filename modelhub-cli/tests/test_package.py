@@ -52,7 +52,7 @@ def test_no_extra_runtime_dependencies(config: dict[str, Any]) -> None:
 
 def test_build_and_test_dependencies(config: dict[str, Any]) -> None:
     assert config["build-system"]["build-backend"] == "setuptools.build_meta"
-    assert "setuptools>=69" in config["build-system"]["requires"]
+    assert "setuptools>=77" in config["build-system"]["requires"]
     assert "wheel" in config["build-system"]["requires"]
     assert config["project"]["optional-dependencies"]["test"] == [
         "pytest>=8", "build>=1.2"
@@ -173,3 +173,8 @@ sys.modules['modelhub_cli.cli'] = fake_cli
 runpy.run_module('tessera', run_name='__main__')
 """)
     assert result.returncode == 29, result.stderr
+
+
+def test_license_is_apache(config: dict[str, Any]) -> None:
+    assert config["project"]["license"] == "Apache-2.0"
+    assert config["project"]["license-files"] == ["LICENSE"]
