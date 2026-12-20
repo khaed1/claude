@@ -58,7 +58,7 @@ Fonts are self-hosted as woff2 in `src/styles/fonts/`: Schibsted Grotesk (400 to
 
 ### Bundle layout
 
-No chunk is larger than 500 kB. The page starts with `index-*.js` (381 kB, 119 kB gzipped) and `react-*.js` (222 kB, 69 kB gzipped). The docs, storage, model card, files, reputation and staking views are split out with `React.lazy` and load when first opened. Two more parts load on demand:
+No chunk is larger than 500 kB. The page starts with `index-*.js` (381 kB, 119 kB gzipped) and `react-*.js` (222 kB, 69 kB gzipped). The docs, storage, model page (card, files, versions), reputation and staking views are split out with `React.lazy` and load when first opened. Two more parts load on demand:
 
 - `Markdown-*.js` (170 kB): react-markdown and remark-gfm, fetched when a verified README is first shown (`src/ui/LazyMarkdown.tsx`). If the chunk cannot be fetched the card says so instead of unmounting.
 - `content-*.js` (93 kB): CAR and DAG-PB proof checking, Arweave verification and manifest parsing, fetched on the first manifest load (`src/data/index.ts`). Until it has run nothing is treated as verified; a failed chunk load is reported as an unverified manifest and retried on the next load.
@@ -72,9 +72,9 @@ Every link is a relative hash link (`#/...`), so the app works beneath an IPFS s
 | `#/` (or empty) | Home: hero, featured model, recently published, CLI, storage plans. |
 | `#/models` | Models list. Query keys: `q` (name contains), `relation` (`BASE`, `FINETUNE`, `QUANTIZED`, `ADAPTER`, `MERGE`), `net` (`bittorrent`, `filecoin`, `arweave`, `ipfs`, `https`; every selected network must hold a copy), `format`, `sort=name` (default: recently updated). Lists are comma-separated. |
 | `#/m/<slug>` | Model card at a readable address, e.g. `#/m/archive/huggingfacetb/smollm2-135m-instruct`. The slug is hashed (`keccak256`) to find the repository; a slug that is not registered shows not found. |
-| `#/m/<slug>/files`, `#/m/<slug>/reputation` | Files and reputation tabs. All model tabs accept `?commit=<hash>`. |
-| `#/model/<repoId>[/files\|/reputation]` | The id form still works. When the slug is known the address is replaced with `#/m/<slug>`. |
-| `#/commit/<commitHash>` | Resolves the commit to its repository and shows its card. |
+| `#/m/<slug>/files`, `#/m/<slug>/versions` | Files and Versions tabs. `#/m/<slug>/reputation` still shows the evaluation records (no tab links to it). All model tabs accept `?commit=<hash>`. |
+| `#/model/<repoId>[/files\|/versions\|/reputation]` | The id form still works. When the slug is known the address is replaced with `#/m/<slug>`. |
+| `#/commit/<commitHash>` | Resolves the commit to its repository and replaces the address with `#/m/<slug>` (plus `?commit=` for an older version). |
 | `#/datasets` | Datasets: an empty state until the registry can mark datasets. |
 | `#/storage` | How storage works, prices, plans (paid plans open later). |
 | `#/docs` | Quickstart and CLI reference. `?section=install\|download\|check\|cli\|publish` jumps to a section. |
@@ -89,8 +89,9 @@ The header search (press `/` to focus it) and the list's name filter both search
 
 ## Presentation rules worth knowing
 
-- **Model header.** `SlugWithOwner` renders three stacked lines: the slug (the page's `h1` on a model card; it wraps anywhere), the full owner address in monospace with normal letter spacing, and the warning "slugs are first-come and prove nothing" on a line of its own. Kit components reset `letter-spacing`, so the page heading's tight tracking can no longer squash them.
-- **Model tabs.** Model card / Files / Reputation are links in a `nav`, styled as `ui-tab`s inside a `ui-tablist`. The current route carries `aria-current="page"` and the same lime marking as a selected `Tabs` tab. Keyboard focus draws a 2px lime ring that fits inside the list's padding.
+- **Model header.** Tile avatar, `owner/` and name as the page's only `h1` (it wraps anywhere), a Verified badge only when the manifest and README checked out, a one-line purpose taken from the README, the version and publisher, and fact chips read from the files (task, parameters when the README states them, default build size, formats, licence, languages). No likes or download counts.
+- **Model tabs.** Model card / Files N / Versions N are links in a `nav` styled as `t-tabs`. The current route carries `aria-current="page"` (lapis underline); on phones the row scrolls sideways. README headings are demoted one level so the model name stays the only `h1`.
+- **Browser downloads.** "Download model" fetches each file from a copy a page can reach (`src/download/sources.ts`): Filecoin storage providers' HTTPS retrieval URLs first, then other HTTPS mirrors, then an IPFS gateway for IPFS CIDs, then Arweave. BitTorrent cannot be used from a page. Every byte is hashed with SHA-256 while it streams; a copy with other bytes is thrown away, the next source is used, and a red notice names the bad host. Chrome and Edge write to a chosen folder (File System Access); other browsers collect files up to 512 MB in memory and save them through the downloads bar (bigger files open as plain, unchecked links). Above 2 GB the panel recommends the CLI first. Cancel keeps the partial file for the session and resume continues with an HTTP Range request.
 - **README front matter.** A YAML block at the very top of a README (`---`, lines, `---`) is metadata and is not rendered. The README's SHA-256 is checked on the original text, front matter included, before anything is stripped; a manifest whose digest matches only the stripped body is refused. The rule is in `src/ui/frontMatter.ts`: the opening `---` must be the first line (after an optional byte-order mark), the closing `---` must be a line of its own, spaces and tabs may follow either, and lines may end in LF or CRLF. Without a closing line nothing is hidden. When a block was hidden the card says so.
 - **Header on phones.** Below 760px the search moves to a second row and the navigation opens from the menu button (`aria-expanded`, Escape closes). The current page carries `aria-current="page"` in both navigations.
 
@@ -99,15 +100,16 @@ The header search (press `/` to focus it) and the list's name filter both search
 - `src/App.tsx`: opens the IndexedDB cache, builds the hub with `createHub`, wraps the routes in `HubProvider` and the app shell, routes with `useRoute`, and redirects old addresses.
 - `src/shell`: header (search, navigation, testnet pill, Publish, phone menu), footer, and the RPC choice (`RpcProvider`, `useRpc`).
 - `src/components`: shared pieces (`LogoMark`, `Icon`, `TileAvatar`, `AvailStrip`, `Command`, `SkeletonRow`, `SlugName`, `RegistryError`, `EmptyState`).
-- `src/model`: plain-language facts from a registry record and its verified manifest (`present.ts`), list loading and manifest fetching (`registry.ts`), the featured example (`examples.ts`).
+- `src/model`: plain-language facts from a registry record and its verified manifest (`present.ts`), model page facts from the README and builds (`details.ts`: purpose, parameters, languages, build labels, pull command, fact chips), version diffs (`diff.ts`), list loading and manifest fetching (`registry.ts`), the featured example (`examples.ts`).
+- `src/download`: checked browser downloads: fetchable sources and their order (`sources.ts`), streaming fetch with SHA-256 check, skip and Range resume (`fetchFile.ts`), folder and browser targets (`targets.ts`), the session download with progress and cancel (`session.ts`), and which copies this browser has checked (`checks.ts`).
 - `src/settings.ts`: `resolveSettings`, `settings`, the two default endpoint constants. `src/storage` and `src/cache.ts`: `openCache` and the IndexedDB cache.
-- `src/data`: the hub (`createHub`, `Hub`, `HubResult`), `HubProvider`, `useHub`, `useLoad`.
+- `src/data`: the hub (`createHub`, `Hub`, `HubResult`), `HubProvider`, `useHub`, `useLoad`. `hub.record(commit)` finds the block and transaction of a version's `CommitPushed` event (estimated from the timestamp, then one `eth_getLogs` over a few blocks); it runs only when "Show proof" is opened.
 - `src/chain/registry`, `src/chain/reputation`, `src/chain/staking`: view-only contract readers and their ABIs.
 - `src/content`, `src/ipfs`, `src/arweave`: verified manifest retrieval. Each checks the CID or data root before any bytes are used.
 - `src/manifest`: `modelhub.manifest/1` types, validator (1 MiB limit) and immutable-ID parsing.
 - `src/files`: builds, magnet links, source descriptions, browser hashing under 2 GB, CLI command text.
 - `src/ui`: presentation kit (`Identity`, `Feedback`, `Tabs`, `Markdown`, `CopyButton`, `frontMatter`) and the hash router (`parseHash`, `formatRoute`, `navigate`, `useRoute`). The kit's `Markdown` export is the lazy wrapper; `src/ui/Markdown.tsx` is the renderer.
-- `src/views/home`, `src/views/models`, `src/views/docs`, `src/views/storage`, `src/views/pages.tsx` (Publish, Datasets): the Tessera pages. `src/views/card`, `src/views/files`, `src/views/reputation`, `src/views/staking`: the model and staking views, shown inside the new shell.
+- `src/views/home`, `src/views/models`, `src/views/docs`, `src/views/storage`, `src/views/pages.tsx` (Publish, Datasets): the Tessera pages. `src/views/model`: the model page (header, Model card, Files and Versions tabs, Get it panel, phone download bar; styles in `model.css`). `src/views/reputation`, `src/views/staking`: evaluation records and the staking snapshot.
 - `src/FrontMatter.sol`, `test/FrontMatter.t.sol`: the Solidity reference and its tests (below).
 - `docs/IPFS_DEPLOY.md`: how to pin `dist/` and set the ENS contenthash. `release/`: the recorded build, its verifier and the CID tool.
 
@@ -115,7 +117,8 @@ The header search (press `/` to focus it) and the list's name filter both search
 
 - `npm test` runs every `*.test.ts(x)` under `src/` and `test/`. No test contacts the network.
 - `test/e2e/app.e2e.test.tsx` renders `App` over a mocked RPC transport (calldata decoded from the real ABIs, results ABI-encoded) and a mocked gateway that serves real CAR files. It walks home, the models list, readable model addresses, the model views, deep links, header search and navigation, and the RPC and gateway failure states, and checks that only view reads reach the RPC. Fixtures are in `test/e2e/fixtures.ts`; the alpha README fixture carries YAML front matter.
-- `test/model-header.test.tsx`: the header's three-line markup and the style rules behind it. `test/model-tabs.test.tsx`: the route tabs (classes, active marking, focus, style rules) and the README rendered through the whole app. `src/ui/readme.render.test.tsx`: front matter is not rendered, an unterminated block still is, and the SHA-256 check accepts only the digest of the original text.
+- `test/model-header.test.tsx`: the header markup and the style rules behind it. `test/model-tabs.test.tsx`: the route tabs (classes, active marking, focus, style rules) and the README rendered through the whole app. `test/model-panels.test.tsx`: the build picker, proof rows (with a faked registry record), "Check your copy" and the versions list.
+- `src/download/download.test.ts`: source ordering, skipping a copy with wrong, short or extra bytes, Range resume and restart, and the session's notices. `src/model/details.test.ts` and `src/model/diff.test.ts`: README facts, build labels and hints, pull commands, fact chips, version diffs and each file's last change. `src/ui/readme.render.test.tsx`: front matter is not rendered, an unterminated block still is, and the SHA-256 check accepts only the digest of the original text.
 - `src/ui/frontMatter.test.ts`: the stripping rule, and parity with the Solidity reference: it reads every vector line from `test/FrontMatter.t.sol` and runs the TypeScript implementation on it.
 - `test/build-defaults.test.ts`: runs the production build in memory with no `VITE_*` variables and checks the bundle contains the PublicNode RPC and the Pinata gateway and no longer `ipfs.io`; builds again with overrides and checks they are used; checks every chunk is under 500 kB and that Markdown and verification are outside the initial load.
 - `test/bootstrap.test.tsx` covers settings and hash navigation through the app shell. `src/ui/router.test.tsx` covers every route, readable model addresses, legacy redirects and hostile hashes.
@@ -125,17 +128,18 @@ The header search (press `/` to focus it) and the list's name filter both search
 
 ### Screenshots and layout checks (Playwright)
 
-jsdom applies no stylesheet, so layout is measured in Chromium. **Out of date:** this script still targets the old explorer page at `#/` and has not been updated for the Tessera pages; expect its explorer checks to fail until it is.
+jsdom applies no stylesheet, so layout is measured in Chromium against the live Sepolia registry and storage providers (network required).
 
 ```sh
 npm install --no-save playwright@1 && npx playwright install chromium
-node test/visual/screenshots.mjs            # checks, then writes docs/screenshots/*.png
-node test/visual/screenshots.mjs --check    # checks only
+node test/visual/screenshots.mjs                  # checks, then writes docs/screenshots/*.png
+node test/visual/screenshots.mjs --check          # checks only
+node test/visual/screenshots.mjs --out DIR --download   # also downloads timm mobilenet in the browser and compares SHA-256s
 ```
 
-The script builds `test/visual/index.html` (the production `App` over the end-to-end fixtures), serves it to the browser from memory under a nested `/ipfs/preview/` path, and aborts any other request. At 1280px and 390px it opens the explorer, the model card and the files view, and fails if: the page or the chain badge is wider than the viewport; the slug, owner address and warning overlap, leave the viewport or have non-normal letter spacing; the address is not monospace; the three tabs are unstyled, touch each other or mark the wrong one; the keyboard focus ring is missing or clipped; or front matter text is visible. Playwright is installed on demand and is not in `package.json`.
+The script builds the site, serves `dist/` with `vite preview`, and opens the SmolLM2 model card, its files and an open file panel, the versions of `e2e-test/demo-ft` and that fine-tune's card, at 1440px and 390px in light and dark. It fails when a page is wider than the viewport outside a scroll container, when there is not exactly one `h1` or not three tabs, or when the page logs an error. Playwright is installed on demand and is not in `package.json`.
 
-Committed results (old ModelHub look): [explorer 1280](docs/screenshots/explorer-1280.png), [explorer 390](docs/screenshots/explorer-390.png), [model card 1280](docs/screenshots/model-card-1280.png), [model card 390](docs/screenshots/model-card-390.png), [files 1280](docs/screenshots/files-1280.png), [files 390](docs/screenshots/files-390.png).
+Committed results: [model card 1440](docs/screenshots/model-1440-light.png), [model card 390](docs/screenshots/model-390-light.png), [files 1440](docs/screenshots/files-1440-light.png), [versions 1440](docs/screenshots/versions-1440-light.png), [model card 1440 dark](docs/screenshots/model-1440-dark.png).
 
 ### Foundry checks
 

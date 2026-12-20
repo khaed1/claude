@@ -1,34 +1,50 @@
 #!/usr/bin/env node
-// Playwright screenshots and layout checks of the explorer, model card and files
-// views at 1280px and 390px, rendered from fixtures (no RPC, no gateway, no network).
+// Playwright screenshots and layout checks of the model pages against the LIVE
+// Sepolia registry and storage providers (network required).
 //
-//   npm install --no-save playwright@1 && npx playwright install chromium
-//   node test/visual/screenshots.mjs            # writes docs/screenshots/*.png
-//   node test/visual/screenshots.mjs --check    # layout checks only, writes nothing
+//   npm install --no-save playwright@1 && npx playwright install chromium   # if Playwright is not installed
+//   node test/visual/screenshots.mjs [--out DIR] [--check] [--download]
 //
-// Playwright is not a dependency of the site, so it is installed on demand and
-// never added to package.json. The script exits 1 if any layout check fails.
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+// Builds the site, serves dist/ with `vite preview` on a free port, then opens
+// each page at 1440px and 390px in light and dark: the SmolLM2 model card,
+// files and versions tabs, a fine-tune (shows "Trained from") and an open file
+// panel. It fails when a page is wider than the viewport outside a scroll
+// container, when the h1 or the three tabs are missing, or when the page logs
+// an error. With --download it also runs a real checked browser download of
+// archive/timm/mobilenetv3_small_100.lamb_in1k (blob path) and compares each
+// saved file's SHA-256 with the manifest. HTTPS_PROXY is passed to Chromium.
+// --check writes no screenshots. Exit 1 on any failed check.
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tmpdir } from 'node:os';
-import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build } from 'vite';
+import { build, preview } from 'vite';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const shotsDir = join(root, 'docs', 'screenshots');
-const checkOnly = process.argv.includes('--check');
-const ORIGIN = 'https://modelhub.test';
-const PREFIX = '/ipfs/preview/'; // a nested path, as on an IPFS gateway
-const REPO_A = `0x${'a1'.padStart(64, '0')}`;
-const LIME = 'rgb(197, 242, 119)';
-const VIEWPORTS = [{ width: 1280, height: 800 }, { width: 390, height: 844 }];
-const VIEWS = [
-  { name: 'explorer', hash: '#/', ready: 'text=alpha-finetune' },
-  { name: 'model-card', hash: `#/model/${REPO_A}`, ready: 'text=Verified README text.' },
-  { name: 'files', hash: `#/model/${REPO_A}/files`, ready: 'text=alpha-q4.gguf' },
+const args = process.argv.slice(2);
+const checkOnly = args.includes('--check');
+const withDownload = args.includes('--download');
+const outIndex = args.indexOf('--out');
+const outDir = resolve(outIndex >= 0 ? args[outIndex + 1] : join(root, 'docs', 'screenshots'));
+
+const SMOL = 'archive/huggingfacetb/smollm2-135m-instruct';
+const PAGES = [
+  { name: 'model', hash: `#/m/${SMOL}`, ready: 'text=Matches what the publisher signed' },
+  { name: 'files', hash: `#/m/${SMOL}/files`, ready: 'text=model.safetensors' },
+  { name: 'versions', hash: `#/m/e2e-test/demo-ft/versions`, ready: 'text=Initial upload' },
+  { name: 'finetune', hash: '#/m/e2e-test/demo-ft', ready: 'text=Fine-tuned from' },
+  { name: 'file-panel', hash: `#/m/${SMOL}/files`, ready: 'text=model.safetensors', open: 'config.json' },
 ];
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const WIDTHS = [1440, 390];
+const SCHEMES = ['light', 'dark'];
+const MOBILENET = {
+  hash: '#/m/archive/timm/mobilenetv3_small_100.lamb_in1k',
+  files: {
+    'model.safetensors': '46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697',
+    'config.json': '07194b4b5f5140b0d1d1b80c49b6568b726c6e2f88858340cb7618061816b6e8',
+  },
+};
 
 function loadPlaywright() {
   const require = createRequire(import.meta.url);
@@ -40,188 +56,96 @@ function loadPlaywright() {
   }
 }
 
-/** Measurements taken inside the page; every value is plain data. */
-function measure() {
-  const rect = (el) => {
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
-  };
-  const style = (el, ...props) => {
-    if (!el) return null;
-    const computed = getComputedStyle(el);
-    return Object.fromEntries(props.map((prop) => [prop, computed.getPropertyValue(prop)]));
-  };
-  const title = document.querySelector('.model-card-title') ?? document.querySelector('.ui-slug-with-owner');
-  const slug = title?.querySelector('.ui-slug');
-  const address = title?.querySelector('.ui-owner code.ui-identifier');
-  const hint = title?.querySelector('.ui-slug-hint');
-  const tabs = [...document.querySelectorAll('nav[aria-label="Model sections"] a')];
-  return {
-    viewport: window.innerWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-    text: document.body.innerText,
-    pill: rect(document.querySelector('.network-pill')),
-    chainId: rect(document.querySelector('.network-pill .chain-id')),
-    slug: rect(slug),
-    slugStyle: style(slug, 'letter-spacing', 'font-size', 'line-height'),
-    slugLines: slug ? slug.getClientRects().length : 0,
-    address: rect(address),
-    addressText: address?.textContent ?? null,
-    addressStyle: style(address, 'letter-spacing', 'font-family', 'font-size'),
-    hint: rect(hint),
-    hintStyle: style(hint, 'letter-spacing', 'display'),
-    tabs: tabs.map((tab) => ({
-      label: tab.textContent,
-      current: tab.getAttribute('aria-current'),
-      rect: rect(tab),
-      style: style(tab, 'border-top-color', 'border-top-width', 'color', 'padding-left'),
-    })),
-  };
+/** Elements wider than the viewport that are not inside a horizontal scroller. */
+function overflow() {
+  const width = document.documentElement.clientWidth;
+  return [...document.querySelectorAll('body *')]
+    .filter(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.right <= width + 1) return false;
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        const style = getComputedStyle(p);
+        if (/(auto|scroll|hidden)/.test(style.overflowX) && p.getBoundingClientRect().right <= width + 1) return false;
+      }
+      return true;
+    })
+    .slice(0, 5)
+    .map(el => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`);
 }
 
-const problems = [];
-function check(where, condition, message) {
-  if (!condition) problems.push(`${where}: ${message}`);
-}
-const normalSpacing = (value) => value === 'normal' || value === '0px';
+const failures = [];
+const fail = (message) => { failures.push(message); console.log(`  FAIL ${message}`); };
 
-function checkCommon(where, m) {
-  check(where, m.scrollWidth <= m.viewport, `page is ${m.scrollWidth}px wide in a ${m.viewport}px viewport`);
-  check(where, m.pill && m.pill.left >= 0 && m.pill.right <= m.viewport,
-    `chain badge is clipped (right edge ${m.pill?.right}, viewport ${m.viewport})`);
-  check(where, m.chainId && m.chainId.right <= m.viewport && m.chainId.width > 0, 'chain id is clipped');
-  check(where, /Sepolia\s*11155111/.test(m.text), 'chain badge text missing');
-}
-
-function checkHeader(where, m) {
-  check(where, m.slug && m.address && m.hint, 'slug, owner address or warning is missing');
-  if (!m.slug || !m.address || !m.hint) return;
-  // Three lines, top to bottom, with no vertical overlap.
-  check(where, m.slug.bottom <= m.address.top + 0.5, 'slug overlaps the owner address');
-  check(where, m.address.bottom <= m.hint.top + 0.5, 'owner address overlaps the warning');
-  for (const [name, r] of [['slug', m.slug], ['address', m.address], ['warning', m.hint]]) {
-    check(where, r.left >= 0 && r.right <= m.viewport + 0.5, `${name} leaves the viewport`);
-    check(where, r.height >= 10, `${name} is squashed (${r.height}px tall)`);
-  }
-  check(where, normalSpacing(m.slugStyle['letter-spacing']), `slug letter-spacing is ${m.slugStyle['letter-spacing']}`);
-  check(where, normalSpacing(m.addressStyle['letter-spacing']), `address letter-spacing is ${m.addressStyle['letter-spacing']}`);
-  check(where, normalSpacing(m.hintStyle['letter-spacing']), `warning letter-spacing is ${m.hintStyle['letter-spacing']}`);
-  check(where, /monospace/.test(m.addressStyle['font-family']), `address font is ${m.addressStyle['font-family']}`);
-  check(where, /^0x[0-9a-fA-F]{40}$/.test(m.addressText ?? ''), 'owner address is not shown in full');
-  check(where, m.hintStyle.display === 'block', 'warning is not a block of its own');
-  // A full address needs about 8.4px a character at 14px monospace: readable means at least that wide or wrapped.
-  check(where, m.address.width >= 150, `address is only ${m.address.width}px wide`);
-}
-
-function checkTabs(where, m, active) {
-  check(where, m.tabs.length === 3, `expected 3 tabs, found ${m.tabs.length}`);
-  check(where, m.tabs.map((tab) => tab.label).join('|') === 'Model card|Files|Reputation', 'tab labels changed');
-  for (let i = 0; i < m.tabs.length; i += 1) {
-    const tab = m.tabs[i];
-    check(where, tab.rect.height >= 44, `tab "${tab.label}" is ${tab.rect.height}px tall`);
-    check(where, parseFloat(tab.style['border-top-width']) >= 1 && parseFloat(tab.style['padding-left']) >= 8,
-      `tab "${tab.label}" is unstyled`);
-    if (i > 0) {
-      const gap = tab.rect.left - m.tabs[i - 1].rect.right;
-      check(where, gap >= 4, `tabs "${m.tabs[i - 1].label}" and "${tab.label}" run together (gap ${gap}px)`);
-    }
-    const isActive = tab.label === active;
-    check(where, (tab.current === 'page') === isActive, `aria-current is wrong on "${tab.label}"`);
-    check(where, (tab.style['border-top-color'] === LIME) === isActive && (tab.style.color === LIME) === isActive,
-      `active marking is wrong on "${tab.label}"`);
-  }
-}
-
-async function checkFocus(where, page) {
-  // Move keyboard focus to a tab the way a user does and read the ring.
-  await page.locator('nav[aria-label="Model sections"] a').nth(1).focus();
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Tab');
-  const ring = await page.evaluate(() => {
-    const el = document.activeElement;
-    const computed = getComputedStyle(el);
-    const list = el.closest('.ui-tablist').getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    return {
-      label: el.textContent, focusVisible: el.matches(':focus-visible'), style: computed.outlineStyle,
-      width: parseFloat(computed.outlineWidth), offset: parseFloat(computed.outlineOffset), color: computed.outlineColor,
-      room: Math.min(r.left - list.left, r.top - list.top),
-    };
-  });
-  check(where, ring.label === 'Files' && ring.focusVisible, 'keyboard focus did not reach the Files tab');
-  check(where, ring.style === 'solid' && ring.width >= 2 && ring.color === LIME, `focus ring is ${ring.width}px ${ring.style} ${ring.color}`);
-  check(where, ring.width + ring.offset <= ring.room + 0.5, `focus ring (${ring.width + ring.offset}px) is clipped by the tab list (${ring.room}px)`);
-  await page.evaluate(() => document.activeElement.blur());
-}
-
+await build({ root, logLevel: 'warn' });
+const server = await preview({ root, preview: { port: 0, host: '127.0.0.1' }, logLevel: 'warn' });
+const base = server.resolvedUrls.local[0];
 const { chromium } = loadPlaywright();
-const outDir = mkdtempSync(join(tmpdir(), 'modelhub-visual-'));
-let browser;
+const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } : undefined;
+const browser = await chromium.launch({ proxy });
+if (!checkOnly) mkdirSync(outDir, { recursive: true });
+
 try {
-  await build({
-    root, base: './', logLevel: 'silent',
-    build: { outDir, emptyOutDir: true, rollupOptions: { input: join(root, 'test', 'visual', 'index.html') } },
-  });
-  if (!checkOnly) mkdirSync(shotsDir, { recursive: true });
-  browser = await chromium.launch({ args: ['--no-sandbox', '--force-color-profile=srgb', '--font-render-hinting=none'] });
-
-  for (const viewport of VIEWPORTS) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'reduce' });
-    const refused = [];
-    await context.route('**/*', (route) => {
-      const url = new URL(route.request().url());
-      const file = normalize(join(outDir, decodeURIComponent(url.pathname.slice(PREFIX.length))));
-      if (url.origin !== ORIGIN || !url.pathname.startsWith(PREFIX) || !file.startsWith(outDir + sep)) {
-        refused.push(url.href);
-        return route.abort();
+  for (const page of PAGES) {
+    for (const width of WIDTHS) {
+      for (const scheme of SCHEMES) {
+        const label = `${page.name}-${width}-${scheme}`;
+        const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme });
+        const tab = await context.newPage();
+        const errors = [];
+        tab.on('pageerror', error => errors.push(error.message));
+        tab.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+        await tab.goto(base + page.hash);
+        try {
+          await tab.locator(page.ready).first().waitFor({ timeout: 45_000 });
+        } catch {
+          fail(`${label}: never showed ${page.ready}`);
+        }
+        if (page.open) {
+          await tab.getByRole('button', { name: page.open, exact: true }).click();
+          await tab.locator('#file-detail-h').waitFor();
+        }
+        await tab.waitForTimeout(800);
+        const wide = await tab.evaluate(overflow);
+        if (wide.length) fail(`${label}: wider than the viewport: ${wide.join(', ')}`);
+        if (await tab.locator('h1').count() !== 1) fail(`${label}: expected one h1`);
+        const tabs = await tab.locator('nav[aria-label="Model sections"] a').allTextContents();
+        if (tabs.length !== 3 || !/^Model card/.test(tabs[0])) fail(`${label}: tabs are ${JSON.stringify(tabs)}`);
+        if (errors.length) fail(`${label}: page errors: ${errors.join(' | ')}`);
+        if (!checkOnly) await tab.screenshot({ path: join(outDir, `${label}.png`), fullPage: true });
+        console.log(`ok ${label}`);
+        await context.close();
       }
-      try {
-        return route.fulfill({ status: 200, contentType: TYPES[extname(file)] ?? 'application/octet-stream', body: readFileSync(file) });
-      } catch {
-        return route.fulfill({ status: 404, body: 'not found' });
-      }
-    });
-
-    for (const view of VIEWS) {
-      const where = `${view.name}@${viewport.width}`;
-      const page = await context.newPage();
-      const errors = [];
-      page.on('pageerror', (error) => errors.push(error.message));
-      await page.goto(`${ORIGIN}${PREFIX}test/visual/index.html${view.hash}`);
-      await page.locator(view.ready).first().waitFor({ timeout: 30_000 });
-      await page.waitForTimeout(250);
-
-      const m = await page.evaluate(measure);
-      checkCommon(where, m);
-      if (view.name === 'explorer') {
-        checkHeader(where, m);
-      } else {
-        checkTabs(where, m, view.name === 'files' ? 'Files' : 'Model card');
-        await checkFocus(where, page);
-      }
-      if (view.name === 'model-card') {
-        checkHeader(where, m);
-        check(where, m.text.includes('Alpha base') && m.text.includes('YAML front matter is hidden'), 'README body or front matter note missing');
-        check(where, !m.text.includes('fixture-front-matter-tag') && !m.text.includes('pipeline_tag'), 'front matter is rendered');
-        check(where, !m.text.includes('Model cardFilesReputation'), 'tab labels run together');
-      }
-      check(where, errors.length === 0, `page errors: ${errors.join('; ')}`);
-      if (!checkOnly) await page.screenshot({ path: join(shotsDir, `${view.name}-${viewport.width}.png`), fullPage: true });
-      console.log(`${problems.some((p) => p.startsWith(where)) ? 'FAIL' : 'ok  '} ${where}`);
-      await page.close();
     }
-    check(`viewport ${viewport.width}`, refused.length === 0, `requests left the fixture origin: ${refused.join(', ')}`);
+  }
+
+  if (withDownload) {
+    const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1440, height: 1000 } });
+    // Headless Chromium: take the browser-downloads path (no folder picker).
+    await context.addInitScript(() => { delete window.showDirectoryPicker; delete window.showSaveFilePicker; });
+    const tab = await context.newPage();
+    const downloads = [];
+    tab.on('download', download => downloads.push(download));
+    await tab.goto(base + MOBILENET.hash);
+    await tab.getByRole('button', { name: /Download model/ }).click();
+    await tab.getByText(/files? match|could not be fetched/).first().waitFor({ timeout: 120_000 });
+    await tab.waitForTimeout(500);
+    for (const download of downloads) {
+      const name = download.suggestedFilename();
+      const digest = createHash('sha256').update(readFileSync(await download.path())).digest('hex');
+      if (digest !== MOBILENET.files[name]) fail(`download ${name}: SHA-256 ${digest}`);
+      else console.log(`ok download ${name} SHA-256 matches`);
+    }
+    if (downloads.length !== Object.keys(MOBILENET.files).length) fail(`download: got ${downloads.length} files`);
+    if (!checkOnly) await tab.screenshot({ path: join(outDir, 'download-1440-light.png') });
     await context.close();
   }
 } finally {
-  await browser?.close();
-  rmSync(outDir, { recursive: true, force: true });
+  await browser.close();
+  await new Promise(done => server.httpServer.close(done));
 }
 
-if (problems.length) {
-  for (const problem of problems) console.error(problem);
-  console.error(`FAIL: ${problems.length} layout problem(s)`);
+if (failures.length) {
+  console.log(`\n${failures.length} check(s) failed.`);
   process.exit(1);
 }
-console.log(checkOnly ? 'OK: layout checks passed' : `OK: layout checks passed, screenshots in ${shotsDir}`);
+console.log(checkOnly ? '\nAll checks passed.' : `\nAll checks passed. Screenshots in ${outDir}`);
