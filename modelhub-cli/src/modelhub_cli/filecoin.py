@@ -27,6 +27,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from argparse import _SubParsersAction
 from importlib import resources
 from pathlib import Path
@@ -65,7 +66,7 @@ def _check_file(shard: dict[str, Any], root: Path, build_id: str) -> Path:
         raise ValueError(f"{shard['path']}: size {size}, manifest says {shard['sizeBytes']}")
     if sha.hexdigest() != shard["sha256"]:
         raise ValueError(f"{shard['path']}: sha256 differs from the manifest")
-    if not MIN_PIECE_BYTES <= size <= MAX_PIECE_BYTES:
+    if size > MAX_PIECE_BYTES:
         raise ValueError(
             f"{shard['path']}: {size} bytes is outside the Filecoin piece range "
             f"{MIN_PIECE_BYTES}..{MAX_PIECE_BYTES}"
@@ -73,8 +74,14 @@ def _check_file(shard: dict[str, Any], root: Path, build_id: str) -> Path:
     return real
 
 
-def plan_upload(doc: dict[str, Any], root: Path, builds: list[str] | None) -> list[dict[str, Any]]:
-    """Verified list of shards to upload: ``{build, index, label, path, sizeBytes, sha256}``."""
+def plan_upload(
+    doc: dict[str, Any], root: Path, builds: list[str] | None, skipped: list[str] | None = None
+) -> list[dict[str, Any]]:
+    """Verified list of shards to upload: ``{build, index, label, path, sizeBytes, sha256}``.
+
+    Shards smaller than a Filecoin piece (127 bytes) are checked but left out; their labels are
+    appended to ``skipped`` when given. They keep their other sources.
+    """
     wanted = set(builds or [])
     unknown = wanted - {b["id"] for b in doc["builds"]}
     if unknown:
@@ -85,6 +92,10 @@ def plan_upload(doc: dict[str, Any], root: Path, builds: list[str] | None) -> li
             continue
         for shard in build["shards"]:
             real = _check_file(shard, root, build["id"])
+            if shard["sizeBytes"] < MIN_PIECE_BYTES:
+                if skipped is not None:
+                    skipped.append(f"{build['id']}/{shard['path']}")
+                continue
             plan.append({
                 "build": build["id"],
                 "index": shard["index"],
@@ -200,7 +211,11 @@ def cmd_upload(args: argparse.Namespace) -> int:
     root = mf._existing_dir(args.dir)
     doc = mf._load_json(manifest_path, mf.MAX_MANIFEST_BYTES, "manifest")
     mf.validate_manifest(doc)
-    plan = plan_upload(doc, root, args.build)
+    too_small: list[str] = []
+    plan = plan_upload(doc, root, args.build, too_small)
+    for label in too_small:
+        print(f"warning: {label} is smaller than a Filecoin piece ({MIN_PIECE_BYTES} bytes) and is not "
+              "uploaded; give it another source (https, ipfs)", file=sys.stderr)
     summary: dict[str, Any] = {
         "network": args.network,
         "chainId": NETWORKS[args.network],
@@ -208,6 +223,8 @@ def cmd_upload(args: argparse.Namespace) -> int:
         "shards": [{k: p[k] for k in ("label", "sizeBytes", "sha256")} for p in plan],
         "totalBytes": sum(p["sizeBytes"] for p in plan),
     }
+    if too_small:
+        summary["skippedTooSmall"] = too_small
     if not args.send:
         print(json.dumps({"ok": True, "sent": False, **summary}, indent=2, sort_keys=True))
         return 0

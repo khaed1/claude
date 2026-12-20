@@ -17,7 +17,9 @@ modelhub filecoin upload manifest.json ./my-model --send \
 
 - **Checked against the manifest.** Every shard's size and SHA-256 are re-checked before
   anything is sent, and the size again right before each upload. Paths cannot leave `DIR`.
-  A piece must be 127 bytes to 63.5 GiB (the PDP limit).
+  A piece must be 127 bytes to 63.5 GiB (the PDP limit). Files under 127 bytes
+  are checked but not uploaded (listed in `skippedTooSmall`, with a warning); give them another
+  source, such as an IPFS pin or an https mirror.
 - **No key in the CLI.** Uploads go through the official Synapse SDK (JavaScript), run by a
   small Node bridge shipped in the package (`modelhub_cli/js/filecoin_bridge.mjs`). The SDK is
   given only an address, so the wallet behind `--rpc-url` signs every transaction and EIP-712

@@ -236,3 +236,30 @@ def test_bridge_script_is_shipped_and_parses() -> None:
     with resources.as_file(script) as path:
         proc = subprocess.run([node, "--check", str(path)], capture_output=True, check=False)
     assert proc.returncode == 0, proc.stderr
+
+
+def test_shards_below_piece_size_are_skipped(model: Path, tmp_path: Path, env: Path,
+                                             monkeypatch: pytest.MonkeyPatch,
+                                             capsys: pytest.CaptureFixture[str]) -> None:
+    (model / "tiny.json").write_bytes(b'{"max_seq_length": 256}')  # 23 bytes, below 127
+    spec = {"name": "acme/fc-tiny", "license": "apache-2.0", "builds": [
+        {"id": "main", "format": "gguf", "shards": [{"path": "w.gguf"}, {"path": "tiny.json"}]}]}
+    path = tmp_path / "tiny.manifest.json"
+    path.write_bytes(mf._encode_manifest(mf.build_manifest(model, slug="acme/fc-tiny", spec=spec)))
+    doc = json.loads(path.read_text())
+    skipped: list[str] = []
+    assert [p["label"] for p in fc.plan_upload(doc, model, None, skipped)] == ["main/w.gguf"]
+    assert skipped == ["main/tiny.json"]
+    (model / "tiny.json").write_bytes(b'{"max_seq_length": 512}')  # still checked against the manifest
+    with pytest.raises(ValueError, match="sha256 differs"):
+        fc.plan_upload(doc, model, None, [])
+    (model / "tiny.json").write_bytes(b'{"max_seq_length": 256}')
+    jobs = fake_bridge(monkeypatch, 0, {"ok": True, "payer": PAYER, "files": [result_for("main/w.gguf", PIECE)]})
+    out_manifest = tmp_path / "tiny.fc.json"
+    code, out = run(["filecoin", "upload", str(path), str(model), "--send", "--write-manifest", str(out_manifest)])
+    assert code == 0 and out["skippedTooSmall"] == ["main/tiny.json"]
+    assert [f["label"] for f in jobs[0]["files"]] == ["main/w.gguf"]
+    assert "smaller than a Filecoin piece" in capsys.readouterr().err
+    written = json.loads(out_manifest.read_text())
+    tiny = written["builds"][0]["shards"][1]
+    assert tiny["path"] == "tiny.json" and tiny["sources"] == []
