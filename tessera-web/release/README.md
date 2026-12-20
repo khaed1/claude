@@ -1,5 +1,7 @@
 # Release: modelhub-web production build
 
+> **Historical.** This records the last ModelHub build, before the app became Tessera (`tessera-web`). `dist/` is no longer committed, and this file and `manifest.json` are replaced when the next Tessera release is recorded.
+
 `dist/` is the production build of modelhub-web, committed exactly as `npm run build` wrote it with
 no `VITE_*` variable set. `release/manifest.json` records the source commit the work started from
 (`443cab6d99c08192a59baf1bba58792fef0be670`, plus the changes delivered in the same commit as this
