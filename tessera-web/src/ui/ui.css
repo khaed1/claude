@@ -140,7 +140,7 @@
 .ui-notice-title { display: block; margin-bottom: .375rem; font-size: var(--ui-text-sm); }
 .ui-notice-content { font-size: var(--ui-text-sm); }
 .ui-notice-content > :last-child { margin-bottom: 0; }
-.ui-notice-warning, .ui-notice-frozen { border-color: #8e7837; background: #282319; color: #f0d98a; }
+.ui-notice-warning, .ui-notice-frozen { border-color: var(--caution); background: var(--caution-tint); color: var(--ink); }
 .ui-notice-frozen { border-inline-start-width: 6px; }
 .ui-async > p { margin: 0; color: var(--muted); }
 .ui-async > .ui-button, .ui-async-content { margin-top: .75rem; }
