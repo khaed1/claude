@@ -1,14 +1,24 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Transport } from 'viem';
-import { createHub, HubProvider, type Hub } from './data';
-import { settings as defaultSettings, type Settings } from './settings';
+import { createHub, HubProvider, useLoad, type Hub } from './data';
+import { rpcCandidates, settings as defaultSettings, type Settings } from './settings';
 import { openCache, type Cache } from './storage';
-import { AsyncState, formatRoute, Notice, useRoute, type ModelTab, type Route } from './ui';
-import ExplorerView from './views/explorer';
-import ModelCardView, { CommitView } from './views/card';
-import FilesView from './views/files';
-import ReputationView from './views/reputation';
-import StakingView from './views/staking';
+import {
+  AsyncState, formatRoute, isLegacyHash, navigate, Notice, useRoute, MODEL_TABS, type ModelTab, type Route,
+} from './ui';
+import { Footer, Header, RpcProvider, type RpcChoice } from './shell/Shell';
+import HomeView from './views/home';
+import ModelsView from './views/models';
+import { DatasetsView, PublishView } from './views/pages';
+
+// Pages away from Home and the list load on first visit, so the first paint stays small.
+const DocsView = lazy(() => import('./views/docs'));
+const StorageView = lazy(() => import('./views/storage'));
+const ModelCardView = lazy(() => import('./views/card'));
+const CommitView = lazy(() => import('./views/card').then(module => ({ default: module.CommitView })));
+const FilesView = lazy(() => import('./views/files'));
+const ReputationView = lazy(() => import('./views/reputation'));
+const StakingView = lazy(() => import('./views/staking'));
 
 /**
  * Application options. Production renders `<App />`, which opens IndexedDB and
@@ -24,11 +34,7 @@ export interface AppOptions {
 
 type HubState = { status: 'opening' } | { status: 'ready'; hub: Hub } | { status: 'failed' };
 
-const MODEL_TABS: readonly { readonly tab: ModelTab; readonly label: string }[] = [
-  { tab: 'card', label: 'Model card' },
-  { tab: 'files', label: 'Files' },
-  { tab: 'reputation', label: 'Reputation' },
-];
+const TAB_LABELS: Record<ModelTab, string> = { card: 'Model card', files: 'Files', reputation: 'Reputation' };
 
 /** Open the cache and build the hub once per option set. Closes a cache it opened. */
 function useHubState({ transport, fetch, cache, settings: config = defaultSettings }: AppOptions): HubState {
@@ -60,52 +66,32 @@ function useHubState({ transport, fetch, cache, settings: config = defaultSettin
   return state;
 }
 
-function Header({ route, chainId }: { route: Route; chainId: number }) {
-  return (
-    <header className="topbar">
-      <a className="brand" href="#/" aria-label="ModelHub home">
-        <span className="brand-mark" aria-hidden="true">M</span>
-        <span>modelhub<span className="brand-period">.</span></span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#/" aria-current={route.kind === 'explorer' ? 'page' : undefined}>Explore</a>
-        <a href="#/staking" aria-current={route.kind === 'staking' ? 'page' : undefined}>Staking</a>
-      </nav>
-      <div className="network-pill"><span className="status-dot" /> Sepolia <span className="chain-id">{chainId}</span></div>
-    </header>
-  );
-}
-
-function Hero() {
-  return (
-    <div className="hero">
-      <div className="hero-copy">
-        <p className="eyebrow">OPEN MODELS · OPEN NETWORK</p>
-        <h1 id="page-title" aria-label="Models, without the gatekeepers.">Models, without<br />the gatekeepers.</h1>
-        <p className="intro">A community model registry on Ethereum Sepolia. Browse open model records and their lineage.</p>
-        <div className="registry-label"><span className="status-dot" /> registry: ownerless</div>
-      </div>
-      <div className="hero-art" aria-hidden="true">
-        <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-        <div className="core">M</div><span className="node node-a" /><span className="node node-b" /><span className="node node-c" />
-      </div>
-    </div>
-  );
+/**
+ * Old `#/model/<repoId>` links still work. Once the slug is known the address
+ * bar is rewritten to the readable `#/m/<slug>` form, without a history entry.
+ */
+function useReadableModelUrl(route: Extract<Route, { kind: 'model' }>) {
+  const load = useLoad(hub => (route.slug ? Promise.resolve({ ok: true as const, data: null }) : hub.summary(route.repoId)),
+    [route.repoId, route.slug]);
+  const slug = route.slug ?? load.data?.slug;
+  useEffect(() => {
+    if (route.slug || !slug) return;
+    const next = formatRoute({ ...route, slug });
+    if (next.startsWith('#/m/') && next !== window.location.hash) navigate({ ...route, slug }, { replace: true });
+  }, [route, slug]);
+  return slug;
 }
 
 function ModelPage({ route }: { route: Extract<Route, { kind: 'model' }> }) {
   const { repoId, tab, commit } = route;
+  const slug = useReadableModelUrl(route);
   return (
-    <section className="model-page" aria-label="Model">
+    <section className="model-page c-wrap" aria-label="Model">
       <nav aria-label="Model sections" className="ui-kit ui-tablist model-tabs">
-        {MODEL_TABS.map(({ tab: id, label }) => (
-          <a
-            key={id}
-            className="ui-tab"
-            href={formatRoute({ kind: 'model', repoId, tab: id, commit })}
-            aria-current={id === tab ? 'page' : undefined}
-          >
-            {label}
+        {MODEL_TABS.map(id => (
+          <a key={id} className="ui-tab" href={formatRoute({ kind: 'model', repoId, slug, tab: id, commit })}
+            aria-current={id === tab ? 'page' : undefined}>
+            {TAB_LABELS[id]}
           </a>
         ))}
       </nav>
@@ -118,57 +104,114 @@ function ModelPage({ route }: { route: Extract<Route, { kind: 'model' }> }) {
 
 function NotFound({ hash }: { hash: string }) {
   return (
-    <section className="not-found" aria-labelledby="not-found-title">
-      <p className="eyebrow">NOT FOUND</p>
-      <h1 id="not-found-title">Page not found</h1>
-      <p className="intro">No view matches <code>{hash || '#/'}</code>.</p>
-      <a href="#/">Back to explore</a>
+    <section className="c-wrap p-plain" aria-labelledby="not-found-title">
+      <h1 id="not-found-title" className="h1">Page not found</h1>
+      <p className="p-lede">Nothing lives at <code className="p-inline-code">{hash || '#/'}</code>. The link may be old or mistyped.</p>
+      <div className="p-actions">
+        <a className="t-btn t-btn--primary" href="#/models">Browse models</a>
+        <a className="t-btn t-btn--secondary" href="#/">Go to the home page</a>
+      </div>
     </section>
   );
 }
 
 function Page({ route }: { route: Route }) {
   switch (route.kind) {
-    case 'explorer':
-      return (
-        <section className="explorer-page" aria-labelledby="page-title">
-          <Hero />
-          <ExplorerView query={route.query} />
-        </section>
-      );
+    case 'home':
+      return <HomeView />;
+    case 'models':
+      return <ModelsView query={route.query} />;
     case 'model':
       return <ModelPage route={route} />;
     case 'commit':
-      return <CommitView commitHash={route.commitHash} />;
+      return <div className="c-wrap model-page"><CommitView commitHash={route.commitHash} /></div>;
+    case 'datasets':
+      return <DatasetsView />;
+    case 'storage':
+      return <StorageView />;
+    case 'docs':
+      return <DocsView section={route.section} />;
+    case 'publish':
+      return <PublishView />;
     case 'staking':
-      return <StakingView />;
+      return <div className="c-wrap staking-page"><StakingView /></div>;
     case 'notFound':
       return <NotFound hash={route.hash} />;
   }
 }
 
+const TITLES: Partial<Record<Route['kind'], string>> = {
+  models: 'Models', datasets: 'Datasets', storage: 'Storage', docs: 'Docs', publish: 'Publish',
+  staking: 'Security bonds', commit: 'Version', notFound: 'Page not found',
+};
+
+function titleOf(route: Route): string {
+  if (route.kind === 'home') return 'Tessera · Open models, held by everyone';
+  if (route.kind === 'model') return `${route.slug ?? 'Model'} · Tessera`;
+  return `${TITLES[route.kind] ?? 'Tessera'} · Tessera`;
+}
+
 export default function App(options: AppOptions = {}) {
   const route = useRoute();
-  const state = useHubState(options);
-  const chainId = (options.settings ?? defaultSettings).chainId;
+  const base = options.settings ?? defaultSettings;
+  const candidates = useMemo(() => rpcCandidates(base), [base]);
+  const [rpcIndex, setRpcIndex] = useState(0);
+  const config = useMemo(() => (rpcIndex === 0 ? base : { ...base, rpcUrl: candidates[rpcIndex] }), [base, candidates, rpcIndex]);
+  const state = useHubState({ ...options, settings: config });
+  const rpc: RpcChoice = useMemo(() => ({
+    url: config.rpcUrl,
+    index: rpcIndex,
+    count: candidates.length,
+    next: () => setRpcIndex(index => (index + 1) % candidates.length),
+  }), [config.rpcUrl, rpcIndex, candidates.length]);
+
+  // Old explorer links (#/?relation=…) open the models list under its new address.
+  useEffect(() => {
+    if (isLegacyHash(window.location.hash)) navigate(route, { replace: true });
+  }, [route]);
+
+  // A new page starts at the top, and keyboard users start at its content.
+  const main = useRef<HTMLElement>(null);
+  const kind = route.kind === 'model' ? `model:${route.repoId}` : route.kind;
+  const previous = useRef(kind);
+  useEffect(() => {
+    document.title = titleOf(route);
+  }, [route]);
+  useEffect(() => {
+    if (previous.current === kind) return;
+    previous.current = kind;
+    // A docs link to a section scrolls there itself.
+    if (route.kind === 'docs' && route.section) return;
+    window.scrollTo?.(0, 0);
+    main.current?.focus({ preventScroll: true });
+    // Only a change of page counts, not a change of filters on the same page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kind]);
 
   return (
-    <div className="app-shell">
-      <Header route={route} chainId={chainId} />
-      <main>
-        {state.status === 'opening' && <AsyncState status="loading" message="Opening hub…" />}
+    <div className="tsr app-shell">
+      <a className="c-skip" href="#/" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
+      <Header route={route} />
+      <main ref={main} tabIndex={-1} className="c-page">
+        {state.status === 'opening' && <div className="c-wrap p-plain"><AsyncState status="loading" message="Opening Tessera…" /></div>}
         {state.status === 'failed' && (
-          <Notice tone="warning" title="Hub unavailable">
-            This browser could not open the local cache. Reload the page to try again.
-          </Notice>
+          <div className="c-wrap p-plain">
+            <Notice tone="warning" title="Tessera could not start">
+              This browser could not open its local cache. Reload the page to try again.
+            </Notice>
+          </div>
         )}
         {state.status === 'ready' && (
-          <HubProvider hub={state.hub}>
-            <Page route={route} />
-          </HubProvider>
+          <RpcProvider value={rpc}>
+            <HubProvider hub={state.hub}>
+              <Suspense fallback={<div className="c-wrap p-plain"><AsyncState status="loading" message="Loading…" /></div>}>
+                <Page route={route} />
+              </Suspense>
+            </HubProvider>
+          </RpcProvider>
         )}
       </main>
-      <footer><span>MODELHUB</span><span>Read-only · Ethereum Sepolia</span></footer>
+      <Footer />
     </div>
   );
 }

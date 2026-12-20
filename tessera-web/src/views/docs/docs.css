@@ -1,0 +1,32 @@
+/* Docs (Docs.dc.html). */
+.d-page { padding-top: 40px; }
+.d-rail { flex: 0 1 248px !important; position: sticky; top: 24px; }
+.d-rail nav { display: flex; flex-direction: column; gap: 24px; }
+.d-page .d-h { margin: 0 0 8px; padding: 0 10px; font: 600 12px/1.35 var(--font-sans); color: var(--ink-3); }
+.d-rail ul, .d-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.tsr .d-rail li a { display: block; padding: 7px 10px; border-radius: var(--radius-sm); font: 400 14px/1.4 var(--font-sans); color: var(--ink-2); text-decoration: none; }
+.tsr .d-rail li a:hover { background: var(--sunken); color: var(--ink); }
+.tsr .d-rail li a[aria-current] { background: var(--sunken); color: var(--ink); font-weight: 650; }
+.d-side { flex: 0 1 220px !important; position: sticky; top: 24px; }
+.tsr .d-side li a { display: block; padding: 5px 10px; font: 400 13px/1.4 var(--font-sans); color: var(--ink-2); }
+.tsr .d-side li a:hover, .tsr .d-side li a[aria-current] { color: var(--ink); }
+.d-lede { font: 400 18px/1.6 var(--font-sans); color: var(--ink-2); margin: 12px 0 24px !important; }
+.d-prose h2 { scroll-margin-top: 16px; outline: none; }
+.d-prose .t-cmd { margin: 0 0 12px; }
+.d-prose .t-cmd code { background: none; padding: 0; font: 450 13px/1.5 var(--font-mono); border-radius: 0; }
+.d-prose .t-notice { margin-bottom: 8px; }
+.d-prose .t-notice code { font-size: 0.86em; }
+.d-prose p code { overflow-wrap: anywhere; }
+.d-table { margin-bottom: 14px; }
+.d-table code { white-space: normal; overflow-wrap: anywhere; }
+.d-table .t-badge { margin-left: 6px; vertical-align: 1px; }
+.tsr .d-next { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); text-decoration: none; }
+.d-next > span { display: flex; flex-direction: column; gap: 2px; }
+.d-next-k { font: 400 13px/1.4 var(--font-sans); color: var(--ink-3); }
+.d-next-t { font: 650 16px/1.4 var(--font-sans); color: var(--lapis); }
+@media (max-width: 900px) {
+  .d-rail { position: static; flex: 1 1 100% !important; max-width: none; }
+  .d-side { display: none !important; }
+  .d-rail nav { flex-direction: row; flex-wrap: wrap; gap: 16px 32px; }
+}
+.d-table td code { background: none; padding: 0; font: 450 13px/1.5 var(--font-mono); }
