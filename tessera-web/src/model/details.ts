@@ -121,10 +121,43 @@ const LANGUAGES: Record<string, string> = {
   sv: 'Swedish', uk: 'Ukrainian', multilingual: 'Many languages',
 };
 
+/** A language code ("ar") named in English ("Arabic"); unknown codes stay as written. */
+export function languageName(code: string): string {
+  return LANGUAGES[code.toLowerCase()] ?? code;
+}
+
+/** Language codes listed in the README's front matter (`language:`), lowercased. */
+export function languageCodesOf(readme: string | null | undefined): string[] {
+  if (!readme) return [];
+  return Array.from(new Set(frontMatterList(readme, 'language').map(code => code.toLowerCase())));
+}
+
 /** Languages listed in the README's front matter (`language:`), named in English. */
 export function languagesOf(readme: string | null | undefined): string[] {
   if (!readme) return [];
-  return frontMatterList(readme, 'language').map(code => LANGUAGES[code.toLowerCase()] ?? code);
+  return frontMatterList(readme, 'language').map(languageName);
+}
+
+const SCALE: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9, T: 1e12 };
+
+/** "2.5M" → 2,500,000. Null for anything else. */
+export function paramCount(text: string | null | undefined): number | null {
+  const match = text ? /^(\d+(?:\.\d+)?)([KMBT])$/i.exec(text.trim()) : null;
+  return match ? Math.round(Number(match[1]) * SCALE[match[2].toUpperCase()]) : null;
+}
+
+/**
+ * A parameter count written in a model's name the usual way, as its own part:
+ * `Qwen3-8B`, `SmolLM2-135M-Instruct`, `phi_3.8b`. Null when there is none
+ * or more than one different count.
+ */
+export function paramsFromName(name: string | null | undefined): string | null {
+  if (!name) return null;
+  const found = new Set<string>();
+  for (const match of name.matchAll(/(?:^|[-_.\s/])(\d+(?:\.\d+)?)([MB])(?=$|[-_.\s/])/gi)) {
+    found.add(`${Number(match[1])}${match[2].toUpperCase()}`);
+  }
+  return found.size === 1 ? [...found][0] : null;
 }
 
 /** The base model named in front matter (`base_model:`), if any. Informational only. */

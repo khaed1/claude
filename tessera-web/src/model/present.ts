@@ -82,6 +82,10 @@ export function formatLabel(format: string): string {
 const LICENSES: Record<string, string> = {
   'apache-2.0': 'Apache-2.0', mit: 'MIT', 'bsd-3-clause': 'BSD-3-Clause', 'cc-by-4.0': 'CC-BY-4.0',
   'cc-by-sa-4.0': 'CC-BY-SA-4.0', 'cc-by-nc-4.0': 'CC-BY-NC-4.0', 'gpl-3.0': 'GPL-3.0', openrail: 'OpenRAIL',
+  'bsd-2-clause': 'BSD-2-Clause', 'cc0-1.0': 'CC0-1.0', 'mpl-2.0': 'MPL-2.0', 'lgpl-3.0': 'LGPL-3.0', 'agpl-3.0': 'AGPL-3.0',
+  'cc-by-nc-sa-4.0': 'CC-BY-NC-SA-4.0', 'creativeml-openrail-m': 'OpenRAIL-M', 'bigscience-openrail-m': 'OpenRAIL-M',
+  llama2: 'Llama 2', llama3: 'Llama 3', 'llama3.1': 'Llama 3.1', 'llama3.2': 'Llama 3.2', 'llama3.3': 'Llama 3.3',
+  gemma: 'Gemma', other: 'Other',
 };
 /** A licence as people write it; null when the publisher stated none. */
 export function licenseLabel(license: string): string | null {
@@ -127,22 +131,23 @@ const TASK_LABELS: Record<string, string> = {
   'text2text-generation': 'Text generation',
 };
 
-function taskLabel(tag: string): string {
+export function taskLabel(tag: string): string {
   return TASK_LABELS[tag] ?? tag.charAt(0).toUpperCase() + tag.slice(1).replace(/-/g, ' ');
 }
 
 /**
- * The task named in a verified README's front matter (`pipeline_tag:`, or a
- * known task among `tags:`). Front matter is read as plain lines, not YAML.
+ * The task tag named in a verified README's front matter (`pipeline_tag:`, or
+ * a known task among `tags:`), e.g. `text-generation`. Front matter is read as
+ * plain lines, not YAML.
  */
-export function taskOf(readme: string | null | undefined): string | null {
+export function taskTagOf(readme: string | null | undefined): string | null {
   if (!readme) return null;
   const end = frontMatterEnd(readme);
   if (end === 0) return null;
   const lines = readme.slice(0, end).split(/\r?\n/);
   for (const line of lines) {
     const match = /^pipeline_tag:\s*["']?([a-z0-9-]+)["']?\s*$/.exec(line);
-    if (match) return taskLabel(match[1]);
+    if (match) return match[1];
   }
   let inTags = false;
   for (const line of lines) {
@@ -150,10 +155,16 @@ export function taskOf(readme: string | null | undefined): string | null {
     if (inTags) {
       const item = /^\s*-\s*["']?([a-z0-9-]+)["']?\s*$/.exec(line);
       if (!item) { inTags = false; continue; }
-      if (TASKS.includes(item[1])) return taskLabel(item[1]);
+      if (TASKS.includes(item[1])) return item[1];
     }
   }
   return null;
+}
+
+/** The task as people say it ("Text generation"), or null. */
+export function taskOf(readme: string | null | undefined): string | null {
+  const tag = taskTagOf(readme);
+  return tag ? taskLabel(tag) : null;
 }
 
 /** "Hugging Face" when the manifest names a huggingface.co source link. */

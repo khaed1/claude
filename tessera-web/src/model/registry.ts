@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useHub, useLoad, type Hub, type HubResult, type RepoSummary, type SummaryPage } from '../data';
 import type { ContentSuccess } from '../content';
-import { factsOf, type ManifestFacts } from './present';
+import { catalogFactsOf, type CatalogFacts } from './catalog';
 
 /** The most repositories a list reads before it says it is showing a part. */
 export const LIST_LIMIT = 500;
@@ -34,12 +34,29 @@ export function byRecent(a: RepoSummary, b: RepoSummary): number {
 
 export type ManifestState =
   | { status: 'loading' }
-  | { status: 'ready'; content: ContentSuccess; facts: ManifestFacts }
+  | { status: 'ready'; content: ContentSuccess; facts: CatalogFacts }
   | { status: 'failed'; message: string };
 
 /**
- * Load the head manifests of `rows`, four at a time, and report each as it
- * arrives. Rows without a commit are left out of the map.
+ * Checked manifests already read in this tab, per hub, so returning to the
+ * list does not read them again. Only successes are kept; a failure is retried.
+ * (The IndexedDB cache holds no proof, so it cannot stand in for a check.)
+ */
+const session = new WeakMap<Hub, Map<string, ManifestState>>();
+
+function sessionOf(hub: Hub): Map<string, ManifestState> {
+  let map = session.get(hub);
+  if (!map) session.set(hub, map = new Map());
+  return map;
+}
+
+/** How many manifests are read at once. */
+export const MANIFEST_CONCURRENCY = 4;
+
+/**
+ * Load the head manifests of `rows`, {@link MANIFEST_CONCURRENCY} at a time in
+ * row order, and report each as it arrives. Manifests checked earlier in this
+ * tab are reused. Rows without a commit are left out of the map.
  */
 export function useManifests(rows: readonly RepoSummary[] | null): ReadonlyMap<string, ManifestState> {
   const hub = useHub();
@@ -49,26 +66,28 @@ export function useManifests(rows: readonly RepoSummary[] | null): ReadonlyMap<s
 
   useEffect(() => {
     let active = true;
-    const queue = [...cids];
-    setStates(new Map(cids.map(cid => [cid, { status: 'loading' } as const])));
+    const known = sessionOf(hub);
+    const queue = cids.filter(cid => !known.has(cid));
+    setStates(new Map(cids.map(cid => [cid, known.get(cid) ?? { status: 'loading' } as const])));
     async function worker() {
       for (let cid = queue.shift(); cid !== undefined; cid = queue.shift()) {
         let state: ManifestState;
         try {
           const result = await hub.manifest(cid);
           state = result.ok
-            ? { status: 'ready', content: result.data, facts: factsOf(result.data) }
+            ? { status: 'ready', content: result.data, facts: catalogFactsOf(result.data) }
             : { status: 'failed', message: result.error.message };
         } catch {
           state = { status: 'failed', message: 'Could not read the file list.' };
         }
+        if (state.status === 'ready') known.set(cid, state);
         if (!active) return;
         const done = state;
         const id = cid;
         setStates(previous => new Map(previous).set(id, done));
       }
     }
-    void Promise.all([worker(), worker(), worker(), worker()]);
+    void Promise.all(Array.from({ length: MANIFEST_CONCURRENCY }, worker));
     return () => { active = false; };
     // `key` stands for `cids`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
