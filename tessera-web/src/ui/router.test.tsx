@@ -1,7 +1,7 @@
 import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StrictMode } from 'react';
-import { MODEL_RELATIONS, formatRoute, navigate, parseHash, useRoute } from './index';
+import { MODEL_RELATIONS, NETWORKS, formatRoute, isLegacyHash, modelHref, navigate, parseHash, repoIdOfSlug, useRoute } from './index';
 import type { Bytes32, Route } from './index';
 import '../../test/patience';
 
@@ -21,48 +21,76 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
+const slug = 'archive/timm/resnet18.a1_in1k';
+const slugId = repoIdOfSlug(slug);
+
 const routes: Route[] = [
-  { kind: 'explorer', query: {} },
-  { kind: 'explorer', query: { q: 'a/b + café & = ? # %', relation: 'FINETUNE', format: 'gguf', quant: 'Q4_K_M', vram: 8.5 } },
-  ...MODEL_RELATIONS.map((relation): Route => ({ kind: 'explorer', query: { relation } })),
-  { kind: 'explorer', query: { q: '<script>javascript:alert(1)</script>', vram: 0 } },
+  { kind: 'home' },
+  { kind: 'models', query: {} },
+  { kind: 'models', query: { q: 'a/b + café & = ? # %', relation: ['FINETUNE', 'MERGE'], net: ['filecoin'], format: ['gguf'], sort: 'name' } },
+  ...MODEL_RELATIONS.map((relation): Route => ({ kind: 'models', query: { relation: [relation] } })),
+  ...NETWORKS.map((net): Route => ({ kind: 'models', query: { net: [net] } })),
+  { kind: 'models', query: { q: '<script>javascript:alert(1)</script>' } },
   { kind: 'model', repoId, tab: 'card' },
   { kind: 'model', repoId, tab: 'files' },
   { kind: 'model', repoId, tab: 'reputation' },
   { kind: 'model', repoId, tab: 'card', commit: commitHash },
   { kind: 'model', repoId, tab: 'files', commit: commitHash },
   { kind: 'model', repoId, tab: 'reputation', commit: commitHash },
+  { kind: 'model', repoId: slugId, slug, tab: 'card' },
+  { kind: 'model', repoId: slugId, slug, tab: 'files', commit: commitHash },
+  { kind: 'model', repoId: slugId, slug, tab: 'reputation' },
   { kind: 'commit', commitHash },
+  { kind: 'datasets' },
+  { kind: 'storage' },
+  { kind: 'docs' },
+  { kind: 'docs', section: 'install' },
+  { kind: 'publish' },
   { kind: 'staking' },
   { kind: 'notFound', hash: '#/unknown?why=missing' },
 ];
 
 describe('route serialization', () => {
-  it.each(routes)('round-trips $kind $tab $query $commit', (route) => {
+  it.each(routes)('round-trips $kind $tab $query $commit $slug', (route) => {
     expect(parseHash(formatRoute(route))).toEqual(route);
   });
 
   it('uses only hash paths and serializes filters in a stable order', () => {
-    expect(formatRoute(routes[1])).toBe('#/?q=a%2Fb+%2B+caf%C3%A9+%26+%3D+%3F+%23+%25&relation=FINETUNE&format=gguf&quant=Q4_K_M&vram=8.5');
+    expect(formatRoute(routes[2])).toBe('#/models?q=a%2Fb+%2B+caf%C3%A9+%26+%3D+%3F+%23+%25&relation=FINETUNE,MERGE&net=filecoin&format=gguf&sort=name');
     expect(formatRoute({ kind: 'model', repoId, tab: 'files', commit: commitHash })).toBe(`#/model/${repoId}/files?commit=${commitHash}`);
+    expect(formatRoute({ kind: 'model', repoId: slugId, slug, tab: 'files' })).toBe(`#/m/${slug}/files`);
+    expect(modelHref(slug)).toBe(`#/m/${slug}`);
   });
 
-  it.each(['', '#/', '#/?', '#/?q=&format=&quant=&relation=&vram='])('treats %j as the unfiltered explorer', (hash) => {
-    expect(parseHash(hash)).toEqual({ kind: 'explorer', query: {} });
+  it.each(['', '#/'])('treats %j as Home', (hash) => {
+    expect(parseHash(hash)).toEqual({ kind: 'home' });
   });
 
-  it('omits empty filter strings and supports decimal and zero VRAM', () => {
-    expect(formatRoute({ kind: 'explorer', query: { q: '', format: '', quant: '', vram: 0 } })).toBe('#/?vram=0');
-    expect(parseHash('#/?vram=0008.50')).toEqual({ kind: 'explorer', query: { vram: 8.5 } });
+  it('treats an empty models query as the unfiltered list and drops the default sort', () => {
+    expect(parseHash('#/models?q=&relation=&net=&format=&sort=')).toEqual({ kind: 'models', query: {} });
+    expect(parseHash('#/models?sort=updated')).toEqual({ kind: 'models', query: {} });
+    expect(formatRoute({ kind: 'models', query: { sort: 'updated', relation: [] } })).toBe('#/models');
   });
 
-  it.each([Number.MIN_VALUE, 1e-8, 1 / 3, 1e21, Number.MAX_VALUE])('round-trips finite VRAM %s without exponent notation', (vram) => {
-    const route: Route = { kind: 'explorer', query: { vram } };
-    expect(parseHash(formatRoute(route))).toEqual(route);
+  it('reads named model routes as keccak256 of the slug, the registry repoId', () => {
+    const route = parseHash('#/m/e2e-test/demo-ft/files?commit=' + commitHash);
+    expect(route).toEqual({ kind: 'model', repoId: repoIdOfSlug('e2e-test/demo-ft'), slug: 'e2e-test/demo-ft', tab: 'files', commit: commitHash });
+    // Matches ModelRegistry.repoIdOf("e2e-test/demo-ft") on Sepolia.
+    expect(repoIdOfSlug('e2e-test/demo-ft')).toMatch(/^0x[0-9a-f]{64}$/);
   });
 
-  it.each([-1, NaN, Infinity, -Infinity])('refuses invalid constructed VRAM %s', (vram) => {
-    expect(() => formatRoute({ kind: 'explorer', query: { vram } })).toThrow(TypeError);
+  it('falls back to the id form when a slug would read as a tab or does not name the id', () => {
+    const tabby = 'acme/files';
+    expect(formatRoute({ kind: 'model', repoId: repoIdOfSlug(tabby), slug: tabby, tab: 'card' })).toBe(`#/model/${repoIdOfSlug(tabby)}`);
+    expect(formatRoute({ kind: 'model', repoId, slug, tab: 'card' })).toBe(`#/model/${repoId}`);
+  });
+
+  it('maps old explorer links to the models list and flags them for rewriting', () => {
+    expect(parseHash('#/?relation=FINETUNE&q=alpha')).toEqual({ kind: 'models', query: { q: 'alpha', relation: ['FINETUNE'] } });
+    expect(parseHash('#/?format=gguf&quant=Q4_K_M&vram=8.5')).toEqual({ kind: 'models', query: { format: ['gguf'] } });
+    expect(isLegacyHash('#/?relation=FINETUNE')).toBe(true);
+    expect(isLegacyHash('#/models?relation=FINETUNE')).toBe(false);
+    expect(isLegacyHash('#/')).toBe(false);
   });
 
   it('refuses malformed constructed IDs, tabs, and query controls', () => {
@@ -70,8 +98,10 @@ describe('route serialization', () => {
     expect(() => formatRoute({ kind: 'model', repoId, tab: 'card', commit: '0xab' })).toThrow(TypeError);
     expect(() => formatRoute({ kind: 'commit', commitHash: '0xxyz' })).toThrow(TypeError);
     expect(() => formatRoute({ kind: 'model', repoId, tab: 'admin' } as unknown as Route)).toThrow(TypeError);
-    expect(() => formatRoute({ kind: 'explorer', query: { q: 'a\u0000b' } })).toThrow(TypeError);
-    expect(() => formatRoute({ kind: 'explorer', query: { relation: 'BAD' } } as unknown as Route)).toThrow(TypeError);
+    expect(() => formatRoute({ kind: 'models', query: { q: 'a\u0000b' } })).toThrow(TypeError);
+    expect(() => formatRoute({ kind: 'models', query: { relation: ['BAD'] } } as unknown as Route)).toThrow(TypeError);
+    expect(() => formatRoute({ kind: 'models', query: { net: ['ftp'] } } as unknown as Route)).toThrow(TypeError);
+    expect(() => formatRoute({ kind: 'docs', section: '../x' })).toThrow(TypeError);
   });
 });
 
@@ -85,9 +115,13 @@ describe('hostile and unknown hashes', () => {
     `#/model/0x${'a'.repeat(65)}`, `#/model/%30x${'a'.repeat(64)}`, `#/model/${repoId}%2ffiles`,
     `#/model/${repoId}?commit=`, `#/model/${repoId}?commit=0xab`, `#/model/${repoId}?q=x`,
     `#/model/${repoId}?commit=${commitHash}&commit=${commitHash}`, `#/model/${repoId}?commit=%zz`,
+    '#/m/', '#/m/ab', '#/m/-abc', '#/m/abc-', '#/m/a b c', '#/m/a%2Fb', '#/m/abc?q=1',
+    `#/m/${'a'.repeat(97)}`,
     '#/commit/0xab', `#/commit/${commitHash}/files`, `#/commit/${commitHash}?commit=${commitHash}`,
-    '#/?relation=base', '#/?relation=unknown', '#/?relation=5', '#/?vram=-1', '#/?vram=NaN',
-    '#/?vram=Infinity', '#/?vram=1e2', '#/?vram=0x10', '#/?vram=+8', '#/?vram=.5', '#/?vram=8.',
+    '#/models?relation=base', '#/models?relation=unknown', '#/models?relation=5', '#/models?net=ftp',
+    '#/models?sort=size', '#/models?format=a%20b', '#/models?vram=8', '#/models/', '#/docs?section=A',
+    '#/docs?x=1', '#/datasets?q=1',
+    '#/?relation=base', '#/?relation=FINETUNE,MERGE', '#/?vram=-1', '#/?vram=NaN', '#/?vram=1e2',
     '#/?q=x&q=y', '#/?q=x&%71=y', '#/?__proto__=x', '#/?redirect=https://other.invalid',
     '#/?q=%', '#/?q=%GG', '#/?q=%C0%AF', '#/?q=%ED%A0%80', '#/?q=%E0%A4%A',
     '#/?q=%00', '#/?q=%0A', '#/?q=%7f', '#/?q=a\nb', '#/staking\u0000', '#/\\staking',
@@ -98,8 +132,8 @@ describe('hostile and unknown hashes', () => {
   });
 
   it('treats encoded separators as query data, never as a new path or key', () => {
-    expect(parseHash('#/?q=%23%2Fstaking%3Fx%3D1%26relation%3DMERGE')).toEqual({
-      kind: 'explorer', query: { q: '#/staking?x=1&relation=MERGE' },
+    expect(parseHash('#/models?q=%23%2Fstaking%3Fx%3D1%26relation%3DMERGE')).toEqual({
+      kind: 'models', query: { q: '#/staking?x=1&relation=MERGE' },
     });
   });
 });
@@ -128,7 +162,7 @@ describe('browser navigation and subscription', () => {
   it('subscribes to navigate, direct hash changes, and native history traversal', async () => {
     function CurrentRoute() { return <output>{JSON.stringify(useRoute())}</output>; }
     render(<StrictMode><CurrentRoute /></StrictMode>);
-    expect(screen.getByRole('status').textContent).toBe(JSON.stringify({ kind: 'explorer', query: {} }));
+    expect(screen.getByRole('status').textContent).toBe(JSON.stringify({ kind: 'home' }));
     act(() => navigate({ kind: 'staking' }));
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe(JSON.stringify({ kind: 'staking' })));
     act(() => { window.location.hash = `#/commit/${commitHash}`; });

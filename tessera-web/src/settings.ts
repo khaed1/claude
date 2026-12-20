@@ -28,6 +28,21 @@ export interface SettingsOverrides {
  * and CORS headers, without redirecting: manifest verification refuses redirects.
  */
 export const DEFAULT_RPC_URL = 'https://ethereum-sepolia-rpc.publicnode.com';
+/**
+ * Public Sepolia endpoints tried, in order, after the configured one when a
+ * visitor presses "Try another RPC". Each answered a CORS browser POST in Dec 2026.
+ */
+export const FALLBACK_RPC_URLS: readonly string[] = Object.freeze([
+  'https://ethereum-sepolia-rpc.publicnode.com/',
+  'https://sepolia.drpc.org/',
+  'https://1rpc.io/sepolia',
+]);
+
+/** The configured RPC first, then the fallbacks, without repeats. */
+export function rpcCandidates(config: Pick<Settings, 'rpcUrl'>): string[] {
+  return Array.from(new Set([config.rpcUrl, ...FALLBACK_RPC_URLS]));
+}
+
 export const DEFAULT_IPFS_GATEWAY_URL = 'https://gateway.pinata.cloud/ipfs/';
 
 const defaults: Settings = {

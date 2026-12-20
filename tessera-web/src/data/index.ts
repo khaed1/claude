@@ -34,6 +34,22 @@ export interface RepoRow extends RepoRef {
   manifest: ContentResult | null;
 }
 
+/**
+ * A repository as listed: the registry record and its head commit, without the
+ * manifest. Lists load manifests separately (hub.manifest) so rows can show
+ * before any gateway answers.
+ */
+export interface RepoSummary extends RepoRef {
+  head: Commit | null;
+  /** The base repository's slug for derivatives; null for BASE or when it can't be read. */
+  baseSlug: string | null;
+}
+
+export interface SummaryPage {
+  total: bigint;
+  rows: RepoSummary[];
+}
+
 export interface CommitRow extends RepoRef {
   /** The requested revision, even if the repository now has a different head. */
   commit: Commit;
@@ -67,6 +83,9 @@ export interface Hub {
   /** Zero-based. As in the registry, a single page contains at most 100 rows. */
   repos(offset: number | bigint, limit: number | bigint): Read<RepoPage>;
   repo(repoId: Hex): Read<RepoRow>;
+  /** Registry records and head commits, no manifests. At most 100 rows per page. */
+  summaries(offset: number | bigint, limit: number | bigint): Read<SummaryPage>;
+  summary(repoId: Hex): Read<RepoSummary>;
   bySlug(slug: string): Read<RepoRow>;
   byCommit(hash: Hex): Read<CommitRow>;
   history(repoId: Hex): Read<Commit[]>;
@@ -141,7 +160,7 @@ async function records<T>(page: (request: ReputationPageRequest) => Promise<Repu
 }
 
 export function createHub({ settings, cache, transport, fetch }: HubOptions): Hub {
-  const client = createPublicClient({ chain: settings.chain, transport: transport ?? http(settings.rpcUrl) });
+  const client = createPublicClient({ chain: settings.chain, transport: transport ?? http(settings.rpcUrl, { batch: { batchSize: 20, wait: 16 } }) });
   const address = settings.modelRegistryAddress;
   const registry = createRegistryReader({ client, address });
   const adapter = createReputationReader({ client, address: settings.agentReputationAdapterAddress });
@@ -204,7 +223,31 @@ export function createHub({ settings, cache, transport, fetch }: HubOptions): Hu
     return { ...ref, head, manifest: head && await content(head.manifestCID) };
   }
 
+  async function summaryRow(repoId: Hex): Promise<RepoSummary> {
+    const ref = await reference(repoId);
+    const hash = await headOf(repoId);
+    const head = hash === zeroHash ? null : await getCommit(hash, repoId);
+    let baseSlug: string | null = null;
+    if (ref.repo.baseRepoId !== zeroHash) {
+      try {
+        baseSlug = await getSlug(ref.repo.baseRepoId);
+      } catch {
+        baseSlug = null;
+      }
+    }
+    return { ...ref, head, baseSlug };
+  }
+
   return {
+    summaries: (offset, limit) => read(async () => {
+      const start = pageNumber(offset);
+      const size = pageNumber(limit);
+      const total = await chain(address, 'repoCount', [], registry.repoCount);
+      if (!size || start >= total) return { total, rows: [] };
+      const ids = await chain(address, 'repoIdsPage', [start, size], () => registry.repoIdsPage(start, size));
+      return { total, rows: await mapRows(ids, summaryRow) };
+    }),
+    summary: id => read(() => summaryRow(bytes32(id))),
     repos: (offset, limit) => read(async () => {
       const start = pageNumber(offset);
       const size = pageNumber(limit);

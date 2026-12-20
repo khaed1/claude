@@ -6,7 +6,7 @@ export function createFakeHub(overrides: Partial<Hub> = {}): Hub {
     ok: false, error: { code: 'NOT_FOUND', message: 'No fixture configured' },
   });
   return {
-    repos: missing, repo: missing, bySlug: missing, byCommit: missing,
+    repos: missing, repo: missing, summaries: missing, summary: missing, bySlug: missing, byCommit: missing,
     history: missing, lineage: missing, manifest: missing, reputation: missing,
     staking: missing, ...overrides,
   };

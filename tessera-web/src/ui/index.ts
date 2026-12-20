@@ -1,5 +1,5 @@
 /**
- * Shared ModelHub presentation kit and hash-only router.
+ * Shared Tessera presentation kit and hash-only router.
  *
  * Import from `src/ui` to include ui.css once; it uses the palette in base.css.
  * Components receive data through props and never fetch blockchain or network
@@ -18,8 +18,10 @@ import './ui.css';
 
 export { MODEL_RELATIONS } from './types';
 export type { Bytes32, ModelRelation } from './types';
-export { parseHash, formatRoute, navigate, useRoute } from './router';
-export type { ExplorerQuery, ModelTab, Route } from './router';
+export {
+  parseHash, formatRoute, navigate, useRoute, isLegacyHash, isSlug, repoIdOfSlug, modelHref, MODEL_TABS, NETWORKS,
+} from './router';
+export type { ModelsQuery, ModelSort, ModelTab, Network, Route } from './router';
 export { CopyButton } from './CopyButton';
 export type { CopyButtonProps } from './CopyButton';
 export { Address, HashText, SlugWithOwner, RelationBadge, RegistryLabel } from './Identity';
