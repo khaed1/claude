@@ -35,38 +35,88 @@ async function renderAt(hash: string, options: { rpcFail?: boolean; gatewayFail?
 
 const pageText = () => document.body.textContent ?? '';
 
-describe('explorer (#/)', () => {
-  it('lists repositories with the registry label and each owner beside its slug', async () => {
+describe('home (#/)', () => {
+  it('shows the hero, a real model card and the recently published list', async () => {
     await renderAt('#/');
-    expect(await screen.findAllByText(/alpha-base/)).not.toHaveLength(0);
-    expect(screen.getAllByText('registry: ownerless').length).toBeGreaterThan(0);
-    expect(screen.getByRole('heading', { name: 'Models, without the gatekeepers.' })).toBeTruthy();
-    expect(pageText()).toContain(OWNERS.alpha);
-    expect(pageText()).toContain(OWNERS.finetune);
+    expect(screen.getByRole('heading', { level: 1, name: 'Open models, held by everyone.' })).toBeTruthy();
+    const featured = await screen.findByRole('article', { name: /Featured model/ });
+    expect(within(featured).getByRole('link', { name: /alpha-/ })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Recently published' })).toBeTruthy();
+    await waitFor(() => expect(document.querySelectorAll('a.h-mini').length).toBe(2));
+    expect(document.querySelector('a.h-mini')?.getAttribute('href')).toMatch(/^#\/m\/alpha-/);
+    expect(pageText()).toContain('pip install tessera-hub');
+    expect(pageText()).not.toMatch(/pip install tessera(?!-hub)/);
+    expect(pageText()).not.toContain('[PRICE]');
+    expect(pageText()).not.toMatch(/pulls/);
+  });
+
+  it('shows the registry error with a way to try another RPC', async () => {
+    await renderAt('#/', { rpcFail: true });
+    expect(await screen.findByText(/Couldn't reach the registry/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Try another RPC' })).toBeTruthy();
+  });
+});
+
+describe('models list (#/models)', () => {
+  it('lists every repository with its relation, version and copies', async () => {
+    await renderAt('#/models');
+    expect(screen.getByRole('heading', { level: 1, name: /Models/ })).toBeTruthy();
+    const rows = await screen.findAllByRole('link', { name: /alpha-/ });
+    const hrefs = rows.map(row => row.getAttribute('href'));
+    expect(hrefs).toContain('#/m/alpha-base');
+    expect(hrefs).toContain('#/m/alpha-finetune');
+    expect(await screen.findByText('Fine-tune of alpha-base')).toBeTruthy();
+    expect(pageText()).toContain('Version 2');
+    await waitFor(() => expect(pageText()).toMatch(/\d network/));
   });
 
   it('filters by relation from the hash query', async () => {
+    await renderAt('#/models?relation=FINETUNE');
+    await waitFor(() => expect(document.querySelectorAll('.c-main .t-row').length).toBe(1));
+    expect(document.querySelector('.c-main .t-row')?.getAttribute('href')).toBe('#/m/alpha-finetune');
+    expect(screen.getByRole('button', { name: 'Remove filter: Fine-tunes' })).toBeTruthy();
+  });
+
+  it('filters by name in the browser', async () => {
+    await renderAt('#/models?q=finetune');
+    await waitFor(() => expect(document.querySelectorAll('.c-main .t-row').length).toBe(1));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear all' }));
+    await waitFor(() => expect(document.querySelectorAll('.c-main .t-row').length).toBe(2));
+    expect(window.location.hash).toBe('#/models');
+  });
+
+  it('shows the designed empty state when nothing matches', async () => {
+    await renderAt('#/models?q=nothing-like-this');
+    expect(await screen.findByText('No models match these filters.')).toBeTruthy();
+  });
+
+  it('rewrites old explorer links to the models list', async () => {
     await renderAt('#/?relation=FINETUNE');
-    expect(await screen.findAllByText(/alpha-finetune/)).not.toHaveLength(0);
-    expect(screen.queryByText(/^alpha-base$/)).toBeNull();
+    await waitFor(() => expect(window.location.hash).toBe('#/models?relation=FINETUNE'));
+    await waitFor(() => expect(document.querySelectorAll('.c-main .t-row').length).toBe(1));
   });
 
-  it('looks up an exact slug from the hash query', async () => {
-    await renderAt('#/?q=alpha-finetune');
-    expect(await screen.findAllByText(/alpha-finetune/)).not.toHaveLength(0);
-    expect(screen.queryByText(/^alpha-base$/)).toBeNull();
+  it('marks rows whose file list could not be checked when the gateway fails', async () => {
+    await renderAt('#/models', { gatewayFail: true });
+    await waitFor(() => expect(screen.getAllByText(/File list could not be checked/).length).toBe(2));
   });
 
-  it('shows the unverified-manifest state when the gateway fails', async () => {
-    await renderAt('#/', { gatewayFail: true });
-    expect(await screen.findAllByText(/alpha-base/)).not.toHaveLength(0);
-    await waitFor(() => expect(pageText()).toMatch(/Manifest unverified/));
+  it('replaces the list with the registry error when the RPC fails', async () => {
+    await renderAt('#/models', { rpcFail: true });
+    expect(await screen.findByText(/Couldn't reach the registry/)).toBeTruthy();
+    expect(document.querySelector('.c-main .t-row')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Try another RPC' }));
+    expect(await screen.findByText(/Couldn't reach the registry/)).toBeTruthy();
   });
+});
 
-  it('shows a retryable error when the RPC endpoint fails', async () => {
-    await renderAt('#/', { rpcFail: true });
-    expect(await screen.findAllByText(/Unable to load data/)).not.toHaveLength(0);
-    expect(screen.queryByText(/^alpha-base$/)).toBeNull();
+describe('readable model addresses', () => {
+  it('opens a model by name and rewrites old id links to the name', async () => {
+    await renderAt('#/m/alpha-base');
+    expect(await screen.findByText(/Verified README text/)).toBeTruthy();
+    cleanup();
+    await renderAt(`#/model/${IDS.repoA}/files`);
+    await waitFor(() => expect(window.location.hash).toBe('#/m/alpha-base/files'));
   });
 });
 
@@ -130,7 +180,7 @@ describe('files (#/model/<repoId>/files)', () => {
     const sections = screen.queryByRole('navigation', { name: 'Model sections' })
       ?? await screen.findByRole('navigation', { name: 'Model sections' });
     fireEvent.click(within(sections).getByRole('link', { name: 'Reputation' }));
-    await waitFor(() => expect(window.location.hash).toBe(`#/model/${IDS.repoA}/reputation?commit=${IDS.commitA1}`));
+    await waitFor(() => expect(window.location.hash).toBe(`#/m/alpha-base/reputation?commit=${IDS.commitA1}`));
     expect(await screen.findByText('No attestations or benchmarks for this commit.')).toBeTruthy();
   });
 
@@ -182,20 +232,39 @@ describe('staking (#/staking)', () => {
 });
 
 describe('navigation and not-found', () => {
-  it('moves between views with hash links only', async () => {
+  it('moves between views with hash links only and marks the current section', async () => {
     await renderAt('#/');
-    const nav = screen.getByRole('navigation', { name: 'Main navigation' });
-    fireEvent.click(within(nav).getByRole('link', { name: 'Staking' }));
-    await waitFor(() => expect(window.location.hash).toBe('#/staking'));
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    for (const [name, hash, heading] of [
+      ['Models', '#/models', /^Models/], ['Datasets', '#/datasets', 'Datasets'],
+      ['Storage', '#/storage', 'Storage that outlives any one company'], ['Docs', '#/docs', 'Quickstart'],
+    ] as const) {
+      fireEvent.click(within(nav).getByRole('link', { name }));
+      await waitFor(() => expect(window.location.hash).toBe(hash));
+      expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeTruthy();
+      expect(within(nav).getByRole('link', { name }).getAttribute('aria-current')).toBe('page');
+    }
+    fireEvent.click(screen.getByRole('link', { name: 'Publish' }));
+    expect(await screen.findByRole('heading', { name: 'Publishing from the web comes next' })).toBeTruthy();
+    fireEvent.click(screen.getAllByRole('link', { name: 'Security bonds' })[0]);
     expect(await screen.findByRole('heading', { name: 'Security staking' })).toBeTruthy();
-    fireEvent.click(within(nav).getByRole('link', { name: 'Explore' }));
-    await waitFor(() => expect(window.location.hash).toBe('#/'));
+  });
+
+  it('focuses the header search with "/" and searches models by name', async () => {
+    await renderAt('#/');
+    const search = screen.getByRole('searchbox', { name: 'Search models by name' });
+    fireEvent.keyDown(document.body, { key: '/' });
+    expect(document.activeElement).toBe(search);
+    fireEvent.change(search, { target: { value: 'finetune' } });
+    fireEvent.submit(search.closest('form')!);
+    await waitFor(() => expect(window.location.hash).toBe('#/models?q=finetune'));
+    await waitFor(() => expect(document.querySelectorAll('.c-main .t-row').length).toBe(1));
   });
 
   it('renders the not-found page for unknown paths and malformed ids', async () => {
     await renderAt('#/nope');
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Back to explore' }).getAttribute('href')).toBe('#/');
+    expect(screen.getByRole('link', { name: 'Go to the home page' }).getAttribute('href')).toBe('#/');
     cleanup();
     await renderAt('#/model/0x1234');
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeTruthy();
@@ -203,10 +272,11 @@ describe('navigation and not-found', () => {
 
   it('reads through eth_call, plus block and chain numbers, and nothing else', async () => {
     fx.methods.clear();
-    for (const hash of ['#/', `#/model/${IDS.repoA}`, `#/model/${IDS.repoA}/files`, `#/model/${IDS.repoA}/reputation`, '#/staking']) {
+    for (const hash of ['#/', '#/models', `#/model/${IDS.repoA}`, `#/model/${IDS.repoA}/files`, `#/model/${IDS.repoA}/reputation`, '#/staking']) {
       await renderAt(hash);
       await waitFor(() => {
-        expect(screen.queryByText('Opening hub…')).toBeNull();
+        expect(screen.queryByText('Opening Tessera…')).toBeNull();
+        expect(screen.queryByText('Reading the registry…')).toBeNull();
         expect(screen.queryByText(/^Loading/)).toBeNull();
       });
       cleanup();
@@ -220,6 +290,9 @@ describe('navigation and not-found', () => {
     await renderAt('#/staking');
     const hrefs = Array.from(document.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs.length).toBeGreaterThan(0);
-    for (const href of hrefs) expect(href?.startsWith('#/')).toBe(true);
+    // In-app links are relative hash links; the only others open the registry or the source in a new tab.
+    for (const href of hrefs) expect(href?.startsWith('#/') || href?.startsWith('https://')).toBe(true);
+    const external = Array.from(document.querySelectorAll('a[href^="https://"]'));
+    for (const link of external) expect(link.getAttribute('rel')).toContain('noopener');
   });
 });

@@ -9,7 +9,7 @@ import { blockLength, createWriter, headerLength, type Block } from '@ipld/car/b
 import { CID } from 'multiformats/cid';
 import { sha256 } from 'multiformats/hashes/sha2';
 import {
-  custom, decodeFunctionData, encodeFunctionResult, numberToHex, zeroAddress, zeroHash,
+  custom, decodeFunctionData, keccak256, stringToBytes, encodeFunctionResult, numberToHex, zeroAddress, zeroHash,
   type Abi, type Hex, type Transport,
 } from 'viem';
 import { registryAbi } from '../../src/chain/registry';
@@ -92,9 +92,12 @@ const finetuneManifest = {
   }],
 };
 
+export const SLUGS = { repoA: 'alpha-base', repoB: 'alpha-finetune' } as const;
+
+/** Repo ids are keccak256(slug), as ModelRegistry.repoIdOf computes them. */
 export const IDS = {
-  repoA: bytes32(0xa1),
-  repoB: bytes32(0xb1),
+  repoA: keccak256(stringToBytes(SLUGS.repoA)),
+  repoB: keccak256(stringToBytes(SLUGS.repoB)),
   commitA1: bytes32(0xc1),
   commitA2: bytes32(0xc2),
   commitB1: bytes32(0xd1),

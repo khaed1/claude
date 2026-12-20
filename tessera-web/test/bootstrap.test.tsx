@@ -39,18 +39,20 @@ describe('settings', () => {
 });
 
 describe('hash navigation', () => {
-  it('navigates between explorer and staking beneath a deployment subpath', async () => {
-    window.history.replaceState(null, '', '/preview/modelhub/index.html#/');
+  it('navigates between Home, the models list and staking beneath a deployment subpath', async () => {
+    window.history.replaceState(null, '', '/preview/tessera/index.html#/');
     render(<App transport={fx.rpc()} fetch={fx.gateway()} settings={testSettings} />);
-    expect(await screen.findByRole('heading', { name: 'Models, without the gatekeepers.' })).toBeTruthy();
-    expect(screen.getAllByText('registry: ownerless').length).toBeGreaterThan(0);
-    const nav = screen.getByRole('navigation', { name: 'Main navigation' });
-    fireEvent.click(within(nav).getByRole('link', { name: 'Staking' }));
-    await waitFor(() => expect(window.location.hash).toBe('#/staking'));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Open models, held by everyone.' })).toBeTruthy();
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    fireEvent.click(within(nav).getByRole('link', { name: 'Models' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/models'));
+    expect(window.location.pathname).toBe('/preview/tessera/index.html');
+    expect(await screen.findByRole('heading', { level: 1, name: /^Models/ })).toBeTruthy();
+    window.location.hash = '#/staking';
     expect(await screen.findByRole('heading', { name: 'Security staking' })).toBeTruthy();
     expect(screen.getByText('Frozen (v1 held): REL-01, same-commit voting, SS-02, SS-06')).toBeTruthy();
-    fireEvent.click(within(nav).getByRole('link', { name: 'Explore' }));
+    fireEvent.click(screen.getAllByRole('link', { name: 'Tessera home' })[0]);
     await waitFor(() => expect(window.location.hash).toBe('#/'));
-    expect(await screen.findByRole('heading', { name: 'Models, without the gatekeepers.' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Open models, held by everyone.' })).toBeTruthy();
   });
 });

@@ -1,6 +1,9 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SlugWithOwner } from '../src/ui';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import process from 'node:process';
 import { declarations } from './css';
 
 afterEach(cleanup);
@@ -46,8 +49,8 @@ describe('model card header markup', () => {
 
 describe('model card header styles', () => {
   it('resets the page heading tracking everywhere in the kit', () => {
-    // base.css gives h1 a -2.9px letter-spacing, which made the small text overlap.
-    expect(declarations('src/base.css', 'h1')['letter-spacing']).toMatch(/^-/);
+    // The design's h1 and display styles use negative tracking; kit text inside them must not inherit it.
+    expect(declarations('src/styles/tessera.css', '.h1')['letter-spacing']).toMatch(/^-/);
     expect(declarations('src/ui/ui.css', '.ui-kit')['letter-spacing']).toBe('normal');
     expect(declarations('src/ui/ui.css', '.ui-slug-line')['letter-spacing']).toBe('normal');
     expect(declarations('src/ui/ui.css', '.ui-slug-line').font).toBe('inherit');
@@ -77,11 +80,13 @@ describe('model card header styles', () => {
     expect(hint.width).toBe('100%');
   });
 
-  it('keeps the chain badge on one line and lets the top bar wrap on phones', () => {
-    const pill = declarations('src/base.css', '.network-pill');
-    expect(pill['white-space']).toBe('nowrap');
-    expect(pill.flex).toBe('0 0 auto');
-    expect(declarations('src/base.css', '.topbar')['flex-wrap']).toBe('wrap');
-    expect(declarations('src/base.css', '.topbar nav').order).toBe('3');
+  it('lets the top bar wrap on phones: search on its own row, sections in the menu', () => {
+    expect(declarations('src/styles/tessera.css', '.c-top .c-wrap')['flex-wrap']).toBe('wrap');
+    const css = readFileSync(resolve(process.cwd(), 'src/styles/app.css'), 'utf8');
+    const phone = css.slice(css.indexOf('@media (max-width: 760px)'));
+    expect(phone).toMatch(/\.c-search \{ order: 3; flex: 1 1 100%;/);
+    const design = readFileSync(resolve(process.cwd(), 'src/styles/tessera.css'), 'utf8');
+    expect(design.slice(design.indexOf('@media (max-width: 760px)'))).toMatch(/\.c-nav, \.c-net \{ display: none; \}/);
+    expect(phone).toMatch(/\.c-menu-btn \{ display: inline-flex !important; \}/);
   });
 });
