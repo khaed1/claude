@@ -10,19 +10,9 @@ root. It runs when a tag `tessera-hub-v<version>` is pushed: it checks the tag
 against `pyproject.toml`, runs the offline tests, builds the sdist and wheel,
 runs `twine check`, then uploads.
 
-## Before the first release: choose a licence
+## Licence
 
-The repository has no licence file yet, so `pyproject.toml` declares none.
-Without one, others have no clear right to use or share the code. Pick one
-(for example Apache-2.0 or MIT), add a `LICENSE` file in `modelhub-cli/`, and
-add to `[project]` in `pyproject.toml`:
-
-```toml
-license = "Apache-2.0"          # or "MIT"
-license-files = ["LICENSE"]
-```
-
-(also check that the code taken from `goal-3795`, see `PATCHES.md`, allows it).
+Tessera is released under the Apache License 2.0. The text is in `LICENSE`, and `pyproject.toml` declares `license = "Apache-2.0"`.
 
 ## One-time setup (about 10 minutes)
 
