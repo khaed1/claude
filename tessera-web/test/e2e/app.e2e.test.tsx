@@ -90,6 +90,30 @@ describe('models list (#/models)', () => {
     expect(await screen.findByText('No models match these filters.')).toBeTruthy();
   });
 
+  it('offers to remove the filter that brings models back, and keeps filters in the address', async () => {
+    await renderAt('#/models?q=alpha-base&relation=FINETUNE');
+    expect(await screen.findByText('No models match these filters.')).toBeTruthy();
+    expect(pageText()).toContain('Without ‘Fine-tunes’, 1 model matches.');
+    fireEvent.click(screen.getByRole('button', { name: 'Remove ‘Fine-tunes’' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/models?q=alpha-base'));
+    await waitFor(() => expect(document.querySelectorAll('.c-main .t-row').length).toBe(1));
+  });
+
+  it('fills the rail from the checked files and opens it as a sheet from the Filters button', async () => {
+    await renderAt('#/models');
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Format' })).toBeTruthy());
+    expect(screen.getByRole('group', { name: 'Model tree' })).toBeTruthy();
+    const button = screen.getByRole('button', { name: /^Filters/ });
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('dialog', { name: 'Filters' })).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.click(screen.getByRole('checkbox', { name: /Fine-tunes/ }));
+    await waitFor(() => expect(window.location.hash).toBe('#/models?relation=FINETUNE'));
+    expect(screen.getByRole('button', { name: 'Filters (1)' })).toBeTruthy();
+  });
+
   it('rewrites old explorer links to the models list', async () => {
     await renderAt('#/?relation=FINETUNE');
     await waitFor(() => expect(window.location.hash).toBe('#/models?relation=FINETUNE'));
@@ -266,7 +290,7 @@ describe('navigation and not-found', () => {
 
   it('focuses the header search with "/" and searches models by name', async () => {
     await renderAt('#/');
-    const search = screen.getByRole('searchbox', { name: 'Search models by name' });
+    const search = screen.getByRole('searchbox', { name: 'Search models' });
     fireEvent.keyDown(document.body, { key: '/' });
     expect(document.activeElement).toBe(search);
     fireEvent.change(search, { target: { value: 'finetune' } });

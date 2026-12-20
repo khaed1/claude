@@ -58,7 +58,7 @@ Fonts are self-hosted as woff2 in `src/styles/fonts/`: Schibsted Grotesk (400 to
 
 ### Bundle layout
 
-No chunk is larger than 500 kB. The page starts with `index-*.js` (381 kB, 119 kB gzipped) and `react-*.js` (222 kB, 69 kB gzipped). The docs, storage, model page (card, files, versions), reputation and staking views are split out with `React.lazy` and load when first opened. Two more parts load on demand:
+No chunk is larger than 500 kB. The page starts with `index-*.js` (396 kB, 125 kB gzipped) and `react-*.js` (222 kB, 69 kB gzipped). The docs, storage, model page (card, files, versions), reputation and staking views are split out with `React.lazy` and load when first opened. Two more parts load on demand:
 
 - `Markdown-*.js` (170 kB): react-markdown and remark-gfm, fetched when a verified README is first shown (`src/ui/LazyMarkdown.tsx`). If the chunk cannot be fetched the card says so instead of unmounting.
 - `content-*.js` (93 kB): CAR and DAG-PB proof checking, Arweave verification and manifest parsing, fetched on the first manifest load (`src/data/index.ts`). Until it has run nothing is treated as verified; a failed chunk load is reported as an unverified manifest and retried on the next load.
@@ -70,7 +70,7 @@ Every link is a relative hash link (`#/...`), so the app works beneath an IPFS s
 | Hash | View |
 | --- | --- |
 | `#/` (or empty) | Home: hero, featured model, recently published, CLI, storage plans. |
-| `#/models` | Models list. Query keys: `q` (name contains), `relation` (`BASE`, `FINETUNE`, `QUANTIZED`, `ADAPTER`, `MERGE`), `net` (`bittorrent`, `filecoin`, `arweave`, `ipfs`, `https`; every selected network must hold a copy), `format`, `sort=name` (default: recently updated). Lists are comma-separated. |
+| `#/models` | Models list. Query keys: `q` (search), `task` (README task tag, e.g. `text-generation`), `mem` (`8`, `16`, `24`, `48`, `80`: runs in that much memory; `80` means 80 GB or more), `params` (`0-1`, `1-7`, `7-15`, `15-70`, `70-`, in billions), `format`, `license` (lowercased key, e.g. `apache-2.0`), `lang` (language code), `relation` (`BASE`, `FINETUNE`, `QUANTIZED`, `ADAPTER`, `MERGE`), `net` (`bittorrent`, `filecoin`, `arweave`, `ipfs`, `https`; every selected network must hold a copy), `copies` (at least that many networks), `sort` (`name`, `copies`, `largest`, `smallest`; default: recently updated). Lists are comma-separated; other lists match any selected value. |
 | `#/m/<slug>` | Model card at a readable address, e.g. `#/m/archive/huggingfacetb/smollm2-135m-instruct`. The slug is hashed (`keccak256`) to find the repository; a slug that is not registered shows not found. |
 | `#/m/<slug>/files`, `#/m/<slug>/versions` | Files and Versions tabs. `#/m/<slug>/reputation` still shows the evaluation records (no tab links to it). All model tabs accept `?commit=<hash>`. |
 | `#/model/<repoId>[/files\|/versions\|/reputation]` | The id form still works. When the slug is known the address is replaced with `#/m/<slug>`. |
@@ -83,7 +83,9 @@ Every link is a relative hash link (`#/...`), so the app works beneath an IPFS s
 
 Old explorer addresses (`#/?q=…&relation=…&format=…`) redirect to `#/models` with the same filters; `quant` and `vram` are dropped. The router lives in `src/ui/router.ts`.
 
-The header search (press `/` to focus it) and the list's name filter both search the registry slugs and the names of mirrored models, in the browser. The list reads every repository summary in one batched pass (up to 500) and then the head manifests four at a time; availability and format facets fill in as manifests arrive.
+The header search (press `/` to focus it; Enter opens `#/models?q=…`) and the list's own search field match, in the browser, every word against the slug, owner (namespace and address), mirrored name, task, front matter tags, licence, languages and formats. The list reads every repository summary in one batched pass (up to 500) and then the head manifests four at a time, in list order; manifests checked earlier in the tab are reused (the IndexedDB cache holds no proof, so it cannot stand in for a check). While they load, a "Reading N of M models…" line shows and the filters fill in.
+
+Filters (`src/views/models/filter.ts`, facts in `src/model/catalog.ts`) are computed from the checked files only: task, licence, languages and tags from the README front matter, parameters from the README (`Params (M): 2.5`, `Parameters: 8.2B`) or else a count written in the model name (`-135M`, `-8B`), formats and sizes from the builds. **Runs on** is an estimate: the publisher's stated minimum memory when the manifest has one, else the smallest build's size × 1.2. Each group's counts apply every other active filter. Options appear only when some model has them (selected ones stay so they can be cleared), long groups show "+N more", and memory sizes stop at the first one every model fits in. Filter changes add a history entry, so Back undoes them. When nothing matches, the empty state offers to remove the one filter that brings back the most models. Below 900px the rail opens as a bottom sheet from **Filters (n)**.
 
 `src/App.tsx` exports `App(options?)`, where `AppOptions` is `{ transport?, fetch?, cache?, settings? }`. The first three are test seams; production renders `<App />`.
 
@@ -122,7 +124,7 @@ The header search (press `/` to focus it) and the list's name filter both search
 - `src/ui/frontMatter.test.ts`: the stripping rule, and parity with the Solidity reference: it reads every vector line from `test/FrontMatter.t.sol` and runs the TypeScript implementation on it.
 - `test/build-defaults.test.ts`: runs the production build in memory with no `VITE_*` variables and checks the bundle contains the PublicNode RPC and the Pinata gateway and no longer `ipfs.io`; builds again with overrides and checks they are used; checks every chunk is under 500 kB and that Markdown and verification are outside the initial load.
 - `test/bootstrap.test.tsx` covers settings and hash navigation through the app shell. `src/ui/router.test.tsx` covers every route, readable model addresses, legacy redirects and hostile hashes.
-- `src/views/models/filter.test.ts`: list filters, sorting and facet counts. `src/model/present.test.ts`: sizes, licences, tasks, relations, networks, mirrors, relative times and avatars.
+- `src/views/models/filter.test.ts`: search, every filter group, facet counts and options, chips, the empty-state suggestion and every sort. `src/model/catalog.test.ts`: memory estimate and sizes, parameter ranges and names, licence, language and tag extraction. `src/model/present.test.ts`: sizes, licences, tasks, relations, networks, mirrors, relative times and avatars.
 - `test/patience.ts` gives UI tests a longer wait budget, so a loaded machine does not fail them. Import it in any test that uses `findBy*` or `waitFor`.
 - `test/node-shim.d.ts` declares the few Node built-ins the tests use, because the project does not depend on `@types/node`.
 

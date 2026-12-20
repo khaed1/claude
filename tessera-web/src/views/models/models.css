@@ -9,12 +9,21 @@
 .m-sel select:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
 .m-sel svg { position: absolute; right: 12px; pointer-events: none; color: var(--ink-2); }
 .m-fbtn { display: none !important; }
-.m-rail fieldset { margin: 0; border: 0; border-bottom: 1px solid var(--line); padding: 16px 0; min-width: 0; }
-.m-rail fieldset:first-child { padding-top: 0; }
-.m-rail legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; }
-.m-rail legend + * { clear: left; }
-.m-rail legend h2 { margin: 0; font: 650 13px/1.3 var(--font-sans); color: var(--ink); }
-.m-rail .m-note { margin: -4px 0 8px; }
+.m-rail .c-fgroup { min-width: 0; }
+.m-rail .c-fgroup h3 { margin: 0 0 10px; }
+.m-rail .chips .t-chip { min-height: 30px; }
+.t-chip .n { font-weight: 500; opacity: .72; font-variant-numeric: tabular-nums; }
+.m-gnote { margin: -4px 0 10px !important; }
+.m-more-btn { margin-top: 10px; padding: 0; border: 0; background: none; font: 500 13px/1.4 var(--font-sans); color: var(--lapis); cursor: pointer; border-radius: var(--radius-sm); }
+.m-more-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.m-more-btn:focus-visible, .m-rail .t-chip:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.m-rail-wait { margin-top: 12px !important; }
+.m-sheet-head, .m-sheet-foot, .m-scrim { display: none; }
+.m-reading { display: flex; align-items: center; gap: 8px; margin: -6px 0 12px; }
+.m-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-strong); border-top-color: var(--lapis); animation: m-spin 0.9s linear infinite; flex: none; }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .m-spin { animation: none; } }
+.m-empty-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .c-check { cursor: pointer; }
 .c-check input:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
 .m-txt { min-width: 0; overflow: hidden; }
@@ -40,8 +49,19 @@
 .m-foot .ui { color: var(--ink-2); font-weight: 400; }
 @media (max-width: 900px) {
   .m-rail { display: none; }
-  .m-rail-open .m-rail { display: block; flex-basis: 100%; }
   .m-fbtn { display: inline-flex !important; }
+  /* Phones and narrow windows: the rail opens as a sheet from the bottom. */
+  .m-rail.is-open {
+    display: flex; flex-direction: column; position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+    max-width: none; max-height: min(88vh, 88dvh); background: var(--surface);
+    border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0; box-shadow: 0 -8px 32px rgb(0 0 0 / .18);
+  }
+  .m-rail.is-open .m-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 20px; border-bottom: 1px solid var(--line); }
+  .m-rail.is-open .m-sheet-body { overflow-y: auto; padding: 16px 20px; overscroll-behavior: contain; }
+  .m-rail.is-open .m-sheet-foot { display: block; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .m-rail.is-open .m-sheet-foot .t-btn { width: 100%; justify-content: center; }
+  .m-scrim { display: block; position: fixed; inset: 0; z-index: 59; background: rgb(0 0 0 / .36); }
+  :root.m-locked { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .t-row { grid-template-columns: 40px minmax(0, 1fr); align-items: start; }

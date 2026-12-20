@@ -80,7 +80,7 @@ function SearchField({ route, id }: { route: Route; id: string }) {
       <label className="t-search">
         <Icon name="search" />
         <input ref={input} id={id} type="search" name="q" value={value} onChange={event => setValue(event.target.value)}
-          placeholder="Search models by name" aria-label="Search models by name" aria-keyshortcuts="/"
+          placeholder="Search models, tasks, tags" aria-label="Search models" aria-keyshortcuts="/"
           autoComplete="off" spellCheck={false} enterKeyHint="search" />
         <kbd aria-hidden="true">/</kbd>
       </label>

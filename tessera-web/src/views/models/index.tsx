@@ -1,13 +1,15 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { RepoSummary } from '../../data';
-import { navigate, modelHref, type ModelRelation, type ModelsQuery, type Network } from '../../ui';
+import { navigate, modelHref, MODEL_SORTS, type ModelRelation, type ModelSort, type ModelsQuery } from '../../ui';
 import { AvailStrip, Icon, SkeletonRow, SlugName, TileAvatar } from '../../components/kit';
 import { EmptyState, RegistryError } from '../../components/states';
-import {
-  NETWORK_LABELS, RELATION_FILTER_LABELS, formatLabel, relationText, timeAgo,
-} from '../../model/present';
+import { relationText, timeAgo } from '../../model/present';
+import { MEMORY_OVERHEAD } from '../../model/catalog';
 import { LIST_LIMIT, manifestOf, useManifests, useRepoList, type ManifestState } from '../../model/registry';
-import { NETWORK_ORDER, RELATION_ORDER, facets, matches, needsManifest, sortRows, type Facets } from './filter';
+import {
+  activeChips, bestRemoval, cleared, facets, labelOf, matches, needsManifest, optionsOf, sortRows, toggleValue,
+  type Facets, type Group,
+} from './filter';
 import './models.css';
 
 export { matches, facets, sortRows, needsManifest } from './filter';
@@ -19,20 +21,30 @@ function plural(n: number, one: string, many = `${one}s`) {
 }
 
 /** Change the list's hash in place, so typing and ticking boxes don't flood history. */
-function update(query: ModelsQuery, patch: Partial<ModelsQuery>) {
-  navigate({ kind: 'models', query: { ...query, ...patch } }, { replace: true });
+function replace(query: ModelsQuery) {
+  navigate({ kind: 'models', query }, { replace: true });
 }
 
-function toggle<T>(values: readonly T[] | undefined, value: T): T[] {
-  const list = values ?? [];
-  return list.includes(value) ? list.filter(item => item !== value) : [...list, value];
+/** Filter changes get their own history entry, so Back undoes them. */
+function go(query: ModelsQuery) {
+  navigate({ kind: 'models', query });
 }
+
+const SORT_LABELS: Record<ModelSort, string> = {
+  updated: 'Recently updated',
+  name: 'Name',
+  copies: 'Most copies',
+  largest: 'Largest first',
+  smallest: 'Smallest first',
+};
 
 function RowFacts({ row, state }: { row: RepoSummary; state: ManifestState | null }) {
   const parts: ReactNode[] = [];
   if (state?.status === 'ready') {
-    if (state.facts.task) parts.push(<span key="task">{state.facts.task}</span>);
-    if (state.facts.size) parts.push(<span key="size">{state.facts.size}</span>);
+    const { facts } = state;
+    if (facts.task) parts.push(<span key="task">{facts.task}</span>);
+    if (facts.paramsText) parts.push(<span key="params">{facts.paramsText} params</span>);
+    if (facts.size) parts.push(<span key="size">{facts.size}</span>);
   } else if (state?.status === 'loading') {
     parts.push(<span key="skel" aria-hidden="true"><span className="t-skel m-skel" /></span>);
   }
@@ -72,71 +84,133 @@ export function ModelRow({ row, state }: { row: RepoSummary; state: ManifestStat
   );
 }
 
-function FilterRail({ query, counts, id }: { query: ModelsQuery; counts: Facets; id: string }) {
-  const formats = [...counts.format.keys()].sort();
+interface GroupProps {
+  group: Group;
+  title: string;
+  query: ModelsQuery;
+  counts: Facets;
+  /** Pills (single line choices) or checkboxes. */
+  pills?: boolean;
+  /** Show this many options, then "+N more". */
+  limit?: number;
+  note?: ReactNode;
+}
+
+function isOn(query: ModelsQuery, group: Group, value: string): boolean {
+  const current = query[group];
+  return Array.isArray(current) ? current.map(String).includes(value) : current !== undefined && String(current) === value;
+}
+
+function FilterGroup({ group, title, query, counts, pills, limit = Infinity, note }: GroupProps) {
+  const [open, setOpen] = useState(false);
+  const headingId = useId();
+  const options = optionsOf(group, counts, query);
+  if (options.length === 0) return null;
+  // Selected values always show, even past the limit.
+  const visible = open ? options : options.filter((value, i) => i < limit || isOn(query, group, value));
+  const hidden = options.length - visible.length;
+  const n = (value: string) => count.format(counts.counts[group].get(value) ?? 0);
   return (
-    <aside className="c-rail m-rail" id={id} aria-label="Filters">
-      <fieldset className="c-fgroup">
-        <legend><h2>Model tree</h2></legend>
-        {RELATION_ORDER.map(relation => (
-          <label className="c-check" key={relation}>
-            <input type="checkbox" checked={query.relation?.includes(relation) ?? false}
-              onChange={() => update(query, { relation: toggle(query.relation, relation) })} />
-            {RELATION_FILTER_LABELS[relation]}<span className="n">{count.format(counts.relation.get(relation) ?? 0)}</span>
-          </label>
-        ))}
-      </fieldset>
-      <fieldset className="c-fgroup">
-        <legend><h2>Availability</h2></legend>
-        <p className="m-note">Networks that hold a copy of every file listed.</p>
-        {NETWORK_ORDER.map(network => (
-          <label className="c-check" key={network}>
-            <input type="checkbox" checked={query.net?.includes(network) ?? false}
-              onChange={() => update(query, { net: toggle<Network>(query.net, network) })} />
-            Kept on {NETWORK_LABELS[network]}<span className="n">{count.format(counts.net.get(network) ?? 0)}</span>
-          </label>
-        ))}
-      </fieldset>
-      <fieldset className="c-fgroup">
-        <legend><h2>Format</h2></legend>
-        {formats.length === 0 && <p className="m-note">{counts.pending ? 'Reading file lists…' : 'No formats listed yet.'}</p>}
-        {formats.map(format => (
-          <label className="c-check" key={format}>
-            <input type="checkbox" checked={query.format?.includes(format) ?? false}
-              onChange={() => update(query, { format: toggle(query.format, format) })} />
-            {formatLabel(format)}<span className="n">{count.format(counts.format.get(format) ?? 0)}</span>
-          </label>
-        ))}
-        {/* A selected format that no loaded model has still shows, so it can be cleared. */}
-        {(query.format ?? []).filter(format => !counts.format.has(format)).map(format => (
-          <label className="c-check" key={format}>
-            <input type="checkbox" checked onChange={() => update(query, { format: toggle(query.format, format) })} />
-            {formatLabel(format)}<span className="n">0</span>
-          </label>
-        ))}
-      </fieldset>
+    <div className="c-fgroup" role="group" aria-labelledby={headingId}>
+      <h3 id={headingId}>{title}</h3>
+      {note}
+      {pills ? (
+        <div className="chips">
+          {visible.map(value => (
+            <button key={value} className="t-chip" type="button" aria-pressed={isOn(query, group, value)}
+              onClick={() => go(toggleValue(query, group, value))}>
+              {labelOf(group, value)}<span className="n">{n(value)}</span>
+            </button>
+          ))}
+        </div>
+      ) : visible.map(value => (
+        <label className="c-check" key={value}>
+          <input type="checkbox" checked={isOn(query, group, value)} onChange={() => go(toggleValue(query, group, value))} />
+          {labelOf(group, value)}<span className="n">{n(value)}</span>
+        </label>
+      ))}
+      {(hidden > 0 || open) && options.length > limit && (
+        <button className="m-more-btn" type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+          {open ? 'Show fewer' : `+${count.format(hidden)} more`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function FilterRail({ query, counts, id, open, onClose, shown }: {
+  query: ModelsQuery; counts: Facets; id: string; open: boolean; onClose: () => void; shown: number;
+}) {
+  const close = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    close.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('m-locked');
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('m-locked');
+    };
+  }, [open, onClose]);
+
+  const reading = counts.pending > 0;
+  const nothing = !reading && GROUPS_WITH_DATA.every(group => counts.all[group].size === 0);
+  return (
+    <aside className={`c-rail m-rail${open ? ' is-open' : ''}`} id={id} aria-label="Filters"
+      {...(open ? { role: 'dialog', 'aria-modal': true } : {})}>
+      <div className="m-sheet-head">
+        <h2 className="h3">Filters</h2>
+        <button ref={close} className="t-btn t-btn--ghost t-btn--sm" type="button" onClick={onClose} aria-label="Close filters">
+          <Icon name="close" size={18} />
+        </button>
+      </div>
+      <div className="m-sheet-body">
+        <FilterGroup group="task" title="Task" query={query} counts={counts} pills limit={8} />
+        <FilterGroup group="mem" title="Runs on" query={query} counts={counts} pills
+          note={<p className="m-note m-gnote">Memory on your GPU or Mac, estimated as the smallest build
+            plus {Math.round((MEMORY_OVERHEAD - 1) * 100)}% (or the publisher's stated minimum).</p>} />
+        <FilterGroup group="params" title="Parameters" query={query} counts={counts} pills />
+        <FilterGroup group="format" title="Format" query={query} counts={counts} limit={6} />
+        <FilterGroup group="license" title="Licence" query={query} counts={counts} limit={5} />
+        <FilterGroup group="lang" title="Language" query={query} counts={counts} limit={5} />
+        <FilterGroup group="relation" title="Model tree" query={query} counts={counts} />
+        <AvailabilityGroup query={query} counts={counts} />
+        {reading && <p className="m-note m-rail-wait" role="status">More filters appear as file lists are read.</p>}
+        {nothing && <p className="m-note">No model states its task, size or licence yet.</p>}
+      </div>
+      <div className="m-sheet-foot">
+        <button className="t-btn t-btn--primary" type="button" onClick={onClose}>Show {plural(shown, 'model')}</button>
+      </div>
     </aside>
   );
 }
 
-interface Chip { key: string; label: string; remove: Partial<ModelsQuery> }
+const GROUPS_WITH_DATA: readonly Group[] = ['task', 'mem', 'params', 'format', 'license', 'lang'];
 
-function activeChips(query: ModelsQuery): Chip[] {
-  const chips: Chip[] = [];
-  if (query.q) chips.push({ key: 'q', label: `Name: ${query.q}`, remove: { q: undefined } });
-  for (const relation of query.relation ?? []) {
-    chips.push({ key: `r-${relation}`, label: RELATION_FILTER_LABELS[relation], remove: { relation: query.relation?.filter(r => r !== relation) } });
-  }
-  for (const network of query.net ?? []) {
-    chips.push({ key: `n-${network}`, label: `Kept on ${NETWORK_LABELS[network]}`, remove: { net: query.net?.filter(n => n !== network) } });
-  }
-  for (const format of query.format ?? []) {
-    chips.push({ key: `f-${format}`, label: formatLabel(format), remove: { format: query.format?.filter(f => f !== format) } });
-  }
-  return chips;
+/** Availability: "On 3+ networks" and each network, under one heading. */
+function AvailabilityGroup({ query, counts }: { query: ModelsQuery; counts: Facets }) {
+  const headingId = useId();
+  const options: [Group, string][] = [
+    ...optionsOf('copies', counts, query).map((value): [Group, string] => ['copies', value]),
+    ...optionsOf('net', counts, query).map((value): [Group, string] => ['net', value]),
+  ];
+  if (options.length === 0) return null;
+  return (
+    <div className="c-fgroup" role="group" aria-labelledby={headingId}>
+      <h3 id={headingId}>Availability</h3>
+      <p className="m-note m-gnote">Networks that hold a copy of every file listed.</p>
+      {options.map(([group, value]) => (
+        <label className="c-check" key={`${group}-${value}`}>
+          <input type="checkbox" checked={isOn(query, group, value)} onChange={() => go(toggleValue(query, group, value))} />
+          {labelOf(group, value)}<span className="n">{count.format(counts.counts[group].get(value) ?? 0)}</span>
+        </label>
+      ))}
+    </div>
+  );
 }
 
-function NameFilter({ query }: { query: ModelsQuery }) {
+function SearchFilter({ query }: { query: ModelsQuery }) {
   const [value, setValue] = useState(query.q ?? '');
   useEffect(() => {
     // Follow outside changes (chips, header search) without undoing what is being typed.
@@ -145,21 +219,44 @@ function NameFilter({ query }: { query: ModelsQuery }) {
   return (
     <label className="t-search m-name">
       <Icon name="search" />
-      <input type="search" value={value} placeholder="Filter by name" aria-label="Filter models by name"
+      <input type="search" value={value} placeholder="Filter by name, task or tag" aria-label="Filter models"
         autoComplete="off" spellCheck={false}
-        onChange={event => { setValue(event.target.value); update(query, { q: event.target.value.trim() || undefined }); }} />
+        onChange={event => { setValue(event.target.value); replace({ ...query, q: event.target.value.trim() || undefined }); }} />
     </label>
   );
 }
 
-function Loading() {
+function Loading({ text = 'Reading the registry…' }: { text?: string }) {
   return (
     <>
-      <p className="m-note m-status" role="status">Reading the registry…</p>
+      <p className="m-note m-status" role="status">{text}</p>
       <div className="c-list" aria-busy="true" aria-label="Loading models">
         <SkeletonRow /><SkeletonRow /><SkeletonRow /><SkeletonRow />
       </div>
     </>
+  );
+}
+
+function NoMatch({ rows, manifests, query }: { rows: readonly RepoSummary[]; manifests: ReadonlyMap<string, ManifestState>; query: ModelsQuery }) {
+  const best = bestRemoval(rows, manifests, query);
+  return (
+    <EmptyState title="No models match these filters."
+      action={(
+        <div className="m-empty-actions">
+          {best && (
+            <button className="t-btn t-btn--secondary" type="button" onClick={() => go(best.chip.without)}>
+              Remove ‘{best.chip.label}’
+            </button>
+          )}
+          <button className={best ? 'm-clear' : 't-btn t-btn--secondary'} type="button" onClick={() => go(cleared(query))}>
+            Clear all filters
+          </button>
+        </div>
+      )}>
+      {best
+        ? <>Without ‘{best.chip.label}’, {plural(best.count, 'model')} {best.count === 1 ? 'matches' : 'match'}.</>
+        : <>{plural(rows.length, 'model')} {rows.length === 1 ? 'is' : 'are'} in the registry. Try fewer filters or a shorter search.</>}
+    </EmptyState>
   );
 }
 
@@ -168,14 +265,17 @@ export default function ModelsView({ query }: { query: ModelsQuery }) {
   const load = useRepoList();
   const rows = load.data?.rows ?? null;
   const manifests = useManifests(rows);
-  const [railOpen, setRailOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const railId = useId();
 
   const all = rows ?? [];
-  const counts = facets(all, manifests);
-  const shown = sortRows(all.filter(row => matches(row, manifests, query)), query.sort);
+  const counts = facets(all, manifests, query);
+  const shown = sortRows(all.filter(row => matches(row, manifests, query)), query.sort, manifests);
   const chips = activeChips(query);
+  const filterCount = chips.filter(chip => chip.key !== 'q').length;
   const total = load.data ? Number(load.data.total) : null;
+  const read = counts.readable - counts.pending;
+  const closeSheet = useRef(() => setSheetOpen(false)).current;
 
   let body: ReactNode;
   if (load.status === 'loading') {
@@ -190,14 +290,10 @@ export default function ModelsView({ query }: { query: ModelsQuery }) {
       </EmptyState>
     );
   } else if (shown.length === 0) {
-    const waiting = needsManifest(query) && counts.pending > 0;
-    body = waiting ? <Loading /> : (
-      <EmptyState title="No models match these filters."
-        action={<button className="t-btn t-btn--secondary" type="button"
-          onClick={() => navigate({ kind: 'models', query: { sort: query.sort } }, { replace: true })}>Clear all filters</button>}>
-        {plural(all.length, 'model')} {all.length === 1 ? 'is' : 'are'} in the registry. Try fewer filters or a shorter name.
-      </EmptyState>
-    );
+    const waiting = (needsManifest(query) || Boolean(query.q)) && counts.pending > 0;
+    body = waiting
+      ? <Loading text={`Reading ${count.format(read)} of ${plural(counts.readable, 'model')}…`} />
+      : <NoMatch rows={all} manifests={manifests} query={query} />;
   } else {
     body = (
       <div className="c-list">
@@ -211,42 +307,47 @@ export default function ModelsView({ query }: { query: ModelsQuery }) {
       <div className="m-title">
         <h1 className="h1">Models {total !== null && <span className="m-count">{count.format(total)}</span>}</h1>
         <div className="m-tools">
-          <NameFilter query={query} />
+          <SearchFilter query={query} />
           <label className="m-sel">Sort
-            <select value={query.sort ?? 'updated'} onChange={event => update(query, { sort: event.target.value === 'name' ? 'name' : undefined })}>
-              <option value="updated">Recently updated</option>
-              <option value="name">Name</option>
+            <select value={query.sort ?? 'updated'}
+              onChange={event => replace({ ...query, sort: event.target.value === 'updated' ? undefined : event.target.value as ModelSort })}>
+              {MODEL_SORTS.map(sort => <option key={sort} value={sort}>{SORT_LABELS[sort]}</option>)}
             </select>
             <Icon name="chevronDown" size={16} />
           </label>
-          <button className="t-btn t-btn--secondary m-fbtn" type="button" aria-expanded={railOpen} aria-controls={railId}
-            onClick={() => setRailOpen(open => !open)}>
-            <Icon name="filter" size={16} />Filters
+          <button className="t-btn t-btn--secondary m-fbtn" type="button" aria-expanded={sheetOpen} aria-controls={railId}
+            onClick={() => setSheetOpen(true)}>
+            <Icon name="filter" size={16} />Filters{filterCount > 0 ? ` (${filterCount})` : ''}
           </button>
         </div>
       </div>
-      <div className={`c-split${railOpen ? ' m-rail-open' : ''}`}>
-        <FilterRail query={query} counts={counts} id={railId} />
+      <div className="c-split">
+        {sheetOpen && <div className="m-scrim" aria-hidden="true" onClick={closeSheet} />}
+        <FilterRail query={query} counts={counts} id={railId} open={sheetOpen} onClose={closeSheet} shown={shown.length} />
         <div className="c-main">
           <div className="m-active">
             {chips.length > 0 && <span className="label m-active-label">Active filters</span>}
             {chips.map(chip => (
               <button key={chip.key} className="t-chip" type="button" aria-label={`Remove filter: ${chip.label}`}
-                onClick={() => update(query, chip.remove)}>
+                onClick={() => go(chip.without)}>
                 {chip.label}<Icon name="close" size={14} />
               </button>
             ))}
             {chips.length > 0 && (
-              <button className="m-clear" type="button"
-                onClick={() => navigate({ kind: 'models', query: { sort: query.sort } }, { replace: true })}>Clear all</button>
+              <button className="m-clear" type="button" onClick={() => go(cleared(query))}>Clear all</button>
             )}
             {load.status === 'success' && all.length > 0 && (
               <span className="m-note m-total" role="status">
                 {shown.length === all.length ? plural(all.length, 'model') : `${count.format(shown.length)} of ${plural(all.length, 'model')}`}
-                {counts.pending > 0 && ' · checking file lists'}
               </span>
             )}
           </div>
+          {load.status === 'success' && counts.pending > 0 && shown.length > 0 && (
+            <p className="m-note m-reading" role="status">
+              <span className="m-spin" aria-hidden="true" />
+              Reading {count.format(read)} of {plural(counts.readable, 'model')}… filters fill in as each file list is checked.
+            </p>
+          )}
           {body}
           {total !== null && total > LIST_LIMIT && (
             <p className="m-note m-more">Showing the first {count.format(LIST_LIMIT)} of {count.format(total)} models. Search narrows these.</p>
