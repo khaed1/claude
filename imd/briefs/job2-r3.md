@@ -2,7 +2,7 @@
 
 Repo: https://github.com/khaed1/Tessera
 Base: branch `feature/job2-r2-corrections` @ `e78a901004b14c17735dd1d5e505d7451b4ef8af` (parent: Job 2 `ad597a2`, then `main` `2e87b436`). Confirm the SHA first.
-Code is the source of truth; `docs/architecture/` is background. Check before you start: `TESSERA_STRICT_RUNTIME=1 npm run check` passes (686 tests).
+Code is the source of truth; `docs/architecture/` is background. If they disagree, follow the code and report it.
 
 Do not rewrite contracts or expand scope. Fix these gaps from the R2 report:
 
@@ -26,5 +26,5 @@ Delivery (deliver files only):
 - Deliver one new commit whose parent is `e78a901`.
 - Include an independent review of the final code against items 1–4, with its findings.
 - Deliver a self-contained Git bundle, patch and SHA256SUMS.
-- Short report: changed files, each item and its tests, exact `TESSERA_STRICT_RUNTIME=1 npm run check` results (Node 24.21.0, npm 11.19.0), review findings, limits.
+- Short report: changed files, each item and its tests, exact `TESSERA_STRICT_RUNTIME=1 npm run check` results, review findings, limits.
 - Do not claim hosted CI success. Do not push, open a PR or merge on `khaed1/Tessera`; the owner imports the bundle.
