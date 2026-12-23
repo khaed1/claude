@@ -81,11 +81,23 @@ Expect Job 2 to arrive the same way.
 4. Workflow 1 read side: derived index, CLI `search` and `inspect`, then Hub views.
 5. Workflow 3: bounded, isolated intake. 6. Workflow 4: curator-only admission. 7. Workflow 5: preservation, monitoring, recovery. 8. Workflow 2 complete.
 
+**Decided by the owner (2026-12-23): no blockchain in the first release.**
+- Steps 1 to 8 are built without any blockchain or smart contract. This answers assessment question 4 for the
+  first release: the Sepolia contracts do not matter to it.
+- Smart contracts come **after step 8**, as a separate job added to the plan. By then the records, identifiers
+  and history exist, so the job can decide what actually needs to be on chain. Likely only hashes of records or
+  versions, not full data. The prototype stores strings on chain at about 1.06M to 1.6M gas per commit.
+- That job compares two options: **keep the prototype's ModelRegistry** (ownerless, tested on Sepolia, section 3)
+  or **design a new contract** shaped to the rebuild's records. Choose from the working system, not in advance.
+- Until then, keep the door open: when reviewing each job, check that identifiers stay stable and that records
+  and versions can be reduced to a deterministic hash (the design already uses SHA-256 and append-only history).
+  Don't add chain-specific fields or assumptions to the contracts.
+
 **Open owner decisions (assessment section 11):**
 - Write down the stack decision as a decision record (B:754-765); it is used but not recorded.
 - Minimum number of independent copies before "preserved" is shown.
 - May rights-restricted items enter Core, or only the Registry?
-- Do the Sepolia contracts matter to the first release?
+- ~~Do the Sepolia contracts matter to the first release?~~ Decided: no (see above).
 - Intake package format, resource limits and isolation mechanism.
 - Admission criteria version and reviewer rules.
 
