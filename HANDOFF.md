@@ -111,6 +111,14 @@ working direction to apply when writing the briefs for steps 3 and 4, not a fina
   hold. Options looked at and their limits: Fleek suits the frontend only; Internet Computer needs a redesign
   (no PostgreSQL); Nostr or Ceramic suit community data, not the main index; The Graph helps only once smart
   contracts exist.
+- **Centralized services (Cloudflare, Vercel, Netlify, GitHub Pages, AWS and similar) are allowed only as extra
+  copies, never as the only place for anything.** Good uses: a fast mirror of the frontend (for example
+  Cloudflare Pages) next to IPFS, Arweave and ENS, and DDoS protection in front of the official server, as long as
+  other backends are not behind it. Not allowed: the sole host of the frontend or backend. Keep ENS as the primary
+  name and register any ordinary domain with a different company than the one hosting the site. Reasons: such a
+  company can close accounts (Cloudflare dropped Daily Stormer in 2017 and Kiwi Farms in 2022), follows court and
+  blocking orders, and forwards copyright complaints, which an archive of models can attract. Cloudflare's own IPFS
+  gateway was retired (as far as known, in 2024), so it is no IPFS option.
 - This matches the design's hard gates 1 (no mandatory Hub, index or gateway) and 5 (local verification without
   the official Hub), and its rule that the index is a derived view, never an authority.
 
