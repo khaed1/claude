@@ -71,6 +71,28 @@ Explorer: `https://explorer.imd.fun/jobs/<id>`. JSON: `https://api.imd.fun/jobs/
 
 Expect Job 2 to arrive the same way.
 
+### 0.2.1 Header for every new imd job brief
+
+Put this block at the very top of each new job's objective, and add a row each time a job is merged. It tells
+workers that merged code is the source of truth, ahead of the design documents, and names the exact commit.
+
+```markdown
+## Context: previous jobs (read first)
+Repo: https://github.com/khaed1/Tessera — base every change on `main` at commit `<current main SHA>`.
+Merged code and its docs are the source of truth. The design documents under `docs/architecture/` and
+`docs/strategy/` are background: where they disagree with merged code, follow the code and report the conflict.
+Do not redesign or duplicate what earlier jobs built; extend it.
+
+| Job | What it added | Where | Merged as |
+|---|---|---|---|
+| Job 1 | Toolchain (Node 24.21.0, npm 11.19.0, offline vendored deps), `ArtifactReference` and `VerificationResult` v1 schemas, offline streaming SHA-256 verifier, `verify` CLI, 270 tests, Azure CI | `src/contracts`, `src/verify`, `src/cli`, `schemas/`, `docs/verifier/` | PR #1, `2e87b43` |
+| Job 2 | <fill in after merge> | <paths> | <PR, SHA> |
+
+Check before you start: `TESSERA_STRICT_RUNTIME=1 npm run check` passes on that commit.
+```
+
+Keep it current: after each merge, update the SHA and add the row (and update section 0.2 above).
+
 ### 0.3 Rebuild: what comes next (assessment section 9)
 
 1. Done: toolchain, Contract 1 subset, offline verifier (Job 1).
