@@ -15,7 +15,7 @@ Build the write foundations from step 3 of the plan (baseline §17.8, B:1355-136
 5. Authorization at the owning domain: every write takes an explicit actor and capability with scope; deny by default; no login, sessions or identity provider yet. Login alone never grants a write.
 6. Portable export and import: all canonical records and history as JCS JSON Lines with a SHA-256 manifest; importing into an empty store reproduces it exactly. Nothing may depend on PostgreSQL to read an export.
 
-Keep contracts free of database, API or blockchain specifics. Keep all existing tests passing.
+Use PostgreSQL features freely inside the adapter, but keep domain rules and the storage port's behavior out of database-only logic (no triggers or stored procedures for business rules), so the store stays replaceable (R:360, B:1556). Keep contracts free of database, API or blockchain specifics. Keep all existing tests passing.
 
 Out of scope: HTTP API, Hub, CLI search/inspect, intake, admission, preservation, storage providers, network, signatures, blockchain, architecture docs.
 
