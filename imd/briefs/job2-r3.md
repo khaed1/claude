@@ -23,8 +23,8 @@ Requirements: keep all R2 behavior and the existing 686 tests; justify any chang
 Out of scope: new record families, workflows, persistence, API, network, Hub, blockchain, architecture docs.
 
 Delivery (deliver files only):
-- In your own workspace, make one new commit whose parent is `e78a901`.
-- Have a separate item review the final integrated code against items 1–4 before delivery.
+- Deliver one new commit whose parent is `e78a901`.
+- Include an independent review of the final code against items 1–4, with its findings.
 - Deliver a self-contained Git bundle, patch and SHA256SUMS.
 - Short report: changed files, each item and its tests, exact `TESSERA_STRICT_RUNTIME=1 npm run check` results (Node 24.21.0, npm 11.19.0), review findings, limits.
 - Do not claim hosted CI success. Do not push, open a PR or merge on `khaed1/Tessera`; the owner imports the bundle.
