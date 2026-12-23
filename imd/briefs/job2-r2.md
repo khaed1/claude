@@ -20,8 +20,8 @@ Fixed: IDs stay `urn:tessera:<kind>:<uuidv4>`; `artifactId` stays Job 1's opaque
 
 Out of scope: database, persistence, auth, API, network, Hub, blockchain, workflows, new architecture docs.
 
-Delivery:
-- One new commit on top of `ad597a2`.
-- Self-contained Git bundle, patch, SHA256SUMS.
+Delivery (you cannot write to `khaed1/Tessera`; deliver files only):
+- In your own workspace, make one new commit whose parent is `ad597a2`.
+- Deliver it as a self-contained Git bundle plus a patch, with SHA256SUMS.
 - Short report: changed files, each item mapped to its section, exact `TESSERA_STRICT_RUNTIME=1 npm run check` results, limits, deferrals.
-- Do not claim hosted CI success. Do not push, open a PR or merge on `khaed1/Tessera`.
+- Do not claim hosted CI success. Do not push, open a PR or merge on `khaed1/Tessera`; the owner imports the bundle.
