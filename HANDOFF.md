@@ -122,6 +122,21 @@ working direction to apply when writing the briefs for steps 3 and 4, not a fina
 - This matches the design's hard gates 1 (no mandatory Hub, index or gateway) and 5 (local verification without
   the official Hub), and its rule that the index is a derived view, never an authority.
 
+**Lessons from Tornado Cash, agreed with the owner (2026-12-23).** From general knowledge; check details before
+relying on them. After US sanctions in August 2022, its domain, GitHub repositories and several providers went away,
+but the immutable contracts kept working and the IPFS frontend stayed reachable through `tornadocash.eth` and
+mirrors. Its developers were still prosecuted, and in January 2024 a malicious governance proposal put
+data-leaking code into the IPFS frontend. What to apply:
+- **Frontend reachability:** IPFS, Arweave, ENS and many mirrors, as recorded above. This part worked for them.
+- **Code outside GitHub:** keep mirrors of the repositories elsewhere (for example Codeberg, Radicle, IPFS), so one
+  host closing them loses nothing.
+- **Frontend integrity, not just availability:** sign every frontend release, publish each release's CID, and let
+  users check what they load. No single person, and no easily captured vote, can change the published frontend.
+- **Decentralization protects code, not people:** think about the identity and location of developers and
+  operators, and get legal advice before any mainnet launch.
+- **Tessera's likely risk is copyright (DMCA) on models and datasets,** lower than sanctions but real. The design's
+  Core/Registry split and its rights rules (C:1405-1410) help limit it.
+
 **Open owner decisions (assessment section 11):**
 - Write down the stack decision as a decision record (B:754-765); it is used but not recorded.
 - Minimum number of independent copies before "preserved" is shown.
