@@ -1,13 +1,102 @@
 # Tessera: handoff
 
 Start here. This page explains the whole project: what it is, what exists, where every piece lives, the
-rules to follow, and what comes next. Last updated 2026-12-21.
+rules to follow, and what comes next. Last updated 2026-12-23.
 
-> **Branch:** all of the work is on **`claude/kind-shannon-ipnors`** of `github.com/khaed1/claude`, not on `main`.
-> `main` holds only an unrelated guide (the root `README.md` is about running an IMD worker on a VPS; ignore it).
-> Snapshot used for this page: commit `db3dfa4`.
+> **There are two Tessera codebases. Read section 0 first.** Active development now happens in
+> **`github.com/khaed1/Tessera`** (the rebuild). Sections 1 to 10 describe the earlier **ModelHub-based
+> prototype** in this repository (`khaed1/claude`, branch `claude/kind-shannon-ipnors`), which still runs on testnet.
 
 ---
+
+## 0. Two codebases: the rebuild and the prototype
+
+| | **Rebuild (active)** | **Prototype (earlier)** |
+|---|---|---|
+| Repository | https://github.com/khaed1/Tessera, branch `main` | https://github.com/khaed1/claude, branch `claude/kind-shannon-ipnors` (not `main`) |
+| Origin | Started 2026-12-21 from an architecture and strategy document set, then built by imd.fun goal jobs | ModelHub goals 1 to 4 from imd.fun, extended here (sections 3 to 5) |
+| What it is | A spec-driven rebuild: 12 domains, 6 canonical contracts, 5 first-release workflows, 8 hard gates | Working testnet system: Sepolia registry, `tessera-hub` CLI, IPFS web app, Filecoin storage |
+| Stack | TypeScript, Node.js 24.21.0, npm 11.19.0, JSON Schema 2020-12 (ajv), offline vendored deps | Solidity (Foundry), Python 3.11 CLI, Vite + React web app |
+| Licence | Apache-2.0 | Apache-2.0 |
+| CI | Azure Pipelines (`azure-pipelines.yml`), org `khaled20140311`, project `tess` (private), linked to GitHub | None hosted (local test runs) |
+
+**How they relate.** The rebuild does not import any prototype code. Its assessment (below) treats the Sepolia
+contracts as unverified and says not to use chain records as the identity or trust root until they are
+reviewed (architecture baseline B:1170-1185). Whether the prototype's contracts, CLI or web app feed into the
+rebuild is an open owner decision. Until then, keep new work in `khaed1/Tessera`. Change the prototype only
+when the owner asks; its Phase 2 plan (section 9) is on hold.
+
+### 0.1 Rebuild: where things are (`khaed1/Tessera` @ `main` = `2e87b43`)
+
+| Path | What |
+|---|---|
+| `docs/architecture/` | Seven design documents: architecture baseline (B), canonical data contracts (C), domain map (D), logical data model (L), requirements and traceability (R), system context and trust boundaries (Z), threat model (T) |
+| `docs/strategy/` | Core archive and preservation strategy (S), product direction and preservation economics (P) |
+| `src/contracts/`, `schemas/` | `ArtifactReference` and `VerificationResult` types and their closed v1 JSON Schemas |
+| `src/verify/`, `src/cli/verify.ts` | Offline streaming SHA-256 verifier and the `verify` CLI (human and JSON output; only `match` exits 0) |
+| `test/`, `fixtures/` | 270 tests in 7 files (acceptance, contracts, CLI, verifier, toolchain, docs, streaming) |
+| `docs/verifier/` | Verifier guide, acceptance evidence, compatibility notes, `check-report.md` (verified 270/270) |
+| `vendor/npm/`, `package-lock.json` | Every dependency as a local tarball with lockfile integrity; installs offline |
+| `scripts/check.mjs` | The single check: offline install, typecheck, build, tests under a network guard |
+
+Check, with Node 24.21.0 and npm 11.19.0 exactly:
+
+```bash
+TESSERA_STRICT_RUNTIME=1 npm run check
+```
+
+**Key ideas from the design:** Core Model Collection (files Tessera actually preserves) and Historical Registry
+(records only, never downloadable) must never be merged. The index is a derived view, never an authority.
+"Declared", "observed", "integrity-checked" and "recently retrievable" are four separate preservation states.
+A digest match proves byte equality only, not authenticity, rights or safety. Hub and CLI give the same outcomes,
+and local verification works without any Tessera server.
+
+### 0.2 Rebuild: imd.fun jobs
+
+| Job | imd job id | Result | State |
+|---|---|---|---|
+| Assessment and handoff | `d3e503f6-83b3-4a1e-adbc-7147c0f7b89d` | [report](https://github.com/Identity-md/research/blob/main/jobs/d3e503f6-83b3-4a1e-adbc-7147c0f7b89d/files/artifacts/goal/writeup/report.md): repo was docs only; gaps, conflicts, 8-step plan, first task with AC-1 to AC-13 | Done |
+| Job 1: toolchain and offline verifier | `b86b500b-1b39-44d0-977f-11d7a53c119d` | [report](https://github.com/Identity-md/research/blob/main/jobs/b86b500b-1b39-44d0-977f-11d7a53c119d/files/artifacts/goal/writeup/report.md) with an embedded Git bundle; corrected commit R1 `29df603`. Imported, reviewed, CI green, squash-merged as [PR #1](https://github.com/khaed1/Tessera/pull/1) into `main` (`2e87b43`) | Done |
+| Job 2: canonical records and shared contracts | `abbc8de8-652a-41bc-a2f8-02996eee7dcc` | Model, version and artifact identity, relationships, provenance, versioned schemas and tests; no database, auth, workflows or chain | Running (started 2026-12-23) |
+
+Explorer: `https://explorer.imd.fun/jobs/<id>`. JSON: `https://api.imd.fun/jobs/<id>`.
+
+**How imd results arrive.** imd goal trunks start from an "Empty workspace" commit, so they are not based on
+`main`. Job 1's fix came as a Git bundle inside the report. The import that worked:
+
+1. Clone `khaed1/Tessera`, then fetch the goal trunk commit from `identity-md-launches/goal-<n>-…`.
+2. Extract the report's Base64 bundle, check its size and SHA-256 against the report, and run `git bundle verify`.
+3. Fetch the bundle refs, check commit, parent and tree SHAs, `git fsck --strict`, and run the check with the pinned toolchain.
+4. Push the feature branch, open a PR into `main`, and let Azure run on it. Merge only with the owner's approval.
+
+Expect Job 2 to arrive the same way.
+
+### 0.3 Rebuild: what comes next (assessment section 9)
+
+1. Done: toolchain, Contract 1 subset, offline verifier (Job 1).
+2. Shared records and vocabulary (Job 2 covers most of it). Also in this step, and not named in the Job 2 brief:
+   the Contract 2 finding envelope, one status vocabulary (intake disposition, archive class, the four custody
+   states) and the request/response envelope with operation references. Check whether Job 2 delivers them.
+3. Write foundations: authorization at the owning domain, durable operations, append-only history, persistence.
+4. Workflow 1 read side: derived index, CLI `search` and `inspect`, then Hub views.
+5. Workflow 3: bounded, isolated intake. 6. Workflow 4: curator-only admission. 7. Workflow 5: preservation, monitoring, recovery. 8. Workflow 2 complete.
+
+**Open owner decisions (assessment section 11):**
+- Write down the stack decision as a decision record (B:754-765); it is used but not recorded.
+- Minimum number of independent copies before "preserved" is shown.
+- May rights-restricted items enter Core, or only the Registry?
+- Do the Sepolia contracts matter to the first release?
+- Intake package format, resource limits and isolation mechanism.
+- Admission criteria version and reviewer rules.
+
+The assessment also lists nine conflicts between the design documents (section 7.2), for example which
+operation names to use (it recommends the contracts document's names) and who owns preservation status.
+
+---
+
+# The ModelHub prototype (`khaed1/claude`)
+
+Everything below describes the earlier prototype. Snapshot: commit `db3dfa4` on `claude/kind-shannon-ipnors`.
 
 ## 1. What Tessera is
 
@@ -179,7 +268,7 @@ repo; assume they are lost and make new test wallets if you need them (fund each
 
 ---
 
-## 7. Rules (from the owner, still in force)
+## 7. Rules (from the owner, in force for both codebases)
 
 1. `TESTNET_KEY` may be used for **Sepolia and Filecoin Calibration testnet** transactions only. Never print it,
    log it, or write it to a file; only the signing proxy reads it.
@@ -191,7 +280,9 @@ repo; assume they are lost and make new test wallets if you need them (fund each
 5. Don't put review findings or new ideas on the roadmap until the owner decides. Present options with pros,
    cons and a recommendation; log only approved decisions in `imd/ROADMAP.md`.
 6. Don't open a pull request or push to `main` unless the owner asks. Commit on the working branch.
-7. The owner writes Egyptian/Gulf Arabic (sometimes English). Answer in the language they used.
+7. In `khaed1/Tessera`: never push to `main` or merge a PR without the owner's explicit approval; work on a feature
+   branch and let Azure CI run. Don't claim CI passed unless the check shows success on that exact commit.
+8. The owner writes Egyptian/Gulf Arabic (sometimes English). Answer in the language they used.
 
 ---
 
