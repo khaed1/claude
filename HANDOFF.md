@@ -93,6 +93,27 @@ Expect Job 2 to arrive the same way.
   and versions can be reduced to a deterministic hash (the design already uses SHA-256 and append-only history).
   Don't add chain-specific fields or assumptions to the contracts.
 
+**Direction agreed with the owner (2026-12-23): the Hub must survive losing any one server.** This is a
+working direction to apply when writing the briefs for steps 3 and 4, not a final design.
+- **Frontend:** a static build on IPFS and Arweave, opened through an ENS name (for example via eth.limo or
+  Brave) and several IPFS gateways. Optional extras: an installable copy (PWA or desktop) and a Tor mirror.
+- **Backend (index and API):** an official server for speed, but optional and replaceable. Its code stays open
+  and easy for anyone to run (for example with Docker), so independent operators can run copies. One copy can run
+  on a decentralized cloud such as Akash. The frontend keeps a user-editable list of backends and moves to the
+  next one when one fails.
+- **Servers can hide, not lie:** every file is checked against its SHA-256 on the user's device (the Job 1
+  verifier), so a bad server can only withhold data, and the user can switch to another.
+- **Fallback with no server:** signed snapshots of the index are published on IPFS regularly, and the frontend
+  can read them directly (slower, possibly a little stale, but can't be shut down).
+- **CLI:** works with no Hub at all (hard gate 5).
+- **Requirements for steps 3 and 4:** the index must be exportable as a signed snapshot, and the backend must be
+  easy for a third party to deploy. The assessment's suggested stack (PostgreSQL, Fastify) is fine as long as both
+  hold. Options looked at and their limits: Fleek suits the frontend only; Internet Computer needs a redesign
+  (no PostgreSQL); Nostr or Ceramic suit community data, not the main index; The Graph helps only once smart
+  contracts exist.
+- This matches the design's hard gates 1 (no mandatory Hub, index or gateway) and 5 (local verification without
+  the official Hub), and its rule that the index is a derived view, never an authority.
+
 **Open owner decisions (assessment section 11):**
 - Write down the stack decision as a decision record (B:754-765); it is used but not recorded.
 - Minimum number of independent copies before "preserved" is shown.
