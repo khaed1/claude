@@ -1,10 +1,10 @@
 # Tessera Job 3 — Write Foundations
 
 Repo: https://github.com/khaed1/Tessera
-Base: `main` @ `<SHA after Job 2 + R2 + R3 merge>`. Confirm the SHA first.
+Base: `main` @ `f330093cca937d8226359698998638a7eddebdf9`. Confirm the SHA first.
 Code is the source of truth; `docs/architecture/` is background. If they disagree, follow the code and report it.
 - Job 1: toolchain, ArtifactReference/VerificationResult, offline verifier, CLI, Azure CI.
-- Job 2 + R2 + R3: eleven canonical record kinds, Status, Finding, `validateRecordSet`.
+- Job 2 + R2–R5 (PR #2): eleven record kinds, Status, Finding, `validateRecordSet` with a step budget.
 
 Build the write foundations from step 3 of the plan (baseline §17.8, B:1355-1365, hard gate 6). Reuse the canonical contracts; do not redesign them.
 
