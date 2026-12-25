@@ -12,13 +12,13 @@ Goal: a read-only discovery and inspection layer over stored canonical records, 
    - follow only references recorded in canonical records, both directions, one hop per call, with naming the field.
    - No unbounded scans: use a derived lookup index written in the same transaction as the revisions, rebuilt from stored revisions by a migration and after archive import. Canonical rows stay the only source of truth.
    - Cursor pagination, stable order, default and maximum page size, boundary-tested.
-2. Authorization: there is no read capability today. Add `records.read`, scoped by record type and deny by default, without changing existing grants or actions. No disclosure or redaction rules exist yet; do not invent them.
+2. Reads are public: no grant, login or new capability. Write authorization is unchanged. Add no disclosure or redaction rules.
 3. CLI: a new `inspect` bin following `verify` (usage, `--json`, documented exit codes), reading either an archive directory or a PostgreSQL URL from `TESSERA_PG_URL`, never printed. Text and JSON output; malformed input is a usage error. Keep `verify` unchanged.
-4. Output states only what records state: record validity is not verification, admission or trust; no availability or ranking claims.
+4. Output states only what records state: record validity is not verification, admission or trust; no availability or ranking claims. An empty result means "not in this store", never "does not exist". Show when the index was last updated.
 
 Constraints: keep all 1099 tests and existing public interfaces; justify any new dependency; no intake, admission, storage network, retrieval, Hub/API, blockchain or unrelated refactors; no new architecture docs.
 
-Tests: both adapters (PGlite offline), `npm run test:postgres` live, and the CLI against an archive directory. Cover missing IDs, ambiguous names, empty results, page boundaries, history, both traversal directions, denied reads, malformed input, deterministic output, and index rebuild after import.
+Tests: both adapters (PGlite offline), `npm run test:postgres` live, and the CLI against an archive directory. Cover missing IDs, ambiguous names, empty results, page boundaries, history, both traversal directions, malformed input, deterministic output, and index rebuild after import.
 
 Delivery (deliver files only):
 - One new commit whose parent is `6edf375`, message without attribution trailers.
