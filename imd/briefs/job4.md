@@ -9,7 +9,7 @@ Goal: a read-only discovery and inspection layer over stored canonical records, 
 1. Read API, extending the store read port additively, on both adapters:
    - lookup by subject ID (head) and revision ID (any revision); a subject's history, distinct from its head;
    - list by record type; find models by `name` or `alternativeNames` (exact or case-insensitive after NFC; no fuzzy matching, no ranking); an ambiguous name returns every match;
-   - follow only references recorded in canonical records, both directions, one hop per call, with naming the field.
+   - follow only references recorded in canonical records, both directions, one hop per call, naming the field.
    - No unbounded scans: use a derived lookup index written in the same transaction as the revisions, rebuilt from stored revisions by a migration and after archive import. Canonical rows stay the only source of truth.
    - Cursor pagination, stable order, default and maximum page size, boundary-tested.
 2. Reads are public: no grant, login or new capability. Write authorization is unchanged. Add no disclosure or redaction rules.
