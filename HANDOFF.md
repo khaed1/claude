@@ -168,6 +168,24 @@ data-leaking code into the IPFS frontend. What to apply:
 - **Tessera's likely risk is copyright (DMCA) on models and datasets,** lower than sanctions but real. The design's
   Core/Registry split and its rights rules (C:1405-1410) help limit it.
 
+**Quantum-resistant identity and signatures, decided by the owner (2026-12-25).** A large quantum computer would
+break today's signatures (ed25519, ECDSA as in Ethereum/Bitcoin wallets, RSA): it can recover a private key from its
+public key and forge new signatures, also on old history. Hashes (SHA-256) and AES-256 stay safe in practice. So:
+- **Hybrid from the first job that adds signatures:** every key and signature is ed25519 + ML-DSA-65 (NIST FIPS 204),
+  and both must verify. A flaw in either one alone does not break Tessera.
+- **Crypto agility:** every key, signature and digest names its algorithm; nothing is fixed in code. Signature
+  envelopes (DSSE) hold several signatures, so an algorithm can be added beside an old one and the old one dropped
+  later. Signed key-rotation records (the old key names its successor). Nodes can re-sign stored history with a new
+  algorithm if an old one weakens.
+- **Hashes:** stay SHA-256, always with the algorithm named. Note: several Job 2 schemas fix fingerprint
+  `algorithm` to `const: "sha-256"`, so a new hash algorithm needs a new schema version.
+- **Wallet keys are optional, never the core identity:** blockchain wallet signatures (ECDSA) are not
+  quantum-resistant and are outside Tessera's control.
+- **Node-to-node transport:** TLS with the hybrid X25519MLKEM768 key exchange (OpenSSL 3.5).
+- Checked 2026-12-25: the pinned Node 24.21.0 (OpenSSL 3.5.8) supports ML-DSA-44/65/87, SLH-DSA and ML-KEM-768
+  in `node:crypto` with no new dependency. ML-DSA-65: public key about 1.9 KB, signature about 3.3 KB (ed25519:
+  32 and 64 bytes).
+
 **Open owner decisions (assessment section 11):**
 - Write down the stack decision as a decision record (B:754-765); it is used but not recorded.
 - Minimum number of independent copies before "preserved" is shown.
