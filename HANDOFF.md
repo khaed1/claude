@@ -190,6 +190,14 @@ public key and forge new signatures, also on old history. Hashes (SHA-256) and A
   in `node:crypto` with no new dependency. ML-DSA-65: public key about 1.9 KB, signature about 3.3 KB (ed25519:
   32 and 64 bytes).
 
+**Freenet as an extra publishing channel, deferred by the owner (2026-12-26).** Freenet (freenet.org, the Rust
+rewrite) is a global key-value store whose keys are WebAssembly contracts with validation and merge rules, a close
+match for Tessera's append-only records. It does not fit model files: ordinary peers give 5 GB by default, upload is
+capped at 1 MB/s, and least-useful contracts are evicted. It also states it is not an anonymity system, and it is
+still under active development with auto-updates. Possible later use: a read-only mirror of Tessera records and the
+discovery index, plus a Hub UI served from the network; files stay on the Job 7 storage network. **Revisit only after
+Jobs 7 and 8 are done.**
+
 **Open owner decisions (assessment section 11):**
 - Write down the stack decision as a decision record (B:754-765); it is used but not recorded.
 - Minimum number of independent copies before "preserved" is shown.
