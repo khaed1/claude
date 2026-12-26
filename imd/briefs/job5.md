@@ -1,24 +1,20 @@
 # Tessera Job 5 — Intake + Validation
 
-Repo: https://github.com/khaed1/Tessera
-Base: `main` @ `86e7ba12c6bd4057a53b194c7a877e80388a013b` (tree `87f89ed`). Confirm both SHAs first.
-Code is the source of truth; reuse Jobs 1–3. Implement, not a design.
+Repo: https://github.com/khaed1/Tessera · Base: `main` @ `86e7ba12c6bd4057a53b194c7a877e80388a013b` (tree `87f89ed`). Confirm both SHAs first.
+Code is the source of truth; reuse Jobs 1–3. Implement, not a design. Goal: bounded, isolated intake of a model package to a persisted disposition; nothing executed or admitted.
 
-Goal: bounded, isolated intake of a model package to a persisted disposition. Bad or oversized input is rejected; nothing is executed or admitted.
+1. Input: a directory or tar/zip (gzip allowed). Reject early on sizes, file and small-file counts, metadata size, compression ratio, nesting depth, path length, absolute or `..` paths, links, devices, names colliding after NFC. No external programs.
+2. Never load or run content. Read safetensors/GGUF headers by declared length, validated and capped; scan pickle files by opcode, never unpickling, and record imports as a Finding (not a safety claim). SHA-256 per file via Job 1 in an `intake-observed` manifest.
+3. Isolation: a technology-neutral port with one implementation: a short-lived child under Node's permission model (input read-only; no child processes, workers, addons), empty environment, resource limits, always cleaned up. Results record the profile (`process`) and enforced limits. No containers or microVMs.
+4. Disposition: a Job 2 intake disposition with Findings and manifest, via Job 3 durable operations, under a new deny-by-default intake capability. Never set archive class or custody.
+5. Sealed queue: embargoed Findings go to a sealed area off the public store: no read API, never in discovery, `inspect`, export or archives. A release capability publishes it on or after its date as a normal record; its history names when it was sealed.
+6. Large models: stream, hashing incrementally in bounded memory; no full copies or extraction to disk. Budgets scale with bytes under hard caps (time, inactivity, CPU, memory, disk, parallelism); default caps fit default sizes at a documented rate. Defaults accept at least a 1 TiB file and a 4 TiB package; report blockers, never lower silently. Asynchronous; per-file progress in operation status. A file changing mid-intake is rejected. Resume reuses a result only if hash, scanner version and policy match.
 
-1. Input: a directory or a tar/zip archive (gzip allowed). Reject before heavy work: total/per-file size, file count, small-file count, metadata size, compression ratio, nesting depth, path length, absolute paths, `..`, links and device entries, and names colliding after NFC. Limits configurable, defaults justified, boundary-tested. No external programs.
-2. Inspection never loads or runs content. Read safetensors and GGUF headers within limits; scan pickle files (`.bin`, `.pt`, `.pkl`) by opcode, never unpickling, recording imports as a Finding. Other files: hash and size only. SHA-256 per file via Job 1 contracts, in an `intake-observed` manifest.
-3. Isolation: a technology-neutral isolation port with one tested implementation: a short-lived child process under Node's permission model (reads only the input; no child processes, workers or addons), empty environment, memory and time limits, killed and cleaned up on any outcome. Each result records its profile (`process`); report which limits the host enforced. Containers and microVMs come later; do not build them.
-4. Disposition: persist one of Job 2's intake dispositions with its Findings and manifest via Job 3 durable operations under a new intake capability (deny by default). Never write an archive class or custody state.
-5. Sealed queue: an embargoed Finding goes to a separate sealed area, not the public store. No read API; never in discovery, `inspect`, export or archives. Only a release capability publishes it, on or after its date, as a normal record whose history event names when it was sealed.
+Limits configurable, defaults justified, boundary-tested. Keep all 1247 tests and public APIs; justify new dependencies; no storage, admission, retrieval, Hub/API, blockchain.
 
-Constraints: keep all 1247 tests and public interfaces; justify new dependencies; no admission, storage, retrieval, Hub/API, blockchain or unrelated refactors; no architecture docs.
-
-Tests: hostile fixtures (zip/gzip bombs, traversal, links, colliding names, oversized headers, malicious pickle), a child over memory/time, disposition replay and conflict, both adapters, `npm run test:postgres` on PostgreSQL 16, 17, 18, and sealed Findings never leaking.
+Tests: hostile fixtures (bombs, traversal, links, colliding names, oversized headers, malicious pickle), replay and conflict, both adapters, `npm run test:postgres` on PostgreSQL 16, 17, 18, no sealed leak. Sparse files for memory/boundaries, real data for throughput.
 
 Delivery (deliver files only):
-- One new commit whose parent is `86e7ba1`, message without attribution trailers.
-- Freeze it; build the bundle, patch and SHA256SUMS at once and attach them.
-- Independent review of the frozen commit by a non-author, findings by severity.
-- Short report: commit and tree IDs, changed files, limits and defaults, isolation guarantees and gaps, `TESSERA_STRICT_RUNTIME=1 npm run check` and per-version `npm run test:postgres` results, review findings.
-- Do not claim hosted CI success.
+- One commit, parent `86e7ba1`, no attribution trailers. Freeze it, then build and attach bundle, patch, SHA256SUMS.
+- Independent review by a non-author, findings by severity.
+- Report: IDs, changed files, defaults, isolation gaps, throughput method/results, peak memory, `TESSERA_STRICT_RUNTIME=1 npm run check`, live results per version, review findings. No hosted CI claims.
