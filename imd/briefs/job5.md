@@ -2,7 +2,7 @@
 
 Repo: https://github.com/khaed1/Tessera
 Base: `main` @ `86e7ba12c6bd4057a53b194c7a877e80388a013b` (tree `87f89ed`). Confirm both SHAs first.
-Code is the source of truth: reuse Jobs 1–3 (integrity, records, statuses, writes, authorization, limits). Implement, not a design.
+Code is the source of truth; reuse Jobs 1–3. Implement, not a design.
 
 Goal: bounded, isolated intake of a model package to a persisted disposition. Bad or oversized input is rejected; nothing is executed or admitted.
 
