@@ -15,7 +15,7 @@ Code is the source of truth; spec: Contract 3, docs/architecture/canonical-data-
 - declined: no record, reconsideration possible;
 - withdrawn: by submitter; candidate closed, evidence kept;
 - superseded: new decision citing the prior one; history stays.
-Never a bare accepted/approved/rejected.
+Never bare accepted/approved/rejected.
 4. Core gates in code, refused by default: any incomplete-coverage Finding; missing entries (except partial); rights evidence not establishing public redistribution (use deferred, declined or registry). Incomplete coverage passes only under an explicit policy clause, stays on the record, never becomes a pass. Security Findings do not block; the decision cites each, the record shows it.
 5. Consequences: core records the public-download consequence, no second approval. Admission creates no rights and implies no safety, authenticity, preservation, retrievability or execution. No outcome deletes or hides intake records.
 6. Privacy: sealed Findings never reach public records or discovery before release.
