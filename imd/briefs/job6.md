@@ -4,7 +4,7 @@ Repo: khaed1/Tessera · Base: main 041155b02966ef9fd45548c729a893211d680340 (tre
 
 Code is the source of truth; spec: Contract 3 §28–43, docs/architecture/canonical-data-contracts-*.md. Implement, not a design.
 
-1. Each collection has own curators and versioned Admission Policy (data, no criteria in code). New capabilities admission.submit, admission.decide, access.determine: deny by default, none implies another. A grant covers only its collection; for Tessera Core, decide and determine are held only by Tessera's designated authority. No global curator.
+1. Each collection: own curators, versioned Admission Policy (data, no criteria in code). New capabilities admission.submit, admission.decide, access.determine: deny by default, none implies another. A grant covers only its collection; for Tessera Core, decide and determine are held only by Tessera's designated authority. No global curator.
 2. Core needs an intake disposition verified by readParts or a public read, never raw store.read. Registry needs none and claims no files.
 3. Every outcome appends an Admission Decision (authority, policy version, rationale, evidence, uncertainty); archive records only from:
 - core: Core record pinning the intake and manifest entries;
