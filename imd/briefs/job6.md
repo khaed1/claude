@@ -10,7 +10,7 @@ Code is the source of truth; Contract 3 in docs/architecture/canonical-data-cont
 4. Core gates, in code: refuse by default any incomplete-coverage Finding, missing or excluded components, and unknown, disputed or restricted rights (those go to deferred, declined or Registry). The first two pass only under an explicit policy clause with exact included and excluded scope; the incomplete status stays on the record and never becomes a pass. Security Findings do not block, but the decision must cite each one and the record shows it.
 5. Consequences: Core admission records the public-download consequence with no second approval gate, subject to the separately recorded rights. Admission implies no rights, safety, authenticity, preservation, retrievability or execution; each stays separate. Decline or deferral never deletes or hides intake records.
 6. History: reassessment appends a linked decision; the prior decision and its policy version stay. Sealed Findings never appear in public records or discovery before release.
-7. Integrity: each decision commits in one store transaction under an operation reference; a retry replays, and of two concurrent decisions on one candidate one succeeds and the other gets a conflict. Discovery and inspect show admission state.
+7. Integrity: each decision commits in one store transaction by operation reference; a retry replays, and of two concurrent decisions on one candidate one succeeds and the other gets a conflict. Discovery and inspect show admission state.
 
 Out: storage, replication, retrieval (Jobs 7–8), voting, tokens, scoring.
 
