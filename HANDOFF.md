@@ -202,6 +202,17 @@ review (`imd/verification/job5-1/REVIEW.md`):
    Finding is refused for admission. An exceptional admission policy must be explicit, and the admitted record must
    keep the incomplete status visible.
 
+**Private model execution, future direction set by the owner (2026-12-27).** Applies only when model execution
+enters scope (it is deferred from the first release, and the archive must never depend on it):
+- **Confidential computing (TEE) with remote attestation that the client verifies** before sending data, and data
+  encrypted end to end into the enclave (GPU confidential computing such as NVIDIA H100/H200/Blackwell, with AMD
+  SEV-SNP or Intel TDX). The host operator (Akash or any other) must not be able to read inputs or outputs.
+- Proof of which model ran (ZK or signed attestation) can come later; ZK alone does not hide inputs from the host.
+- **Local execution** (download and run on one's own machine) stays the strongest private option.
+- **Honest labels:** "private from the operator, trusting the chip vendor" for TEE (side channels exist); a
+  no-logging policy (the Venice model) is labelled as a policy, not as private. FHE/MPC are not practical for large
+  models today.
+
 **Freenet as an extra publishing channel, deferred by the owner (2026-12-26).** Freenet (freenet.org, the Rust
 rewrite) is a global key-value store whose keys are WebAssembly contracts with validation and merge rules, a close
 match for Tessera's append-only records. It does not fit model files: ordinary peers give 5 GB by default, upload is
