@@ -47,3 +47,30 @@ must refuse a package with any incomplete-coverage Finding unless an explicit po
 
 The patch was applied to tree `14685a2` (the PR #5 head) and produced `35bcdf9`. A squash merge of PR #5
 yields the same tree, so the same patch must give `35bcdf9` again; this is re-checked after the merge.
+
+## Follow-up on head `38f8858` (owner's agent questions)
+
+**1. Tampering inside an exported archive.** `archive-tamper.mjs` (run: `node archive-tamper.mjs <checkout>` after
+`npm run build`) publishes 2,000 files (3 manifest parts), exports, then forges the archive with every row hash and
+the archive file's hash, line count and byte count recomputed, so only the content checks remain:
+
+| Forgery | `readArchive` | import | revisions after import |
+|---|---|---|---|
+| part content altered | rejected | invalid | 0 |
+| part removed | rejected | invalid | 0 |
+| component moved between parts | rejected | invalid | 0 |
+| parts reordered in the disposition (disposition rehashed) | rejected | invalid | 0 |
+| part altered and `partsDigest` recomputed (disposition rehashed, ledger untouched) | rejected | invalid | 0 |
+
+Control: the untampered archive imports (5 revisions). The last row shows the ledger check catching what the part
+check alone cannot. Only a rewrite of the ledger too would pass, the unsigned-archive limit above.
+
+**2. Unverified `revision()`.** In `src`, the only direct callers outside the stores are `readParts` itself and
+Job 3 write validation (`validation.ts`), which loads pinned rows to check references, not to trust a manifest as
+complete. No Tessera read path returns a v2 disposition without `readParts`. The raw reader is still reachable by
+host code through `store.read(reader => …)`. Requirement for later jobs: any code that consumes a disposition
+calls `readParts` (or a public read path) first, and the guide says the raw reader returns unverified rows.
+
+**3. Incomplete coverage (Job 6 requirement).** Incomplete inspection never counts as a full security pass. A
+package with any incomplete-coverage Finding is refused for admission unless an explicit policy allows it, and an
+admission made under such a policy keeps the incomplete status visible on the admitted record.
