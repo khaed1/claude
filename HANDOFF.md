@@ -191,6 +191,16 @@ public key and forge new signatures, also on old history. Hashes (SHA-256) and A
   in `node:crypto` with no new dependency. ML-DSA-65: public key about 1.9 KB, signature about 3.3 KB (ed25519:
   32 and 64 bytes).
 
+**Intake trust rules, decided by the owner (2026-12-27), binding on Job 6 and later.** Confirmed by the Job 5.1
+review (`imd/verification/job5-1/REVIEW.md`):
+1. **Raw `store.read` access does not validate multi-part intake state.** `StoreReader.revision()` returns a v2
+   intake disposition without checking its manifest parts. Every consumer must verify it first (`readParts`, or a
+   public read path: discovery, `inspect`, receipt verification, archive read/restore) before trusting it, and the
+   guide must say that the raw reader returns unverified rows.
+2. **Incomplete inspection is never a full security pass.** By default a package with any incomplete-coverage
+   Finding is refused for admission. An exceptional admission policy must be explicit, and the admitted record must
+   keep the incomplete status visible.
+
 **Freenet as an extra publishing channel, deferred by the owner (2026-12-26).** Freenet (freenet.org, the Rust
 rewrite) is a global key-value store whose keys are WebAssembly contracts with validation and merge rules, a close
 match for Tessera's append-only records. It does not fit model files: ordinary peers give 5 GB by default, upload is
