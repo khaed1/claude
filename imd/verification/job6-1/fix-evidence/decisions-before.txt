@@ -1,0 +1,659 @@
+# Candidate 543666c34617e77e80f4edbb598c2b8c3706871d with src unchanged (0 src changes); new suite test/support/admission/r3-decisions.mjs
+# node --test test/admission-r3-decisions.test.mjs
+✔ memory D1 control: a curator without any recusal decides (89.104775ms)
+✖ memory D1 a recused curator cannot decide by omitting the review that recuses them (27.125945ms)
+✖ memory D1 a recusal recorded in an earlier decision binds the next decision (25.7746ms)
+✖ memory D1 a pending replacement in any applicable review blocks all but a deferral (12.23348ms)
+✖ memory D7a whole-scope entries allowance then a narrower denied (150.492325ms)
+✖ memory D7b narrower allowance then a wider denied (129.865565ms)
+✖ memory D7a whole-scope entries allowance then a narrower restricted (96.697334ms)
+✖ memory D7b narrower allowance then a wider restricted (97.477949ms)
+✖ memory D7a whole-scope entries allowance then a narrower unknown (77.857319ms)
+✖ memory D7b narrower allowance then a wider unknown (57.835249ms)
+✖ memory D7a whole-scope complete-intake allowance then a narrower denied (57.655788ms)
+✖ memory D7b narrower (whole as complete-intake) allowance then a wider denied (76.020805ms)
+✖ memory D7a whole-scope complete-intake allowance then a narrower restricted (75.035186ms)
+✖ memory D7b narrower (whole as complete-intake) allowance then a wider restricted (65.349646ms)
+✖ memory D7a whole-scope complete-intake allowance then a narrower unknown (61.658445ms)
+✖ memory D7b narrower (whole as complete-intake) allowance then a wider unknown (48.025682ms)
+✔ PGlite D1 control: a curator without any recusal decides (3262.430196ms)
+✖ PGlite D1 a recused curator cannot decide by omitting the review that recuses them (2110.785438ms)
+✖ PGlite D1 a recusal recorded in an earlier decision binds the next decision (1878.328002ms)
+✖ PGlite D1 a pending replacement in any applicable review blocks all but a deferral (1661.98624ms)
+✖ PGlite D7a whole-scope entries allowance then a narrower denied (3931.380978ms)
+✖ PGlite D7b narrower allowance then a wider denied (3046.197061ms)
+✖ PGlite D7a whole-scope entries allowance then a narrower restricted (3074.249888ms)
+✖ PGlite D7b narrower allowance then a wider restricted (2561.880137ms)
+✖ PGlite D7a whole-scope entries allowance then a narrower unknown (2323.449639ms)
+✖ PGlite D7b narrower allowance then a wider unknown (2156.77532ms)
+✖ PGlite D7a whole-scope complete-intake allowance then a narrower denied (2181.313047ms)
+✖ PGlite D7b narrower (whole as complete-intake) allowance then a wider denied (2194.72856ms)
+✖ PGlite D7a whole-scope complete-intake allowance then a narrower restricted (2775.583495ms)
+✖ PGlite D7b narrower (whole as complete-intake) allowance then a wider restricted (2750.928699ms)
+✖ PGlite D7a whole-scope complete-intake allowance then a narrower unknown (2478.296762ms)
+✖ PGlite D7b narrower (whole as complete-intake) allowance then a wider unknown (2521.852018ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 2
+ℹ fail 30
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43740.814486
+
+✖ failing tests:
+
+test at test/support/admission/r3-decisions.mjs:129:3
+✖ memory D1 a recused curator cannot decide by omitting the review that recuses them (27.125945ms)
+  AssertionError [ERR_ASSERTION]: recused-0 {"status":"succeeded","operationRef":"recused-0","replayed":false,"receipt":{"operationRef":"recused-0","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"de8d8daf819946973a79ce8322cea159906106bb9421965cbff6163646291e4c","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001209","previousRevisionId":null}],"events":{"first":5,"last":5}}}
+  + actual - expected
+  
+  + undefined
+  - 'denied'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:142:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:154:3
+✖ memory D1 a recusal recorded in an earlier decision binds the next decision (25.7746ms)
+  AssertionError [ERR_ASSERTION]: recused-again {"status":"succeeded","operationRef":"recused-again","replayed":false,"receipt":{"operationRef":"recused-again","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"06831d6782edaf92b214fa67109c6ebb9959ce4b64de672a3878ec64a6417023","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000002209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002209","previousRevisionId":null}],"events":{"first":4,"last":4}}}
+  + actual - expected
+  
+  + undefined
+  - 'denied'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:164:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:182:3
+✖ memory D1 a pending replacement in any applicable review blocks all but a deferral (12.23348ms)
+  AssertionError [ERR_ASSERTION]: pending-1-replacement {"status":"succeeded","operationRef":"pending-1-replacement","replayed":false,"receipt":{"operationRef":"pending-1-replacement","type":"records.create","actorId":"replacement","capabilityId":"replacement-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"9dc637e584f3aead1da5d316cb9d946007d7256b6b2c2d57ec932cb0aa838221","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001209","previousRevisionId":null}],"events":{"first":4,"last":4}}}
+  + actual - expected
+  
+  + undefined
+  - 'denied'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:191:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ memory D7a whole-scope entries allowance then a narrower denied (150.492325ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"da26b1cfbf279d89d2c3f22a0fdffc85fce4fd8aef3978ee3e392ffc0df3ccc8","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ memory D7b narrower allowance then a wider denied (129.865565ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a489cbf989647bb5bba8dea4ae8674d6c3ad62a0e9682c6fe8c8ea87f1dafc44","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ memory D7a whole-scope entries allowance then a narrower restricted (96.697334ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a7c38b86b5653c4bb5bea08aa314f5f7ff930158bd3d20f981a6c7913dcca479","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ memory D7b narrower allowance then a wider restricted (97.477949ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"9e6a100a3852b68082e561efaf245a07b84503aef6ff6fc28427cb552ef10cca","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ memory D7a whole-scope entries allowance then a narrower unknown (77.857319ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"ddb52534a3b3d7df57cecbc920c837637d4d28ef9c3ef01a928b748fda8c3fb1","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ memory D7b narrower allowance then a wider unknown (57.835249ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e312ebfe7174aec4eef12e8c3f1b2fbfbbac73cb01e92a53ffc605660a340165","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ memory D7a whole-scope complete-intake allowance then a narrower denied (57.655788ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"0aa79da32f0236407827cb5a6c10566adccfae659603b710685e493a4b7c8b53","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ memory D7b narrower (whole as complete-intake) allowance then a wider denied (76.020805ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"bd2a7508eba16af69f328cce4dd7d0e264b7058b461c5b66ce6f418e90c868fe","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ memory D7a whole-scope complete-intake allowance then a narrower restricted (75.035186ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"1eb804a7b447fab1191fc9dc1bb6552084325dae2c5bb852a375ecc6a8f67101","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ memory D7b narrower (whole as complete-intake) allowance then a wider restricted (65.349646ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"9611a6257c2023d8c9368f9e991c99bc8dd0bb701db30ef428a0b3f59707e0c4","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ memory D7a whole-scope complete-intake allowance then a narrower unknown (61.658445ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"8ef2af7766c44f49c2b310db35a5c58a3c3df4020492943afce3298811266fc3","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ memory D7b narrower (whole as complete-intake) allowance then a wider unknown (48.025682ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a7a803aaf5cf8a9388cf1e515c5448f1c13421c265007f7f5fd850ed03588a42","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:129:3
+✖ PGlite D1 a recused curator cannot decide by omitting the review that recuses them (2110.785438ms)
+  AssertionError [ERR_ASSERTION]: recused-0 {"status":"succeeded","operationRef":"recused-0","replayed":false,"receipt":{"operationRef":"recused-0","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"de8d8daf819946973a79ce8322cea159906106bb9421965cbff6163646291e4c","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001209","previousRevisionId":null}],"events":{"first":5,"last":5}}}
+  + actual - expected
+  
+  + undefined
+  - 'denied'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:142:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:154:3
+✖ PGlite D1 a recusal recorded in an earlier decision binds the next decision (1878.328002ms)
+  AssertionError [ERR_ASSERTION]: recused-again {"status":"succeeded","operationRef":"recused-again","replayed":false,"receipt":{"operationRef":"recused-again","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"06831d6782edaf92b214fa67109c6ebb9959ce4b64de672a3878ec64a6417023","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000002209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002209","previousRevisionId":null}],"events":{"first":4,"last":4}}}
+  + actual - expected
+  
+  + undefined
+  - 'denied'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:164:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:182:3
+✖ PGlite D1 a pending replacement in any applicable review blocks all but a deferral (1661.98624ms)
+  AssertionError [ERR_ASSERTION]: pending-1-replacement {"status":"succeeded","operationRef":"pending-1-replacement","replayed":false,"receipt":{"operationRef":"pending-1-replacement","type":"records.create","actorId":"replacement","capabilityId":"replacement-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"9dc637e584f3aead1da5d316cb9d946007d7256b6b2c2d57ec932cb0aa838221","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001209","previousRevisionId":null}],"events":{"first":4,"last":4}}}
+  + actual - expected
+  
+  + undefined
+  - 'denied'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:191:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ PGlite D7a whole-scope entries allowance then a narrower denied (3931.380978ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"2e142ca6e0f64bed018f5e3ecc381c3f4b749426208093def99e7e6db401e3e3","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ PGlite D7b narrower allowance then a wider denied (3046.197061ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"45f1c1dc40a96516cf740c127ba221c5436e1774e811c31b41063fa45388e06e","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ PGlite D7a whole-scope entries allowance then a narrower restricted (3074.249888ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"35c331f35cf5a9fbece94c155af85fe53a5af8c91d6aafbdd8a2d3e4e2c8ea0a","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ PGlite D7b narrower allowance then a wider restricted (2561.880137ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"ea0231c8641a5f4fa23766ee6a316a0cd0e80f901c7e25bab466e54da2df380a","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ PGlite D7a whole-scope entries allowance then a narrower unknown (2323.449639ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"d0d5677e895e8d7601c80f6a251142776155fa72fab0fbcace18748bd168d7a1","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ PGlite D7b narrower allowance then a wider unknown (2156.77532ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"d46e1ed8f858cce55795f90acf8b976c50641643d985eaa9f2a2f08399a3c9bf","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ PGlite D7a whole-scope complete-intake allowance then a narrower denied (2181.313047ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"5920c379652be71e23c80cb787609e0ced6e206f20f4d45407557bf168b35adb","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ PGlite D7b narrower (whole as complete-intake) allowance then a wider denied (2194.72856ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"db880d3b657aa7c182d62ba19c7d5567f8657b257e32eb12d649505efdc3cd3c","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ PGlite D7a whole-scope complete-intake allowance then a narrower restricted (2775.583495ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"88c1e4aff0307f94fca3b5904d696ed044b13047029f511a0b6fb2e6622cd1a1","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ PGlite D7b narrower (whole as complete-intake) allowance then a wider restricted (2750.928699ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"f776f61b818971812e2ccfe07b42d14a5150f14d177d5a12b4abe629435fbd3a","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:257:5
+✖ PGlite D7a whole-scope complete-intake allowance then a narrower unknown (2478.296762ms)
+  AssertionError [ERR_ASSERTION]: stale-core {"status":"succeeded","operationRef":"stale-core","replayed":false,"receipt":{"operationRef":"stale-core","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"411857d7a314530b5d515f5600167e22f763244fbf1738444370c7dc89154290","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:277:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-decisions.mjs:335:5
+✖ PGlite D7b narrower (whole as complete-intake) allowance then a wider unknown (2521.852018ms)
+  AssertionError [ERR_ASSERTION]: stale-partial {"status":"succeeded","operationRef":"stale-partial","replayed":false,"receipt":{"operationRef":"stale-partial","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"3da6307e326c1c5eec8ca20caf3cffd81e5fc25ba4869a6851cd1f49aeb83add","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000003109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000003110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000003110","previousRevisionId":null}],"events":{"first":14,"last":15}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at call (file://<scratch>:69:12)
+      at async TestContext.<anonymous> (file://<scratch>:353:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+# --- Replay-only control: all fixes applied except src/persistence/admission-archive.ts (restore replay), memory store ---
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+ℹ fail 7
+ℹ pass 9
+ℹ tests 16
+✖ failing tests:
+✖ memory D1 a recusal recorded in an earlier decision binds the next decision (56.779885ms)
+✖ memory D7a whole-scope complete-intake allowance then a narrower denied (286.98139ms)
+✖ memory D7a whole-scope complete-intake allowance then a narrower restricted (258.403207ms)
+✖ memory D7a whole-scope complete-intake allowance then a narrower unknown (235.619631ms)
+✖ memory D7a whole-scope entries allowance then a narrower denied (535.302213ms)
+✖ memory D7a whole-scope entries allowance then a narrower restricted (311.980621ms)
+✖ memory D7a whole-scope entries allowance then a narrower unknown (290.774319ms)

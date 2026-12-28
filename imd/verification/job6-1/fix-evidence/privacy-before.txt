@@ -1,0 +1,745 @@
+# privacy-before: test/admission-r3-privacy.test.mjs (final version, 18 tests) on UNCHANGED candidate src 543666c (src clean: 0 changes); r2-prose with its reversed expectation also included
+✔ memory refuses a decision rationale that repeats a sealed Finding (353.912743ms)
+✔ memory refuses a decision rationale that repeats a restricted Finding (135.188972ms)
+✔ memory accepts the same decision where no held Finding contains its text (91.567738ms)
+✔ memory refuses curation text that repeats a held Finding until its release (94.34186ms)
+✖ memory compares a record that names an intake with the seals of every intake (78.319118ms)
+✔ memory a swallowed prose refusal still aborts the transaction (18.938236ms)
+✔ PGlite refuses a decision rationale that repeats a sealed Finding (5545.555427ms)
+✔ PGlite refuses a decision rationale that repeats a restricted Finding (3942.88936ms)
+✔ PGlite accepts the same decision where no held Finding contains its text (3406.07154ms)
+✔ PGlite refuses curation text that repeats a held Finding until its release (2991.13947ms)
+✖ PGlite compares a record that names an intake with the seals of every intake (2836.79379ms)
+✔ PGlite a swallowed prose refusal still aborts the transaction (2389.547845ms)
+✔ sealed text matching ignores layout and catches excerpts and distinctive values (3.863384ms)
+✔ short sealed text matches whole words only and blank text matches nothing (0.227746ms)
+✔ a sealed pickle import is protected in its readable form, fixed summaries are not (86.785554ms)
+✖ memory D2 refuses a decision rationale that repeats a seal of another intake (273.951927ms)
+✔ memory D2 control: the same rationale on the sealed intake itself is refused (140.0148ms)
+✖ memory D2 refuses curation text on one intake that repeats a seal of another (124.676293ms)
+✖ memory D3 refuses a bare timestamp-shaped sealed text in public prose (96.958065ms)
+✖ memory D3 refuses a bare identity-shaped sealed text in public prose (115.067267ms)
+✔ memory D3 structural identity and time fields stay exempt by path (102.896676ms)
+✖ memory D4 refuses a private gap justification published in the same decision (52.63646ms)
+✖ memory D4 refuses a private justification held from an earlier decision (113.24468ms)
+✖ memory D4 held justifications are compared past the first page of evidence (48.758253ms)
+✖ PGlite D2 refuses a decision rationale that repeats a seal of another intake (6136.837541ms)
+✔ PGlite D2 control: the same rationale on the sealed intake itself is refused (3941.450123ms)
+✖ PGlite D2 refuses curation text on one intake that repeats a seal of another (2926.66206ms)
+✖ PGlite D3 refuses a bare timestamp-shaped sealed text in public prose (2941.493402ms)
+✖ PGlite D3 refuses a bare identity-shaped sealed text in public prose (2957.886154ms)
+✔ PGlite D3 structural identity and time fields stay exempt by path (2560.271927ms)
+✖ PGlite D4 refuses a private gap justification published in the same decision (1883.334936ms)
+✖ PGlite D4 refuses a private justification held from an earlier decision (1557.051449ms)
+✖ PGlite D4 held justifications are compared past the first page of evidence (1785.30725ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 17
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29712.72864
+
+✖ failing tests:
+
+test at test/support/admission/r2-prose.mjs:111:3
+✖ memory compares a record that names an intake with the seals of every intake (78.319118ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'sealed-prose',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'sealed-prose',
+  +     requestDigest: 'dc94d43fe54d112fcb48682fa3ba5d723b30d2242a995b189e071b38d41c85c5',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'sealed-prose',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:35:12)
+      at async TestContext.<anonymous> (file://<scratch>:118:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'sealed-prose', replayed: false, receipt: { operationRef: 'sealed-prose', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'dc94d43fe54d112fcb48682fa3ba5d723b30d2242a995b189e071b38d41c85c5', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'sealed-prose', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r2-prose.mjs:111:3
+✖ PGlite compares a record that names an intake with the seals of every intake (2836.79379ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'sealed-prose',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'sealed-prose',
+  +     requestDigest: '776a31ad29ffe7555ef626ff0e7d44396c73158c9e938cc3041152a74322ee6a',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'sealed-prose',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:35:12)
+      at async TestContext.<anonymous> (file://<scratch>:118:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'sealed-prose', replayed: false, receipt: { operationRef: 'sealed-prose', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '776a31ad29ffe7555ef626ff0e7d44396c73158c9e938cc3041152a74322ee6a', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'sealed-prose', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:100:3
+✖ memory D2 refuses a decision rationale that repeats a seal of another intake (273.951927ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 15,
+  +       last: 15
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: '924265a48e2227cdcd654f60b8d2ba10725b17c257635cb309af6a5b4afd88a7',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:107:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '924265a48e2227cdcd654f60b8d2ba10725b17c257635cb309af6a5b4afd88a7', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:131:3
+✖ memory D2 refuses curation text on one intake that repeats a seal of another (124.676293ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: 'a502a2ada1b8c5d698c42d6161c146c507e373b1810757fb573f212f827f56e4',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:137:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'a502a2ada1b8c5d698c42d6161c146c507e373b1810757fb573f212f827f56e4', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:152:5
+✖ memory D3 refuses a bare timestamp-shaped sealed text in public prose (96.958065ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 9,
+  +       last: 9
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: '89fe469ca5df5a24dc40c4ee90acc75487265a0a2ac091ddb575a89df3e31018',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:160:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '89fe469ca5df5a24dc40c4ee90acc75487265a0a2ac091ddb575a89df3e31018', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:152:5
+✖ memory D3 refuses a bare identity-shaped sealed text in public prose (115.067267ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 9,
+  +       last: 9
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: 'bdb087fec7d01007215c27fb1791f0cd90162e6126f9a3d6751353892c4a7e3e',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:160:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'bdb087fec7d01007215c27fb1791f0cd90162e6126f9a3d6751353892c4a7e3e', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:186:3
+✖ memory D4 refuses a private gap justification published in the same decision (52.63646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 10,
+  +       last: 11
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: 'cec1dd0d1e1c4e825d080b0968a760671ea43c4e70ab38d28a52d4078acf10f3',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       },
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'core-archive-record',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001110',
+  +         subjectId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001110'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:193:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'cec1dd0d1e1c4e825d080b0968a760671ea43c4e70ab38d28a52d4078acf10f3', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:213:3
+✖ memory D4 refuses a private justification held from an earlier decision (113.24468ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 12,
+  +       last: 12
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: 'c5c36afc4d47f3e25928ac2713e88f5d288c204bad571d09fd644bc7746e6323',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-reassessment',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003112',
+  +         subjectId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000003100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:224:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'c5c36afc4d47f3e25928ac2713e88f5d288c204bad571d09fd644bc7746e6323', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:238:3
+✖ memory D4 held justifications are compared past the first page of evidence (48.758253ms)
+  TypeError: claimIntake.admission.eachPrivateStatement is not a function
+      at file://<scratch>:250:35
+      at run (file://<scratch>:212:34)
+      at file://<scratch>:245:44
+
+test at test/support/admission/r3-privacy.mjs:100:3
+✖ PGlite D2 refuses a decision rationale that repeats a seal of another intake (6136.837541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 15,
+  +       last: 15
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: '924265a48e2227cdcd654f60b8d2ba10725b17c257635cb309af6a5b4afd88a7',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:107:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '924265a48e2227cdcd654f60b8d2ba10725b17c257635cb309af6a5b4afd88a7', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:131:3
+✖ PGlite D2 refuses curation text on one intake that repeats a seal of another (2926.66206ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: '0b81a84762fb0051851bf4c39d357365e25ca8492b431aa61fb42d4dc19ee56d',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:137:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '0b81a84762fb0051851bf4c39d357365e25ca8492b431aa61fb42d4dc19ee56d', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:152:5
+✖ PGlite D3 refuses a bare timestamp-shaped sealed text in public prose (2941.493402ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 9,
+  +       last: 9
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: '89fe469ca5df5a24dc40c4ee90acc75487265a0a2ac091ddb575a89df3e31018',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:160:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '89fe469ca5df5a24dc40c4ee90acc75487265a0a2ac091ddb575a89df3e31018', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:152:5
+✖ PGlite D3 refuses a bare identity-shaped sealed text in public prose (2957.886154ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 9,
+  +       last: 9
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: 'bdb087fec7d01007215c27fb1791f0cd90162e6126f9a3d6751353892c4a7e3e',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:160:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'bdb087fec7d01007215c27fb1791f0cd90162e6126f9a3d6751353892c4a7e3e', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:186:3
+✖ PGlite D4 refuses a private gap justification published in the same decision (1883.334936ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 10,
+  +       last: 11
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: '7a9fffd937dd008fa89c4e2d8366ed0e42c9458875ac6e044a72795383e9e23d',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       },
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'core-archive-record',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001110',
+  +         subjectId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001110'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:193:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '7a9fffd937dd008fa89c4e2d8366ed0e42c9458875ac6e044a72795383e9e23d', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:213:3
+✖ PGlite D4 refuses a private justification held from an earlier decision (1557.051449ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   operationRef: 'r3-refused',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 12,
+  +       last: 12
+  +     },
+  +     operationRef: 'r3-refused',
+  +     requestDigest: 'c5c36afc4d47f3e25928ac2713e88f5d288c204bad571d09fd644bc7746e6323',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-reassessment',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003112',
+  +         subjectId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000003100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'r3-refused',
+  -   status: 'invalid'
+    }
+  
+      at Object.refuse (file://<scratch>:45:12)
+      at async TestContext.<anonymous> (file://<scratch>:224:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'r3-refused', replayed: false, receipt: { operationRef: 'r3-refused', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'c5c36afc4d47f3e25928ac2713e88f5d288c204bad571d09fd644bc7746e6323', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'r3-refused', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-privacy.mjs:238:3
+✖ PGlite D4 held justifications are compared past the first page of evidence (1785.30725ms)
+  TypeError: claimIntake.admission.eachPrivateStatement is not a function
+      at file://<scratch>:250:35
+      at file://<scratch>:290:26
+      at withHandle (file://<scratch>:275:22)
+      at file://<scratch>:321:54
+      at file://<scratch>:89:36
+      at async file://<scratch>@electric-sql/pglite/dist/chunk-4ZP5PNUC.js:8:1551

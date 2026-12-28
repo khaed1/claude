@@ -1,0 +1,234 @@
+✔ memory r3 ledger: the source store replays only the identical private input (141.85614ms)
+✖ memory r3 ledger: a restored store answers every private-field variant of a Core retry as unknown (65.305896ms)
+✖ memory r3 ledger: restored Core answers do not reveal whether the intake had sealed gaps (130.927473ms)
+✖ memory r3 ledger: restored decisions that cannot carry private input replay only empty input (41.215178ms)
+✖ memory r3 ledger: a lost COMMIT reply still recovers the private decision on the source store (57.501441ms)
+✔ PGlite r3 ledger: the source store replays only the identical private input (2891.377189ms)
+✖ PGlite r3 ledger: a restored store answers every private-field variant of a Core retry as unknown (2211.991337ms)
+✖ PGlite r3 ledger: restored Core answers do not reveal whether the intake had sealed gaps (4755.997093ms)
+✖ PGlite r3 ledger: restored decisions that cannot carry private input replay only empty input (2055.46778ms)
+✖ PGlite r3 ledger: a lost COMMIT reply still recovers the private decision on the source store (2278.015273ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15404.570452
+
+✖ failing tests:
+
+test at test/support/admission/r3-ledger.mjs:131:3
+✖ memory r3 ledger: a restored store answers every private-field variant of a Core retry as unknown (65.305896ms)
+  AssertionError [ERR_ASSERTION]: omitted {"status":"succeeded","operationRef":"r3-decide","replayed":true,"receipt":{"actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","events":{"first":10,"last":11},"operationRef":"r3-decide","requestDigest":"5c8be07e770d4897afe330a1278fbb2ceccad80a1b8c439606c4ad8baf5370cd","revisions":[{"previousRevisionId":null,"recordType":"admission-decision","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109"},{"previousRevisionId":null,"recordType":"core-archive-record","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"type":"records.create"}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'partial'
+  
+      at unknown (file://<scratch>:30:10)
+      at TestContext.<anonymous> (file://<scratch>:136:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-ledger.mjs:150:3
+✖ memory r3 ledger: restored Core answers do not reveal whether the intake had sealed gaps (130.927473ms)
+  AssertionError [ERR_ASSERTION]: no seal omitted {"status":"succeeded","operationRef":"r3-decide","replayed":true,"receipt":{"actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","events":{"first":10,"last":11},"operationRef":"r3-decide","requestDigest":"248d08d9d3fdc3382989104e447d1192317a7eb3d50bfd0c1dae79a492c90c37","revisions":[{"previousRevisionId":null,"recordType":"admission-decision","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109"},{"previousRevisionId":null,"recordType":"core-archive-record","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"type":"records.create"}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'partial'
+  
+      at unknown (file://<scratch>:30:10)
+      at TestContext.<anonymous> (file://<scratch>:161:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-ledger.mjs:170:3
+✖ memory r3 ledger: restored decisions that cannot carry private input replay only empty input (41.215178ms)
+  AssertionError [ERR_ASSERTION]: null
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'incomplete',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'r3-decide',
+  +   status: 'partial'
+  -   receipt: {
+  -     actorId: 'steward',
+  -     capabilityId: 'grant-1-admission.decide',
+  -     committedAt: '2026-03-01T10:00:00.000Z',
+  -     events: {
+  -       first: 9,
+  -       last: 9
+  -     },
+  -     operationRef: 'r3-decide',
+  -     requestDigest: 'b41ed21f749dd3e27a0fd8755c0620a332152d1820c7d7f5b65470ea29380fe5',
+  -     revisions: [
+  -       {
+  -         previousRevisionId: null,
+  -         recordType: 'admission-decision',
+  -         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  -         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  -       }
+  -     ],
+  -     type: 'records.create'
+  -   },
+  -   replayed: true,
+  -   status: 'succeeded'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:179:54)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'partial', operationRef: 'r3-decide', error: { code: 'incomplete', message: 'Admission operation failed' } },
+    expected: { status: 'succeeded', operationRef: 'r3-decide', replayed: true, receipt: { operationRef: 'r3-decide', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'b41ed21f749dd3e27a0fd8755c0620a332152d1820c7d7f5b65470ea29380fe5', revisions: [Array], events: [Object] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-ledger.mjs:193:3
+✖ memory r3 ledger: a lost COMMIT reply still recovers the private decision on the source store (57.501441ms)
+  AssertionError [ERR_ASSERTION]: omitted {"status":"succeeded","operationRef":"r3-decide","replayed":true,"receipt":{"actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","events":{"first":10,"last":11},"operationRef":"r3-decide","requestDigest":"a063600c0e73c707f8a80d938cea49317e1de36e2ddfd58aff217d7296118cfc","revisions":[{"previousRevisionId":null,"recordType":"admission-decision","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109"},{"previousRevisionId":null,"recordType":"core-archive-record","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"type":"records.create"}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'partial'
+  
+      at unknown (file://<scratch>:30:10)
+      at TestContext.<anonymous> (file://<scratch>:210:45)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-ledger.mjs:131:3
+✖ PGlite r3 ledger: a restored store answers every private-field variant of a Core retry as unknown (2211.991337ms)
+  AssertionError [ERR_ASSERTION]: omitted {"status":"succeeded","operationRef":"r3-decide","replayed":true,"receipt":{"actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","events":{"first":10,"last":11},"operationRef":"r3-decide","requestDigest":"eef1e70e4a082a9dd836d49f584ab2613d26e160efece1fbc76ca48b621984cd","revisions":[{"previousRevisionId":null,"recordType":"admission-decision","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109"},{"previousRevisionId":null,"recordType":"core-archive-record","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"type":"records.create"}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'partial'
+  
+      at unknown (file://<scratch>:30:10)
+      at TestContext.<anonymous> (file://<scratch>:136:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-ledger.mjs:150:3
+✖ PGlite r3 ledger: restored Core answers do not reveal whether the intake had sealed gaps (4755.997093ms)
+  AssertionError [ERR_ASSERTION]: no seal omitted {"status":"succeeded","operationRef":"r3-decide","replayed":true,"receipt":{"actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","events":{"first":10,"last":11},"operationRef":"r3-decide","requestDigest":"9793b3516330b27dbaebcb159e14cb0d5f58e13ceb391625d6237927a1bf6309","revisions":[{"previousRevisionId":null,"recordType":"admission-decision","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109"},{"previousRevisionId":null,"recordType":"core-archive-record","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"type":"records.create"}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'partial'
+  
+      at unknown (file://<scratch>:30:10)
+      at TestContext.<anonymous> (file://<scratch>:161:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-ledger.mjs:170:3
+✖ PGlite r3 ledger: restored decisions that cannot carry private input replay only empty input (2055.46778ms)
+  AssertionError [ERR_ASSERTION]: null
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'incomplete',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'r3-decide',
+  +   status: 'partial'
+  -   receipt: {
+  -     actorId: 'steward',
+  -     capabilityId: 'grant-1-admission.decide',
+  -     committedAt: '2026-03-01T10:00:00.000Z',
+  -     events: {
+  -       first: 9,
+  -       last: 9
+  -     },
+  -     operationRef: 'r3-decide',
+  -     requestDigest: 'b41ed21f749dd3e27a0fd8755c0620a332152d1820c7d7f5b65470ea29380fe5',
+  -     revisions: [
+  -       {
+  -         previousRevisionId: null,
+  -         recordType: 'admission-decision',
+  -         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  -         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  -       }
+  -     ],
+  -     type: 'records.create'
+  -   },
+  -   replayed: true,
+  -   status: 'succeeded'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:179:54)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'partial', operationRef: 'r3-decide', error: { code: 'incomplete', message: 'Admission operation failed' } },
+    expected: { status: 'succeeded', operationRef: 'r3-decide', replayed: true, receipt: { operationRef: 'r3-decide', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'b41ed21f749dd3e27a0fd8755c0620a332152d1820c7d7f5b65470ea29380fe5', revisions: [Array], events: [Object] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-ledger.mjs:193:3
+✖ PGlite r3 ledger: a lost COMMIT reply still recovers the private decision on the source store (2278.015273ms)
+  AssertionError [ERR_ASSERTION]: omitted {"status":"succeeded","operationRef":"r3-decide","replayed":true,"receipt":{"actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","events":{"first":10,"last":11},"operationRef":"r3-decide","requestDigest":"8e9b888703e397817294fa1bb11e6475807d4adf577ab5fe1b9fabcd52d80e43","revisions":[{"previousRevisionId":null,"recordType":"admission-decision","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109"},{"previousRevisionId":null,"recordType":"core-archive-record","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"type":"records.create"}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'partial'
+  
+      at unknown (file://<scratch>:30:10)
+      at TestContext.<anonymous> (file://<scratch>:210:45)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'partial',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

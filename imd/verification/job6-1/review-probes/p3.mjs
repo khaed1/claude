@@ -1,0 +1,30 @@
+import { F, createMemoryStore, call, log, setup, exportStore } from "./h.mjs";
+const T = "2037-06-30T08:04:27.913Z";
+const store = createMemoryStore();
+const s = await setup(store);
+const { core } = s.C;
+const runA = await F.publishIntake(store, { operationRef: "inspection-a", sealed: T });
+const runC = await F.publishIntake(store, { operationRef: "inspection-c", sealed: "os.system" });
+const runD = await F.publishIntake(store, { operationRef: "inspection-d", sealed: "urn:tessera:model:00000000-0000-4000-8000-00000000abcd" });
+const runB = await F.publishIntake(store, { operationRef: "inspection-b" });
+const pol = F.policy();
+log("policy", await call(s.ops.publishPolicy, core.decide, pol, "policy"));
+let serial = 10;
+async function tryDecline(label, mutate, run = runB) {
+  serial++;
+  const set = F.decisionSet("declined", { run, policy: pol, serial });
+  await call(s.ops.submit, core.submit, set.candidate, "sub-" + serial);
+  const d = structuredClone(set.decision); mutate(d);
+  log(label.padEnd(64), await call(s.ops.decide, core.decide, d, "dec-" + serial));
+}
+await tryDecline("conflict control (clean)", d => { d.conflicts = [{ description: "clean", evidence: d.evidence }]; d.uncertainty = ["u"]; });
+await tryDecline("D3 bare timestamp rationale (other intake)", d => { d.rationale = T; });
+await tryDecline("D3 timestamp in decidedAt (time field, exempt)", d => { d.decidedAt = T; });
+await tryDecline("D3 timestamp in decidedAt, same intake", d => { d.decidedAt = T; }, runA);
+await tryDecline("short sealed 'os.system' - public 'calls os.system'", d => { d.rationale = "The loader calls os.system at import."; });
+await tryDecline("short sealed - public 'OS: System notes'", d => { d.rationale = "OS: System notes recorded."; });
+await tryDecline("id-shaped sealed text in rationale", d => { d.rationale = "urn:tessera:model:00000000-0000-4000-8000-00000000abcd"; });
+await tryDecline("id-shaped sealed text as decisionId", d => { d.decisionId = "urn:tessera:admission-decision:00000000-0000-4000-8000-00000000abcd"; });
+const arch = JSON.stringify(await exportStore(store));
+log("export contains T:", arch.includes(T));
+await store.close();

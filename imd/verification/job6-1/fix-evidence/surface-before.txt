@@ -1,0 +1,533 @@
+# BEFORE: pristine checkout of candidate 543666c34617e77e80f4edbb598c2b8c3706871d at <scratch>
+# Only test files added (git status below); src, package.json and dist are the candidate's.
+ M test/support/admission/r2-types/consumer.mts
+?? test/admission-r3-surface.test.mjs
+?? test/support/admission/r3-surface.mjs
+?? test/support/admission/r3-types/
+# git diff --stat -- src package.json: ''
+# node --test test/admission-r3-surface.test.mjs test/admission-r2-types.test.mjs
+✖ public admission receipts and discovery compile against emitted declarations (14463.86833ms)
+✖ memory D5 ordinary inspect answers every query on a core archive, JSON and human, without sealed data (30782.272897ms)
+✖ memory D5 ordinary inspect answers every query on a registry archive, JSON and human, without sealed data (31114.457146ms)
+✖ memory D5 ordinary inspect answers every query on a both archive, JSON and human, without sealed data (33795.906696ms)
+✖ memory D5 ordinary inspect answers every query on a partial archive, JSON and human, without sealed data (36444.26589ms)
+✖ memory D5 ordinary inspect answers every query on a deferred archive, JSON and human, without sealed data (32235.788287ms)
+✖ memory D5 ordinary inspect answers every query on a declined archive, JSON and human, without sealed data (32511.279874ms)
+✖ memory D5 ordinary inspect answers every query on a withdrawn archive, JSON and human, without sealed data (31265.903407ms)
+✖ memory D5 ordinary inspect answers every query on a superseded archive, JSON and human, without sealed data (33922.42952ms)
+✖ memory D8 the public index carries every admission operation and view as one authorized surface (3.981603ms)
+✔ memory D8 the public index exposes no append helper or other admission internal (0.463528ms)
+✖ PGlite D5 ordinary inspect answers every query on a core archive, JSON and human, without sealed data (40026.508372ms)
+✖ PGlite D5 ordinary inspect answers every query on a registry archive, JSON and human, without sealed data (35402.177142ms)
+✖ PGlite D5 ordinary inspect answers every query on a both archive, JSON and human, without sealed data (37836.035065ms)
+✖ PGlite D5 ordinary inspect answers every query on a partial archive, JSON and human, without sealed data (37889.945754ms)
+✖ PGlite D5 ordinary inspect answers every query on a deferred archive, JSON and human, without sealed data (66015.561916ms)
+✖ PGlite D5 ordinary inspect answers every query on a declined archive, JSON and human, without sealed data (36664.649586ms)
+✖ PGlite D5 ordinary inspect answers every query on a withdrawn archive, JSON and human, without sealed data (35177.104812ms)
+✖ PGlite D5 ordinary inspect answers every query on a superseded archive, JSON and human, without sealed data (37338.953528ms)
+✖ PGlite D8 the public index carries every admission operation and view as one authorized surface (1529.492941ms)
+✔ PGlite D8 the public index exposes no append helper or other admission internal (0.693271ms)
+✖ D8 a package consumer reaches the public entry points and no admission internal (1189.757979ms)
+✖ D8 a strict NodeNext consumer types the admission surface through the package name (5577.275923ms)
+✔ D8 a strict NodeNext consumer cannot resolve the append helper through the package name (6724.571025ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 3
+ℹ fail 21
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 605686.43251
+
+✖ failing tests:
+
+test at test/admission-r2-types.test.mjs:5:1
+✖ public admission receipts and discovery compile against emitted declarations (14463.86833ms)
+  AssertionError [ERR_ASSERTION]: test/support/admission/r2-types/consumer.mts(49,5): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion"' and '"admission-decision"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(49,59): error TS2322: Type 'CanonicalRecord' is not assignable to type 'AdmissionRecord'.
+    Type 'OccurrenceRecord' is not assignable to type 'AdmissionRecord'.
+      Type 'OccurrenceRecord' is not assignable to type 'Envelope<"archive-candidate"> & { previousRevisionId: `urn:tessera:revision:${string}`; revisionReason: string; } & { candidateId: `urn:tessera:archive-candidate:${string}`; proposedClasses: NonEmpty<"core" | "historical-registry">; ... 10 more ...; disclosure: AdmissionDisclosure; }'.
+        Property 'collectionId' is missing in type 'OccurrenceRecord' but required in type 'Envelope<"archive-candidate">'.
+  test/support/admission/r2-types/consumer.mts(50,5): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion"' and '"core-archive-record"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(52,5): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion" | undefined' and '"admission-policy"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(54,5): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion" | undefined' and '"archive-candidate"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(56,5): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion" | undefined' and '"registry-archive-record"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(56,63): error TS2322: Type 'CanonicalRecord' is not assignable to type 'AdmissionRecord'.
+    Type 'OccurrenceRecord' is not assignable to type 'AdmissionRecord'.
+      Type 'OccurrenceRecord' is not assignable to type 'Envelope<"archive-candidate"> & { previousRevisionId: `urn:tessera:revision:${string}`; revisionReason: string; } & { candidateId: `urn:tessera:archive-candidate:${string}`; proposedClasses: NonEmpty<"core" | "historical-registry">; ... 10 more ...; disclosure: AdmissionDisclosure; }'.
+        Property 'collectionId' is missing in type 'OccurrenceRecord' but required in type 'Envelope<"archive-candidate">'.
+  test/support/admission/r2-types/consumer.mts(57,15): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion"' and '"admission-review"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(61,5): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion"' and '"access-determination"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(61,59): error TS2322: Type 'CanonicalRecord' is not assignable to type 'AdmissionRecord'.
+    Type 'OccurrenceRecord' is not assignable to type 'AdmissionRecord'.
+      Type 'OccurrenceRecord' is not assignable to type 'Envelope<"archive-candidate"> & { previousRevisionId: `urn:tessera:revision:${string}`; revisionReason: string; } & { candidateId: `urn:tessera:archive-candidate:${string}`; proposedClasses: NonEmpty<"core" | "historical-registry">; ... 10 more ...; disclosure: AdmissionDisclosure; }'.
+        Property 'collectionId' is missing in type 'OccurrenceRecord' but required in type 'Envelope<"archive-candidate">'.
+  test/support/admission/r2-types/consumer.mts(63,5): error TS2367: This comparison appears to be unintentional because the types '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion" | undefined' and '"admission-reassessment"' have no overlap.
+  test/support/admission/r2-types/consumer.mts(64,7): error TS2322: Type 'Expected' is not assignable to type '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion"'.
+    Type '"admission-policy"' is not assignable to type '"source" | "change" | "occurrence" | "transformation" | "artifact" | "finding" | "intake-disposition" | "package-manifest" | "completeness-assessment" | "release-assertion" | "model" | "model-version" | "lineage-assertion"'.
+  test/support/admission/r2-types/consumer.mts(66,1): error TS2578: Unused '@ts-expect-error' directive.
+  test/support/admission/r2-types/consumer.mts(68,23): error TS2344: Type 'false' does not satisfy the constraint 'true'.
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file://<scratch>:12:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a core archive, JSON and human, without sealed data (30782.272897ms)
+  AssertionError [ERR_ASSERTION]: core: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a registry archive, JSON and human, without sealed data (31114.457146ms)
+  AssertionError [ERR_ASSERTION]: registry: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a both archive, JSON and human, without sealed data (33795.906696ms)
+  AssertionError [ERR_ASSERTION]: both: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a partial archive, JSON and human, without sealed data (36444.26589ms)
+  AssertionError [ERR_ASSERTION]: partial: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a deferred archive, JSON and human, without sealed data (32235.788287ms)
+  AssertionError [ERR_ASSERTION]: deferred: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a declined archive, JSON and human, without sealed data (32511.279874ms)
+  AssertionError [ERR_ASSERTION]: declined: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a withdrawn archive, JSON and human, without sealed data (31265.903407ms)
+  AssertionError [ERR_ASSERTION]: withdrawn: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ memory D5 ordinary inspect answers every query on a superseded archive, JSON and human, without sealed data (33922.42952ms)
+  AssertionError [ERR_ASSERTION]: superseded: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:280:3
+✖ memory D8 the public index carries every admission operation and view as one authorized surface (3.981603ms)
+  AssertionError [ERR_ASSERTION]: searchAdmission is not on the public index
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at publicLifecycle (file://<scratch>:214:10)
+      at TestContext.<anonymous> (file://<scratch>:281:11)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a core archive, JSON and human, without sealed data (40026.508372ms)
+  AssertionError [ERR_ASSERTION]: core: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a registry archive, JSON and human, without sealed data (35402.177142ms)
+  AssertionError [ERR_ASSERTION]: registry: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a both archive, JSON and human, without sealed data (37836.035065ms)
+  AssertionError [ERR_ASSERTION]: both: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a partial archive, JSON and human, without sealed data (37889.945754ms)
+  AssertionError [ERR_ASSERTION]: partial: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a deferred archive, JSON and human, without sealed data (66015.561916ms)
+  AssertionError [ERR_ASSERTION]: deferred: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a declined archive, JSON and human, without sealed data (36664.649586ms)
+  AssertionError [ERR_ASSERTION]: declined: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a withdrawn archive, JSON and human, without sealed data (35177.104812ms)
+  AssertionError [ERR_ASSERTION]: withdrawn: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:276:5
+✖ PGlite D5 ordinary inspect answers every query on a superseded archive, JSON and human, without sealed data (37338.953528ms)
+  AssertionError [ERR_ASSERTION]: superseded: inspect --type intake-disposition --json exited 5: inspect: store-error
+  {"toolId":"tessera/0.1.0","reasonCode":"store-error","exitCode":5}
+  
+  
+  5 !== 0
+  
+      at checkOrdinaryInspect (file://<scratch>:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r3-surface.mjs:280:3
+✖ PGlite D8 the public index carries every admission operation and view as one authorized surface (1529.492941ms)
+  AssertionError [ERR_ASSERTION]: searchAdmission is not on the public index
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at publicLifecycle (file://<scratch>:214:10)
+      at TestContext.<anonymous> (file://<scratch>:281:11)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/admission-r3-surface.test.mjs:32:1
+✖ D8 a package consumer reaches the public entry points and no admission internal (1189.757979ms)
+  AssertionError [ERR_ASSERTION]: Usage: inspect (--archive DIR | --postgres) QUERY [--json]
+  
+  
+  4 !== 0
+  
+      at TestContext.<anonymous> (file://<scratch>:55:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/admission-r3-surface.test.mjs:78:1
+✖ D8 a strict NodeNext consumer types the admission surface through the package name (5577.275923ms)
+  AssertionError [ERR_ASSERTION]: test/support/admission/r3-types/consumer.mts(6,8): error TS2307: Cannot find module 'tessera/persistence' or its corresponding type declarations.
+  test/support/admission/r3-types/consumer.mts(7,25): error TS2307: Cannot find module 'tessera/dist/persistence/index.js' or its corresponding type declarations.
+  test/support/admission/r3-types/consumer.mts(11,8): error TS2307: Cannot find module 'tessera/persistence' or its corresponding type declarations.
+  test/support/admission/r3-types/consumer.mts(14,32): error TS2307: Cannot find module 'tessera/persistence' or its corresponding type declarations.
+  test/support/admission/r3-types/consumer.mts(22,26): error TS2344: Type 'boolean' does not satisfy the constraint 'true'.
+  test/support/admission/r3-types/consumer.mts(42,24): error TS2344: Type 'false' does not satisfy the constraint 'true'.
+  test/support/admission/r3-types/consumer.mts(43,26): error TS2344: Type 'false' does not satisfy the constraint 'true'.
+  test/support/admission/r3-types/consumer.mts(44,24): error TS2344: Type 'false' does not satisfy the constraint 'true'.
+  test/support/admission/r3-types/consumer.mts(45,25): error TS2344: Type 'false' does not satisfy the constraint 'true'.
+  test/support/admission/r3-types/consumer.mts(46,24): error TS2344: Type 'false' does not satisfy the constraint 'true'.
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file://<scratch>:80:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
+
+# BEFORE (addendum): the package-consumer test, revised to resolve rather than load internal modules, rerun on the same pristine candidate checkout
+# git diff --stat -- src package.json: ''
+✖ D8 a package consumer reaches the public entry points and no admission internal (967.082242ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2044.477111
+✖ D8 a package consumer reaches the public entry points and no admission internal (967.082242ms)
+  AssertionError [ERR_ASSERTION]: tessera/persistence
+  + actual - expected
+  
+  + 'ERR_MODULE_NOT_FOUND'
+  - 'ok'
+  
+      at TestContext.<anonymous> (file://<scratch>:66:39)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'ERR_MODULE_NOT_FOUND',
+    expected: 'ok',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+# BEFORE (probe): a package consumer with node_modules/tessera -> pristine candidate
+resolve tessera/persistence -> ok
+resolve tessera/dist/persistence/index.js -> ok
+resolve tessera/dist/persistence/admission-store.js -> ok
+resolve tessera/dist/persistence/admission-curation.js -> ok
+resolve tessera/dist/persistence/export.js -> ok
+resolve tessera/dist/admission/views.js -> ok
+deep append with no actor or grant: revisions 0 -> 3
