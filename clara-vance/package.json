@@ -1,0 +1,26 @@
+{
+  "name": "clara-vance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bake": "node scripts/bake.mjs",
+    "sfx": "python3 scripts/sfx.py",
+    "studio": "remotion studio",
+    "render": "sh scripts/render.sh"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.0",
+    "@fontsource/im-fell-english": "6.0.0",
+    "@fontsource/libre-franklin": "6.0.1",
+    "@remotion/cli": "4.0.552",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/three": "0.180.0",
+    "typescript": "7.1.2"
+  }
+}

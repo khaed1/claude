@@ -1,0 +1,5 @@
+node_modules/
+out/
+public/sim.bin
+public/sim.json
+public/sfx.wav
