@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createScene, SceneApi } from './scene';
+import { createSea } from './sea';
 
 // Each video frame is the average of many cheap renders. Between them the lamp, the sky direction,
 // the lens position and the shutter time all move, which gives soft shadows, ambient occlusion,
@@ -15,7 +16,7 @@ export class Accumulator {
     this.r.setPixelRatio(1); this.r.setSize(w, h, false); this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.toneMapping = THREE.NoToneMapping;
     this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType });
     this.acc = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false });
-    this.api = createScene(this.r, sim, w / h, shot);
+    this.api = shot === 'sea' ? createSea(this.r, w / h) : createScene(this.r, sim, w / h, shot);
     this.add = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'uniform sampler2D t; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(12.)) * k, 1.); }', uniforms: { t: { value: this.rt.texture }, k: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
     this.out = new THREE.ShaderMaterial({
       vertexShader: VERT, depthTest: false, uniforms: { t: { value: this.acc.texture }, f: { value: 0 }, asp: { value: w / h }, ex: { value: 1 } },
@@ -43,7 +44,7 @@ export class Accumulator {
       const u = halton(i + 1, 2), v = halton(i + 1, 3), a = halton(i + 1, 5), b = halton(i + 1, 7), c = halton(i + 1, 11), d = halton(i + 1, 13);
       const { focus, exposure } = api.update(frame + ((i + 0.5) / samples - 0.5) * this.blur);
       // sub-pixel shift + thin lens
-      const rad = Math.sqrt(a) * 0.075, ang = b * Math.PI * 2, lx = Math.cos(ang) * rad, ly = Math.sin(ang) * rad;
+      const rad = Math.sqrt(a) * (api.lens ?? 0.075), ang = b * Math.PI * 2, lx = Math.cos(ang) * rad, ly = Math.sin(ang) * rad;
       this.out.uniforms.ex.value = exposure; base.copy(camera.position); right.setFromMatrixColumn(camera.matrixWorld, 0); up.setFromMatrixColumn(camera.matrixWorld, 1);
       camera.position.addScaledVector(right, lx).addScaledVector(up, ly); camera.updateMatrixWorld();
       camera.updateProjectionMatrix();
@@ -52,7 +53,7 @@ export class Accumulator {
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       // lamp is a disc, sky is a hemisphere
       const la = c * Math.PI * 2, lr = Math.sqrt(d) * 0.75;
-      key.position.set(-6.6 + Math.cos(la) * lr, 9.2 + Math.sin(la) * lr * 0.5, 5.2 + Math.sin(la) * lr);
+      const [kx, ky, kz] = api.keyAt ?? [-6.6, 9.2, 5.2]; key.position.set(kx + Math.cos(la) * lr, ky + Math.sin(la) * lr * 0.5, kz + Math.sin(la) * lr);
       const sa = u * Math.PI * 2, sr = Math.sqrt(v) * 0.96;
       dome.position.set(Math.cos(sa) * sr, Math.sqrt(1 - sr * sr), Math.sin(sa) * sr).multiplyScalar(14);
       r.setRenderTarget(rt); r.render(scene, camera);

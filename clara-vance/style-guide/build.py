@@ -56,17 +56,21 @@ w('tokens.json', {'name': 'Clara Vance', 'version': 1,
  'spacing': T([('side-margin', '80px', 'Captions keep this clear on both sides of the 1080px frame.'), ('text-top', '270px', 'Top of captions. Numbers and stamps start at 290 to 330px.'), ('tag-top', '1420px', 'Top of paper tags. Everything below about 1600px stays empty for the Shorts buttons and title.'), ('source-top', '1430px', 'Top of source lines. Never shown together with a tag.')]),
  'radius': T([('radius-paper', '0px', 'Paper is cut square.'), ('radius-source', '8px', 'Dark strip behind a source.'), ('radius-block', '12px', 'Painted wooden blocks.'), ('radius-stamp', '18px', 'Inner border of a stamp.')])})
 
-w('README.md', '''Clara Vance is a series of vertical history shorts, filmed on one workbench. Episodes cover all of ancient history: battles, falling empires, myths and gods, inventions, disasters and buildings. Clara, the bench, the colours and the type stay the same. The format follows the category of the story.
+w('README.md', '''Clara Vance is a series of vertical history shorts, set in a world of small wooden models. Episodes cover all of ancient history: battles, falling empires, myths and gods, inventions, disasters and buildings. Clara, the colours, the type and the handmade model look stay the same. The format follows the category of the story.
 
 ## What stays and what changes
 
-**Always the same, so the page looks like one brand:** Clara, the bench, the colours, the type, the captions and the source lines.
+**Always the same, so the page looks like one brand:** Clara, the colours, the type, the handmade model look, the captions and the source lines.
 
 **Each category has its own format:** buildings, battles, falling empires, myths and gods, inventions. A category keeps its main set, its light and its way of telling from one short to the next.
 
 **Inside a category**, shorts may look alike. Add something new each time: a transition, a camera move, a prop or a different ending. The buildings format is episode 1.
 
 **A new category** gets a new format: another main set, another big mechanical moment, another mood of light and music.
+
+## Where Clara is
+
+The workbench is the home of the buildings format, not a rule. Elsewhere Clara is inside the model world, at the same scale as everyone else: as tall as a soldier, with walls and towers several times her height. Give her a physical reason to be there: a small boat at sea, a seat on a wall or a rock, a stand on a hill above a battle. She does not float in the air without support.
 
 When a story is a myth or a legend, Clara says so.
 
@@ -136,7 +140,7 @@ Every episode has one mechanical moment of its own, simulated with real physics.
 
 ## Transitions
 
-Only things that could happen on the bench. See the Transitions preview.
+Only things that could happen in the model world. See the Transitions preview.
 - **Camera pan**: the default between two places on the bench, 10 to 12 frames.
 - **Paper**: a sheet drops in for a map and is pulled away after it.
 - **Planks**: boards shut across the frame. For a new chapter, at most twice per short.

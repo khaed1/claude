@@ -45,7 +45,7 @@ const sizedDepth = () => {
 
 const PEG_COLORS = ['#b5483a', '#d9a441', '#e9dcc0', '#5f7f86', '#7d8a55', '#c98a62', '#efe6d2', '#8c4a3f'];
 
-export type SceneApi = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; key: THREE.SpotLight; dome: THREE.DirectionalLight; update: (f: number) => { focus: number; exposure: number } };
+export type SceneApi = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; key: THREE.SpotLight; dome: THREE.DirectionalLight; keyAt?: number[]; lens?: number; update: (f: number) => { focus: number; exposure: number } };
 
 export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, aspect: number, shotName: string): SceneApi => {
   const shot = shots[shotName], arena = shot.set === 'arena';
