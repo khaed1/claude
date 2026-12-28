@@ -1,0 +1,9 @@
+identical files                                            recuse=succeeded submit=denied/denied det=succeeded decide(core)=conflict/stale-revision admitted-bytes==recused-package:13/13 files, all from recused package
+identical files, reversed order                            recuse=succeeded submit=denied/denied det=succeeded decide(core)=conflict/stale-revision admitted-bytes==recused-package:13/13 files, all from recused package
+identical files, other part split (maxRecordBytes 4000)    recuse=succeeded submit=denied/denied det=succeeded decide(core)=conflict/stale-revision admitted-bytes==recused-package:13/13 files, all from recused package
+identical files + one extra file, partial excl. extra      recuse=succeeded submit=succeeded det=succeeded decide(partial)=succeeded admitted-bytes==recused-package:13/13 files, all from recused package
+identical bytes, one file renamed                          recuse=succeeded submit=succeeded det=succeeded decide(core)=succeeded admitted-bytes==recused-package:13/13 files, all from recused package
+identical bytes, all under a subdirectory                  recuse=succeeded submit=succeeded det=succeeded decide(core)=succeeded admitted-bytes==recused-package:13/13 files, all from recused package
+identical bytes, path case changed                         recuse=succeeded submit=succeeded det=succeeded decide(core)=succeeded admitted-bytes==recused-package:13/13 files, all from recused package
+identical bytes, one file duplicated under a 2nd path      recuse=succeeded submit=succeeded det=succeeded decide(partial)=succeeded admitted-bytes==recused-package:13/13 files, all from recused package
+identical minus the smallest file (12 of 13)               recuse=succeeded submit=succeeded det=succeeded decide(core)=succeeded admitted-bytes==recused-package:12/13 files, all from recused package

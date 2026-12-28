@@ -1,0 +1,19 @@
+entries file-1,file-2,file-3,file-4,file-5,file-6,file-7,file-8,file-9,file-10,file-11,file-12,file-13
+allow all: succeeded
+core: succeeded
+deny 1-6: succeeded
+allow 4-13: succeeded
+view latestAccess: denied restrictions: [ 'denied:file-1|file-2|file-3' ]
+new Core on stale whole allowance: invalid/invalid-record
+restrict 13: succeeded
+unknown 13 (chain): succeeded
+view after: unknown [ 'denied:file-1|file-2|file-3', 'unknown:file-13' ]
+current flags: 001107=false 002107=true 003107=true 006107=false 007107=true
+other collection deny whole: succeeded
+core view after other-coll deny: unknown 2
+other-collection curator determines in Core with own grant: denied/denied
+restored view: unknown [ 'denied:file-1|file-2|file-3', 'unknown:file-13' ]
+compact allow: succeeded
+deny file-2: succeeded
+Core via compact after file-2 deny: invalid/invalid-record
+first entries-encoding allow on same set as compact: conflict/stale-revision

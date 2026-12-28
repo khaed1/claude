@@ -1,0 +1,4 @@
+received->publish:succeeded
+withdraw: {"status":"received","operationRef":"w-clean"}
+clean=published w-clean=held
+publish w-clean: succeeded

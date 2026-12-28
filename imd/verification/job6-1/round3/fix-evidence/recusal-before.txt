@@ -1,0 +1,244 @@
+✖ memory N1(f) reviewer probe p1b: a re-worded candidate for the same intake stays bound (110.79424ms)
+✖ memory N1(f) reviewer probe p1b self-dealing: the recused curator cannot submit the package and admit it (30.25664ms)
+✖ memory N1(a) every candidate pinning the same intake is bound, whatever its description (32.497389ms)
+✖ memory N1(b) the same package re-submitted through a new intake stays bound; different content does not (57.419977ms)
+✖ memory N1(c) a recused curator can neither submit nor request a reassessment in the group, nor decide (28.426016ms)
+✖ memory N1(d) a recusal stays in its collection, and only Tessera's authority decides its Core (55.314525ms)
+✖ memory N1(e) restore applies the same grouping and rules (45.818397ms)
+✖ PGlite N1(f) reviewer probe p1b: a re-worded candidate for the same intake stays bound (1749.728441ms)
+✖ PGlite N1(f) reviewer probe p1b self-dealing: the recused curator cannot submit the package and admit it (1266.260772ms)
+✖ PGlite N1(a) every candidate pinning the same intake is bound, whatever its description (1656.426181ms)
+✖ PGlite N1(b) the same package re-submitted through a new intake stays bound; different content does not (1978.658099ms)
+✖ PGlite N1(c) a recused curator can neither submit nor request a reassessment in the group, nor decide (1481.185276ms)
+✖ PGlite N1(d) a recusal stays in its collection, and only Tessera's authority decides its Core (1691.995385ms)
+✖ PGlite N1(e) restore applies the same grouping and rules (1524.715477ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 0
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12405.211082
+
+✖ failing tests:
+
+test at test/support/admission/r5-recusal.mjs:164:3
+✖ memory N1(f) reviewer probe p1b: a re-worded candidate for the same intake stays bound (110.79424ms)
+  AssertionError [ERR_ASSERTION]: d2 {"status":"succeeded","operationRef":"d2","replayed":false,"receipt":{"operationRef":"d2","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"239cd6509cf11d1561636547699e5abc2870443d1c06a5acaa4c8c9af7f3c957","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000005209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000005210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005210","previousRevisionId":null}],"events":{"first":12,"last":13}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:171:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:179:3
+✖ memory N1(f) reviewer probe p1b self-dealing: the recused curator cannot submit the package and admit it (30.25664ms)
+  AssertionError [ERR_ASSERTION]: s2 {"status":"succeeded","operationRef":"s2","replayed":false,"receipt":{"operationRef":"s2","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"b7c3508b84efbd8fe3e2abc849717d0a1ddb1aaef62260d1a39979d2618afe86","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000005200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:183:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:192:3
+✖ memory N1(a) every candidate pinning the same intake is bound, whatever its description (32.497389ms)
+  AssertionError [ERR_ASSERTION]: r-a-10 {"status":"succeeded","operationRef":"r-a-10","replayed":false,"receipt":{"operationRef":"r-a-10","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"5eb5b7ea415498c2aac9fc15d005a3be15e192e84ede4bdfd24264ddb43a5aca","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000110200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000110206","previousRevisionId":null}],"events":{"first":11,"last":11}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:202:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:228:3
+✖ memory N1(b) the same package re-submitted through a new intake stays bound; different content does not (57.419977ms)
+  AssertionError [ERR_ASSERTION]: x-a-3 {"status":"succeeded","operationRef":"x-a-3","replayed":false,"receipt":{"operationRef":"x-a-3","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a35e4f373c6ccc13c0f8ef683b6d3555a1a937a3e00a5965548d5cd08b23ec6f","revisions":[{"recordType":"admission-assessment","subjectId":"urn:tessera:admission-assessment:00000000-0000-4000-8000-000000031200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000031205","previousRevisionId":null}],"events":{"first":23,"last":23}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:237:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:257:3
+✖ memory N1(c) a recused curator can neither submit nor request a reassessment in the group, nor decide (28.426016ms)
+  AssertionError [ERR_ASSERTION]: s-own {"status":"succeeded","operationRef":"s-own","replayed":false,"receipt":{"operationRef":"s-own","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"748a97bdcb840d76ce5b2d9a9d3c8d3440fbf954a37c7a907bcdd59153380773","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:262:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:298:3
+✖ memory N1(d) a recusal stays in its collection, and only Tessera's authority decides its Core (55.314525ms)
+  AssertionError [ERR_ASSERTION]: x-steward-2 {"status":"succeeded","operationRef":"x-steward-2","replayed":false,"receipt":{"operationRef":"x-steward-2","type":"records.create","actorId":"steward","capabilityId":"steward-other-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"f38fb72f2b76bbc3aa44c4def2a94c7ed575510d9bc3ccbc5684bd3d506bd485","revisions":[{"recordType":"admission-assessment","subjectId":"urn:tessera:admission-assessment:00000000-0000-4000-8000-000000005200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005205","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:321:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:328:3
+✖ memory N1(e) restore applies the same grouping and rules (45.818397ms)
+  AssertionError [ERR_ASSERTION]: designate {"status":"denied","operationRef":"designate","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:76:14)
+      at async TestContext.<anonymous> (file://<scratch>:334:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:164:3
+✖ PGlite N1(f) reviewer probe p1b: a re-worded candidate for the same intake stays bound (1749.728441ms)
+  AssertionError [ERR_ASSERTION]: d2 {"status":"succeeded","operationRef":"d2","replayed":false,"receipt":{"operationRef":"d2","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"5400862b1f7483b99317011d5d3d516846300f6363ee51f581eda2a1bceba40b","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000005209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000005210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005210","previousRevisionId":null}],"events":{"first":12,"last":13}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:171:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:179:3
+✖ PGlite N1(f) reviewer probe p1b self-dealing: the recused curator cannot submit the package and admit it (1266.260772ms)
+  AssertionError [ERR_ASSERTION]: s2 {"status":"succeeded","operationRef":"s2","replayed":false,"receipt":{"operationRef":"s2","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"ef3800facdaa09687c98dbbbf51bc53a8e6ace2e611d6dca81c5babde7d55b57","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000005200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:183:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:192:3
+✖ PGlite N1(a) every candidate pinning the same intake is bound, whatever its description (1656.426181ms)
+  AssertionError [ERR_ASSERTION]: r-a-10 {"status":"succeeded","operationRef":"r-a-10","replayed":false,"receipt":{"operationRef":"r-a-10","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"5eb5b7ea415498c2aac9fc15d005a3be15e192e84ede4bdfd24264ddb43a5aca","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000110200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000110206","previousRevisionId":null}],"events":{"first":11,"last":11}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:202:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:228:3
+✖ PGlite N1(b) the same package re-submitted through a new intake stays bound; different content does not (1978.658099ms)
+  AssertionError [ERR_ASSERTION]: x-a-3 {"status":"succeeded","operationRef":"x-a-3","replayed":false,"receipt":{"operationRef":"x-a-3","type":"records.create","actorId":"curator-2","capabilityId":"grant-2-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a35e4f373c6ccc13c0f8ef683b6d3555a1a937a3e00a5965548d5cd08b23ec6f","revisions":[{"recordType":"admission-assessment","subjectId":"urn:tessera:admission-assessment:00000000-0000-4000-8000-000000031200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000031205","previousRevisionId":null}],"events":{"first":23,"last":23}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:237:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:257:3
+✖ PGlite N1(c) a recused curator can neither submit nor request a reassessment in the group, nor decide (1481.185276ms)
+  AssertionError [ERR_ASSERTION]: s-own {"status":"succeeded","operationRef":"s-own","replayed":false,"receipt":{"operationRef":"s-own","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"681c653b2527c4ec273434551fa4f5239abb1f36b429c01840565920bf4bfecc","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:262:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:298:3
+✖ PGlite N1(d) a recusal stays in its collection, and only Tessera's authority decides its Core (1691.995385ms)
+  AssertionError [ERR_ASSERTION]: x-steward-2 {"status":"succeeded","operationRef":"x-steward-2","replayed":false,"receipt":{"operationRef":"x-steward-2","type":"records.create","actorId":"steward","capabilityId":"steward-other-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"f38fb72f2b76bbc3aa44c4def2a94c7ed575510d9bc3ccbc5684bd3d506bd485","revisions":[{"recordType":"admission-assessment","subjectId":"urn:tessera:admission-assessment:00000000-0000-4000-8000-000000005200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000005205","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:79:12)
+      at async TestContext.<anonymous> (file://<scratch>:321:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-recusal.mjs:328:3
+✖ PGlite N1(e) restore applies the same grouping and rules (1524.715477ms)
+  AssertionError [ERR_ASSERTION]: designate {"status":"denied","operationRef":"designate","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:76:14)
+      at async TestContext.<anonymous> (file://<scratch>:334:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

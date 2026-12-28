@@ -1,0 +1,28 @@
+import { F, createMemoryStore, call as call0, log, createAdmissionOperations, createAuthorizer } from "./h.mjs";
+const C = F.collections();
+const { core, other } = C;
+// extra grants: other's curator gets decide+determine grants naming Core; an outsider gets a Core decide grant
+const intruder = { id: "intr-decide", actorId: other.curator, actions: ["admission.decide"], recordTypes: "*", collectionId: core.collectionId };
+const intruderDet = { id: "intr-det", actorId: other.curator, actions: ["access.determine"], recordTypes: "*", collectionId: core.collectionId };
+const stewardSubmit = { id: "steward-submit", actorId: core.curator, actions: ["admission.submit"], recordTypes: "*", collectionId: core.collectionId };
+const auth = createAuthorizer([...C.grants, intruder, intruderDet, stewardSubmit], C.admission);
+const store = createMemoryStore();
+const ops = createAdmissionOperations({ store, authorizer: auth, clock: () => F.AT });
+const call = (m, h, r, ref) => call0(m, h, r, ref, {}, { ops, publisher: core.decide });
+const run = await F.publishIntake(store);
+const set = F.decisionSet("core", { run });
+const h = (grant) => ({ actor: { id: grant.actorId }, grant });
+const as = (r, g, field = "authority") => ({ ...r, [field]: { ...r[field], actorId: g.actorId, capabilityId: g.id } });
+log("intruder publishes Core policy:", await call(ops.publishPolicy, h(intruder), { ...set.policy, publishedBy: { ...set.policy.publishedBy, actorId: other.curator } }, "p0"));
+log("steward publishes policy:", await call(ops.publishPolicy, core.decide, set.policy, "p1"));
+log("submit:", await call(ops.submit, core.submit, set.candidate, "s1"));
+log("intruder determines in Core:", await call(ops.determine, h(intruderDet), as(set.determination, intruderDet), "d0"));
+log("steward determines using decide grant:", await call(ops.determine, core.decide, { ...set.determination, authority: { ...set.determination.authority, capabilityId: core.decide.grant.id, action: "access.determine" } }, "d00"));
+log("steward determines:", await call(ops.determine, core.determine, set.determination, "d1"));
+log("intruder decides in Core:", await call(ops.decide, h(intruder), as(set.decision, intruder), "x0"));
+log("other's decide grant against Core record:", await call(ops.decide, other.decide, as(set.decision, other.decide.grant), "x1"));
+log("steward decides with determine grant:", await call(ops.decide, core.determine, { ...set.decision, authority: { ...set.decision.authority, capabilityId: core.determine.grant.id } }, "x2"));
+log("steward (designated) submits own candidate then decides it:", await call(ops.submit, h(stewardSubmit), as(F.candidate({ run, serial: 4 }), stewardSubmit, "submittedBy"), "s4"));
+log("steward decides:", await call(ops.decide, core.decide, set.decision, "x3"));
+log("submitter tries decide via withdraw handler with decide action:", await call(ops.withdraw, core.submit, { ...set.decision, decisionId: F.id("admission-decision", 5), revisionId: F.rev(5) }, "x4"));
+await store.close();

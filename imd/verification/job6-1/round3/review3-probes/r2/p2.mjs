@@ -1,0 +1,41 @@
+import { F, createMemoryStore, call, log, setup, exportStore } from "./h.mjs";
+const X = "Hidden loader calls evil.example payload 9f8e7d6c5b4a";
+const store = createMemoryStore();
+const s = await setup(store);
+const { core } = s.C;
+const runA = await F.publishIntake(store, { operationRef: "inspection-a", sealed: X });
+const runB = await F.publishIntake(store, { operationRef: "inspection-b" });
+const pol = F.policy();
+log("policy", await s.c(s.ops.publishPolicy, core.decide, pol, "policy"));
+let serial = 10;
+async function tryDecline(label, mutate, run = runB) {
+  serial++;
+  const set = F.decisionSet("declined", { run, policy: pol, serial });
+  log("  submit", await s.c(s.ops.submit, core.submit, set.candidate, "sub-" + serial));
+  const d = structuredClone(set.decision); mutate(d);
+  log(label.padEnd(60), await s.c(s.ops.decide, core.decide, d, "dec-" + serial));
+}
+await tryDecline("D2 exact X in rationale, other intake", d => { d.rationale = X; });
+await tryDecline("D2 X embedded in sentence", d => { d.rationale = "Context: " + X + " end."; });
+await tryDecline("D2 X uppercased + extra spaces", d => { d.rationale = X.toUpperCase().replace(/ /g, "   "); });
+await tryDecline("D2 X with zero-width joiners", d => { d.rationale = X.split("").join("\u200b"); });
+await tryDecline("D2 X fullwidth NFKC", d => { d.rationale = X.replace(/[a-z0-9]/g, c => String.fromCharCode(c.charCodeAt(0) + 0xFEE0)); });
+await tryDecline("D2 X in nested recusal/conflict text", d => { d.conflicts = [{ description: X, evidence: d.evidence }]; d.uncertainty = ["u"]; });
+await tryDecline("D2 X in uncertainty array item", d => { d.uncertainty = ["a", X]; });
+await tryDecline("D2 X split across two uncertainty items", d => { const w = X.split(" "); d.uncertainty = [w.slice(0, 3).join(" "), w.slice(3).join(" ")]; });
+await tryDecline("D2 X first 5 words only", d => { d.rationale = X.split(" ").slice(0, 5).join(" "); });
+await tryDecline("D2 distinctive token only (9f8e7d6c5b4a)", d => { d.rationale = "token 9f8e7d6c5b4a seen"; });
+await tryDecline("D2 token split by hyphen 9f8e7d-6c5b4a", d => { d.rationale = "token 9f8e7d-6c5b4a seen"; });
+await tryDecline("D2 X in scope field", d => { d.scope = X; });
+await tryDecline("D2 X in authority.basis", d => { d.authority.basis = X; });
+await tryDecline("D2 X in capabilityId? (token)", d => { d.policy.policyVersion = "x"; });
+await tryDecline("control: clean rationale", d => { d.rationale = "Nothing notable."; });
+// Submit path (admission.submit holder, e.g., community)
+serial++;
+const c = F.candidate({ run: runB, serial }, { proposedScope: X });
+log("D2 submitter puts X in proposedScope".padEnd(60), await s.c(s.ops.submit, core.submit, c, "sub-x"));
+const c2 = F.candidate({ run: runB, serial: serial + 1 }, { proposedScope: "harmless" });
+log("submitter control".padEnd(60), await s.c(s.ops.submit, core.submit, c2, "sub-ok"));
+const arch = JSON.stringify(await exportStore(store));
+log("export contains X:", arch.includes(X), "contains token:", arch.includes("9f8e7d6c5b4a"), "contains 5-word prefix:", arch.includes(X.split(" ").slice(0,5).join(" ")));
+await store.close();

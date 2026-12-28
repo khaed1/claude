@@ -1,0 +1,314 @@
+✖ memory N2 a withdrawal of a published candidate is not swallowed by a held duplicate (182.473879ms)
+✖ memory N2 a withdrawal of a held candidate closes every held copy of that revision, and only those (73.474271ms)
+✖ memory N3 publishHeld refuses when the submitter's grant has expired; nothing is written (64.418795ms)
+✖ memory N3 publishHeld refuses when the submitter's grant has revoked; nothing is written (52.095952ms)
+✖ memory N3 a valid submitter grant still publishes, and the check uses the submitter's own grant (41.786005ms)
+✖ memory N5 a held request does not squat a reference an intake run later uses (34.883331ms)
+✖ memory N5 a curator may use a held reference; held references still exclude other submitters (31.968412ms)
+✖ PGlite N2 a withdrawal of a published candidate is not swallowed by a held duplicate (2774.24546ms)
+✖ PGlite N2 a withdrawal of a held candidate closes every held copy of that revision, and only those (1872.231984ms)
+✖ PGlite N3 publishHeld refuses when the submitter's grant has expired; nothing is written (1655.92072ms)
+✖ PGlite N3 publishHeld refuses when the submitter's grant has revoked; nothing is written (1248.768257ms)
+✖ PGlite N3 a valid submitter grant still publishes, and the check uses the submitter's own grant (1191.47427ms)
+✖ PGlite N5 a held request does not squat a reference an intake run later uses (1147.47638ms)
+✖ PGlite N5 a curator may use a held reference; held references still exclude other submitters (1114.365479ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 0
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12558.095501
+
+✖ failing tests:
+
+test at test/support/admission/r5-held.mjs:88:3
+✖ memory N2 a withdrawal of a published candidate is not swallowed by a held duplicate (182.473879ms)
+  AssertionError [ERR_ASSERTION]: {"aa-duplicate":"withdrawn","withdraw-it":"applied","zz-published":"published"}
+  
+  'applied' !== 'held'
+  
+      at TestContext.<anonymous> (file://<scratch>:102:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'applied',
+    expected: 'held',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:115:3
+✖ memory N2 a withdrawal of a held candidate closes every held copy of that revision, and only those (73.474271ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'copy-a': 'withdrawn',
+  +   'copy-b': 'held',
+  +   'copy-c': 'held',
+  -   'copy-b': 'withdrawn',
+  -   'copy-c': 'withdrawn',
+      'copy-other-revision': 'held',
+      'withdraw-held': 'applied'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:130:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'copy-a': 'withdrawn', 'copy-b': 'held', 'copy-c': 'held', 'copy-other-revision': 'held', 'withdraw-held': 'applied' },
+    expected: { 'copy-a': 'withdrawn', 'copy-b': 'withdrawn', 'copy-c': 'withdrawn', 'copy-other-revision': 'held', 'withdraw-held': 'applied' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:153:5
+✖ memory N3 publishHeld refuses when the submitter's grant has expired; nothing is written (64.418795ms)
+  AssertionError [ERR_ASSERTION]: {"status":"invalid","operationRef":"short-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+      error: {
+  +     code: 'invalid-record',
+  -     code: 'denied',
+        message: 'Admission operation failed'
+      },
+      operationRef: 'short-a',
+  +   status: 'invalid'
+  -   status: 'denied'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:179:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'short-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'denied', operationRef: 'short-a', error: { code: 'denied', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:153:5
+✖ memory N3 publishHeld refuses when the submitter's grant has revoked; nothing is written (52.095952ms)
+  AssertionError [ERR_ASSERTION]: {"status":"invalid","operationRef":"short-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+      error: {
+  +     code: 'invalid-record',
+  -     code: 'denied',
+        message: 'Admission operation failed'
+      },
+      operationRef: 'short-a',
+  +   status: 'invalid'
+  -   status: 'denied'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:179:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'short-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'denied', operationRef: 'short-a', error: { code: 'denied', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:194:3
+✖ memory N3 a valid submitter grant still publishes, and the check uses the submitter's own grant (41.786005ms)
+  AssertionError [ERR_ASSERTION]: {"status":"succeeded","operationRef":"via-short","replayed":false,"receipt":{"operationRef":"via-short","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-short-submit","committedAt":"2026-03-02T00:00:00.000Z","requestDigest":"cd0bb4e48895c25b03180280518bee3f796b7e36e6d8fd92095a9ecc2b571d63","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000040100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000040104","previousRevisionId":null}],"events":{"first":14,"last":14}}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'denied'
+  
+      at TestContext.<anonymous> (file://<scratch>:210:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:218:3
+✖ memory N5 a held request does not squat a reference an intake run later uses (34.883331ms)
+  Error [PersistenceError]: Reference belongs to a different request
+      at conflict (file://<scratch>:65:31)
+      at file://<scratch>:212:23 {
+    code: 'operation-ref-reused',
+    details: undefined,
+    status: 'conflict'
+  }
+
+test at test/support/admission/r5-held.mjs:247:3
+✖ memory N5 a curator may use a held reference; held references still exclude other submitters (31.968412ms)
+  AssertionError [ERR_ASSERTION]: {"status":"conflict","operationRef":"shared-ref","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'conflict'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file://<scratch>:257:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'conflict',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:88:3
+✖ PGlite N2 a withdrawal of a published candidate is not swallowed by a held duplicate (2774.24546ms)
+  AssertionError [ERR_ASSERTION]: {"aa-duplicate":"withdrawn","withdraw-it":"applied","zz-published":"published"}
+  
+  'applied' !== 'held'
+  
+      at TestContext.<anonymous> (file://<scratch>:102:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'applied',
+    expected: 'held',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:115:3
+✖ PGlite N2 a withdrawal of a held candidate closes every held copy of that revision, and only those (1872.231984ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'copy-a': 'withdrawn',
+  +   'copy-b': 'held',
+  +   'copy-c': 'held',
+  -   'copy-b': 'withdrawn',
+  -   'copy-c': 'withdrawn',
+      'copy-other-revision': 'held',
+      'withdraw-held': 'applied'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:130:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'copy-a': 'withdrawn', 'copy-b': 'held', 'copy-c': 'held', 'copy-other-revision': 'held', 'withdraw-held': 'applied' },
+    expected: { 'copy-a': 'withdrawn', 'copy-b': 'withdrawn', 'copy-c': 'withdrawn', 'copy-other-revision': 'held', 'withdraw-held': 'applied' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:153:5
+✖ PGlite N3 publishHeld refuses when the submitter's grant has expired; nothing is written (1655.92072ms)
+  AssertionError [ERR_ASSERTION]: {"status":"invalid","operationRef":"short-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+      error: {
+  +     code: 'invalid-record',
+  -     code: 'denied',
+        message: 'Admission operation failed'
+      },
+      operationRef: 'short-a',
+  +   status: 'invalid'
+  -   status: 'denied'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:179:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'short-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'denied', operationRef: 'short-a', error: { code: 'denied', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:153:5
+✖ PGlite N3 publishHeld refuses when the submitter's grant has revoked; nothing is written (1248.768257ms)
+  AssertionError [ERR_ASSERTION]: {"status":"invalid","operationRef":"short-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+      error: {
+  +     code: 'invalid-record',
+  -     code: 'denied',
+        message: 'Admission operation failed'
+      },
+      operationRef: 'short-a',
+  +   status: 'invalid'
+  -   status: 'denied'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:179:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'short-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'denied', operationRef: 'short-a', error: { code: 'denied', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:194:3
+✖ PGlite N3 a valid submitter grant still publishes, and the check uses the submitter's own grant (1191.47427ms)
+  AssertionError [ERR_ASSERTION]: {"status":"succeeded","operationRef":"via-short","replayed":false,"receipt":{"operationRef":"via-short","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-short-submit","committedAt":"2026-03-02T00:00:00.000Z","requestDigest":"cd0bb4e48895c25b03180280518bee3f796b7e36e6d8fd92095a9ecc2b571d63","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000040100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000040104","previousRevisionId":null}],"events":{"first":14,"last":14}}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'denied'
+  
+      at TestContext.<anonymous> (file://<scratch>:210:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r5-held.mjs:218:3
+✖ PGlite N5 a held request does not squat a reference an intake run later uses (1147.47638ms)
+  Error [PersistenceError]: Reference belongs to a different request
+      at conflict (file://<scratch>:65:31)
+      at file://<scratch>:212:23 {
+    code: 'operation-ref-reused',
+    details: undefined,
+    status: 'conflict'
+  }
+
+test at test/support/admission/r5-held.mjs:247:3
+✖ PGlite N5 a curator may use a held reference; held references still exclude other submitters (1114.365479ms)
+  AssertionError [ERR_ASSERTION]: {"status":"conflict","operationRef":"shared-ref","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'conflict'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file://<scratch>:257:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'conflict',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

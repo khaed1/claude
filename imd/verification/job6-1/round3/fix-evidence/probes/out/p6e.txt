@@ -1,0 +1,6 @@
+policy succeeded
+hold at 10:00: {"status":"received","operationRef":"s"}
+publish after submitter grant expired: denied/denied
+receipt: unknown undefined undefined undefined
+hold #2: {"status":"received","operationRef":"s2"}
+publish after grant revoked: denied/denied

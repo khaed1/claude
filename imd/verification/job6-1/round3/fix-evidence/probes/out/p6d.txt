@@ -1,0 +1,2 @@
+submitter holds ref 'inspection-next': {"status":"received","operationRef":"inspection-next"}
+intake run with that ref: succeeded

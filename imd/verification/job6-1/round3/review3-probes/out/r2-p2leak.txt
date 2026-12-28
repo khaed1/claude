@@ -1,0 +1,5 @@
+core true succeeded
+core false succeeded
+export equal (ids normalized): true
+view equal: true
+status equal: true

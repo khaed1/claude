@@ -1,0 +1,12 @@
+policy succeeded
+submit c1 received->succeeded
+A self-recuses on c1: succeeded
+A decides c1 core (expect denied): denied/denied
+submit c2 same intake, different description: received->succeeded
+determine (A, D-08): succeeded
+recused A admits c2 (same files) to Core: denied/denied
+submit c3 resolved unknown model id: received->invalid/invalid-record
+[self] A self-recuses on c1: succeeded
+[self] recused A submits c2 directly (not held): denied/denied
+[self] A determines: succeeded
+[self] recused A admits own c2 to Core: conflict/stale-revision

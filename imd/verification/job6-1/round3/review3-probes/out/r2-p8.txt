@@ -1,0 +1,32 @@
+N1 core: succeeded
+F3 submitter withdraws after Core (raw reply, then curator publish): received->publish:denied/denied
+F3 submitter retry reply: received
+F3 status(withdraw): {"status":"unknown"}
+F4 curator reconsiders -> declined: succeeded
+F4 Core view after decline: current false currentDecision declined currentArchiveRecords 0 latestAccess allowed
+F4 core search item current/currentOutcome: false declined
+F4 reconsider -> core again: succeeded
+F4 new Core record links: [{"archiveClass":"core","archiveRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveRecordRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110"},"relation":"replaces"}]
+registry: succeeded
+superseded -> core: succeeded
+F4 new Core record links: [{"archiveClass":"historical-registry","archiveRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001111","archiveRecordRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001111"},"relation":"earlier-record"}]
+F4 registry view: current false currentArchiveRecords ["core"] inbound links 2
+F4 restored registry view equal: true
+N3 publish rejected: succeeded
+F5 core on rejected-at-intake: invalid/invalid-record
+F5 both on rejected-at-intake: conflict/stale-revision
+  prior succeeded
+F5 superseded on rejected-at-intake: conflict/stale-revision
+F5 registry on rejected-at-intake: succeeded
+   registry record files: {"retained":false,"state":"unavailable","statement":"Registry holds no files."} doesNotImply file-possession,file-availability,rights,authenticity,integrity,safety
+F2 core w/ sealed gap, no exception (default refuse): invalid/invalid-record
+F2 [gap=true] core: succeeded
+F2 [gap=true] before release view.incompleteCoverage: [] counts {"revisions":11,"subjects":11,"operations":9,"events":11} search items 6
+F2 [gap=true] release: succeeded 
+F2 [gap=true] after release view.incompleteCoverage: [{"findingId":"urn:tessera:finding:29362d32-075c-4dea-b509-ecccb450920e","findingRevisionId":"urn:tessera:revision:b2e21ee8-1be0-4ae5-95c8-6ec9af6079a1","coverage":"incomplete","source":"finding"}]
+F2 [gap=true] after release search item incompleteCoverage: [{"findingId":"urn:tessera:finding:29362d32-075c-4dea-b509-ecccb450920e","findingRevisionId":"urn:tessera:revision:b2e21ee8-1be0-4ae5-95c8-6ec9af6079a1","coverage":"incomplete","source":"finding"}]
+F2 [gap=false] core: succeeded
+F2 [gap=false] before release view.incompleteCoverage: [] counts {"revisions":11,"subjects":11,"operations":9,"events":11} search items 6
+F2 [gap=false] release: nothing-due 
+F2 [gap=false] after release view.incompleteCoverage: []
+F2 [gap=false] after release search item incompleteCoverage: []

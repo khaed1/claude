@@ -1,0 +1,26 @@
+D4 S as rationale in same decision: invalid/invalid-record
+D4 S uppercase/punct in conditions: invalid/invalid-record
+D4 6-word excerpt of S: invalid/invalid-record
+D4 5-word excerpt of S (below RUN): succeeded
+control: clean rationale with exc: conflict/stale-revision
+decide core with exc: succeeded
+D4 held S in later decline rationale: invalid/invalid-record
+D4 held S in later review conclusion: invalid/invalid-record
+D4 held S in determination statement: conflict/stale-revision
+D4 held S in submit by submitter: received->publish:invalid/invalid-record
+export contains S: false  contains 'Kq77': false
+D6 source: identical retry: succeeded(replayed)
+D6 source: retry w/o field: conflict/operation-ref-reused
+D6 source: retry with other statement: conflict/operation-ref-reused
+D6 restored: identical retry: partial/incomplete
+D6 restored: retry w/o field: partial/incomplete
+D6 restored: retry []: partial/incomplete
+D6 restored: retry null: partial/incomplete
+D6 restored: retry changed public: conflict/operation-ref-reused
+D6 restored: non-core d6 (declined was refused) - none
+  submit11 src received->publish:succeeded
+  decline11 src succeeded
+D6 restored non-core: identical: succeeded(replayed)
+D6 restored non-core: with []: succeeded(replayed)
+D6 restored non-core: with exc: conflict/operation-ref-reused
+D6 restored: other actor same ref: denied/denied

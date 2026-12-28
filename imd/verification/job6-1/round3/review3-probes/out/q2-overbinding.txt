@@ -1,0 +1,27 @@
+--- with bridge
+policy succeeded
+c1 (package P, 'An early experimental checkpoint.') received->succeeded
+A self-recuses on c1 (pending) succeeded
+u1 (package U, unrelated) received->succeeded
+before bridge: A assesses u1 succeeded
+before bridge: B declines u1? (try defer first to keep it open) B defers u1 succeeded
+bridge candidate (u1's wording + intake P) by submitter-b, published by curator received->succeeded
+after bridge: A assesses u1 denied/denied
+after bridge: B declines u1 (reconsidering B's deferral) denied/denied
+u2 submitted received->succeeded
+determine U succeeded
+after bridge: C admits u2 (package U) to core denied/denied
+A sees held u3 (package U): false
+--- control: BRIDGE=0
+policy succeeded
+c1 (package P, 'An early experimental checkpoint.') received->succeeded
+A self-recuses on c1 (pending) succeeded
+u1 (package U, unrelated) received->succeeded
+before bridge: A assesses u1 succeeded
+before bridge: B declines u1? (try defer first to keep it open) B defers u1 succeeded
+after bridge: A assesses u1 succeeded
+after bridge: B declines u1 (reconsidering B's deferral) succeeded
+u2 submitted received->succeeded
+determine U succeeded
+after bridge: C admits u2 (package U) to core succeeded
+A sees held u3 (package U): true
