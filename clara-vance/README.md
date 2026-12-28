@@ -31,6 +31,8 @@ processes because one browser draws on a single core without a graphics card. Wi
 | `src/Fidenae.tsx` | Captions and sources |
 | `scripts/sfx.py` | Sound made from the same landing and impact data |
 | `scripts/sheet.sh` | Quick low-quality contact sheet |
+| `STYLE.md` | Approved style rules |
+| `episodes/` | Scripts with shot lists and sources |
 
 Facts: Tacitus, *Annals* 4.62–63 (not on solid ground, frame not securely fastened);
 Suetonius, *Tiberius* 40 (more than 20,000 dead). The size, shape and collapse order of the model are
