@@ -10,23 +10,23 @@ const VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(positi
 export class Accumulator {
   r: THREE.WebGLRenderer; api: SceneApi; rt: THREE.WebGLRenderTarget; acc: THREE.WebGLRenderTarget;
   quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); qs = new THREE.Scene(); qc = new THREE.Camera(); add: THREE.ShaderMaterial; out: THREE.ShaderMaterial;
-  constructor(canvas: HTMLCanvasElement, public w: number, public h: number, sim: Float32Array) {
+  constructor(canvas: HTMLCanvasElement, public w: number, public h: number, sim: Float32Array, shot: string, public blur = 0.5) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     this.r.setPixelRatio(1); this.r.setSize(w, h, false); this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.toneMapping = THREE.NoToneMapping;
     this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType });
     this.acc = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false });
-    this.api = createScene(this.r, sim, w / h);
+    this.api = createScene(this.r, sim, w / h, shot);
     this.add = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'uniform sampler2D t; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(12.)) * k, 1.); }', uniforms: { t: { value: this.rt.texture }, k: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
     this.out = new THREE.ShaderMaterial({
-      vertexShader: VERT, depthTest: false, uniforms: { t: { value: this.acc.texture }, f: { value: 0 }, asp: { value: w / h } },
+      vertexShader: VERT, depthTest: false, uniforms: { t: { value: this.acc.texture }, f: { value: 0 }, asp: { value: w / h }, ex: { value: 1 } },
       fragmentShader: /* glsl */ `
-        uniform sampler2D t; uniform float f, asp; varying vec2 vUv;
+        uniform sampler2D t; uniform float f, asp, ex; varying vec2 vUv;
         float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
         vec3 film(vec3 x){ return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
         void main(){
           vec3 c = texture2D(t, vUv).rgb;
           vec2 p = (vUv - .5) * vec2(asp * 1.25, 1.); c *= mix(1., .42, smoothstep(.22, .78, length(p)));
-          c = film(c * 0.8);
+          c = film(c * 0.86 * ex);
           c = pow(c, vec3(1. / 2.2));
           c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, 1.06);
           c += (hash(gl_FragCoord.xy + f * 17.) - .5) * .022;
@@ -41,10 +41,10 @@ export class Accumulator {
     const right = new THREE.Vector3(), up = new THREE.Vector3(), base = new THREE.Vector3();
     for (let i = 0; i < samples; i++) {
       const u = halton(i + 1, 2), v = halton(i + 1, 3), a = halton(i + 1, 5), b = halton(i + 1, 7), c = halton(i + 1, 11), d = halton(i + 1, 13);
-      const { focus } = api.update(frame + ((i + 0.5) / samples - 0.5) * 0.5);
+      const { focus, exposure } = api.update(frame + ((i + 0.5) / samples - 0.5) * this.blur);
       // sub-pixel shift + thin lens
       const rad = Math.sqrt(a) * 0.075, ang = b * Math.PI * 2, lx = Math.cos(ang) * rad, ly = Math.sin(ang) * rad;
-      base.copy(camera.position); right.setFromMatrixColumn(camera.matrixWorld, 0); up.setFromMatrixColumn(camera.matrixWorld, 1);
+      this.out.uniforms.ex.value = exposure; base.copy(camera.position); right.setFromMatrixColumn(camera.matrixWorld, 0); up.setFromMatrixColumn(camera.matrixWorld, 1);
       camera.position.addScaledVector(right, lx).addScaledVector(up, ly); camera.updateMatrixWorld();
       camera.updateProjectionMatrix();
       const e = camera.projectionMatrix.elements;

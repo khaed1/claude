@@ -1,14 +1,16 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { buildPieces, bayAngle, FRONT, angDist, buildStart, T, PANEL, PEG, rng, CLARA } from './layout.mjs';
+import { buildPieces, bayAngle, FRONT, angDist, buildStart, T, PANEL, PEG, rng } from './layout.mjs';
 import { makeClara } from './clara';
-import { woodTexture, paperMap, wallTexture, tagTexture } from './textures';
+import { makeRig } from './rig';
+import { shots } from './shots';
+import { woodTexture, paperMap, wallTexture } from './textures';
 
 type Piece = { kind: string; bay: number; tier?: number; level?: number; order?: number; size: number[]; pos: number[]; quat: number[]; rand: number; tint?: number };
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-export const ease = (t: number) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const ease = (t: number) => { t = clamp(t); return t * t * (3 - 2 * t); };
 const outCubic = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 const span = (f: number, a: number, b: number) => clamp((f - a) / (b - a));
 
@@ -43,9 +45,10 @@ const sizedDepth = () => {
 
 const PEG_COLORS = ['#b5483a', '#d9a441', '#e9dcc0', '#5f7f86', '#7d8a55', '#c98a62', '#efe6d2', '#8c4a3f'];
 
-export type SceneApi = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; key: THREE.SpotLight; dome: THREE.DirectionalLight; update: (f: number) => { focus: number } };
+export type SceneApi = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; key: THREE.SpotLight; dome: THREE.DirectionalLight; update: (f: number) => { focus: number; exposure: number } };
 
-export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, aspect: number): SceneApi => {
+export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, aspect: number, shotName: string): SceneApi => {
+  const shot = shots[shotName], arena = shot.set === 'arena';
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#1a120c');
   const pm = new THREE.PMREMGenerator(renderer);
@@ -100,7 +103,7 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
   const pegHead = new THREE.InstancedMesh(headGeo, new THREE.MeshStandardMaterial({ color: '#dcb07c', roughness: 0.6 }), pegIdx.length);
   pegIdx.forEach((i, k) => pegBody.setColorAt(k, c.set(PEG_COLORS[Math.floor((pieces[i].tint ?? 0) * PEG_COLORS.length)])));
 
-  for (const m of [timber, panels, pegBody, pegHead]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
+  for (const m of [timber, panels, pegBody, pegHead]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.visible = arena; scene.add(m); }
 
   // ---- bench, sand, base board
   const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(o);
@@ -114,12 +117,12 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
     m.position.set(0, -0.2 - 0.006 * Math.abs((i * 7) % 3), i * 2 + 0.4); m.rotation.y = 0; add(m);
   }
   const sand = new THREE.Mesh(new THREE.CircleGeometry(1, 64), std({ color: '#cfae78', roughness: 1 }));
-  sand.rotation.x = -Math.PI / 2; sand.scale.set(1.27, 0.9, 1); sand.position.y = 0.012; add(sand, false);
+  sand.rotation.x = -Math.PI / 2; sand.scale.set(1.27, 0.9, 1); sand.position.y = 0.012; sand.visible = arena; add(sand, false);
   // two fighters on the sand
   const fighters = [[-0.22, 0.1, '#b5483a'], [0.16, -0.05, '#5f7f86']].map(([x, z, col]) => {
     const g = new THREE.Group();
     g.add(new THREE.Mesh(pegBody.geometry, std({ color: col as string, roughness: 0.55 })), new THREE.Mesh(headGeo, std({ color: '#c9a24a', roughness: 0.3, metalness: 0.8 })));
-    g.scale.setScalar(1.5); g.position.set(x as number, 0.14, z as number); add(g); return g;
+    g.scale.setScalar(1.5); g.position.set(x as number, 0.14, z as number); g.visible = arena; add(g); return g;
   });
 
   // ---- workshop behind, softened by the lens
@@ -149,7 +152,7 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
   back.rotation.y = 0.32; add(back, false);
 
   // ---- tools on the bench
-  const steel = std({ color: '#b9b4a8', metalness: 0.95, roughness: 0.32 }), brass = std({ color: '#c79a45', metalness: 0.95, roughness: 0.28 });
+  const steel = std({ color: '#b9b4a8', metalness: 0.95, roughness: 0.32 }), brass = std({ color: '#e8b04c', metalness: 0.55, roughness: 0.3 });
   const pencil = new THREE.Group();
   const pb = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.7, 6), std({ color: '#5e7443', roughness: 0.45 })); 
   const pt = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 6), std({ color: '#dcb98a' })); pt.position.y = 0.95;
@@ -158,7 +161,7 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
   const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.8, 14), std({ map: oak, roughness: 0.4 }));
   const cb = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.1, 0.04), steel); cb.position.y = 0.95;
   const cf = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 14), brass); cf.position.y = 0.42;
-  chisel.add(ch, cb, cf); chisel.rotation.set(Math.PI / 2, 0, -0.6); chisel.position.set(-3.7, 0.12, 1.6); add(chisel);
+  chisel.add(ch, cb, cf); chisel.rotation.set(Math.PI / 2, 0, -0.6); chisel.position.set(-3.7, 0.12, 1.6); chisel.visible = shotName !== 'build'; add(chisel);
 
   // ---- sawdust and offcuts
   const chips = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), std({ color: '#d9b585', roughness: 0.9 }), 260);
@@ -171,21 +174,10 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
 
   // ---- Clara
   const clara = makeClara(woodTexture({ base: '#e2bb8a', dark: '#c4935f', seed: 9, rings: 12 }), oak);
-  clara.root.position.set(CLARA[0], 0, CLARA[1]); add(clara.root);
+  add(clara.root);
 
-  // ---- paper tags on brass pins
-  const tag = (text: string, n: string) => {
-    const g = new THREE.Group();
-    const card = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.451), std({ map: tagTexture(n, text), roughness: 0.85, side: THREE.DoubleSide }));
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 8), brass);
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), brass);
-    g.add(card, rod, tip); add(g);
-    return { g, card, rod, tip };
-  };
-  const tags = [
-    { ...tag('No solid ground', '1'), foot: new THREE.Vector3(1.2, 0.05, 2.09), head: new THREE.Vector3(1.75, 0.2, 3.35), at: 158 },
-    { ...tag('Weak joints', '2'), foot: new THREE.Vector3(1.93, 1.36, 1.35), head: new THREE.Vector3(2.0, 1.62, 2.3), at: 190 },
-  ];
+  const rig = arena ? null : makeRig(pine, oak, brass, pegBody.geometry, headGeo);
+  if (rig) add(rig.group);
 
   // ---- dust
   const dustTex = (() => {
@@ -212,8 +204,8 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
   const camera = new THREE.PerspectiveCamera(39, aspect, 0.5, 60);
   const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion();
   const hidden = new THREE.Matrix4().makeScale(0, 0, 0);
-  const front = [Math.cos(FRONT), Math.sin(FRONT)];
 
+  let wall_ = 0; // shot time, drives the cheering even when the arena clock is held
   const pose = (i: number, f: number, out: THREE.Matrix4) => {
     const p = pieces[i];
     if (f >= T.fall) {
@@ -230,7 +222,7 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
       const t = span(f, s, s + 7);
       if (t <= 0) return out.copy(hidden);
       P.y += (1 - outCubic(t)) * 0.5;
-      if (f > 100) P.y += Math.max(0, Math.sin(f * 0.42 + p.rand * 40)) * 0.022; // cheering
+      if (f > 100) P.y += Math.max(0, Math.sin(wall_ * 0.42 + p.rand * 40)) * 0.026; // cheering
     } else {
       // the ring is built back to front so the camera always sees work in progress
       const start = buildStart(p);
@@ -240,62 +232,36 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
       P.y += (1 - e) * 1.7;
       q1.setFromEuler(E.set((p.rand - 0.5) * 1.1 * (1 - e), (p.rand * 7 % 1 - 0.5) * 1.2 * (1 - e), 0)); q0.premultiply(q1);
     }
-    // front bays lift apart to show the frame
-    const open = ease(span(f, T.openStart, T.openEnd)) * (1 - ease(span(f, T.closeStart, T.closeEnd)));
-    if (open > 0 && ad < 0.5) {
-      if (p.kind === 'panel' || p.kind === 'cornice') { P.y += open * 7.5; }
-      else if (p.kind === 'seat' || p.kind === 'riser' || p.kind === 'peg') { P.y += open * (0.75 + (p.tier ?? 0) * 0.2); }
-    }
     return out.compose(P, q0, S.set(1, 1, 1));
   };
 
-  const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-  // camera keys: frame, azimuth offset from FRONT, distance, height, look-at
-  const keys = [
-    { f: 0, az: -0.3, d: 15.6, h: 7.4, l: v3(0, 0.95, 0.9) },
-    { f: 118, az: -0.06, d: 14.8, h: 6.6, l: v3(0.05, 1.05, 0.9) },
-    { f: 158, az: 0.0, d: 12.0, h: 3.9, l: v3(0.5, 1.25, 1.4) },
-    { f: 232, az: 0.07, d: 11.5, h: 3.5, l: v3(0.5, 1.25, 1.4) },
-    { f: 264, az: 0.1, d: 15.0, h: 5.6, l: v3(0.05, 0.95, 0.9) },
-    { f: 345, az: 0.18, d: 14.2, h: 5.2, l: v3(0.0, 0.85, 1.0) },
-    { f: 434, az: 0.24, d: 8.2, h: 2.6, l: v3(-0.05, 1.0, 3.0) },
-  ];
-  const energyShake = (f: number) => { const t = f - T.fall; return t < 0 ? 0 : Math.min(1, t / 14) * Math.exp(-Math.max(0, t - 40) / 26); };
-
+  const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
+  let lastT = NaN, lastWall = NaN;
   const update = (f: number) => {
-    timberIdx.forEach((i, k) => timber.setMatrixAt(k, pose(i, f, M)));
-    panelIdx.forEach((i, k) => panels.setMatrixAt(k, pose(i, f, M)));
-    pegIdx.forEach((i, k) => { pose(i, f, M); pegBody.setMatrixAt(k, M); pegHead.setMatrixAt(k, M); });
-    for (const m of [timber, panels, pegBody, pegHead]) m.instanceMatrix.needsUpdate = true;
-    fighters.forEach((g, i) => { const on = span(f, 84 + i * 6, 92 + i * 6), fall = span(f, T.fall + 22, T.fall + 32); g.visible = on > 0; g.position.y = 0.14 + (1 - outCubic(on)) * 0.6; g.rotation.z = Math.sin(f * 0.35 + i * 2) * 0.16 * (1 - fall) + fall * fall * 1.5 * (i ? 1 : -1); if (fall > 0) g.position.y = 0.14 - 0.06 * fall; });
-    tags.forEach((t) => {
-      const a = outCubic(span(f, t.at, t.at + 10)) * (1 - ease(span(f, T.closeStart - 4, T.closeStart + 6)));
-      t.g.visible = a > 0.001; t.tip.position.copy(t.foot);
-      const h = t.foot.clone().lerp(t.head, Math.max(a, 0.01));
-      t.rod.position.copy(t.foot).add(h).multiplyScalar(0.5); t.rod.scale.y = Math.max(0.01, h.distanceTo(t.foot));
-      t.rod.quaternion.setFromUnitVectors(v3(0, 1, 0), h.clone().sub(t.foot).normalize());
-      t.card.position.copy(h); t.card.position.y += 0.2 * a; t.card.scale.setScalar(Math.max(a, 0.001));
-    });
-    dust.forEach((d) => {
-      const t = (f - d.start) / 30; const mat = d.m.material;
-      if (t < 0) { d.m.visible = false; return; }
-      d.m.visible = true; const k = 1 - Math.exp(-t * 1.6), rad = d.d + d.v * k;
-      d.m.position.set(Math.cos(d.a) * rad, 0.15 + d.h * k, Math.sin(d.a) * rad * 0.88);
-      d.m.scale.setScalar(d.s * (0.5 + k * 1.5)); mat.opacity = 0.34 * Math.min(1, t * 5) * Math.exp(-t * 0.85);
-    });
-    // camera
-    let i = 0; while (i < keys.length - 2 && f > keys[i + 1].f) i++;
-    const a = keys[i], b = keys[i + 1], t = ease(span(f, a.f, b.f)), mix = (x: number, y: number) => x + (y - x) * t;
-    const az = FRONT + mix(a.az, b.az), d = mix(a.d, b.d), h = mix(a.h, b.h), look = a.l.clone().lerp(b.l, t);
-    camera.position.set(look.x + Math.cos(az) * d, h, look.z + Math.sin(az) * d);
-    const sh = energyShake(f) * 0.035;
-    camera.position.x += Math.sin(f * 2.1) * sh; camera.position.y += Math.sin(f * 2.7 + 1) * sh;
-    camera.lookAt(look);
-    tags.forEach((tg) => tg.card.lookAt(camera.position));
-    clara.update(f, camera.position);
-    camera.updateMatrixWorld();
-    const target = f > 380 ? v3(CLARA[0], 1.1, CLARA[1]).lerp(look, 1 - ease(span(f, 380, 420))) : v3(front[0] * 2, 0.8, front[1] * 2);
-    return { focus: target.distanceTo(camera.position) };
+    const s = shot.at(f);
+    if (arena) {
+      const t = s.t ?? 124;
+      // skip the 1,453 matrices when nothing in the arena has moved
+      if (t !== lastT || (t > 70 && t < T.fall && f !== lastWall)) {
+        wall_ = f; timberIdx.forEach((i, k) => timber.setMatrixAt(k, pose(i, t, M)));
+        panelIdx.forEach((i, k) => panels.setMatrixAt(k, pose(i, t, M)));
+        pegIdx.forEach((i, k) => { pose(i, t, M); pegBody.setMatrixAt(k, M); pegHead.setMatrixAt(k, M); });
+        for (const m of [timber, panels, pegBody, pegHead]) m.instanceMatrix.needsUpdate = true;
+        lastT = t; lastWall = f;
+      }
+      fighters.forEach((g, i) => { const on = span(t, 84 + i * 6, 92 + i * 6), fall = span(t, T.fall + 22, T.fall + 32); g.visible = on > 0; g.position.y = 0.14 + (1 - outCubic(on)) * 0.6 - 0.06 * fall; g.rotation.z = Math.sin(f * 0.35 + i * 2) * 0.16 * (1 - fall) + fall * fall * 1.5 * (i ? 1 : -1); });
+      dust.forEach((d) => {
+        const a = (t - d.start) / 30, mat = d.m.material;
+        if (a < 0) { d.m.visible = false; return; }
+        d.m.visible = true; const k = 1 - Math.exp(-a * 1.6), rad = d.d + d.v * k;
+        d.m.position.set(Math.cos(d.a) * rad, 0.15 + d.h * k, Math.sin(d.a) * rad * 0.88);
+        d.m.scale.setScalar(d.s * (0.5 + k * 1.5)); mat.opacity = 0.34 * Math.min(1, a * 5) * Math.exp(-a * 0.85);
+      });
+    } else { rig!.update(s.rig!, f); dust.forEach((d) => { d.m.visible = false; }); }
+    const c = shot.cam(f);
+    camera.fov = c.fov ?? 39; camera.position.copy(v3(c.p)); camera.lookAt(v3(c.l)); camera.updateMatrixWorld();
+    clara.root.visible = !!s.clara; if (s.clara) clara.update(s.clara, f, camera.position);
+    return { focus: v3(c.focus ?? c.l).distanceTo(camera.position), exposure: s.exposure ?? 1 };
   };
   return { scene, camera, key, dome, update };
 };

@@ -1,5 +1,14 @@
 import React from 'react';
 import { Composition, registerRoot } from 'remotion';
-import { Fidenae } from './Fidenae';
-import { FPS, T } from './layout.mjs';
-registerRoot(() => <Composition id="Fidenae" component={Fidenae} width={1080} height={1920} fps={FPS} durationInFrames={T.total} defaultProps={{ samples: 20, audio: true, res: 1 }} />);
+import { Plate, PlateProps } from './Plate';
+import { shots } from './shots';
+import { Short1 } from './Short1';
+import tl from './timeline.json';
+import { FPS } from './layout.mjs';
+registerRoot(() => (
+  <>
+    <Composition id="Short1" component={Short1} width={1080} height={1920} fps={FPS} durationInFrames={tl.total} />
+    <Composition id="Plate" component={Plate} width={1080} height={1920} fps={FPS} durationInFrames={100} defaultProps={{ shot: 'hook', samples: 12, res: 0.8 } as PlateProps}
+      calculateMetadata={({ props }) => ({ durationInFrames: shots[props.shot].frames, width: Math.round((1080 * props.res) / 2) * 2, height: Math.round((1920 * props.res) / 2) * 2 })} />
+  </>
+));

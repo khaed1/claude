@@ -45,14 +45,20 @@ export const paperMap = () => {
   return tex(c, false);
 };
 
-export const tagTexture = (n: string, text: string) => {
-  const [c, x] = canvas(1200, 416);
-  x.fillStyle = '#efe3c6'; x.fillRect(0, 0, 1200, 416);
-  const r = rng(n.charCodeAt(0)); for (let i = 0; i < 2500; i++) { x.fillStyle = `rgba(120,90,50,${r() * 0.12})`; x.fillRect(r() * 1200, r() * 416, 1 + r() * 9, 1); }
-  x.fillStyle = '#9c2f22'; x.beginPath(); x.arc(150, 208, 86, 0, 7); x.fill();
-  x.textBaseline = 'middle'; x.textAlign = 'center'; x.fillStyle = '#f6ecd4'; x.font = '700 120px "Libre Franklin"'; x.fillText(n, 150, 216);
-  x.textAlign = 'left'; x.fillStyle = '#2a1a10';
-  let size = 150; do { size -= 4; x.font = `${size}px "IM Fell English"`; } while (x.measureText(text).width > 870);
-  x.fillText(text, 278, 214);
+// Cut face of the ground: turf, loam, wet clay, gravel.
+export const soilTexture = () => {
+  const [c, x] = canvas(1400, 360), r = rng(5);
+  const bands: [number, string][] = [[0, '#6f6a35'], [26, '#5a3d24'], [120, '#6e4a2b'], [215, '#8a6238'], [300, '#6b5139']];
+  bands.forEach(([y, col], i) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, 360); for (let u = 0; u <= 1400; u += 14) x.lineTo(u, i ? y + Math.sin(u * 0.012 + i * 2) * 9 + Math.sin(u * 0.05 + i) * 3 : 0); x.lineTo(1400, 360); x.fill(); });
+  for (let i = 0; i < 5200; i++) { const y = 20 + r() * 340; x.fillStyle = r() < 0.5 ? `rgba(30,18,8,${r() * 0.35})` : `rgba(210,170,120,${r() * 0.22})`; x.beginPath(); x.arc(r() * 1400, y, 0.8 + r() * (y > 290 ? 8 : 2.6), 0, 7); x.fill(); }
+  return tex(c, false);
+};
+export const stoneTexture = () => {
+  const [c, x] = canvas(1400, 360), r = rng(15);
+  x.fillStyle = '#c9bea6'; x.fillRect(0, 0, 1400, 360);
+  for (let i = 0; i < 3000; i++) { x.fillStyle = r() < 0.6 ? `rgba(90,76,54,${r() * 0.22})` : `rgba(255,250,235,${r() * 0.25})`; x.beginPath(); x.ellipse(r() * 1400, r() * 360, 2 + r() * 14, 0.8 + r() * 2.4, 0, 0, 7); x.fill(); }
+  x.strokeStyle = 'rgba(70,56,38,.65)'; x.lineWidth = 5;
+  for (const y of [120, 240]) { x.beginPath(); x.moveTo(0, y); x.lineTo(1400, y); x.stroke(); }
+  for (let k = 0; k < 3; k++) for (let u = k % 2 ? 100 : 220; u < 1400; u += 280) { x.beginPath(); x.moveTo(u, k * 120); x.lineTo(u, k * 120 + 120); x.stroke(); }
   return tex(c, false);
 };

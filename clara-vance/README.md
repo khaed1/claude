@@ -1,8 +1,9 @@
-# Clara Vance: style pilot (Fidenae, AD 27)
+# Clara Vance
 
-A 14.5 s vertical test of the "scale model" look: a wooden arena builds itself, opens up to show why it
-was unsafe, then collapses. Clara is a turned wooden figure who presents it. Three.js + Remotion, no
-generated images or video.
+Vertical history shorts filmed on a miniature workbench. Three.js draws the 3D world, Remotion adds the
+moving words, map, transitions and sound. No generated images or video. The voice is ElevenLabs.
+
+## Make short 1
 
 ```bash
 npm install
@@ -11,29 +12,35 @@ npm install
 npm run bake
 ```
 ```bash
+npm run voice
+```
+```bash
 npm run sfx
+```
+```bash
+npm run plates
 ```
 ```bash
 npm run render
 ```
 
-`npm run sfx` needs Python with numpy, and the render script needs ffmpeg. The render uses four
-processes because one browser draws on a single core without a graphics card. With a card,
-`REMOTION_GL=gpu npx remotion render Fidenae out/fidenae.mp4` should be much faster (not tested yet).
+`npm run plates` is the slow step (about an hour on four cores without a graphics card). It only needs to
+run again when a 3D shot changes. Words, timing of the text, and transitions only need `npm run render`.
+The scripts need Python with numpy, and ffmpeg. `npm run voice` needs `ELEVENLABS_API_KEY`, and only
+records lines whose text changed. After changing the voice, run `sfx`, `plates` and `render` again.
 
 | File | What it holds |
 | --- | --- |
-| `src/layout.mjs` | Timeline and every timber in the arena (shared by physics and picture) |
-| `scripts/bake.mjs` | Runs the collapse once in Rapier and saves it |
-| `src/scene.ts` | Workshop, lights, camera moves, labels, dust |
-| `src/clara.ts` | The character: body, face, acting |
+| `voice/short1.json` | Narration text, voice and settings |
+| `src/shots.ts` | Every 3D shot: camera, Clara's acting, what happens when |
+| `src/Short1.tsx` | The edit: captions, numbers, stamps, transitions |
+| `src/Type.tsx`, `src/transitions.tsx`, `src/MapCard.tsx`, `src/Arrows.tsx` | Moving text and graphics |
+| `src/scene.ts`, `src/rig.ts`, `src/clara.ts` | The arena and workshop, the explainer bench, the character |
 | `src/renderer.ts` | Averages many passes per frame: soft shadows, lens blur, motion blur |
-| `src/Fidenae.tsx` | Captions and sources |
-| `scripts/sfx.py` | Sound made from the same landing and impact data |
-| `scripts/sheet.sh` | Quick low-quality contact sheet |
-| `STYLE.md` | Approved style rules |
-| `episodes/` | Scripts with shot lists and sources |
+| `scripts/bake.mjs` | Simulates the collapse once and saves it |
+| `scripts/sfx.py` | Sound effects and music, generated from the same timings |
+| `scripts/peek.sh`, `scripts/frames.sh` | Quick stills of 3D shots or of the finished edit |
+| `STYLE.md`, `episodes/` | Approved style, scripts and sources |
 
-Facts: Tacitus, *Annals* 4.62–63 (not on solid ground, frame not securely fastened);
-Suetonius, *Tiberius* 40 (more than 20,000 dead). The size, shape and collapse order of the model are
-an interpretation, because no ancient source describes them in detail.
+The current voice (Lily) was recorded on the free ElevenLabs plan, which does not allow commercial use.
+Record it again on a paid plan before publishing.

@@ -1,0 +1,16 @@
+{
+  "voice": "Lily (temporary, free plan: not for commercial use)",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_multilingual_v2",
+  "settings": { "stability": 0.42, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true, "speed": 1.06 },
+  "lines": [
+    { "id": "hook", "text": "One Roman writer says this stadium killed more than twenty thousand people." },
+    { "id": "build", "text": "AD twenty-seven. A man named Atilius builds a wooden arena five miles from Rome. He's in it for the money." },
+    { "id": "crowd", "text": "People haven't seen a good gladiator show in years, so they pour in. Men and women, old and young." },
+    { "id": "ground", "text": "But he made two mistakes. One: he never set it on solid ground. If a single post sinks, the posts beside it have to carry its load." },
+    { "id": "joints", "text": "Two: the frame was badly fastened. So picture the whole crowd stamping its feet." },
+    { "id": "toll", "text": "Tacitus counts fifty thousand killed or injured." },
+    { "id": "law", "text": "So the Senate made a rule. No arena goes up until the ground is proven solid." },
+    { "id": "end", "text": "It's a building code, almost two thousand years old. And it exists because somebody didn't check." }
+  ]
+}

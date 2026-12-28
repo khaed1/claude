@@ -1,10 +1,7 @@
 import * as THREE from 'three';
-import { T } from './layout.mjs';
 
 // Clara: a turned-and-painted wooden figure, about a third taller than the arena she built.
 // She has no lip-sync on purpose. All acting is head, arms, lean and blink.
-const cl = (x: number) => Math.min(1, Math.max(0, x));
-const sm = (f: number, a: number, b: number) => { const t = cl((f - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 const faceTexture = (skin: THREE.Texture, blink: number, sad = 0) => {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d')!;
@@ -78,27 +75,20 @@ export const makeClara = (skin: THREE.Texture, dark: THREE.Texture) => {
   const L = mkArm(-1), R = mkArm(1);
   const wand = mesh(new THREE.CylinderGeometry(0.008, 0.013, 0.85, 10), brass, [0, -0.34, 0.0]); R.hand.add(wand); R.hand.add(mesh(new THREE.SphereGeometry(0.022, 12, 10), brass, [0, -0.77, 0]));
 
-  const blinkAt = [38, 96, 143, 205, 238, 352, 404];
-  const update = (f: number, cam: THREE.Vector3) => {
-    const camYaw = Math.atan2(cam.x - root.position.x, cam.z - root.position.z);
-    const toModel = Math.atan2(0.9 - root.position.x, 0.6 - root.position.z); // faces the arena
-    // 0 = to camera, 1 = to the model
-    const turn = 0.36 * sm(f, 116, 134) + 0.3 * sm(f, 246, 256) - 0.66 * sm(f, 368, 392);
-    let d = toModel - camYaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+  const update = (p: ClaraPose, f: number, cam: THREE.Vector3) => {
+    const camYaw = Math.atan2(cam.x - p.x, cam.z - p.z);
+    let d = Math.atan2(p.look[0] - p.x, p.look[1] - p.z) - camYaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+    const { sad = 0, flinch = 0, conduct = 0, point = 0, high = 0, tap = 0, turn = 0, headTurn = turn } = p;
+    root.position.set(p.x, (p.y ?? 0) + (p.hop ?? 0) * 0.07, p.z);
     root.rotation.y = camYaw + 0.16 + d * turn;
-    const br2 = Math.sin(f * 0.09) * 0.012;
-    const flinch = sm(f, 258, 264) * (1 - sm(f, 300, 340)), sad = sm(f, 350, 376);
-    body.rotation.x = -0.13 * flinch + 0.05 * sad + br2; body.rotation.z = Math.sin(f * 0.05) * 0.018;
-    head.rotation.set(0.05 + 0.24 * sad * (1 - 0.72 * sm(f, 384, 402)) - 0.12 * flinch, -0.12 + 0.5 * d * 0.4 * (sm(f, 118, 132) - sm(f, 368, 388)) + Math.sin(f * 0.043) * 0.05, 0.05 * Math.sin(f * 0.06) + 0.07 * sad);
-    // right arm: conducts the build, points at the faults, then drops
-    const conduct = 1 - sm(f, 96, 116), point = sm(f, 126, 142) * (1 - sm(f, 244, 254)), tap = Math.max(0, Math.sin((f - 158) * 0.4)) * (f > 158 && f < 178 ? 1 : 0) + Math.max(0, Math.sin((f - 190) * 0.4)) * (f > 190 && f < 210 ? 1 : 0);
-    const second = sm(f, 182, 194) * point;
-    R.sh.rotation.set(-0.15 - 1.5 * conduct - 1.05 * point - 0.55 * second + 0.1 * tap - 0.6 * flinch, 0, 0.18 + 0.55 * conduct + 0.75 * point + Math.sin(f * 0.22) * 0.2 * conduct);
+    body.rotation.x = -0.13 * flinch + 0.05 * sad + Math.sin(f * 0.09) * 0.012; body.rotation.z = Math.sin(f * 0.05) * 0.018;
+    head.rotation.set(0.05 + 0.24 * sad - 0.12 * flinch + (p.nod ?? 0), -0.12 + d * (headTurn - turn) + Math.sin(f * 0.043) * 0.05, 0.05 * Math.sin(f * 0.06) + 0.07 * sad);
+    R.sh.rotation.set(-0.15 - 1.5 * conduct - 1.05 * point - 0.55 * high + 0.14 * tap - 0.6 * flinch, 0, 0.18 + 0.55 * conduct + 0.75 * point + Math.sin(f * 0.22) * 0.2 * conduct);
     R.el.rotation.set(-0.35 - 0.75 * conduct - 0.12 * point - 0.9 * flinch + Math.sin(f * 0.22 + 0.8) * 0.18 * conduct, 0, 0);
-    // left arm: on the hip, then to the chest
     L.sh.rotation.set(-0.12 - 0.75 * flinch - 0.62 * sad, 0, -0.62 + 0.3 * flinch + 0.42 * sad); L.el.rotation.set(-0.5 - 1.0 * flinch - 1.35 * sad, 0, 1.15 * (1 - flinch) * (1 - sad) + 0.75 * sad);
-    const hop = Math.sin(cl((f - 257) / 9) * Math.PI) * 0.07; root.position.y = hop; legs.forEach((l, i) => { l.rotation.x = hop * (i ? 3 : -3); });
-    faceMat.map = blinkAt.some((b) => f >= b && f < b + 4) || (f > 356 && f < 382) ? shut : f > 250 ? grave : open;
+    legs.forEach((l, i) => { l.rotation.x = (p.hop ?? 0) * (i ? 0.2 : -0.2); });
+    faceMat.map = p.shut || f % 74 < 4 ? shut : p.grave ? grave : open;
   };
   return { root, update };
 };
+export type ClaraPose = { x: number; z: number; y?: number; look: [number, number]; turn?: number; headTurn?: number; conduct?: number; point?: number; high?: number; tap?: number; sad?: number; flinch?: number; hop?: number; nod?: number; shut?: boolean; grave?: boolean };
