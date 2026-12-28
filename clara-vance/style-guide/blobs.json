@@ -1,0 +1,102 @@
+{
+ "Clara/front.jpg": {
+  "id": "541c311d1bb83fe3da7c6c19f7ef0534",
+  "size": 155581,
+  "type": "image/jpeg"
+ },
+ "Clara/three-quarter.jpg": {
+  "id": "84b6225b1d5731998f8ac81491e31a77",
+  "size": 151593,
+  "type": "image/jpeg"
+ },
+ "Clara/side.jpg": {
+  "id": "bdc78c5ebfd5e7fe6d43b35bc2b9eea9",
+  "size": 138556,
+  "type": "image/jpeg"
+ },
+ "Clara/back.jpg": {
+  "id": "6ff7fdcc672999a278a0dd938144a914",
+  "size": 143175,
+  "type": "image/jpeg"
+ },
+ "Clara/face-neutral.jpg": {
+  "id": "1ef7d346c7b58f77702314febcc0d9bb",
+  "size": 136891,
+  "type": "image/jpeg"
+ },
+ "Clara/face-grave.jpg": {
+  "id": "9e6f4bfa0b7b4f18b1084bff1f71931f",
+  "size": 137698,
+  "type": "image/jpeg"
+ },
+ "Clara/face-eyes-shut.jpg": {
+  "id": "a08cb7addada41eec4537a2f48e39e42",
+  "size": 136729,
+  "type": "image/jpeg"
+ },
+ "Clara/face-three-quarter.jpg": {
+  "id": "29f42c9b6a4514744753f751206def94",
+  "size": 139399,
+  "type": "image/jpeg"
+ },
+ "Clara/point.jpg": {
+  "id": "00a1a6a5b7de7d3a85fc1cd9b5ff4130",
+  "size": 157471,
+  "type": "image/jpeg"
+ },
+ "Clara/present.jpg": {
+  "id": "7a8c1b1d0c6a8660691114f650f9dbeb",
+  "size": 147018,
+  "type": "image/jpeg"
+ },
+ "Clara/flinch.jpg": {
+  "id": "f80ad0107338c3a00f51ec80548fbb6e",
+  "size": 155356,
+  "type": "image/jpeg"
+ },
+ "Clara/sad.jpg": {
+  "id": "16b0cedcb10f44278f99147a4d18a8b5",
+  "size": 149312,
+  "type": "image/jpeg"
+ },
+ "Frames/model.jpg": {
+  "id": "4682b079879e36bda33e74c8c133b9fc",
+  "size": 124567,
+  "type": "image/jpeg"
+ },
+ "Frames/crowd.jpg": {
+  "id": "55acd46aed5cc0a3fd8b02111b6038c2",
+  "size": 181016,
+  "type": "image/jpeg"
+ },
+ "Frames/section.jpg": {
+  "id": "b77cea1776561f2d4cf25903615a67c8",
+  "size": 118498,
+  "type": "image/jpeg"
+ },
+ "Frames/map.jpg": {
+  "id": "9295fbd6ac3557802bd14386b3d7fcb7",
+  "size": 80337,
+  "type": "image/jpeg"
+ },
+ "Transitions/pan.mp4": {
+  "id": "ee8f33bb448e6c5ec119b3120ca9fd1a",
+  "size": 520698,
+  "type": "video/mp4"
+ },
+ "Transitions/paper-in.mp4": {
+  "id": "40d8218e949481660e1b0d1521986503",
+  "size": 238666,
+  "type": "video/mp4"
+ },
+ "Transitions/paper-out.mp4": {
+  "id": "7c3ed32a344bf168b6c5719bc94634be",
+  "size": 234696,
+  "type": "video/mp4"
+ },
+ "Transitions/planks.mp4": {
+  "id": "b040dd8f25b77d8d715b846d6bc5759b",
+  "size": 272468,
+  "type": "video/mp4"
+ }
+}

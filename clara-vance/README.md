@@ -40,7 +40,7 @@ records lines whose text changed. After changing the voice, run `sfx`, `plates` 
 | `scripts/bake.mjs` | Simulates the collapse once and saves it |
 | `scripts/sfx.py` | Sound effects and music, generated from the same timings |
 | `scripts/peek.sh`, `scripts/frames.sh` | Quick stills of 3D shots or of the finished edit |
+| `style-guide/`, `scripts/sheet.sh` | The published style guide and Clara's character sheet |
 | `STYLE.md`, `episodes/` | Approved style, scripts and sources |
 
-The current voice (Lily) was recorded on the free ElevenLabs plan, which does not allow commercial use.
-Record it again on a paid plan before publishing.
+The narrator (Lily) is recorded on a paid ElevenLabs plan.
