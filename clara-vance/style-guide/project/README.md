@@ -1,15 +1,14 @@
-Clara Vance is a series of vertical history shorts, filmed on one workbench. Episodes cover all of ancient history: battles, falling empires, myths and gods, inventions, disasters and buildings. Clara, the bench, the colours and the type stay the same. The story, the model and the way it is told change every time.
+Clara Vance is a series of vertical history shorts, filmed on one workbench. Episodes cover all of ancient history: battles, falling empires, myths and gods, inventions, disasters and buildings. Clara, the bench, the colours and the type stay the same. The format follows the category of the story.
 
-## What changes every episode
+## What stays and what changes
 
-No short is a copy of the last one with new names. Change at least four of these from the short before it:
-- the kind of story: battle, myth, empire, invention, mystery
-- the opening: an event, a question, an object, an ancient quote
-- the main set: a model, a battlefield table, a night scene, a paper theatre, a map
-- the big mechanical moment
-- the mood of the light: lamp, dawn, moonlight, firelight
-- the ending: a loop, a twist, an open question
-- the music
+**Always the same, so the page looks like one brand:** Clara, the bench, the colours, the type, the captions and the source lines.
+
+**Each category has its own format:** buildings, battles, falling empires, myths and gods, inventions. A category keeps its main set, its light and its way of telling from one short to the next.
+
+**Inside a category**, shorts may look alike. Add something new each time: a transition, a camera move, a prop or a different ending. The buildings format is episode 1.
+
+**A new category** gets a new format: another main set, another big mechanical moment, another mood of light and music.
 
 When a story is a myth or a legend, Clara says so.
 
