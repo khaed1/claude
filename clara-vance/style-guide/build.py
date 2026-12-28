@@ -56,7 +56,20 @@ w('tokens.json', {'name': 'Clara Vance', 'version': 1,
  'spacing': T([('side-margin', '80px', 'Captions keep this clear on both sides of the 1080px frame.'), ('text-top', '270px', 'Top of captions. Numbers and stamps start at 290 to 330px.'), ('tag-top', '1420px', 'Top of paper tags. Everything below about 1600px stays empty for the Shorts buttons and title.'), ('source-top', '1430px', 'Top of source lines. Never shown together with a tag.')]),
  'radius': T([('radius-paper', '0px', 'Paper is cut square.'), ('radius-source', '8px', 'Dark strip behind a source.'), ('radius-block', '12px', 'Painted wooden blocks.'), ('radius-stamp', '18px', 'Inner border of a stamp.')])})
 
-w('README.md', '''Clara Vance is a series of vertical history shorts, filmed on one workbench. Every episode takes an ancient building, puts it together, opens it up, and shows why it failed. If a new shot looks as if it came from another table, it is wrong.
+w('README.md', '''Clara Vance is a series of vertical history shorts, filmed on one workbench. Episodes cover all of ancient history: battles, falling empires, myths and gods, inventions, disasters and buildings. Clara, the bench, the colours and the type stay the same. The story, the model and the way it is told change every time.
+
+## What changes every episode
+
+No short is a copy of the last one with new names. Change at least four of these from the short before it:
+- the kind of story: battle, myth, empire, invention, mystery
+- the opening: an event, a question, an object, an ancient quote
+- the main set: a model, a battlefield table, a night scene, a paper theatre, a map
+- the big mechanical moment
+- the mood of the light: lamp, dawn, moonlight, firelight
+- the ending: a loop, a twist, an open question
+- the music
+
+When a story is a myth or a legend, Clara says so.
 
 All sizes are pixels in the 1080 by 1920 video.
 
@@ -106,7 +119,7 @@ Write short spoken English. No exclamation marks, no emoji. Captions follow the 
 ## Light and camera
 
 - One warm lamp high on the left (`light-lamp`), a weak cool fill from above (`light-sky`), dark corners.
-- The background is always the same workshop, out of focus, with the plan of this episode's building on the wall.
+- The background is always the same workshop, out of focus, with a drawing for this episode on the wall.
 - The camera behaves like a small camera on a table: slow orbits and slow push-ins. No sudden zooms.
 - Materials are wood, plaster, brass, paper, sand and stone. No plastic and no digital glow.
 
@@ -139,7 +152,7 @@ Never cut straight into a big moment with a flash or a zoom. Pan first, let the 
 
 ## Episode shape
 
-- 35 to 55 seconds, one story. The strongest event is in the first two seconds, and the last frame matches the first.
+- 35 to 55 seconds, one story. The first two seconds hold the strongest event, question or object.
 - Every number shows its source on screen. If ancient writers disagree, say so. If we imagined something, say so on screen.
 - No blood or wounds. Victims are fallen pegs.
 - Mark the upload as containing AI-generated voice.
@@ -185,10 +198,10 @@ w('components/Cover/preview.html', '''<!-- @dsCard height=300 -->
 body{margin:0;background:var(--workshop);width:960px;height:300px;position:relative;overflow:hidden}
 svg{position:absolute;left:480px;top:0}h1{position:absolute;left:32px;bottom:62px;margin:0;font:400 96px/.95 var(--font-impact);color:var(--text-cream)}p{position:absolute;left:34px;bottom:28px;margin:0;font:400 19px/1.2 var(--font-paper);color:var(--paper-shade)}
 .a{fill:var(--clara-coat)}.b{fill:var(--clara-apron)}.c{fill:var(--clara-scarf)}.d{fill:var(--pencil-red)}.e{fill:var(--wood-pine)}.k{fill:var(--workshop)}
-</style><body><h1>Clara<br>Vance</h1><p>Ancient buildings, and why they fell.</p>
+</style><body><h1>Clara<br>Vance</h1><p>Ancient history, built on one table.</p>
 <!-- blocks: clara-coat, clara-apron, clara-scarf, pencil-red, wood-pine at full value, coat largest
      arrangement: two storeys of an arena wall, stacked like boards, the last bay dropping out of line
-     pattern: arches cut from the blocks in workshop, from "takes an ancient building, puts it together, and shows why it failed"
+     pattern: arches cut from the blocks in workshop, from the arena of episode 1
      scales: square corners (radius-paper), arch pitch 80 (side-margin) -->
 <svg width="480" height="300" viewBox="0 0 480 300"><rect class="e" y="0" width="480" height="28"/><rect class="a" y="28" width="320" height="136"/><rect class="b" x="320" y="28" width="160" height="136"/><rect class="c" y="164" width="160" height="136"/><rect class="b" x="160" y="164" width="80" height="136"/><rect class="a" x="240" y="164" width="160" height="136"/><g transform="rotate(9 400 300)"><rect class="d" x="408" y="172" width="80" height="150"/><path class="k" d="M428 322v-74a20 20 0 0 1 40 0v74z"/></g>
 <g class="k">''' + ''.join(f'<path d="M{x*80+20} {y}v-68a20 20 0 0 1 40 0v68z"/>' for y in (164, 300) for x in range(6 if y == 164 else 5)) + '''</g></svg></body></html>

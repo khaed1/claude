@@ -1,4 +1,17 @@
-Clara Vance is a series of vertical history shorts, filmed on one workbench. Every episode takes an ancient building, puts it together, opens it up, and shows why it failed. If a new shot looks as if it came from another table, it is wrong.
+Clara Vance is a series of vertical history shorts, filmed on one workbench. Episodes cover all of ancient history: battles, falling empires, myths and gods, inventions, disasters and buildings. Clara, the bench, the colours and the type stay the same. The story, the model and the way it is told change every time.
+
+## What changes every episode
+
+No short is a copy of the last one with new names. Change at least four of these from the short before it:
+- the kind of story: battle, myth, empire, invention, mystery
+- the opening: an event, a question, an object, an ancient quote
+- the main set: a model, a battlefield table, a night scene, a paper theatre, a map
+- the big mechanical moment
+- the mood of the light: lamp, dawn, moonlight, firelight
+- the ending: a loop, a twist, an open question
+- the music
+
+When a story is a myth or a legend, Clara says so.
 
 All sizes are pixels in the 1080 by 1920 video.
 
@@ -48,7 +61,7 @@ Write short spoken English. No exclamation marks, no emoji. Captions follow the 
 ## Light and camera
 
 - One warm lamp high on the left (`light-lamp`), a weak cool fill from above (`light-sky`), dark corners.
-- The background is always the same workshop, out of focus, with the plan of this episode's building on the wall.
+- The background is always the same workshop, out of focus, with a drawing for this episode on the wall.
 - The camera behaves like a small camera on a table: slow orbits and slow push-ins. No sudden zooms.
 - Materials are wood, plaster, brass, paper, sand and stone. No plastic and no digital glow.
 
@@ -81,7 +94,7 @@ Never cut straight into a big moment with a flash or a zoom. Pan first, let the 
 
 ## Episode shape
 
-- 35 to 55 seconds, one story. The strongest event is in the first two seconds, and the last frame matches the first.
+- 35 to 55 seconds, one story. The first two seconds hold the strongest event, question or object.
 - Every number shows its source on screen. If ancient writers disagree, say so. If we imagined something, say so on screen.
 - No blood or wounds. Victims are fallen pegs.
 - Mark the upload as containing AI-generated voice.
