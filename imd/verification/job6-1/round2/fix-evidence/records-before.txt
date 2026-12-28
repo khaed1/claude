@@ -1,0 +1,600 @@
+✖ memory F2 before release, every public view is the same with or without a sealed coverage gap (3502.000898ms)
+✖ memory F2 after release the Core record shows the released gap as incomplete in every view (1737.028618ms)
+✖ memory F2 a gap cited in the decision shows with its clause, before and after any release (41.781722ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (core) (30.594608ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (both) (36.145973ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (partial) (31.553023ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (superseded) (37.145991ms)
+✖ memory F5 a rejected package may get a Registry record that implies no file (31.384822ms)
+✖ memory F5 restore refuses a Core admission whose intake was rejected (65.634901ms)
+✖ memory F4 a later decline leaves the Core record in history, no longer current (N2) (84.342343ms)
+✖ memory F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (39.01635ms)
+✖ memory F4 Core superseded by Core: the new record replaces the old one (37.493057ms)
+✖ memory F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (55.654446ms)
+✖ PGlite F2 before release, every public view is the same with or without a sealed coverage gap (7343.198707ms)
+✖ PGlite F2 after release the Core record shows the released gap as incomplete in every view (3468.399893ms)
+✖ PGlite F2 a gap cited in the decision shows with its clause, before and after any release (1501.642509ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (core) (1465.500417ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (both) (1564.130344ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (partial) (1317.965003ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (superseded) (1454.079713ms)
+✖ PGlite F5 a rejected package may get a Registry record that implies no file (1308.721353ms)
+✖ PGlite F5 restore refuses a Core admission whose intake was rejected (1506.776068ms)
+✖ PGlite F4 a later decline leaves the Core record in history, no longer current (N2) (1802.228163ms)
+✖ PGlite F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (1799.575645ms)
+✖ PGlite F4 Core superseded by Core: the new record replaces the old one (1597.588167ms)
+✖ PGlite F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (1568.14766ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 0
+ℹ fail 26
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34317.639706
+
+✖ failing tests:
+
+test at test/support/admission/r4-records.mjs:176:3
+✖ memory F2 before release, every public view is the same with or without a sealed coverage gap (3502.000898ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:06.844Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}'
+  - '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:08.534Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}'
+  
+      at TestContext.<anonymous> (file://<scratch>:182:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:06.844Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}',
+    expected: '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:08.534Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:194:3
+✖ memory F2 after release the Core record shows the released gap as incomplete in every view (1737.028618ms)
+  AssertionError [ERR_ASSERTION]: record
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:cf61b685-b358-41aa-95dc-b44079e63162',
+  -     findingRevisionId: 'urn:tessera:revision:6881f744-4bce-4507-9247-4a5c782bf1d3',
+  -     source: 'released-finding'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:207:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:cf61b685-b358-41aa-95dc-b44079e63162', findingRevisionId: 'urn:tessera:revision:6881f744-4bce-4507-9247-4a5c782bf1d3', coverage: 'incomplete', source: 'released-finding' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:221:3
+✖ memory F2 a gap cited in the decision shows with its clause, before and after any release (41.781722ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     clauseKey: 'limited',
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:b1b51cd6-068b-4c0a-b82c-ec1a0cfeb4db',
+  -     findingRevisionId: 'urn:tessera:revision:ae9afb94-0855-4d83-9f06-ab8289243a38',
+  -     source: 'decision'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:230:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:b1b51cd6-068b-4c0a-b82c-ec1a0cfeb4db', findingRevisionId: 'urn:tessera:revision:ae9afb94-0855-4d83-9f06-ab8289243a38', coverage: 'incomplete', source: 'decision', clauseKey: 'limited' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (core) (30.594608ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"1ccb1d38ece3b6eb3d460cfd1212cda1eac16209232891816e630088fdf382ba","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (both) (36.145973ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"339e40eb653856abc68f99083fb22350bdc224bbf7fa5a30961f641b7a137dac","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null},{"recordType":"registry-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001111","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001111","previousRevisionId":null}],"events":{"first":11,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (partial) (31.553023ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"394835490d1c6270a7d45b9e2cc626d25c65e68110a39f859f455c52dcbdc36c","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (superseded) (37.145991ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"943fadbf39e57d44373aa3bcd77f94583dd659ea5d44fd2a8361f5e5878f9fb2","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":12,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:277:3
+✖ memory F5 a rejected package may get a Registry record that implies no file (31.384822ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file://<scratch>:299:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:307:3
+✖ memory F5 restore refuses a Core admission whose intake was rejected (65.634901ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'core'
+  
+      at TestContext.<anonymous> (file://<scratch>:321:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'core',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:349:3
+✖ memory F4 a later decline leaves the Core record in history, no longer current (N2) (84.342343ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:358:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:369:3
+✖ memory F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (39.01635ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'historical-registry',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001111',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001111'
+  -     },
+  -     relation: 'earlier-record'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:386:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'earlier-record', archiveClass: 'historical-registry', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:413:3
+✖ memory F4 Core superseded by Core: the new record replaces the old one (37.493057ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'core',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001110',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001110'
+  -     },
+  -     relation: 'replaces'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:419:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'replaces', archiveClass: 'core', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:429:3
+✖ memory F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (55.654446ms)
+  AssertionError [ERR_ASSERTION]: core-archive-record
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:436:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:176:3
+✖ PGlite F2 before release, every public view is the same with or without a sealed coverage gap (7343.198707ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:16.084Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}'
+  - '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:18.001Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}'
+  
+      at TestContext.<anonymous> (file://<scratch>:182:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:16.084Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}',
+    expected: '{"record":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"search":{"items":[{"recordType":"intake-disposition","subjectId":"urn:tessera:intake:uuid-1","revisionId":"urn:tessera:revision:uuid-0","sequence":6},{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","sequence":7,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001104","sequence":8,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001"},{"recordType":"access-determination","subjectId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","sequence":9,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","current":true},{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","sequence":10,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","outcome":"core"},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"cores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"restoredRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z","updatedAt":"<index time>"}},"restoredCores":{"items":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}],"nextCursor":null,"freshness":{"indexedThrough":11,"asOf":"2026-03-06T00:00:00.000Z"}},"inspectRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","archiveClass":"core","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","decision":{"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"core"},"historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[],"intake":{"intakeRevisionId":"urn:tessera:revision:uuid-0","verified":true},"links":{"items":[{"sequence":10,"ordinal":5,"subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","field":"/disposition/core/archiveRecord/archiveRecordId","kind":"subject","id":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110"}],"nextCursor":null},"freshness":{"indexedThrough":11,"asOf":"2026-12-28T14:50:18.001Z","updatedAt":"<index time>"}},"inspectSearch":[{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","sequence":11,"collectionId":"urn:tessera:collection:00000000-0000-4000-8000-000000000001","archiveClass":"core","historicalAccessPin":{"determinationRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107"},"latestAccess":{"determinationId":"urn:tessera:access-determination:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001107","result":"allowed"},"accessRestrictions":[]}]}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:194:3
+✖ PGlite F2 after release the Core record shows the released gap as incomplete in every view (3468.399893ms)
+  AssertionError [ERR_ASSERTION]: record
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:cd827aa9-5e69-40dd-b865-5cc226160a0c',
+  -     findingRevisionId: 'urn:tessera:revision:03d70be2-ddfa-48d6-8a4a-910245c9661c',
+  -     source: 'released-finding'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:207:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:cd827aa9-5e69-40dd-b865-5cc226160a0c', findingRevisionId: 'urn:tessera:revision:03d70be2-ddfa-48d6-8a4a-910245c9661c', coverage: 'incomplete', source: 'released-finding' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:221:3
+✖ PGlite F2 a gap cited in the decision shows with its clause, before and after any release (1501.642509ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     clauseKey: 'limited',
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:dadb14af-4b93-43c2-9642-ae891b58cb45',
+  -     findingRevisionId: 'urn:tessera:revision:a73ccac5-b82d-4b60-afba-7da2fbfd1145',
+  -     source: 'decision'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:230:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:dadb14af-4b93-43c2-9642-ae891b58cb45', findingRevisionId: 'urn:tessera:revision:a73ccac5-b82d-4b60-afba-7da2fbfd1145', coverage: 'incomplete', source: 'decision', clauseKey: 'limited' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (core) (1465.500417ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"81a35db4906d7b4d9d8f96a468c350f711deaf0e67a25348899d32dc1d6c3dda","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (both) (1564.130344ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"0dc713c9efef19d8e8cfa32a9ef8a0a3154dc3da086723d62919fc8f78c03d22","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null},{"recordType":"registry-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001111","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001111","previousRevisionId":null}],"events":{"first":11,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (partial) (1317.965003ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"dd0a6d5316c3949280e393059e42ff412aa1dc58cb30e868168630b39b569465","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:264:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (superseded) (1454.079713ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"027c892cabe63dafc44daab98c011a21fda125eb80ef27a92da5f7b7f55ab1b1","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":12,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:271:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:277:3
+✖ PGlite F5 a rejected package may get a Registry record that implies no file (1308.721353ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file://<scratch>:299:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:307:3
+✖ PGlite F5 restore refuses a Core admission whose intake was rejected (1506.776068ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'core'
+  
+      at TestContext.<anonymous> (file://<scratch>:321:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'core',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:349:3
+✖ PGlite F4 a later decline leaves the Core record in history, no longer current (N2) (1802.228163ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:358:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:369:3
+✖ PGlite F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (1799.575645ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'historical-registry',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001111',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001111'
+  -     },
+  -     relation: 'earlier-record'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:386:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'earlier-record', archiveClass: 'historical-registry', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:413:3
+✖ PGlite F4 Core superseded by Core: the new record replaces the old one (1597.588167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'core',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001110',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001110'
+  -     },
+  -     relation: 'replaces'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:419:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'replaces', archiveClass: 'core', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:429:3
+✖ PGlite F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (1568.14766ms)
+  AssertionError [ERR_ASSERTION]: core-archive-record
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:436:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

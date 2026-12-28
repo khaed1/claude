@@ -1,0 +1,6 @@
+registry: succeeded
+superseded -> core: succeeded
+control: ACCEPTED by admissionHistory
+drop earlier-record link: refused at core (archive-invalid)
+add forged dual-representation link (outcome core): ACCEPTED by admissionHistory
+schema accepts forged dual link: false {"path":"/links/1/archiveRecord","instancePath":"/links/1/archiveRecord","schemaPath":"#/$comment","keyword":"consistency","message":"must link each record once","params":{}}

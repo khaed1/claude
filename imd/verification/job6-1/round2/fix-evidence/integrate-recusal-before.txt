@@ -1,0 +1,190 @@
+# before the fix: src at ed66209 (r2-integrate HEAD), final r4-governance.mjs with the F1-with-F6 tests; whole suite
+✔ memory F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (41.044354ms)
+✔ memory F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (26.805994ms)
+✔ memory F1 a recused curator cannot review, assess, recuse or decide (20.798031ms)
+✔ memory F8 a self-recusal cannot name a replacement; only another eligible curator designates (47.702824ms)
+✔ memory F1 a mutual recusal or a recused designee fails closed until a valid designation exists (25.432973ms)
+✔ memory F1 a designee who recuses leaves the decision closed until another designation (41.845655ms)
+✔ memory F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (38.879943ms)
+✔ memory F7 a recusal binds every candidate for the same model, and a revision cannot shed it (62.91842ms)
+✔ memory F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (66.169244ms)
+✔ memory F3 withdrawal before any decision works; after any curator decision it is refused (43.896959ms)
+✔ memory F3 with F6: a withdrawal held before a curator decision is refused when published after it (8.222874ms)
+✖ memory F1 with F6: a curator recused for the subject does not see its held requests; another curator does (11.509285ms)
+✖ memory F1 with F6: a curator recused for the subject cannot publish its held requests; another eligible curator can (12.41784ms)
+✖ memory F1 with F6: a curator recused for the subject cannot reject its held requests; another eligible curator can (9.963982ms)
+✔ PGlite F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (1311.294486ms)
+✔ PGlite F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (1337.322267ms)
+✔ PGlite F1 a recused curator cannot review, assess, recuse or decide (1174.538933ms)
+✔ PGlite F8 a self-recusal cannot name a replacement; only another eligible curator designates (1432.463218ms)
+✔ PGlite F1 a mutual recusal or a recused designee fails closed until a valid designation exists (1226.149956ms)
+✔ PGlite F1 a designee who recuses leaves the decision closed until another designation (1534.531482ms)
+✔ PGlite F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (1207.955502ms)
+✔ PGlite F7 a recusal binds every candidate for the same model, and a revision cannot shed it (1426.388917ms)
+✔ PGlite F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (1352.867047ms)
+✔ PGlite F3 withdrawal before any decision works; after any curator decision it is refused (1240.425343ms)
+✔ PGlite F3 with F6: a withdrawal held before a curator decision is refused when published after it (893.752214ms)
+✖ PGlite F1 with F6: a curator recused for the subject does not see its held requests; another curator does (848.713026ms)
+✖ PGlite F1 with F6: a curator recused for the subject cannot publish its held requests; another eligible curator can (910.660765ms)
+✖ PGlite F1 with F6: a curator recused for the subject cannot reject its held requests; another eligible curator can (856.587364ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 22
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18007.97929
+
+✖ failing tests:
+
+test at test/support/admission/r4-governance.mjs:565:3
+✖ memory F1 with F6: a curator recused for the subject does not see its held requests; another curator does (11.509285ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'held-same',
+  +     'held'
+  +   ],
+  +   [
+        'held-unrelated',
+        'held'
+      ],
+  +   [
+  +     'held-withdraw',
+  +     'held'
+  +   ],
+  +   [
+  +     'submit',
+  +     'published'
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (file://<scratch>:567:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'held-same', 'held' ], [ 'held-unrelated', 'held' ], [ 'held-withdraw', 'held' ], [ 'submit', 'published' ] ],
+    expected: [ [ 'held-unrelated', 'held' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:572:3
+✖ memory F1 with F6: a curator recused for the subject cannot publish its held requests; another eligible curator can (12.41784ms)
+  AssertionError [ERR_ASSERTION]: publishHeld held-same {"status":"succeeded","operationRef":"held-same","replayed":false,"receipt":{"operationRef":"held-same","type":"records.create","actorId":"submitter-b","capabilityId":"submit-b","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"45d5c05ab653c068afc3fcfffd0a481cd3e0b72bdb4142baefe9d8b080fa2561","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000007200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000007204","previousRevisionId":null}],"events":{"first":4,"last":4}}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'denied'
+  
+      at Object.deniedToA (file://<scratch>:555:12)
+      at async TestContext.<anonymous> (file://<scratch>:574:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:593:3
+✖ memory F1 with F6: a curator recused for the subject cannot reject its held requests; another eligible curator can (9.963982ms)
+  AssertionError [ERR_ASSERTION]: rejectHeld held-same {"status":"succeeded","operationRef":"held-same"}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'denied'
+  
+      at Object.deniedToA (file://<scratch>:555:12)
+      at async TestContext.<anonymous> (file://<scratch>:595:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:565:3
+✖ PGlite F1 with F6: a curator recused for the subject does not see its held requests; another curator does (848.713026ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'held-same',
+  +     'held'
+  +   ],
+  +   [
+        'held-unrelated',
+        'held'
+      ],
+  +   [
+  +     'held-withdraw',
+  +     'held'
+  +   ],
+  +   [
+  +     'submit',
+  +     'published'
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (file://<scratch>:567:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'held-same', 'held' ], [ 'held-unrelated', 'held' ], [ 'held-withdraw', 'held' ], [ 'submit', 'published' ] ],
+    expected: [ [ 'held-unrelated', 'held' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:572:3
+✖ PGlite F1 with F6: a curator recused for the subject cannot publish its held requests; another eligible curator can (910.660765ms)
+  AssertionError [ERR_ASSERTION]: publishHeld held-same {"status":"succeeded","operationRef":"held-same","replayed":false,"receipt":{"operationRef":"held-same","type":"records.create","actorId":"submitter-b","capabilityId":"submit-b","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"45d5c05ab653c068afc3fcfffd0a481cd3e0b72bdb4142baefe9d8b080fa2561","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000007200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000007204","previousRevisionId":null}],"events":{"first":4,"last":4}}}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'denied'
+  
+      at Object.deniedToA (file://<scratch>:555:12)
+      at async TestContext.<anonymous> (file://<scratch>:574:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:593:3
+✖ PGlite F1 with F6: a curator recused for the subject cannot reject its held requests; another eligible curator can (856.587364ms)
+  AssertionError [ERR_ASSERTION]: rejectHeld held-same {"status":"succeeded","operationRef":"held-same"}
+  + actual - expected
+  
+  + 'succeeded'
+  - 'denied'
+  
+      at Object.deniedToA (file://<scratch>:555:12)
+      at async TestContext.<anonymous> (file://<scratch>:595:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'denied',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1

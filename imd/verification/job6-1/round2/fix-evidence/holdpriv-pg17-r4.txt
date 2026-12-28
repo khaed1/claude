@@ -1,0 +1,19 @@
+▶ admission r4 held privacy (real PostgreSQL)
+  ✔ real PostgreSQL F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (856.194132ms)
+  ✔ real PostgreSQL F6 the curator publishes a held submission and alone sees the sealed refusal (434.939638ms)
+  ✔ real PostgreSQL F6 a curator's own submission is not held and sees its refusal directly (236.528705ms)
+  ✔ real PostgreSQL F6 a submitter withdraws a held submission with the same reply (335.334829ms)
+  ✔ real PostgreSQL F6 a withdrawal of a published candidate is held, then published by the curator (328.125447ms)
+  ✔ real PostgreSQL F6 held submissions stay out of export, search, inspect and the ledger (1706.908339ms)
+  ✔ real PostgreSQL F6 a restored store carries no held submissions (554.654189ms)
+  ✔ real PostgreSQL F10 a sealed timestamp cannot be published in an author-chosen time field (674.641849ms)
+  ✔ real PostgreSQL F10 act times are bound to the operation clock; only the clock itself is exempt (480.156353ms)
+✔ admission r4 held privacy (real PostgreSQL) (5611.169337ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6439.576372

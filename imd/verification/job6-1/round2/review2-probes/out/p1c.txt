@@ -1,0 +1,10 @@
+policy succeeded
+submit held received
+A publishes succeeded
+A declines while declaring own recusal in the same decision: invalid/invalid-record
+submit c2 held received
+listHeld A sees: submit,submit2 | B sees: submit,submit2
+A publishHeld submit2: succeeded
+A rejectHeld submit2: invalid/invalid-request
+A publishHeld unknown ref: invalid/invalid-request
+B publishHeld submit2: succeeded(replayed)

@@ -1,0 +1,34 @@
+policy succeeded
+  submit received->publish:succeeded
+D2 exact X in rationale, other intake                        invalid/invalid-record
+  submit received->publish:succeeded
+D2 X embedded in sentence                                    invalid/invalid-record
+  submit received->publish:succeeded
+D2 X uppercased + extra spaces                               invalid/invalid-record
+  submit received->publish:succeeded
+D2 X with zero-width joiners                                 invalid/invalid-record
+  submit received->publish:succeeded
+D2 X fullwidth NFKC                                          invalid/invalid-record
+  submit received->publish:succeeded
+D2 X in nested recusal/conflict text                         invalid/invalid-record
+  submit received->publish:succeeded
+D2 X in uncertainty array item                               invalid/invalid-record
+  submit received->publish:succeeded
+D2 X split across two uncertainty items                      invalid/invalid-record
+  submit received->publish:succeeded
+D2 X first 5 words only                                      invalid/invalid-record
+  submit received->publish:succeeded
+D2 distinctive token only (9f8e7d6c5b4a)                     invalid/invalid-record
+  submit received->publish:succeeded
+D2 token split by hyphen 9f8e7d-6c5b4a                       invalid/invalid-record
+  submit received->publish:succeeded
+D2 X in scope field                                          invalid/invalid-record
+  submit received->publish:succeeded
+D2 X in authority.basis                                      invalid/invalid-record
+  submit received->publish:succeeded
+D2 X in capabilityId? (token)                                conflict/stale-revision
+  submit received->publish:succeeded
+control: clean rationale                                     succeeded
+D2 submitter puts X in proposedScope                         received->publish:invalid/invalid-record
+submitter control                                            received->publish:succeeded
+export contains X: false contains token: false contains 5-word prefix: false

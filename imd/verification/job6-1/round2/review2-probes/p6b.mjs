@@ -1,0 +1,13 @@
+import { F, createMemoryStore, log, setup, fmt } from "./h.mjs";
+const store = createMemoryStore(); const s = await setup(store); const { core } = s.C;
+const runB = await F.publishIntake(store, { operationRef: "inspection-b" });
+const pol = F.policy(); await s.c(s.ops.publishPolicy, core.decide, pol, "policy");
+const sub = core.submit; const cur = core.decide;
+const raw = (m, h, rec, ref, extra = {}) => m(h.actor, h.grant, { operationRef: ref, record: rec, ...extra });
+const clean = F.candidate({ run: runB, serial: 3 }, { proposedScope: "harmless scope" });
+log(await s.c(s.ops.submit, sub, clean, "clean"));
+const wc = F.decisionSet("withdrawn", { run: runB, policy: pol, candidate: clean, serial: 3 }).decision;
+log("withdraw:", JSON.stringify(await raw(s.ops.withdraw, sub, wc, "w-clean")));
+const l = await s.ops.listHeld(cur.actor, cur.grant, { collectionId: core.collectionId });
+log(l.items.map(i => i.operationRef + "=" + i.state + (i.withdraws ? "(w:" + i.withdraws + ")" : "")).join(" "));
+log("publish w-clean:", fmt(await s.ops.publishHeld(cur.actor, cur.grant, { operationRef: "w-clean", collectionId: core.collectionId })));

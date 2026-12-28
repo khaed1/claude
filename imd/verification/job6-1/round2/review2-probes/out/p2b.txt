@@ -1,0 +1,2 @@
+policy has permits-incomplete-coverage=true: Core with sealed gap + private exception -> succeeded
+policy has permits-incomplete-coverage=false: Core with sealed gap + private exception -> invalid/invalid-record

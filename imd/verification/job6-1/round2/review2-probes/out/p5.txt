@@ -1,0 +1,9 @@
+core        decide: succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/0/0/0 | items: 1 | leak: false
+registry    decide: succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/0/0/0 | items: 1 | leak: false
+both        decide: succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/0/0/0 | items: 1 | leak: false
+partial     decide: succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/0/0/0 | items: 1 | leak: false
+deferred    decide: succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/-/0/0 | items: 1 | leak: false
+declined    decide: succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/-/0/0 | items: 1 | leak: false
+withdrawn   decide: received->publish:succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/-/0/0 | items: 1 | leak: false
+  prior succeeded
+superseded  decide: succeeded | exits type/subj/rev/adm/arch/incoming/finding: 0/0/0/0/0/0/0 | items: 1 | leak: false

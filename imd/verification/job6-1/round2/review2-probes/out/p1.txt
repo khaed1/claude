@@ -1,0 +1,28 @@
+policy succeeded
+submit received->succeeded
+F8 B recuses A, designates B: denied/denied
+F8 B recuses A, designates C: denied/denied
+A self-recuses (pending): succeeded
+A self-recuses designating B (should deny): denied/denied
+F1 A declines (recused): denied/denied
+F1 C declines with A pending: denied/denied
+F1 C defers with A pending: succeeded
+F1 recused A records review recusing B: denied/denied
+F1 recused A records plain review: denied/denied
+F1 C review naming A as reviewer: denied/denied
+F1 recused A assesses: denied/denied
+B self-recuses pending: succeeded
+C designates D for A: succeeded
+C decides (D is designated for A; B pending): denied/denied
+D decides (B still pending): denied/denied
+D designates D for B (self, deny): denied/denied
+C designates D for B: succeeded
+C decides now (D designated for both): denied/denied
+D decides now: succeeded
+F7 2nd candidate same subject: received->succeeded
+F7 A declines 2nd candidate: denied/denied
+F7 C declines 2nd candidate (D designated): denied/denied
+subject of cand1: {"kind":"unresolved","description":"An early experimental checkpoint."}
+cand3 valid? ok
+F7b submitter-b submits unresolved-subject candidate: received->succeeded
+F7b recused A declines unresolved candidate: succeeded

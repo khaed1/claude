@@ -1,0 +1,1758 @@
+# before-check: source 9756a89, test/ tree from 1640625 (integrated)
+✖ memory F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (69.812514ms)
+✖ memory F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (18.158799ms)
+✖ memory F1 a recused curator cannot review, assess, recuse or decide (14.805284ms)
+✖ memory F8 a self-recusal cannot name a replacement; only another eligible curator designates (22.578149ms)
+✖ memory F1 a mutual recusal or a recused designee fails closed until a valid designation exists (11.789545ms)
+✖ memory F1 a designee who recuses leaves the decision closed until another designation (4.896631ms)
+✖ memory F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (11.100853ms)
+✖ memory F7 a recusal binds every candidate for the same model, and a revision cannot shed it (12.066785ms)
+✖ memory F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (119.029928ms)
+✖ memory F3 withdrawal before any decision works; after any curator decision it is refused (26.92858ms)
+✖ memory F3 with F6: a withdrawal held before a curator decision is refused when published after it (9.684627ms)
+✖ PGlite F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (2634.790478ms)
+✖ PGlite F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (1318.306279ms)
+✖ PGlite F1 a recused curator cannot review, assess, recuse or decide (1321.312056ms)
+✖ PGlite F8 a self-recusal cannot name a replacement; only another eligible curator designates (1148.567549ms)
+✖ PGlite F1 a mutual recusal or a recused designee fails closed until a valid designation exists (1274.135969ms)
+✖ PGlite F1 a designee who recuses leaves the decision closed until another designation (1130.232241ms)
+✖ PGlite F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (1263.618939ms)
+✖ PGlite F7 a recusal binds every candidate for the same model, and a revision cannot shed it (1223.078313ms)
+✖ PGlite F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (1889.783673ms)
+✖ PGlite F3 withdrawal before any decision works; after any curator decision it is refused (1364.463551ms)
+✖ PGlite F3 with F6: a withdrawal held before a curator decision is refused when published after it (1190.702701ms)
+✖ memory F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (313.427837ms)
+✖ memory F6 the curator publishes a held submission and alone sees the sealed refusal (102.538444ms)
+✖ memory F6 a curator's own submission is not held and sees its refusal directly (54.135302ms)
+✖ memory F6 a submitter withdraws a held submission with the same reply (46.462738ms)
+✔ memory F6 a withdrawal of a published candidate is held, then published by the curator (43.216555ms)
+✖ memory F6 held submissions stay out of export, search, inspect and the ledger (47.677571ms)
+✖ memory F6 a restored store carries no held submissions (24.870107ms)
+✖ memory F10 a sealed timestamp cannot be published in an author-chosen time field (97.728627ms)
+✖ memory F10 act times are bound to the operation clock; only the clock itself is exempt (63.734857ms)
+✖ PGlite F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (3467.681372ms)
+✖ PGlite F6 the curator publishes a held submission and alone sees the sealed refusal (1721.495476ms)
+✖ PGlite F6 a curator's own submission is not held and sees its refusal directly (1612.263467ms)
+✖ PGlite F6 a submitter withdraws a held submission with the same reply (1608.689095ms)
+✔ PGlite F6 a withdrawal of a published candidate is held, then published by the curator (1775.027702ms)
+✖ PGlite F6 held submissions stay out of export, search, inspect and the ledger (1742.946455ms)
+✖ PGlite F6 a restored store carries no held submissions (1578.982789ms)
+✖ PGlite F10 a sealed timestamp cannot be published in an author-chosen time field (2090.126702ms)
+✖ PGlite F10 act times are bound to the operation clock; only the clock itself is exempt (1934.330025ms)
+✖ F13a a strict NodeNext consumer narrows admission read rows by recordType (4905.007838ms)
+✖ memory F2 before release, every public view is the same with or without a sealed coverage gap (4850.983002ms)
+✖ memory F2 after release the Core record shows the released gap as incomplete in every view (2256.245699ms)
+✖ memory F2 a gap cited in the decision shows with its clause, before and after any release (80.458752ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (core) (39.020219ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (both) (42.547125ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (partial) (30.939547ms)
+✖ memory F5 a package rejected at intake cannot be admitted to Core (superseded) (44.681267ms)
+✖ memory F5 a rejected package may get a Registry record that implies no file (28.885312ms)
+✖ memory F5 restore refuses a Core admission whose intake was rejected (63.847186ms)
+✖ memory F4 a later decline leaves the Core record in history, no longer current (N2) (74.207401ms)
+✖ memory F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (40.404946ms)
+✖ memory F4 Core superseded by Core: the new record replaces the old one (38.285379ms)
+✖ memory F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (42.586134ms)
+✖ PGlite F2 before release, every public view is the same with or without a sealed coverage gap (8029.922438ms)
+✖ PGlite F2 after release the Core record shows the released gap as incomplete in every view (3609.411063ms)
+✖ PGlite F2 a gap cited in the decision shows with its clause, before and after any release (1574.793672ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (core) (1402.889265ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (both) (1464.481005ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (partial) (1378.008898ms)
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (superseded) (1542.150328ms)
+✖ PGlite F5 a rejected package may get a Registry record that implies no file (1337.010657ms)
+✖ PGlite F5 restore refuses a Core admission whose intake was rejected (1466.363402ms)
+✖ PGlite F4 a later decline leaves the Core record in history, no longer current (N2) (1866.916431ms)
+✖ PGlite F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (1668.29633ms)
+✖ PGlite F4 Core superseded by Core: the new record replaces the old one (1684.678261ms)
+✖ PGlite F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (1844.544319ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 2
+ℹ fail 65
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54844.504261
+
+✖ failing tests:
+
+test at test/support/admission/r4-governance.mjs:182:3
+✖ memory F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (69.812514ms)
+  AssertionError [ERR_ASSERTION]: asg {"status":"succeeded","operationRef":"asg","replayed":false,"receipt":{"operationRef":"asg","type":"records.create","actorId":"B","capabilityId":"B-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4b3bdbfd8e585b3b439a8d6a5ed8176a39a6f21c43be0ef1babe22e4d34e4305","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000002200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002206","previousRevisionId":null}],"events":{"first":3,"last":3}}}
+      at Object.call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:187:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:192:3
+✖ memory F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (18.158799ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:196:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:210:3
+✖ memory F1 a recused curator cannot review, assess, recuse or decide (14.805284ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:214:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:237:3
+✖ memory F8 a self-recusal cannot name a replacement; only another eligible curator designates (22.578149ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:243:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:286:3
+✖ memory F1 a mutual recusal or a recused designee fails closed until a valid designation exists (11.789545ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:290:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:304:3
+✖ memory F1 a designee who recuses leaves the decision closed until another designation (4.896631ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:308:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:336:3
+✖ memory F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (11.100853ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:340:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:367:3
+✖ memory F7 a recusal binds every candidate for the same model, and a revision cannot shed it (12.066785ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:372:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:428:3
+✖ memory F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (119.029928ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'withdraw',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 12,
+  +       last: 12
+  +     },
+  +     operationRef: 'withdraw',
+  +     requestDigest: 'b14060c71fde498f2b6dd22853c546fda0f7a4db73c5a1da06b82b0f58519ef1',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000002109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000002109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at refused (file://<scratch>:120:12)
+      at async TestContext.<anonymous> (file://<scratch>:443:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'withdraw', replayed: false, receipt: { operationRef: 'withdraw', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'b14060c71fde498f2b6dd22853c546fda0f7a4db73c5a1da06b82b0f58519ef1', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'withdraw' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:448:3
+✖ memory F3 withdrawal before any decision works; after any curator decision it is refused (26.92858ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'withdraw-again',
+  +   receipt: {
+  +     actorId: 'submitter-2',
+  +     capabilityId: 'grant-2-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 5,
+  +       last: 5
+  +     },
+  +     operationRef: 'withdraw-again',
+  +     requestDigest: '7168a705e074e5798b49b07fb4e5bc541908a4afad530f145c67d4ff8f069a21',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000004209',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000004209'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at Object.refused [as heldRefused] (file://<scratch>:120:12)
+      at async TestContext.<anonymous> (file://<scratch>:459:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'withdraw-again', replayed: false, receipt: { operationRef: 'withdraw-again', type: 'records.create', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '7168a705e074e5798b49b07fb4e5bc541908a4afad530f145c67d4ff8f069a21', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'withdraw-again' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:494:3
+✖ memory F3 with F6: a withdrawal held before a curator decision is refused when published after it (9.684627ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'withdraw-held',
+  +   receipt: {
+  +     actorId: 'submitter-2',
+  +     capabilityId: 'grant-2-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 3,
+  +       last: 3
+  +     },
+  +     operationRef: 'withdraw-held',
+  +     requestDigest: '6c3debd361c5f5531cc000775930c929a381a5d401ae034a0d94fb307e05ccea',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000002209',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000002209'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:500:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'withdraw-held', replayed: false, receipt: { operationRef: 'withdraw-held', type: 'records.create', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '6c3debd361c5f5531cc000775930c929a381a5d401ae034a0d94fb307e05ccea', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'withdraw-held' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:182:3
+✖ PGlite F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (2634.790478ms)
+  AssertionError [ERR_ASSERTION]: asg {"status":"succeeded","operationRef":"asg","replayed":false,"receipt":{"operationRef":"asg","type":"records.create","actorId":"B","capabilityId":"B-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4b3bdbfd8e585b3b439a8d6a5ed8176a39a6f21c43be0ef1babe22e4d34e4305","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000002200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002206","previousRevisionId":null}],"events":{"first":3,"last":3}}}
+      at Object.call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:187:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:192:3
+✖ PGlite F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (1318.306279ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:196:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:210:3
+✖ PGlite F1 a recused curator cannot review, assess, recuse or decide (1321.312056ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:214:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:237:3
+✖ PGlite F8 a self-recusal cannot name a replacement; only another eligible curator designates (1148.567549ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:243:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:286:3
+✖ PGlite F1 a mutual recusal or a recused designee fails closed until a valid designation exists (1274.135969ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:290:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:304:3
+✖ PGlite F1 a designee who recuses leaves the decision closed until another designation (1130.232241ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:308:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:336:3
+✖ PGlite F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (1263.618939ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:340:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:367:3
+✖ PGlite F7 a recusal binds every candidate for the same model, and a revision cannot shed it (1223.078313ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:372:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:428:3
+✖ PGlite F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (1889.783673ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'withdraw',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 12,
+  +       last: 12
+  +     },
+  +     operationRef: 'withdraw',
+  +     requestDigest: 'b14060c71fde498f2b6dd22853c546fda0f7a4db73c5a1da06b82b0f58519ef1',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000002109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000002109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at refused (file://<scratch>:120:12)
+      at async TestContext.<anonymous> (file://<scratch>:443:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'withdraw', replayed: false, receipt: { operationRef: 'withdraw', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'b14060c71fde498f2b6dd22853c546fda0f7a4db73c5a1da06b82b0f58519ef1', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'withdraw' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:448:3
+✖ PGlite F3 withdrawal before any decision works; after any curator decision it is refused (1364.463551ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'withdraw-again',
+  +   receipt: {
+  +     actorId: 'submitter-2',
+  +     capabilityId: 'grant-2-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 5,
+  +       last: 5
+  +     },
+  +     operationRef: 'withdraw-again',
+  +     requestDigest: '7168a705e074e5798b49b07fb4e5bc541908a4afad530f145c67d4ff8f069a21',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000004209',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000004209'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at Object.refused [as heldRefused] (file://<scratch>:120:12)
+      at async TestContext.<anonymous> (file://<scratch>:459:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'withdraw-again', replayed: false, receipt: { operationRef: 'withdraw-again', type: 'records.create', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '7168a705e074e5798b49b07fb4e5bc541908a4afad530f145c67d4ff8f069a21', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'withdraw-again' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:494:3
+✖ PGlite F3 with F6: a withdrawal held before a curator decision is refused when published after it (1190.702701ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'withdraw-held',
+  +   receipt: {
+  +     actorId: 'submitter-2',
+  +     capabilityId: 'grant-2-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 3,
+  +       last: 3
+  +     },
+  +     operationRef: 'withdraw-held',
+  +     requestDigest: '6c3debd361c5f5531cc000775930c929a381a5d401ae034a0d94fb307e05ccea',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000002209',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000002209'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:500:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'withdraw-held', replayed: false, receipt: { operationRef: 'withdraw-held', type: 'records.create', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '6c3debd361c5f5531cc000775930c929a381a5d401ae034a0d94fb307e05ccea', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'withdraw-held' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:102:3
+✖ memory F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (313.427837ms)
+  AssertionError [ERR_ASSERTION]: submit: {"status":"invalid","operationRef":"submit-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'submit-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:131:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'submit-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'submit-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:160:3
+✖ memory F6 the curator publishes a held submission and alone sees the sealed refusal (102.538444ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'held-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:165:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'held-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'held-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:220:3
+✖ memory F6 a curator's own submission is not held and sees its refusal directly (54.135302ms)
+  TypeError: ops.listHeld is not a function
+      at Object.held (file://<scratch>:55:30)
+      at TestContext.<anonymous> (file://<scratch>:238:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/support/admission/r4-holdpriv.mjs:249:3
+✖ memory F6 a submitter withdraws a held submission with the same reply (46.462738ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'to-withdraw',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'to-withdraw',
+  +     requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:254:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'to-withdraw', replayed: false, receipt: { operationRef: 'to-withdraw', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'to-withdraw' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:297:3
+✖ memory F6 held submissions stay out of export, search, inspect and the ledger (47.677571ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'canary',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'canary',
+  +     requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:303:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'canary', replayed: false, receipt: { operationRef: 'canary', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'canary' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:322:3
+✖ memory F6 a restored store carries no held submissions (24.870107ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'held-only',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'held-only',
+  +     requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:327:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'held-only', replayed: false, receipt: { operationRef: 'held-only', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'held-only' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:344:3
+✖ memory F10 a sealed timestamp cannot be published in an author-chosen time field (97.728627ms)
+  AssertionError [ERR_ASSERTION]: "2037-06-30T08:04:27.913Z"
+  + actual - expected
+  
+    {
+  +   operationRef: 'dec-future',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 21,
+  +       last: 21
+  +     },
+  +     operationRef: 'dec-future',
+  +     requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'dec-future',
+  -   status: 'invalid'
+    }
+  
+      at refuse (file://<scratch>:358:14)
+      at async TestContext.<anonymous> (file://<scratch>:362:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'dec-future', replayed: false, receipt: { operationRef: 'dec-future', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'dec-future', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:373:3
+✖ memory F10 act times are bound to the operation clock; only the clock itself is exempt (63.734857ms)
+  AssertionError [ERR_ASSERTION]: {"status":"succeeded","operationRef":"policy-past","replayed":false,"receipt":{"operationRef":"policy-past","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"1343029bcb504a008926c61ebf9fc65c512d16f7b21ac5170d68334c9e54c123","revisions":[{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","previousRevisionId":null}],"events":{"first":19,"last":19}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at TestContext.<anonymous> (file://<scratch>:383:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:102:3
+✖ PGlite F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (3467.681372ms)
+  AssertionError [ERR_ASSERTION]: submit: {"status":"invalid","operationRef":"submit-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'submit-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:131:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'submit-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'submit-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:160:3
+✖ PGlite F6 the curator publishes a held submission and alone sees the sealed refusal (1721.495476ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'held-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:165:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'held-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'held-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:220:3
+✖ PGlite F6 a curator's own submission is not held and sees its refusal directly (1612.263467ms)
+  TypeError: ops.listHeld is not a function
+      at Object.held (file://<scratch>:55:30)
+      at TestContext.<anonymous> (file://<scratch>:238:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/support/admission/r4-holdpriv.mjs:249:3
+✖ PGlite F6 a submitter withdraws a held submission with the same reply (1608.689095ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'to-withdraw',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'to-withdraw',
+  +     requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:254:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'to-withdraw', replayed: false, receipt: { operationRef: 'to-withdraw', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'to-withdraw' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:297:3
+✖ PGlite F6 held submissions stay out of export, search, inspect and the ledger (1742.946455ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'canary',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'canary',
+  +     requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:303:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'canary', replayed: false, receipt: { operationRef: 'canary', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'canary' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:322:3
+✖ PGlite F6 a restored store carries no held submissions (1578.982789ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'held-only',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'held-only',
+  +     requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:327:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'held-only', replayed: false, receipt: { operationRef: 'held-only', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'held-only' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:344:3
+✖ PGlite F10 a sealed timestamp cannot be published in an author-chosen time field (2090.126702ms)
+  AssertionError [ERR_ASSERTION]: "2037-06-30T08:04:27.913Z"
+  + actual - expected
+  
+    {
+  +   operationRef: 'dec-future',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 21,
+  +       last: 21
+  +     },
+  +     operationRef: 'dec-future',
+  +     requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'dec-future',
+  -   status: 'invalid'
+    }
+  
+      at refuse (file://<scratch>:358:14)
+      at async TestContext.<anonymous> (file://<scratch>:362:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'dec-future', replayed: false, receipt: { operationRef: 'dec-future', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'dec-future', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:373:3
+✖ PGlite F10 act times are bound to the operation clock; only the clock itself is exempt (1934.330025ms)
+  AssertionError [ERR_ASSERTION]: {"status":"succeeded","operationRef":"policy-past","replayed":false,"receipt":{"operationRef":"policy-past","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"1343029bcb504a008926c61ebf9fc65c512d16f7b21ac5170d68334c9e54c123","revisions":[{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","previousRevisionId":null}],"events":{"first":19,"last":19}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at TestContext.<anonymous> (file://<scratch>:383:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/admission-r4-holdpriv.test.mjs:13:1
+✖ F13a a strict NodeNext consumer narrows admission read rows by recordType (4905.007838ms)
+  AssertionError [ERR_ASSERTION]: test/support/admission/r4-types/consumer.mts(3,66): error TS2305: Module '"tessera/persistence"' has no exported member 'HeldSubmission'.
+  test/support/admission/r4-types/consumer.mts(3,95): error TS2305: Module '"tessera/persistence"' has no exported member 'SubmissionResult'.
+  test/support/admission/r4-types/consumer.mts(9,38): error TS2339: Property 'disposition' does not exist on type 'AdmissionRecord'.
+    Property 'disposition' does not exist on type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }'.
+  test/support/admission/r4-types/consumer.mts(10,9): error TS2322: Type 'AdmissionRecord' is not assignable to type 'AdmissionDecisionRecord'.
+    Type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }' is not assignable to type 'AdmissionDecisionRecord'.
+      Type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }' is not assignable to type 'Envelope<"admission-decision"> & Assessed & { decisionId: `urn:tessera:admission-decision:${string}`; candidate: CandidatePin; scope: string; policy: PolicyUse; rationale: string; ... 6 more ...; disclosure: AdmissionDisclosure; } & { ...; }'.
+        Type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }' is not assignable to type 'Envelope<"admission-decision">'.
+          Types of property 'recordType' are incompatible.
+            Type '"admission-policy"' is not assignable to type '"admission-decision"'.
+  test/support/admission/r4-types/consumer.mts(13,36): error TS2339: Property 'proposedScope' does not exist on type 'AdmissionRecord'.
+    Property 'proposedScope' does not exist on type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }'.
+  test/support/admission/r4-types/consumer.mts(30,3): error TS2578: Unused '@ts-expect-error' directive.
+  test/support/admission/r4-types/consumer.mts(35,32): error TS2339: Property 'listHeld' does not exist on type 'AdmissionOperations'.
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file://<scratch>:20:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:178:3
+✖ memory F2 before release, every public view is the same with or without a sealed coverage gap (4850.983002ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file://<scratch>:192:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:196:3
+✖ memory F2 after release the Core record shows the released gap as incomplete in every view (2256.245699ms)
+  AssertionError [ERR_ASSERTION]: record
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:574d40f4-055b-452b-9717-ccf20368d0b8',
+  -     findingRevisionId: 'urn:tessera:revision:65710b99-7a43-46d4-853d-6013d5a8bc5f',
+  -     source: 'finding'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:209:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:574d40f4-055b-452b-9717-ccf20368d0b8', findingRevisionId: 'urn:tessera:revision:65710b99-7a43-46d4-853d-6013d5a8bc5f', coverage: 'incomplete', source: 'finding' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:223:3
+✖ memory F2 a gap cited in the decision shows with its clause, before and after any release (80.458752ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     clauseKey: 'limited',
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:7ce91f94-9f6c-43ab-80b8-a8d1a0d54bfb',
+  -     findingRevisionId: 'urn:tessera:revision:dfa8c18d-9950-4db3-b2c0-b79936eb9104',
+  -     source: 'decision'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:232:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:7ce91f94-9f6c-43ab-80b8-a8d1a0d54bfb', findingRevisionId: 'urn:tessera:revision:dfa8c18d-9950-4db3-b2c0-b79936eb9104', coverage: 'incomplete', source: 'decision', clauseKey: 'limited' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (core) (39.020219ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"aea27dbf96e03f950e497faa56296faf8032833bef1a41fe3fcb6ccbdacd622e","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (both) (42.547125ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"c9d5d9b1f45e4e76803afef54ac2d5ad29438a58d99b484a4ea072e55457e9a0","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null},{"recordType":"registry-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001111","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001111","previousRevisionId":null}],"events":{"first":11,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (partial) (30.939547ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"7c0d5907e579f3cabeedf7c2a919d51cbe9e2c1441b94513d6f07edf80e78165","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ memory F5 a package rejected at intake cannot be admitted to Core (superseded) (44.681267ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"286296edb1c06a3ba44bcf02420dc92b4ce4ec120a9ef42157146b21daebbc4a","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":12,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:279:3
+✖ memory F5 a rejected package may get a Registry record that implies no file (28.885312ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file://<scratch>:301:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:309:3
+✖ memory F5 restore refuses a Core admission whose intake was rejected (63.847186ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'core'
+  
+      at TestContext.<anonymous> (file://<scratch>:323:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'core',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:351:3
+✖ memory F4 a later decline leaves the Core record in history, no longer current (N2) (74.207401ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:360:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:371:3
+✖ memory F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (40.404946ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'historical-registry',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001111',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001111'
+  -     },
+  -     relation: 'earlier-record'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:388:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'earlier-record', archiveClass: 'historical-registry', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:415:3
+✖ memory F4 Core superseded by Core: the new record replaces the old one (38.285379ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'core',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001110',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001110'
+  -     },
+  -     relation: 'replaces'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:421:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'replaces', archiveClass: 'core', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:431:3
+✖ memory F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (42.586134ms)
+  AssertionError [ERR_ASSERTION]: core-archive-record
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:438:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:178:3
+✖ PGlite F2 before release, every public view is the same with or without a sealed coverage gap (8029.922438ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file://<scratch>:192:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:196:3
+✖ PGlite F2 after release the Core record shows the released gap as incomplete in every view (3609.411063ms)
+  AssertionError [ERR_ASSERTION]: record
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:60235b62-79ba-4e3d-9326-6054cac4942d',
+  -     findingRevisionId: 'urn:tessera:revision:4439e12d-2363-4494-847f-18a6654887f6',
+  -     source: 'finding'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:209:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:60235b62-79ba-4e3d-9326-6054cac4942d', findingRevisionId: 'urn:tessera:revision:4439e12d-2363-4494-847f-18a6654887f6', coverage: 'incomplete', source: 'finding' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:223:3
+✖ PGlite F2 a gap cited in the decision shows with its clause, before and after any release (1574.793672ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     clauseKey: 'limited',
+  -     coverage: 'incomplete',
+  -     findingId: 'urn:tessera:finding:cf93024e-5851-4155-8878-bd5cfce8e726',
+  -     findingRevisionId: 'urn:tessera:revision:d29e7d07-7415-44b3-a938-547e3716fee6',
+  -     source: 'decision'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:232:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { findingId: 'urn:tessera:finding:cf93024e-5851-4155-8878-bd5cfce8e726', findingRevisionId: 'urn:tessera:revision:d29e7d07-7415-44b3-a938-547e3716fee6', coverage: 'incomplete', source: 'decision', clauseKey: 'limited' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (core) (1402.889265ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"63bdd3bd1e5329da8c52ef6a0d3b911db37200db43cb09164b910b3923c2449a","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (both) (1464.481005ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"0cfa4370dea83df3e75d7b07d8850cd1e3060658543643811e2a5ecd009b9d96","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null},{"recordType":"registry-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001111","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001111","previousRevisionId":null}],"events":{"first":11,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (partial) (1378.008898ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"18a73581bb832ec6e7dacd39b31552f18b4e2d3d14fbd1ad718be88403f9d0f7","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":11,"last":12}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:266:5
+✖ PGlite F5 a package rejected at intake cannot be admitted to Core (superseded) (1542.150328ms)
+  AssertionError [ERR_ASSERTION]: core-from-rejected {"status":"succeeded","operationRef":"core-from-rejected","replayed":false,"receipt":{"operationRef":"core-from-rejected","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"cf65e4fecdaa6190a1acc585ce0a886595e16be9ed53f5fa64678721d3f79c2f","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001110","previousRevisionId":null}],"events":{"first":12,"last":13}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at Object.call (file://<scratch>:49:12)
+      at async TestContext.<anonymous> (file://<scratch>:273:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:279:3
+✖ PGlite F5 a rejected package may get a Registry record that implies no file (1337.010657ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  
+  undefined !== []
+  
+      at TestContext.<anonymous> (file://<scratch>:301:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:309:3
+✖ PGlite F5 restore refuses a Core admission whose intake was rejected (1466.363402ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'core'
+  
+      at TestContext.<anonymous> (file://<scratch>:323:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'core',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:351:3
+✖ PGlite F4 a later decline leaves the Core record in history, no longer current (N2) (1866.916431ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:360:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:371:3
+✖ PGlite F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (1668.29633ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'historical-registry',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001111',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001111'
+  -     },
+  -     relation: 'earlier-record'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:388:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'earlier-record', archiveClass: 'historical-registry', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:415:3
+✖ PGlite F4 Core superseded by Core: the new record replaces the old one (1684.678261ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     archiveClass: 'core',
+  -     archiveRecord: {
+  -       archiveRecordId: 'urn:tessera:archive-record:00000000-0000-4000-8000-000000001110',
+  -       archiveRecordRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001110'
+  -     },
+  -     relation: 'replaces'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file://<scratch>:421:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ { relation: 'replaces', archiveClass: 'core', archiveRecord: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-records.mjs:431:3
+✖ PGlite F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (1844.544319ms)
+  AssertionError [ERR_ASSERTION]: core-archive-record
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file://<scratch>:438:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1

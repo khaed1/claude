@@ -1,0 +1,4 @@
+concurrent: succeeded/ conflict/stale-revision
+intakes=10 revisions=71 decide=succeeded ms=10
+intakes=40 revisions=253 decide=succeeded ms=27
+intakes=80 revisions=495 decide=succeeded ms=51

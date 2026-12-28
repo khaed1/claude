@@ -1,0 +1,9 @@
+B publishes c1: succeeded
+A self-recuses: succeeded
+withdraw c1 held: {"status":"received","operationRef":"wd"}
+A lists: other-subject
+A publish same-subject: denied/denied
+A reject same-subject: denied/denied
+A publish withdrawal of c1: denied/denied
+A publish other-subject: succeeded
+A publish replay of published 'submit': denied/denied

@@ -1,0 +1,14 @@
+control (no seal, unmodified)                                          succeeded 
+control (seal os.system, unmodified)                                   succeeded export-has-seal:false
+F10 past timestamp seal in rationale                                   invalid/invalid-record export-has-seal:false
+F10 past timestamp seal as decidedAt (earlier than clock)              invalid/invalid-record export-has-seal:false
+F10 future timestamp seal as decidedAt                                 invalid/invalid-record export-has-seal:false
+F10 seal equals operation clock, decidedAt = clock                     succeeded export-has-seal:true
+F10 seal equals operation clock, in rationale                          invalid/invalid-record export-has-seal:true
+F11 short seal 'os.system' vs 'The loader calls os.system'             invalid/invalid-record export-has-seal:false
+F11 short seal 'os.system' vs 'OS: System notes'                       invalid/invalid-record export-has-seal:false
+F11 short seal 'os.system' vs 'those systems'                          succeeded export-has-seal:false
+F11 seal 'eval' vs 'evaluation of eval results'                        invalid/invalid-record export-has-seal:false
+F12 5-word excerpt of 6+ word seal                                     succeeded export-has-seal:false
+F12 paraphrase                                                         succeeded export-has-seal:false
+id-shaped seal as decisionId                                           succeeded export-has-seal:true

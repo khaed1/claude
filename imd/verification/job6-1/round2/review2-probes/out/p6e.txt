@@ -1,0 +1,6 @@
+policy succeeded
+hold at 10:00: {"status":"received","operationRef":"s"}
+publish after submitter grant expired: succeeded
+receipt: succeeded submitter-x short-submit 2026-03-02T00:00:00.000Z
+hold #2: {"status":"received","operationRef":"s2"}
+publish after grant revoked: succeeded

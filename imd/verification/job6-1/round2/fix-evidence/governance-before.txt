@@ -1,0 +1,402 @@
+# commit 9756a89601d32158b7ed3caf33ff5be8d9589084 with src unchanged (git diff -- src empty: yes); new tests only
+✖ memory F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (33.330074ms)
+✖ memory F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (14.045342ms)
+✖ memory F1 a recused curator cannot review, assess, recuse or decide (8.148499ms)
+✖ memory F8 a self-recusal cannot name a replacement; only another eligible curator designates (7.33842ms)
+✖ memory F1 a mutual recusal or a recused designee fails closed until a valid designation exists (5.276762ms)
+✖ memory F1 a designee who recuses leaves the decision closed until another designation (4.422789ms)
+✖ memory F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (10.378508ms)
+✖ memory F7 a recusal binds every candidate for the same model, and a revision cannot shed it (10.491899ms)
+✖ memory F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (78.610534ms)
+✖ memory F3 withdrawal before any decision works; after any curator decision it is refused (14.888277ms)
+✖ PGlite F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (1795.872657ms)
+✖ PGlite F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (965.230983ms)
+✖ PGlite F1 a recused curator cannot review, assess, recuse or decide (902.990125ms)
+✖ PGlite F8 a self-recusal cannot name a replacement; only another eligible curator designates (863.973737ms)
+✖ PGlite F1 a mutual recusal or a recused designee fails closed until a valid designation exists (920.138871ms)
+✖ PGlite F1 a designee who recuses leaves the decision closed until another designation (885.148696ms)
+✖ PGlite F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (844.444263ms)
+✖ PGlite F7 a recusal binds every candidate for the same model, and a revision cannot shed it (886.467676ms)
+✖ PGlite F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (1565.070265ms)
+✖ PGlite F3 withdrawal before any decision works; after any curator decision it is refused (1115.088799ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 0
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11948.988299
+
+✖ failing tests:
+
+test at test/support/admission/r4-governance.mjs:154:3
+✖ memory F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (33.330074ms)
+  AssertionError [ERR_ASSERTION]: asg {"status":"succeeded","operationRef":"asg","replayed":false,"receipt":{"operationRef":"asg","type":"records.create","actorId":"B","capabilityId":"B-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4b3bdbfd8e585b3b439a8d6a5ed8176a39a6f21c43be0ef1babe22e4d34e4305","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000002200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002206","previousRevisionId":null}],"events":{"first":3,"last":3}}}
+      at Object.call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:159:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:164:3
+✖ memory F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (14.045342ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:168:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:182:3
+✖ memory F1 a recused curator cannot review, assess, recuse or decide (8.148499ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:186:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:209:3
+✖ memory F8 a self-recusal cannot name a replacement; only another eligible curator designates (7.33842ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:215:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:258:3
+✖ memory F1 a mutual recusal or a recused designee fails closed until a valid designation exists (5.276762ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:262:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:276:3
+✖ memory F1 a designee who recuses leaves the decision closed until another designation (4.422789ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:280:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:308:3
+✖ memory F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (10.378508ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:312:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:339:3
+✖ memory F7 a recusal binds every candidate for the same model, and a revision cannot shed it (10.491899ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:344:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:400:3
+✖ memory F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (78.610534ms)
+  AssertionError [ERR_ASSERTION]: withdraw {"status":"succeeded","operationRef":"withdraw","replayed":false,"receipt":{"operationRef":"withdraw","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"b14060c71fde498f2b6dd22853c546fda0f7a4db73c5a1da06b82b0f58519ef1","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000002109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002109","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:415:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:420:3
+✖ memory F3 withdrawal before any decision works; after any curator decision it is refused (14.888277ms)
+  AssertionError [ERR_ASSERTION]: withdraw-again {"status":"succeeded","operationRef":"withdraw-again","replayed":false,"receipt":{"operationRef":"withdraw-again","type":"records.create","actorId":"submitter-2","capabilityId":"grant-2-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"7168a705e074e5798b49b07fb4e5bc541908a4afad530f145c67d4ff8f069a21","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000004209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000004209","previousRevisionId":null}],"events":{"first":5,"last":5}}}
+      at Object.call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:431:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:154:3
+✖ PGlite F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (1795.872657ms)
+  AssertionError [ERR_ASSERTION]: asg {"status":"succeeded","operationRef":"asg","replayed":false,"receipt":{"operationRef":"asg","type":"records.create","actorId":"B","capabilityId":"B-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4b3bdbfd8e585b3b439a8d6a5ed8176a39a6f21c43be0ef1babe22e4d34e4305","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000002200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002206","previousRevisionId":null}],"events":{"first":3,"last":3}}}
+      at Object.call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:159:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:164:3
+✖ PGlite F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (965.230983ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:168:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:182:3
+✖ PGlite F1 a recused curator cannot review, assess, recuse or decide (902.990125ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:186:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:209:3
+✖ PGlite F8 a self-recusal cannot name a replacement; only another eligible curator designates (863.973737ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:215:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:258:3
+✖ PGlite F1 a mutual recusal or a recused designee fails closed until a valid designation exists (920.138871ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:262:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:276:3
+✖ PGlite F1 a designee who recuses leaves the decision closed until another designation (885.148696ms)
+  AssertionError [ERR_ASSERTION]: self-a {"status":"denied","operationRef":"self-a","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:280:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:308:3
+✖ PGlite F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (844.444263ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:312:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:339:3
+✖ PGlite F7 a recusal binds every candidate for the same model, and a revision cannot shed it (886.467676ms)
+  AssertionError [ERR_ASSERTION]: self {"status":"denied","operationRef":"self","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:71:14)
+      at async TestContext.<anonymous> (file://<scratch>:344:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:400:3
+✖ PGlite F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (1565.070265ms)
+  AssertionError [ERR_ASSERTION]: withdraw {"status":"succeeded","operationRef":"withdraw","replayed":false,"receipt":{"operationRef":"withdraw","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"b14060c71fde498f2b6dd22853c546fda0f7a4db73c5a1da06b82b0f58519ef1","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000002109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000002109","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:415:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-governance.mjs:420:3
+✖ PGlite F3 withdrawal before any decision works; after any curator decision it is refused (1115.088799ms)
+  AssertionError [ERR_ASSERTION]: withdraw-again {"status":"succeeded","operationRef":"withdraw-again","replayed":false,"receipt":{"operationRef":"withdraw-again","type":"records.create","actorId":"submitter-2","capabilityId":"grant-2-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"7168a705e074e5798b49b07fb4e5bc541908a4afad530f145c67d4ff8f069a21","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000004209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000004209","previousRevisionId":null}],"events":{"first":5,"last":5}}}
+      at Object.call (file://<scratch>:74:12)
+      at async TestContext.<anonymous> (file://<scratch>:431:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+# exit 1

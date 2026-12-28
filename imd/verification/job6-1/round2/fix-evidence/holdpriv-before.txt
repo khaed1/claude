@@ -1,0 +1,577 @@
+# r4-holdpriv suite on UNCHANGED commit 9756a89601d32158b7ed3caf33ff5be8d9589084: only the new test files were copied in (git status: ?? test/admission-r4-holdpriv.test.mjs ?? test/support/admission/r4-holdpriv.mjs ?? test/support/admission/r4-types/ )
+✖ memory F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (344.292518ms)
+✖ memory F6 the curator publishes a held submission and alone sees the sealed refusal (53.887725ms)
+✖ memory F6 a curator's own submission is not held and sees its refusal directly (62.489446ms)
+✖ memory F6 a submitter withdraws a held submission with the same reply (41.451637ms)
+✔ memory F6 a withdrawal of a published candidate is held, then published by the curator (51.15793ms)
+✖ memory F6 held submissions stay out of export, search, inspect and the ledger (47.923707ms)
+✖ memory F6 a restored store carries no held submissions (33.101066ms)
+✖ memory F10 a sealed timestamp cannot be published in an author-chosen time field (87.267113ms)
+✖ memory F10 act times are bound to the operation clock; only the clock itself is exempt (45.755068ms)
+✖ PGlite F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (3411.298409ms)
+✖ PGlite F6 the curator publishes a held submission and alone sees the sealed refusal (1645.720486ms)
+✖ PGlite F6 a curator's own submission is not held and sees its refusal directly (1521.844255ms)
+✖ PGlite F6 a submitter withdraws a held submission with the same reply (1460.088052ms)
+✔ PGlite F6 a withdrawal of a published candidate is held, then published by the curator (1649.232954ms)
+✖ PGlite F6 held submissions stay out of export, search, inspect and the ledger (1510.031865ms)
+✖ PGlite F6 a restored store carries no held submissions (1463.820591ms)
+✖ PGlite F10 a sealed timestamp cannot be published in an author-chosen time field (1975.06224ms)
+✖ PGlite F10 act times are bound to the operation clock; only the clock itself is exempt (1854.352409ms)
+✖ F13a a strict NodeNext consumer narrows admission read rows by recordType (4368.381077ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 2
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22940.278306
+
+✖ failing tests:
+
+test at test/support/admission/r4-holdpriv.mjs:102:3
+✖ memory F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (344.292518ms)
+  AssertionError [ERR_ASSERTION]: submit: {"status":"invalid","operationRef":"submit-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'submit-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:131:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'submit-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'submit-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:160:3
+✖ memory F6 the curator publishes a held submission and alone sees the sealed refusal (53.887725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'held-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:165:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'held-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'held-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:220:3
+✖ memory F6 a curator's own submission is not held and sees its refusal directly (62.489446ms)
+  TypeError: ops.listHeld is not a function
+      at Object.held (file://<scratch>:55:30)
+      at TestContext.<anonymous> (file://<scratch>:238:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/support/admission/r4-holdpriv.mjs:249:3
+✖ memory F6 a submitter withdraws a held submission with the same reply (41.451637ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'to-withdraw',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'to-withdraw',
+  +     requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:254:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'to-withdraw', replayed: false, receipt: { operationRef: 'to-withdraw', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'to-withdraw' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:297:3
+✖ memory F6 held submissions stay out of export, search, inspect and the ledger (47.923707ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'canary',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'canary',
+  +     requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:303:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'canary', replayed: false, receipt: { operationRef: 'canary', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'canary' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:322:3
+✖ memory F6 a restored store carries no held submissions (33.101066ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'held-only',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'held-only',
+  +     requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:327:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'held-only', replayed: false, receipt: { operationRef: 'held-only', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'held-only' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:344:3
+✖ memory F10 a sealed timestamp cannot be published in an author-chosen time field (87.267113ms)
+  AssertionError [ERR_ASSERTION]: "2037-06-30T08:04:27.913Z"
+  + actual - expected
+  
+    {
+  +   operationRef: 'dec-future',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 21,
+  +       last: 21
+  +     },
+  +     operationRef: 'dec-future',
+  +     requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'dec-future',
+  -   status: 'invalid'
+    }
+  
+      at refuse (file://<scratch>:358:14)
+      at async TestContext.<anonymous> (file://<scratch>:362:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'dec-future', replayed: false, receipt: { operationRef: 'dec-future', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'dec-future', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:373:3
+✖ memory F10 act times are bound to the operation clock; only the clock itself is exempt (45.755068ms)
+  AssertionError [ERR_ASSERTION]: {"status":"succeeded","operationRef":"policy-past","replayed":false,"receipt":{"operationRef":"policy-past","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"1343029bcb504a008926c61ebf9fc65c512d16f7b21ac5170d68334c9e54c123","revisions":[{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","previousRevisionId":null}],"events":{"first":19,"last":19}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at TestContext.<anonymous> (file://<scratch>:383:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:102:3
+✖ PGlite F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (3411.298409ms)
+  AssertionError [ERR_ASSERTION]: submit: {"status":"invalid","operationRef":"submit-a","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'submit-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:131:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'submit-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'submit-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:160:3
+✖ PGlite F6 the curator publishes a held submission and alone sees the sealed refusal (1645.720486ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'invalid-record',
+  +     message: 'Admission operation failed'
+  +   },
+      operationRef: 'held-a',
+  +   status: 'invalid'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:165:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'invalid', operationRef: 'held-a', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    expected: { status: 'received', operationRef: 'held-a' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:220:3
+✖ PGlite F6 a curator's own submission is not held and sees its refusal directly (1521.844255ms)
+  TypeError: ops.listHeld is not a function
+      at Object.held (file://<scratch>:55:30)
+      at TestContext.<anonymous> (file://<scratch>:238:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/support/admission/r4-holdpriv.mjs:249:3
+✖ PGlite F6 a submitter withdraws a held submission with the same reply (1460.088052ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'to-withdraw',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'to-withdraw',
+  +     requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:254:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'to-withdraw', replayed: false, receipt: { operationRef: 'to-withdraw', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '3d7b86381248ec0acc9474ebf4966c03638edbf8b9cf3ca353b11a78dbaacf4c', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'to-withdraw' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:297:3
+✖ PGlite F6 held submissions stay out of export, search, inspect and the ledger (1510.031865ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'canary',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'canary',
+  +     requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:303:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'canary', replayed: false, receipt: { operationRef: 'canary', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'd96261882760899faee7ba5db0de53ba7f0f94d7144c60ad86672fc2db4b5ead', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'canary' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:322:3
+✖ PGlite F6 a restored store carries no held submissions (1463.820591ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'held-only',
+  +   receipt: {
+  +     actorId: 'submitter-1',
+  +     capabilityId: 'grant-1-admission.submit',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 14,
+  +       last: 14
+  +     },
+  +     operationRef: 'held-only',
+  +     requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000020104',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020100'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:327:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'held-only', replayed: false, receipt: { operationRef: 'held-only', type: 'records.create', actorId: 'submitter-1', capabilityId: 'grant-1-admission.submit', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: '0050bb0eebe83ea10cfda86a9195346ad3a89c648a0b72c7d45934c1bfd52da4', revisions: [Array], events: [Object] } },
+    expected: { status: 'received', operationRef: 'held-only' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:344:3
+✖ PGlite F10 a sealed timestamp cannot be published in an author-chosen time field (1975.06224ms)
+  AssertionError [ERR_ASSERTION]: "2037-06-30T08:04:27.913Z"
+  + actual - expected
+  
+    {
+  +   operationRef: 'dec-future',
+  +   receipt: {
+  +     actorId: 'steward',
+  +     capabilityId: 'grant-1-admission.decide',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 21,
+  +       last: 21
+  +     },
+  +     operationRef: 'dec-future',
+  +     requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'admission-decision',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001109',
+  +         subjectId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000001109'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  -   error: {
+  -     code: 'invalid-record',
+  -     message: 'Admission operation failed'
+      },
+  +   replayed: false,
+  +   status: 'succeeded'
+  -   operationRef: 'dec-future',
+  -   status: 'invalid'
+    }
+  
+      at refuse (file://<scratch>:358:14)
+      at async TestContext.<anonymous> (file://<scratch>:362:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'dec-future', replayed: false, receipt: { operationRef: 'dec-future', type: 'records.create', actorId: 'steward', capabilityId: 'grant-1-admission.decide', committedAt: '2026-03-01T10:00:00.000Z', requestDigest: 'ece4c5ce2cd486fbd80d64de98f622bda3f3f798105af0531e392c8cc0aaec75', revisions: [Array], events: [Object] } },
+    expected: { status: 'invalid', operationRef: 'dec-future', error: { code: 'invalid-record', message: 'Admission operation failed' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r4-holdpriv.mjs:373:3
+✖ PGlite F10 act times are bound to the operation clock; only the clock itself is exempt (1854.352409ms)
+  AssertionError [ERR_ASSERTION]: {"status":"succeeded","operationRef":"policy-past","replayed":false,"receipt":{"operationRef":"policy-past","type":"records.create","actorId":"steward","capabilityId":"grant-1-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"1343029bcb504a008926c61ebf9fc65c512d16f7b21ac5170d68334c9e54c123","revisions":[{"recordType":"admission-policy","subjectId":"urn:tessera:admission-policy:00000000-0000-4000-8000-000000001100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001101","previousRevisionId":null}],"events":{"first":19,"last":19}}}
+  + actual - expected
+  
+  + undefined
+  - 'invalid-record'
+  
+      at TestContext.<anonymous> (file://<scratch>:383:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/admission-r4-holdpriv.test.mjs:13:1
+✖ F13a a strict NodeNext consumer narrows admission read rows by recordType (4368.381077ms)
+  AssertionError [ERR_ASSERTION]: test/support/admission/r4-types/consumer.mts(3,66): error TS2305: Module '"tessera/persistence"' has no exported member 'HeldSubmission'.
+  test/support/admission/r4-types/consumer.mts(3,95): error TS2305: Module '"tessera/persistence"' has no exported member 'SubmissionResult'.
+  test/support/admission/r4-types/consumer.mts(9,38): error TS2339: Property 'disposition' does not exist on type 'AdmissionRecord'.
+    Property 'disposition' does not exist on type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }'.
+  test/support/admission/r4-types/consumer.mts(10,9): error TS2322: Type 'AdmissionRecord' is not assignable to type 'AdmissionDecisionRecord'.
+    Type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }' is not assignable to type 'AdmissionDecisionRecord'.
+      Type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }' is not assignable to type 'Envelope<"admission-decision"> & Assessed & { decisionId: `urn:tessera:admission-decision:${string}`; candidate: CandidatePin; scope: string; policy: PolicyUse; rationale: string; ... 6 more ...; disclosure: AdmissionDisclosure; } & { ...; }'.
+        Type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }' is not assignable to type 'Envelope<"admission-decision">'.
+          Types of property 'recordType' are incompatible.
+            Type '"admission-policy"' is not assignable to type '"admission-decision"'.
+  test/support/admission/r4-types/consumer.mts(13,36): error TS2339: Property 'proposedScope' does not exist on type 'AdmissionRecord'.
+    Property 'proposedScope' does not exist on type 'Envelope<"admission-policy"> & { previousRevisionId?: undefined; revisionReason?: undefined; } & { policyId: `urn:tessera:admission-policy:${string}`; policyVersion: string; title: string; archiveClasses: NonEmpty<...>; clauses: NonEmpty<...>; publishedBy: AdmissionAttribution; effectiveFrom: string; }'.
+  test/support/admission/r4-types/consumer.mts(30,3): error TS2578: Unused '@ts-expect-error' directive.
+  test/support/admission/r4-types/consumer.mts(35,32): error TS2339: Property 'listHeld' does not exist on type 'AdmissionOperations'.
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (file://<scratch>:20:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,4 @@
+registry: succeeded
+superseded -> core: succeeded
+new Core record links: [{"archiveClass":"historical-registry","archiveRecord":{"archiveRecordId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000001111","archiveRecordRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001111"},"relation":"earlier-record"}]
+registry view links: 2 decision {"decisionRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000001109","outcome":"registry"}

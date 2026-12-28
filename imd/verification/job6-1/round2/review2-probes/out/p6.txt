@@ -1,0 +1,21 @@
+1 replies: {"status":"received","operationRef":"dirty"} {"status":"received","operationRef":"clean"}
+1 mean ms/submit dirty vs clean: 0.326 0.296 0.389 0.367
+2 status dirty/clean before: unknown unknown
+3 publish dirty: invalid/invalid-record
+3 publish clean: succeeded
+3 status dirty/clean after: unknown succeeded
+3 submitter retries: {"status":"received","operationRef":"dirty"} {"status":"received","operationRef":"clean"}
+4 dirty ref with other body: conflict/operation-ref-reused | clean ref other body: conflict/operation-ref-reused
+5 withdraw held dirty: {"status":"received","operationRef":"w-dirty"} withdraw published clean: {"status":"received","operationRef":"w-clean"}
+5 listHeld states: clean=published dirty=withdrawn total 500 next td195
+5 publish w-clean: invalid/invalid-request
+6 publish unknown ref: invalid/invalid-request
+6 publish with other-collection curator: invalid/invalid-request
+6 submitter calls listHeld: denied/denied
+6 submitter calls publishHeld: denied/denied
+6 determine-grant calls publishHeld: denied/denied
+7 submitter uses intake ref 'inspection-a': conflict/operation-ref-reused
+7 submitter uses curator ref 'policy': conflict/operation-ref-reused
+8 after restore, retry published 'clean': succeeded(replayed) | retry held 'dirty': received
+8 restored listHeld count: 1 dirty
+9 counts: {"revisions":14,"subjects":14,"operations":12,"events":14}

@@ -1,0 +1,12 @@
+intruder publishes Core policy: denied/denied
+steward publishes policy: succeeded
+submit: received->publish:succeeded
+intruder determines in Core: denied/denied
+steward determines using decide grant: denied/denied
+steward determines: succeeded
+intruder decides in Core: denied/denied
+other's decide grant against Core record: denied/denied
+steward decides with determine grant: denied/denied
+steward (designated) submits own candidate then decides it: succeeded
+steward decides: succeeded
+submitter tries decide via withdraw handler with decide action: denied/denied
