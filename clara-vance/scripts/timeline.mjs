@@ -13,10 +13,10 @@ e = say('build', 3); const m = fr(at('build', 'five')) - 3, c = fr(at('build', "
 scene('build', m + 3, 10); scene('map', c - m, 8, '2d'); scene('coins', fr(e) - c + 9, 12);
 e = say('crowd', 3); scene('crowd', fr(e) + 9, 14);
 e = say('ground', 5); scene('ground', fr(e) + 11, 10);
-e = say('joints', 2); scene('joints', fr(e) + 5, 0);
-scene('fall', 102, 0);
+e = say('joints', 2); scene('joints', fr(e) + 5, 12);
+scene('fall', 118, 0); // 16 frames of the arena still standing (PRE in shots.ts), then the collapse
 e = say('toll', 4); scene('toll', fr(e) + 14, 14);
 e = say('law', 5); scene('law', fr(e) + 12, 10);
-e = say('end', 4); scene('end', fr(e) + 16, 0);
+e = say('end', 4); scene('end', fr(e) + 12, 0);
 fs.writeFileSync('src/timeline.json', JSON.stringify({ fps: FPS, total: t, scenes, voice }, null, 1));
 console.log(t, (t / FPS).toFixed(1) + 's', scenes.map((s) => `${s.name}:${s.start}+${s.dur}`).join(' '));

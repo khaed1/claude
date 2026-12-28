@@ -67,7 +67,7 @@ put(fx, scratch(.4), cue('build', 'money') + 5, .1)
 
 # 3 crowd, and again at the end
 t = np.arange(n) / SR; fr = t * 30
-env = np.interp(fr, [0, 6, 14, 18, S('crowd'), S('crowd') + 120, S('ground') - 2, S('ground') + 8, S('joints') + 50, S('joints') + 70, S('fall') + 4, S('fall') + 30, S('end') - 2, S('end') + 12, TL['total'] - 8, TL['total']], [.5, .6, .3, 0, .06, 1, .9, 0, 0, .8, 1, 0, 0, .3, .5, .5])
+env = np.interp(fr, [0, 6, 14, 18, S('crowd'), S('crowd') + 120, S('ground') - 2, S('ground') + 8, S('joints') + 50, S('joints') + 70, S('fall') + 18, S('fall') + 44, S('end') - 2, S('end') + 12, TL['total'] - 8, TL['total']], [.5, .6, .3, 0, .06, 1, .9, 0, 0, .8, 1, 0, 0, .3, .5, .5])
 for ch in (0, 1):
     g = np.arange(0, n / SR + 1, .18)
     m = sum(band(R.normal(size=n), f * .8, f * 1.25) * (1 + .5 * np.interp(t, g, R.normal(size=len(g)))) for f in (320, 610, 1100, 1900))
@@ -88,7 +88,7 @@ while f < S('fall') - 3:
 put(fx, clink(), cue('joints', 'stamping') + 22, .12)
 
 # 6 fall, 7 toll
-f0 = S('fall'); put(hit, thud(40, 3, 1.8), f0, 1.1)
+f0 = S('fall') + 16; put(hit, thud(62, 10, .45), S('fall') + 7, .75); put(fx, creak(.5, 40, 80), S('fall') + 5, 1.2); put(hit, thud(40, 3, 1.8), f0, 1.1)
 for i, e in enumerate(E):
     if f0 + i > S('toll') + 24: break
     for _ in range(R.poisson(min(e, 60) * .17)): put(hit, pick(R.choice([0, 1, 2, 3], p=[.25, .35, .25, .15])), f0 + i + R.uniform(0, 1), R.uniform(.06, .22), R.uniform(-.85, .85))

@@ -5,7 +5,7 @@ import { soilTexture, stoneTexture } from './textures';
 
 // The explainer bench: one slice of the arena on a block of ground. Five posts, a beam, and a load.
 export type RigState = {
-  kind: 'ground' | 'joints' | 'law' | 'coins';
+  kind: 'ground' | 'joints' | 'law' | 'coins' | 'empty';
   sink?: number[]; load?: number[]; sway?: number; jump?: number; loose?: number; slab?: number; frame?: number; coins?: number; nailDrop?: number;
 };
 export const POSTS = [-1.16, -0.58, 0, 0.58, 1.16], TOP = 0.92, H = 1.35;
@@ -52,8 +52,9 @@ export const makeRig = (pine: THREE.Texture, _oak: THREE.Texture, brass: THREE.M
   const update = (s: RigState, f: number) => {
     const isCoins = s.kind === 'coins'; coinSet.visible = isCoins;
     ground.visible = s.kind === 'ground'; stone.visible = s.kind === 'law' || s.kind === 'joints';
-    const show = !isCoins; for (const a of [posts, beams, planks, nails]) a.forEach((o) => { o.visible = show; });
+    const show = !isCoins && s.kind !== 'empty'; for (const a of [posts, beams, planks, nails]) a.forEach((o) => { o.visible = show; });
     weights.forEach((w) => { w.visible = show && s.kind !== 'joints'; }); pegs.forEach((p) => { p.visible = s.kind === 'joints'; });
+    if (s.kind === 'empty') { [...weights, ...pegs].forEach((o) => { o.visible = false; }); return; }
     if (isCoins) {
       coins.forEach((c, i) => {
         const stack = [0, 1, 0, 2, 1, 0, 2][i % 7], level = Array.from({ length: i }, (_, j) => j).filter((j) => [0, 1, 0, 2, 1, 0, 2][j % 7] === stack).length;

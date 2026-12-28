@@ -19,12 +19,20 @@ export const cue = (sc: string, line: string, w: string, n = 0) => tl.voice.find
 const len = (n: string) => scene(n).dur + scene(n).tail;
 const shake = (f: number, a: number, amp: number, decay = 9) => (f < a ? 0 : Math.sin((f - a) * 2.3) * amp * Math.exp(-(f - a) / decay));
 
+export const PRE = 16; // the arena still stands while the pan lands, then it goes
 const HOOK_CAM = { az: 0.02, d: 13.2, h: 3.9, l: [0.05, 1.0, 1.0] };
 const stand = { x: CLARA[0], z: CLARA[1], look: [0.9, 0.6] as [number, number] };
 
 const g = { one: cue('ground', 'ground', 'one'), sink: cue('ground', 'ground', 'sinks'), posts: cue('ground', 'ground', 'posts'), carry: cue('ground', 'ground', 'carry') };
 const j = { fast: cue('joints', 'joints', 'badly'), crowd: cue('joints', 'joints', 'so'), stamp: cue('joints', 'joints', 'stamping') };
 const lw = { slab: cue('law', 'law', 'until'), solid: cue('law', 'law', 'solid') };
+
+const facing = (a: number) => ({ x: 0, z: 0, look: [Math.sin(a - 0.16), Math.cos(a - 0.16)] as [number, number], turn: 1 });
+const SHEET: { pose: ClaraPose; close?: boolean }[] = [
+  { pose: facing(0) }, { pose: facing(0.75) }, { pose: facing(Math.PI / 2) }, { pose: facing(Math.PI) },
+  { pose: { ...facing(0.6), x: -0.32, look: [-0.32 + Math.sin(0.48), Math.cos(0.48)], point: 1 } }, { pose: { ...facing(0.3), conduct: 1 } }, { pose: { ...facing(0.5), flinch: 1, grave: true } }, { pose: { ...facing(0), sad: 1, grave: true } },
+  { pose: facing(0), close: true }, { pose: { ...facing(0), grave: true }, close: true }, { pose: { ...facing(0), sad: 1, shut: true }, close: true }, { pose: facing(0.75), close: true },
+];
 
 export const shots: Record<string, Shot> = {
   // Clara touches one post, the ring lets go, and time stops half way down while the camera keeps moving.
@@ -62,14 +70,14 @@ export const shots: Record<string, Shot> = {
     set: 'rig', frames: len('joints'),
     at: (f) => {
       const P = 13, n = (f - j.crowd) / P, on = f > j.crowd ? 1 : 0, ph = n - Math.floor(n), amp = on * Math.min(1, 0.25 + n * 0.13);
-      return { rig: { kind: 'joints', jump: on * Math.sin(ph * Math.PI) * Math.min(1, 0.4 + n * 0.1), sway: amp * 0.13 * Math.sin(n * Math.PI) * (1 + 0.6 * sm(f, j.stamp, len('joints'))), loose: 0.3 + 0.12 * Math.sin(f * 0.5) * (1 - on) + 0.75 * sm(f, j.crowd, len('joints')), nailDrop: f > j.stamp + 6 ? (f - j.stamp - 6) / 30 : 0 } };
+      return { rig: { kind: 'joints', jump: on * Math.sin(ph * Math.PI) * Math.min(1, 0.4 + n * 0.1), sway: amp * 0.13 * Math.sin(n * Math.PI) * (1 + 0.6 * sm(f, j.stamp, scene('joints').dur)), loose: 0.3 + 0.12 * Math.sin(f * 0.5) * (1 - on) + 0.75 * sm(f, j.crowd, scene('joints').dur), nailDrop: f > j.stamp + 6 ? (f - j.stamp - 6) / 30 : 0 } };
     },
-    cam: (f) => { const k = sm(f, j.crowd - 8, j.crowd + 16), P = 13, hit = f > j.crowd ? (f - j.crowd) % P : 99, y = Math.exp(-hit / 3) * 0.035; return { p: [mix(1.2, 0.5, k), mix(2.75, 2.35, k) + y, mix(4.4, 9.4, k)], l: [mix(0.05, 0, k), mix(2.28, 1.75, k) + y, 0], fov: 37 }; },
+    cam: (f) => { const k = sm(f, j.crowd - 10, j.crowd + 38), P = 13, hit = f > j.crowd ? (f - j.crowd) % P : 99, y = Math.exp(-hit / 3) * 0.035; return { p: [mix(1.2, 0.5, k), mix(2.75, 2.35, k) + y, mix(4.4, 9.4, k)], l: [mix(0.05, 0, k), mix(2.28, 1.75, k) + y, 0], fov: 37 }; },
   },
   fall: {
     set: 'arena', frames: len('fall'),
-    at: (f) => ({ t: T.fall + f * 0.98, clara: { ...stand, turn: 0.8, flinch: sm(f, 4, 12) * (1 - 0.5 * sm(f, 60, 96)), hop: Math.sin(cl((f - 5) / 9) * Math.PI), grave: true } }),
-    cam: (f) => { const e = Math.min(1, f / 14) * Math.exp(-Math.max(0, f - 46) / 24) * 0.05; const c = orbit(mix(-0.12, 0.12, sm(f, 0, 102)), mix(15.6, 14.0, sm(f, 0, 102)), mix(6.0, 5.0, sm(f, 0, 102)), [0, 0.95, 0.9]); c.p[0] += Math.sin(f * 2.1) * e; c.p[1] += Math.sin(f * 2.7 + 1) * e; return c; },
+    at: (n) => { const f = Math.max(0, n - PRE); return { t: n < PRE ? 124 : T.fall + f * 0.98, clara: { ...stand, turn: 0.8, flinch: sm(f, 4, 12) * (1 - 0.5 * sm(f, 60, 96)), hop: Math.sin(cl((f - 5) / 9) * Math.PI), grave: true } }; },
+    cam: (n) => { const f = Math.max(0, n - PRE), e = Math.min(1, f / 14) * Math.exp(-Math.max(0, f - 46) / 24) * 0.05; const c = orbit(mix(-0.14, 0.12, sm(n, -30, 118)), mix(15.6, 14.0, sm(n, -30, 118)), mix(6.0, 5.0, sm(n, -30, 118)), [0, 0.95, 0.9]); c.p[0] += Math.sin(f * 2.1) * e; c.p[1] += Math.sin(f * 2.7 + 1) * e; return c; },
   },
   toll: {
     set: 'arena', frames: len('toll'),
@@ -89,5 +97,11 @@ export const shots: Record<string, Shot> = {
     set: 'arena', frames: len('end'),
     at: (f) => { const n = len('end'), turn = sm(f, n - 62, n - 34); return { t: 124, clara: { ...stand, turn: 0.9 * turn, headTurn: 0.9 * turn, point: sm(f, n - 56, n - 30), nod: 0.09 * Math.sin(f * 0.3) * (1 - turn) } }; },
     cam: (f) => { const k = sm(f, 10, len('end') - 6); return orbit(mix(0.42, HOOK_CAM.az, k), mix(8.2, HOOK_CAM.d, k), mix(2.3, HOOK_CAM.h, k), [mix(-0.1, HOOK_CAM.l[0], k), mix(1.3, HOOK_CAM.l[1], k), mix(2.7, HOOK_CAM.l[2], k)], { focus: [mix(CLARA[0], 0.8, k), 1.2, mix(CLARA[1], 1.9, k)] }); },
+  },
+  // Character sheet for the style guide: one pose per frame, starting at frame 10. Not used in any episode.
+  sheet: {
+    set: 'rig', frames: 10 + 12,
+    at: (n) => ({ rig: { kind: 'empty' }, clara: SHEET[Math.min(11, Math.max(0, Math.round(n) - 10))].pose }),
+    cam: (n) => (SHEET[Math.min(11, Math.max(0, Math.round(n) - 10))].close ? { p: [0, 1.62, 3.3], l: [0, 1.5, 0], fov: 32, focus: [0, 1.5, 0.2] } : { p: [0, 1.5, 7.4], l: [0, 0.93, 0], fov: 27 }),
   },
 };
