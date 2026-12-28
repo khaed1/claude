@@ -182,7 +182,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number): SceneA
       if (a < 0) { P.set(0, lift - TOP, 0).applyQuaternion(R); px = mx + P.x; py = y + P.y; pz = mz + P.z; }
       else if (a < FLY) { const k = a / FLY, [sx, sz] = place(td, q.w); px = mix(sx, lx, k); pz = mix(sz, lz, k); py = mix(lift, q.y, k * k) + 0.9 * k * (1 - k); tip = k * (1 - k) * 2.2; }
       stoneMesh.setMatrixAt(i, M.compose(P.set(px, py, pz), new THREE.Quaternion().setFromAxisAngle(AX, -tip).multiply(new THREE.Quaternion().setFromAxisAngle(UP, yaw + q.ry)), S.set(q.sz[0], q.sz[1], q.sz[2]).multiplyScalar(mix(0.8, 1, cl(a / FLY)))));
-      const w = f - q.land + 2; if (w > 0 && w < 30) for (let j = 0; j < 60 && d < 420; j++) { const an = j * 2.4 + q.k * 9, v = 0.8 + ((q.k * 7 + j * 0.37) % 1) * 1.3, T = w / 30; drops.setMatrixAt(d++, M.compose(P.set(lx + dir.x * 0.4 + Math.cos(an) * (0.4 + v * T), 0.1 + (3.1 + v * 1.7) * T - 6.4 * T * T, lz + dir.y * 0.4 + Math.sin(an) * (0.4 + v * T)), Q.identity(), S.setScalar((1.1 + ((j * 0.31) % 1) * 1.7) * (1 - 0.5 * T)))); }
+      const w = f - q.land + 2; if (w > 0 && w < 30) for (let j = 0; j < 110 && d < 420; j++) { const an = j * 2.4 + q.k * 9, v = 0.8 + ((q.k * 7 + j * 0.37) % 1) * 1.3, T = w / 30; drops.setMatrixAt(d++, M.compose(P.set(lx + dir.x * 0.4 + Math.cos(an) * (0.4 + v * T), 0.1 + (3.1 + v * 1.7) * T - 6.4 * T * T, lz + dir.y * 0.4 + Math.sin(an) * (0.4 + v * T)), Q.identity(), S.setScalar((0.45 + ((j * 0.31) % 1) * 0.75) * (1 - 0.5 * T)))); }
     });
     while (d < 420) drops.setMatrixAt(d++, Z); for (const m of [drops, stoneMesh, wB, wH, wC, wA]) m.instanceMatrix.needsUpdate = true;
     // the boat rides the same waves
