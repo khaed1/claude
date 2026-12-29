@@ -1,0 +1,58 @@
+{
+  "voice": "Lily (ElevenLabs, paid plan)",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true,
+    "speed": 1.06
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "text": "You know Medusa as the monster. But in one version, she was the victim."
+    },
+    {
+      "id": "hair",
+      "text": "The Roman poet Ovid says she was famous for her beauty. Above all, for her hair."
+    },
+    {
+      "id": "temple",
+      "text": "Then the god of the sea attacked her, in Minerva's own temple."
+    },
+    {
+      "id": "turn",
+      "text": "The goddess turned away, and covered her eyes with her shield."
+    },
+    {
+      "id": "snakes",
+      "text": "Then she punished Medusa. That beautiful hair became snakes."
+    },
+    {
+      "id": "stone",
+      "text": "Anyone who saw her face turned to stone."
+    },
+    {
+      "id": "perseus",
+      "text": "Perseus came while she slept. He watched her reflection in his bronze shield, and cut off her head."
+    },
+    {
+      "id": "pegasus",
+      "text": "From her blood rose a winged horse: Pegasus."
+    },
+    {
+      "id": "chest",
+      "text": "And Minerva? She still wears those snakes on her chest."
+    },
+    {
+      "id": "hesiod",
+      "text": "But that is Ovid. Seven hundred years earlier, Hesiod tells it with no temple, and no punishment."
+    },
+    {
+      "id": "end",
+      "text": "So, who was the monster?"
+    }
+  ]
+}

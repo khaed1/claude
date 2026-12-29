@@ -1,6 +1,6 @@
 # Short 3: Medusa was punished for being a victim
 
-Status: script waiting for approval. About 60 seconds. Category: myth (first of its format): a paper theatre with shadows, lit by a lamp. Same colours, fonts and Clara.
+Status: script approved, voice recorded, first look test (hair to snakes). About 60 seconds. Category: myth (first of its format): a paper theatre with shadows, lit by a lamp. Same colours, fonts and Clara.
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
