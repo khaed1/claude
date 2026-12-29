@@ -3,6 +3,7 @@ import { rng } from './layout.mjs';
 import { makeClara } from './clara';
 import { woodTexture } from './textures';
 import type { SceneApi } from './scene';
+import { makeCut } from './cutaway';
 
 // Look test for the war format: no workbench. A carved-model sea at dusk, the island of Tyre, the causeway
 // growing stone by stone, and Clara in a small painted boat. One scale for everything: Clara is as tall as the soldiers,
@@ -22,7 +23,8 @@ const A = new THREE.Vector2(10.2, -0.8), B = new THREE.Vector2(-15.8, -45.5); //
 const ISLE = new THREE.Vector3(-2.5, 0, -58), MAN = 6.4, HALF = 4.2, TOP = 1.0, D0 = 17.2, BOAT = new THREE.Vector3(-0.42, 0, 2.4);
 
 export const SEA_FRAMES = 150;
-export const createSea = (renderer: THREE.WebGLRenderer, aspect: number): SceneApi => {
+export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 'sea'): SceneApi => {
+  const cut = shot === 'cut';
   const scene = new THREE.Scene(), r = rng(77);
   const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: 0.75, ...o });
   const pine = woodTexture({ base: '#d3a873', dark: '#a06f3f', seed: 1, rings: 26 }), oak = woodTexture({ base: '#8a5d3a', dark: '#51321d', seed: 2, rings: 34 });
@@ -55,12 +57,12 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number): SceneA
       float seg(vec2 p, vec2 a, vec2 b){ vec2 q = b - a; float k = clamp(dot(p - a, q) / dot(q, q), 0., 1.); return length(p - a - q * k); }`)
       .replace('#include <color_fragment>', `
         float n1 = ns(wp.xz * 3.2 + vec2(uT * .5, -uT * .3)), n2 = ns(wp.xz * 9. - vec2(uT * .7, uT * .2));
-        vec3 sea = mix(vec3(.006,.030,.050), vec3(.022,.105,.125), smoothstep(-.16, .2, wp.y));
+        ${cut ? 'if (wp.z > 2.85) discard;' : ''} vec3 sea = mix(vec3(.006,.030,.050), vec3(.022,.105,.125), smoothstep(-.16, .2, wp.y));
         vec2 A = vec2(${A.x.toFixed(2)}, ${A.y.toFixed(2)}), B = vec2(${B.x.toFixed(2)}, ${B.y.toFixed(2)});
         float dc = (seg(wp.xz, A, mix(A, B, uTip)) - 4.7) * .4;
         vec2 iq = (wp.xz - vec2(${ISLE.x.toFixed(2)}, ${ISLE.z.toFixed(2)})) / vec2(19.6, 13.6); float di = (length(iq) - 1.) * 6.;
         vec2 bq = wp.xz - uBoat.xy; bq = vec2(uBoat.z * bq.x + uBoat.w * bq.y, -uBoat.w * bq.x + uBoat.z * bq.y); float db = (length(bq / vec2(1.62, .62)) - 1.) * .55 + .07;
-        float edge = min(min(dc, di), db), lace = n1 * .6 + n2 * .4;
+        ${cut ? 'dc = 9.; db = 9.;' : ''} float edge = min(min(dc, di), db), lace = n1 * .6 + n2 * .4;
         float foam = smoothstep(.20 + .1 * sin(uT * 1.6 + wp.x), 0., edge - lace * .22 + .06) + smoothstep(.03, 0., abs(edge - .34 - .1 * sin(uT * .9) - lace * .3)) * .2 * smoothstep(.35, .6, n2);
         foam += smoothstep(.17, .27, wp.y + (lace - .5) * .16) * .55 * smoothstep(.45, .7, n2);
         foam = clamp(foam, 0., 1.);
@@ -108,6 +110,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number): SceneA
   const rock = std({ color: '#8d7a5c', roughness: 1, flatShading: true }); ring(1.09, -2, 0.75, 1.0, rock);
   { const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), rock, 170); for (let i = 0; i < 170; i++) { const [x, z] = at((i / 170) * Math.PI * 2, 1.05 + r() * 0.06), q = 0.6 + r() * 0.8; m.setMatrixAt(i, M.compose(P.set(x, 0.1, z), Q.setFromEuler(E.set(r() * 3, r() * 3, r() * 3)), S.set(q * 1.3, q * 0.8, q))); } add(m); }
 
+  const nCity = scene.children.length;
   // ---- the causeway: workers carry stones to the end and throw them in, and the road gets longer
   const dir = B.clone().sub(A), len = dir.length(); dir.normalize(); const side = new THREE.Vector2(-dir.y, dir.x), yaw = Math.atan2(-dir.y, dir.x);
   const place = (d: number, w: number) => [A.x + dir.x * d + side.x * w, A.y + dir.y * d + side.y * w];
@@ -143,6 +146,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number): SceneA
     add(g); const ar = [[0.55, 0.5], [0.6, -0.45], [-0.3, 0.55]]; const ab = inst(peg, std({ color: '#33566e', roughness: 0.6 }), 3, g), ah = inst(new THREE.SphereGeometry(0.27, 18, 14), std({ color: '#d9a62e', roughness: 0.3, metalness: 0.6 }), 3, g); ar.forEach(([x, z], i) => { ab.setMatrixAt(i, M.compose(P.set(x, yT + 0.07, z), Q.identity(), S.setScalar(MAN))); ah.setMatrixAt(i, M.compose(P.set(x, yT + 1.5, z), Q.identity(), S.setScalar(1))); });
     const [x, z] = place(D0 - back, w); g.position.set(x, TOP, z); g.rotation.y = yaw; return g; }); void siege;
 
+  const roadThings = cut ? scene.children.slice(nCity) : [];
   // ---- Clara's boat: lofted hull, painted eye, oar and a lamp
   const boat = new THREE.Group(); scene.add(boat);
   { const U = 40, V = 18, pos: number[] = [], uv: number[] = [], ix: number[] = []; const rim = (a: number) => 0.4 + 0.42 * Math.pow(Math.abs(a), 2.6), hw = (a: number) => 0.5 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(a), 2.4)), 0.75) + 0.012;
@@ -162,6 +166,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number): SceneA
   const dome = new THREE.DirectionalLight('#8fa9cc', 0.8); dome.castShadow = true; dome.shadow.mapSize.set(2048, 2048); Object.assign(dome.shadow.camera, { left: -72, right: 72, top: 72, bottom: -72, near: -80, far: 110 }); dome.shadow.bias = -0.001; dome.shadow.normalBias = 0.09;
   const sun = new THREE.DirectionalLight('#ff8a3c', 2.2); sun.position.set(-5, 5, -30); scene.add(key, key.target, dome, dome.target, sun);
 
+  if (cut) { roadThings.forEach((o) => { o.visible = false; }); boat.visible = false; seaMat.side = THREE.DoubleSide; const c = makeCut(scene, clara, seat, u.t, GL_WAVE, waveAt, aspect); return { scene, camera: c.camera, key, dome, update: c.update, keyAt: [-24, 26, 44], lens: 0.03 }; }
   const camera = new THREE.PerspectiveCamera(45, aspect, 0.4, 420), ry = 0.62;
   const update = (f: number) => {
     const t = f / 30, head = headAt(f);

@@ -1,0 +1,58 @@
+{
+  "voice": "Lily (ElevenLabs, paid plan)",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true,
+    "speed": 1.06
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "text": "This city was an island. Alexander the Great turned it into land."
+    },
+    {
+      "id": "refuse",
+      "text": "Tyre, 332 BC. The city would not let his army in."
+    },
+    {
+      "id": "walls",
+      "text": "Half a mile of sea in between. And walls, says one ancient writer, a hundred and fifty feet high."
+    },
+    {
+      "id": "old",
+      "text": "So he tore down the old city on the shore, and threw it into the sea."
+    },
+    {
+      "id": "build",
+      "text": "First, stakes, hammered into the mud. Then stones, packed between them. Then timber on top."
+    },
+    {
+      "id": "fire",
+      "text": "The Tyrians filled a ship with pitch and brimstone, set it alight, and drove it into his road."
+    },
+    {
+      "id": "burn",
+      "text": "His towers burned."
+    },
+    {
+      "id": "fleet",
+      "text": "He started again, and sent for ships. More than two hundred came."
+    },
+    {
+      "id": "breach",
+      "text": "After seven months, the walls broke. Thousands died. Thousands more were sold as slaves."
+    },
+    {
+      "id": "sand",
+      "text": "But his road stayed. Sand gathered around it, century after century."
+    },
+    {
+      "id": "end",
+      "text": "Look at Tyre today. It is not an island anymore."
+    }
+  ]
+}

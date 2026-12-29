@@ -1,13 +1,14 @@
 # Short 2: Alexander turned an island into land
 
-Status: draft script, waiting for approval. About 55 seconds. Category: war (first of its format).
+Status: script approved, in production. About 55 seconds. Category: war (first of its format).
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
 | 1 | This city was an island. Alexander the Great turned it into land. | Dusk sea, Clara in her boat, stones falling into the water | Arrian 2.18 |
-| 2 | Tyre, 332 BC. It offered to obey him in everything but one: no Macedonian could enter the city. | Gates close, map card | Arrian 2.16 |
+| 2 | Tyre, 332 BC. The city would not let his army in. | Gates close, map card | Arrian 2.16 |
 | 3 | Half a mile of sea in between. Walls, says Arrian, a hundred and fifty feet high. | Camera dives to water level, then climbs the wall | Diodorus 17.40.4 (four furlongs); Arrian 2.21 |
 | 4 | So he tore down the old city on the shore, and threw it into the sea. | Old Tyre comes apart and becomes the road | Diodorus 17.40.5 |
+| 4b | First, stakes, hammered into the mud. Then stones, packed between them. Then timber on top. | The sea cut open like a model: mud, stakes, stones, timber | Arrian 2.18 |
 | 5 | The Tyrians filled a ship with pitch and brimstone, set it alight, and drove it into his road. | Night. The burning ship passes Clara's boat | Arrian 2.19 |
 | 6 | His towers burned. He started again, and sent for ships. More than two hundred came. | Towers fall, then sails fill the horizon | Arrian 2.19, 2.20 (80 + 10 + 10 + 120) |
 | 7 | After seven months, the walls broke. Thousands died. Thousands more were sold as slaves. | Wall breaks, no close view of the dead | Diodorus 17.46; Arrian 2.24 |
