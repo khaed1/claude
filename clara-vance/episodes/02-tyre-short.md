@@ -1,6 +1,6 @@
 # Short 2: Alexander turned an island into land
 
-Status: v1 delivered, waiting for review. 63 seconds. Category: war (first of its format).
+Status: v2 delivered (timber deck on the road), waiting for review. 63 seconds. Category: war (first of its format).
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
