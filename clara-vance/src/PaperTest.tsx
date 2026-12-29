@@ -14,7 +14,7 @@ export const PaperTest: React.FC = () => {
       <OffthreadVideo src={staticFile('plates/m-snakes.mp4')} muted style={{ width: '100%', height: '100%' }} />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,12,.55), rgba(10,8,12,.25) 22%, rgba(10,8,12,0) 34%)' }} />
       <Captions top={215} voice={tl.voice} chunks={[{ line: 'snakes', from: 0, to: 3, marks: { 2: { color: RED } } }, { line: 'snakes', from: 4, to: 8, marks: { 2: { color: AMBER }, 4: { color: RED, under: true } }, hold: 24 }]} />
-      <Source from={20} to={186} text="Ovid, Metamorphoses 4.799-801" top={1650} />
+      <Source from={20} to={186} text="Ovid, Metamorphoses 4.799" top={1470} />
       <Sequence from={tl.voice[0].start} layout="none"><Audio src={staticFile('voice/short3/04.mp3')} /></Sequence>
       <Audio src={staticFile('paper-test.wav')} />
     </AbsoluteFill>
