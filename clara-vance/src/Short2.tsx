@@ -61,17 +61,17 @@ export const Short2: React.FC = () => {
       <Source from={S('gate') + 14} to={E('gate')} text="Arrian, Anabasis 2.16" />
       <Strait />
       <Sequence durationInFrames={E('climb') + 2} layout="none"><Count from={hundred - 2} to={g('climb', 'walls', 'fifty') + 6} value={150} top={250} size={250} sub="feet high" subAt={g('climb', 'walls', 'feet')} /></Sequence>
-      <Source from={hundred - 6} to={E('climb')} text="Arrian 2.21. Probably too high" />
+      <Source from={hundred - 6} to={E('climb')} text="Arrian 2.21. Probably too high" top={1500} />
       <Name from={S('wide') + 34} to={E('wide') - 6} text="Siege tower" x={560} y={720} ax={800} ay={800} />
       <Source from={S('old') + 14} to={E('old')} text="Diodorus 17.40" />
       <Tag at={g('build', 'build', 'stakes')} n="1" text="Stakes in the mud" top={270} out={g('build', 'build', 'stones') - 8} />
       <Tag at={g('build', 'build', 'stones')} n="2" text="Stones between them" top={270} out={g('build', 'build', 'timber') - 8} />
       <Tag at={g('build', 'build', 'timber')} n="3" text="Timber on top" top={270} out={E('build') - 2} />
       <Source from={S('build') + 14} to={E('build')} text="Arrian, Anabasis 2.18" top={1610} />
-      <Source from={S('fire') + 14} to={E('fire')} text="Arrian, Anabasis 2.19" />
+      <Source from={S('fire') + 14} to={E('fire')} text="Arrian, Anabasis 2.19" top={1640} />
       <Sequence durationInFrames={E('fleet') + 2} layout="none"><Count from={two - 2} to={g('fleet', 'fleet', 'hundred') + 4} value={200} suffix="+" top={250} size={280} sub="ships" subAt={g('fleet', 'fleet', 'came')} /></Sequence>
       <Source from={two} to={E('fleet')} text="Arrian, Anabasis 2.20" />
-      <Source from={S('after') + 12} to={E('after')} text="Diodorus 17.46, Arrian 2.24" />
+      <Source from={S('after') + 12} to={E('after')} text="Diodorus 17.46, Arrian 2.24" top={1640} />
       <Source from={g('sand', 'sand', 'sand')} to={E('sand')} text="Marriner and others, PNAS 2007" />
       <Stamp at={g('today', 'end', 'today')} out={E('today') + 2} text="TODAY" top={270} size={170} angle={-5} />
 

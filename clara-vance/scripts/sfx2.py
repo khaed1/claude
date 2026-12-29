@@ -103,7 +103,7 @@ K = int(SR * .12); talk = np.convolve(talk, np.ones(K) / K, 'same')
 ir = R.normal(size=(int(SR * .5), 2)) * np.exp(-T(.5) * 11)[:, None]
 mix = fx[:n] * (1 - .45 * talk)[:, None] + hit[:n] * (1 - .35 * talk)[:, None] + mus[:n] * (1 - .35 * talk)[:, None]
 N = n + len(ir); mix = mix + np.stack([np.fft.irfft(np.fft.rfft(mix[:, c], N) * np.fft.rfft(ir[:, c], N), N)[:n] for c in (0, 1)], 1) * .02
-out = np.tanh(mix * 1.15) * .72; out[:200] *= np.linspace(0, 1, 200)[:, None]; out[-2400:] *= np.linspace(1, 0, 2400)[:, None]
+out = np.tanh(mix * 1.15) * .64; out[:200] *= np.linspace(0, 1, 200)[:, None]; out[-2400:] *= np.linspace(1, 0, 2400)[:, None]
 w = wave.open('public/short2-sfx.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype('<i2').tobytes())
 db = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1)
 for k, s in SC.items(): a, b = int(s['start'] / 30 * SR), int((s['start'] + s['dur']) / 30 * SR); print(k, db(out[a:b]), end='  ')
