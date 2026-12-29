@@ -1,6 +1,6 @@
 # Short 3: Medusa was punished for being a victim
 
-Status: script approved, voice recorded, first look test (hair to snakes). About 60 seconds. Category: myth (first of its format): a paper theatre with shadows, lit by a lamp. Same colours, fonts and Clara.
+Status: look approved, v1 rendered (`out/medusa-short3-v1.mp4`), waiting for approval. About 60 seconds. Category: myth (first of its format): a paper theatre with shadows, lit by a lamp. Same colours, fonts and Clara.
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
@@ -13,8 +13,8 @@ Status: script approved, voice recorded, first look test (hair to snakes). About
 | 7 | Perseus came while she slept. He watched her reflection in his bronze shield, and cut off her head. | Her eyes are closed and the snakes sleep too. Shield in his left hand, her face mirrored in it, he never looks at her. Cut to shadow for the blow | Ovid 4.782-785 |
 | 8 | From her blood rose a winged horse: Pegasus. | Red paper opens into white wings. His brother stands behind him | Ovid 4.785-786 |
 | 9 | And Minerva? She still wears those snakes on her chest. | The same nine snakes on her breastplate, same colours | Ovid 4.802-803 |
-| 10 | But that is Ovid. Seven hundred years earlier, Hesiod tells it with no temple, and no punishment. | The page turns back: a meadow with spring flowers, three Gorgon sisters | Hesiod, Theogony 274-283 |
-| 11 | So, who was the monster? | Clara sets the shadow puppet down; the curtain shows the monster shadow again, as in scene 1 | |
+| 10 | But that is Ovid. Seven hundred years earlier, Hesiod tells it with no temple, and no punishment. | A temple folds flat on "no temple", flowers grow through it, the spear drops on "no punishment". A meadow, three Gorgon sisters | Hesiod, Theogony 274-283 |
+| 11 | So, who was the monster? | Clara holds up the same shadow puppet as in scene 1. It shrinks, and the shadows of the sea god and Minerva rise beside it | |
 
 Details that must match between shots
 - Nine locks, nine snakes, nine snakes on the breastplate. Same order, same colours.
@@ -32,3 +32,12 @@ Notes
 - Hesiod names no temple, no Athena and no punishment here, and says Poseidon lay with her in a meadow. He has no beautiful girl either: she is born a Gorgon.
 - Ovid does not say that the punishment gave her the stone gaze, so the script does not link the two.
 - Apollodorus 2.4.3 has another variant: she wanted to match Athena in beauty. For the post text or a reply.
+- In the Hesiod scene the sisters are drawn as young women. Hesiod does not describe their looks there; that is our choice, to show that nobody is changed.
+
+Post text
+> Everyone knows Medusa the monster. Ovid tells a different story: a god attacked her in a temple, and she was the one who got punished.
+> It is not the only version. Seven hundred years earlier, Hesiod has no temple and no punishment.
+> Sources: Ovid, Metamorphoses 4.779-803. Hesiod, Theogony 274-283.
+> So, who was the monster?
+
+Build: `scripts/timeline3.mjs`, `scripts/plates3.sh`, `scripts/sfx3.py`, `scripts/final3.sh v1`.

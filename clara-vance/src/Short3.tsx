@@ -39,13 +39,13 @@ export const Short3: React.FC = () => {
         { line: 'end', from: 0, to: 4, marks: { 1: { color: AMBER }, 4: { color: RED, under: true } }, hold: 44 },
       ]} />
 
-      <Stamp at={g('hesiod', 'seven')} out={g('hesiod', 'hesiod') - 9} text="700 YEARS" top={240} size={140} angle={-5} />
+      <Stamp at={g('hesiod', 'seven')} out={g('hesiod', 'hesiod') - 9} text="700 YEARS" top={240} size={108} angle={-5} />
       <Source from={g('hair', 'ovid') - 4} to={E('hair')} text="Ovid, Metamorphoses 4.794" top={1560} />
       <Source from={S('temple') + 14} to={E('temple')} text="Ovid, Metamorphoses 4.798" top={1560} />
       <Source from={S('snakes') + 20} to={E('snakes')} text="Ovid, Metamorphoses 4.801" top={1470} />
       <Source from={S('stone') + 14} to={E('stone')} text="Ovid, Metamorphoses 4.780" top={1690} />
       <Source from={S('shield') + 6} to={E('shield')} text="Ovid, Metamorphoses 4.782" top={1560} />
-      <Source from={S('chest') + 14} to={E('chest')} text="Ovid, Metamorphoses 4.803" top={1690} />
+      <Source from={S('chest') + 14} to={E('chest')} text="Ovid, Metamorphoses 4.803" top={345} />
       <Source from={g('hesiod', 'hesiod')} to={E('hesiod')} text="Hesiod, Theogony 274-283" top={1690} />
 
       {tl.voice.map((v) => <Sequence key={v.line} from={v.start} layout="none" name={`voice ${v.line}`}><Audio src={staticFile(`voice/${v.file}`)} /></Sequence>)}
