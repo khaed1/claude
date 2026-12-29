@@ -1,6 +1,6 @@
 # Short 2: Alexander turned an island into land
 
-Status: script approved, in production. About 55 seconds. Category: war (first of its format).
+Status: v1 delivered, waiting for review. 63 seconds. Category: war (first of its format).
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
@@ -20,3 +20,12 @@ Notes
 - The dead and the enslaved differ between Diodorus and Arrian, so the script says "thousands".
 - A sandbank was already growing under the water before Alexander (Marriner). The post text should mention it.
 - The temple and the houses on the island are our own design, not a reconstruction.
+
+Post text
+> In 332 BC, Alexander the Great wanted a city that stood in the sea. So he built a road to it.
+> The road never left. A sandbank was already growing under the water, and his stones helped it turn into dry land.
+> Tyre is in Lebanon today, and you can walk there.
+> Sources: Arrian, Diodorus, Marriner et al. (PNAS 2007). The city model is our own design.
+> Would you have opened the gates?
+
+Build: `scripts/plates2.sh`, `scripts/sfx2.py`, then `remotion render Short2`. The final file gets a last limiter pass (peak -1.6 dBFS).
