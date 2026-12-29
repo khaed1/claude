@@ -1,0 +1,636 @@
+✖ memory R3-1 bound: one file renamed (74.25948ms)
+✖ memory R3-1 bound: every file moved under a subdirectory (29.892586ms)
+✖ memory R3-1 bound: every path upper-cased (29.054382ms)
+✖ memory R3-1 bound: one extra file added (27.692041ms)
+✖ memory R3-1 bound: one extra file added, admitted partially without it (26.088994ms)
+✖ memory R3-1 bound: one file duplicated under a second path (25.673992ms)
+✖ memory R3-1 bound: the smallest file dropped (12 of 13) (23.34463ms)
+✔ memory R3-1 bound: same files, reversed order (42.824847ms)
+✖ memory R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (25.483331ms)
+✖ memory R3-1 exactly 50% of the recused bytes binds; one byte less does not (15.821807ms)
+✔ memory R3-1 the small common files of the recused package do not bind (57.61407ms)
+✖ memory R3-1 duplicates never inflate the overlap, on either side (86.843822ms)
+✖ memory R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (40.983071ms)
+✖ memory R3-1 binding is measured against the recused package, so padding a candidate does not escape it (40.504112ms)
+✖ memory R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (54.332803ms)
+✔ memory R3-2 control: the same scenario without the bridge (108.644434ms)
+✖ memory R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (57.405319ms)
+✔ memory R3-2 a candidate's own revisions still count as its relations (29.728912ms)
+✔ memory R3-3 reviewer probe q4: recusal on a later candidate binds earlier ones; A may still withdraw its own (73.388056ms)
+✔ memory R3-3 after a curator decision the recused curator's withdrawal is refused (35.547854ms)
+✖ memory R3-4 a submitter's retry of a published held request answers received after restore (23.057816ms)
+✖ memory R3-1 restore replays the content rule (18.506508ms)
+✖ PGlite R3-1 bound: one file renamed (1325.0492ms)
+✖ PGlite R3-1 bound: every file moved under a subdirectory (1035.519779ms)
+✖ PGlite R3-1 bound: every path upper-cased (1039.005684ms)
+✖ PGlite R3-1 bound: one extra file added (1094.216163ms)
+✖ PGlite R3-1 bound: one extra file added, admitted partially without it (1001.857505ms)
+✖ PGlite R3-1 bound: one file duplicated under a second path (989.547807ms)
+✖ PGlite R3-1 bound: the smallest file dropped (12 of 13) (985.580469ms)
+✔ PGlite R3-1 bound: same files, reversed order (1121.170508ms)
+✖ PGlite R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (935.971752ms)
+✖ PGlite R3-1 exactly 50% of the recused bytes binds; one byte less does not (803.962025ms)
+✔ PGlite R3-1 the small common files of the recused package do not bind (1330.35055ms)
+✖ PGlite R3-1 duplicates never inflate the overlap, on either side (2446.664198ms)
+✖ PGlite R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (1796.74158ms)
+✖ PGlite R3-1 binding is measured against the recused package, so padding a candidate does not escape it (1476.330231ms)
+✖ PGlite R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (1324.196499ms)
+✔ PGlite R3-2 control: the same scenario without the bridge (1541.382686ms)
+✖ PGlite R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (1199.221684ms)
+✔ PGlite R3-2 a candidate's own revisions still count as its relations (976.065121ms)
+✔ PGlite R3-3 reviewer probe q4: recusal on a later candidate binds earlier ones; A may still withdraw its own (1269.986083ms)
+✔ PGlite R3-3 after a curator decision the recused curator's withdrawal is refused (928.993355ms)
+✖ PGlite R3-4 a submitter's retry of a published held request answers received after restore (781.232081ms)
+✖ PGlite R3-1 restore replays the content rule (844.326571ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 12
+ℹ fail 32
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27837.03074
+
+✖ failing tests:
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ memory R3-1 bound: one file renamed (74.25948ms)
+  AssertionError [ERR_ASSERTION]: a-renamed {"status":"succeeded","operationRef":"a-renamed","replayed":false,"receipt":{"operationRef":"a-renamed","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"ccc6a506281529c031810f7eb621045c9e981fc9eb37eb49c1c6b5841fb9d99e","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ memory R3-1 bound: every file moved under a subdirectory (29.892586ms)
+  AssertionError [ERR_ASSERTION]: a-subdir {"status":"succeeded","operationRef":"a-subdir","replayed":false,"receipt":{"operationRef":"a-subdir","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"0cad428dc0ececbbc574d4a98d58f3241e61291e756035ecf3f54f54ed6eaa84","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ memory R3-1 bound: every path upper-cased (29.054382ms)
+  AssertionError [ERR_ASSERTION]: a-case {"status":"succeeded","operationRef":"a-case","replayed":false,"receipt":{"operationRef":"a-case","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"eeaee421bee10dee83be2b2066e4666875bfc9badf0ec19055a24d3ffd93ac51","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ memory R3-1 bound: one extra file added (27.692041ms)
+  AssertionError [ERR_ASSERTION]: a-extra {"status":"succeeded","operationRef":"a-extra","replayed":false,"receipt":{"operationRef":"a-extra","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"98f2afa22496553a4768bf7ebd4b4ea19ae8e12a90b4c5a9f249a34310f9eff2","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ memory R3-1 bound: one extra file added, admitted partially without it (26.088994ms)
+  AssertionError [ERR_ASSERTION]: a-extra-partial {"status":"succeeded","operationRef":"a-extra-partial","replayed":false,"receipt":{"operationRef":"a-extra-partial","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4f8e0e550fafdc70161fcd8d309fb506f944d3eca206c945112232a52ee815b4","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ memory R3-1 bound: one file duplicated under a second path (25.673992ms)
+  AssertionError [ERR_ASSERTION]: a-dup {"status":"succeeded","operationRef":"a-dup","replayed":false,"receipt":{"operationRef":"a-dup","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"34123b3c992304ca7b1c417848e1d1fb04ca0cffe1eaf561889deb9a0ff2b638","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ memory R3-1 bound: the smallest file dropped (12 of 13) (23.34463ms)
+  AssertionError [ERR_ASSERTION]: a-dropped {"status":"succeeded","operationRef":"a-dropped","replayed":false,"receipt":{"operationRef":"a-dropped","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"3e38be544d3dd217c74e268c539643d308f6204df4e367b2ecf4e2ef20ddda7f","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":15,"last":15}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:269:3
+✖ memory R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (25.483331ms)
+  AssertionError [ERR_ASSERTION]: q1-s-renamed {"status":"succeeded","operationRef":"q1-s-renamed","replayed":false,"receipt":{"operationRef":"q1-s-renamed","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"8adb8ac767b333d0c0e3239a259f96a9cc6a3561872cd61904002015d65e9c35","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000100200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000100204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async TestContext.<anonymous> (file://<scratch>:276:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:288:3
+✖ memory R3-1 exactly 50% of the recused bytes binds; one byte less does not (15.821807ms)
+  AssertionError [ERR_ASSERTION]: a-half {"status":"succeeded","operationRef":"a-half","replayed":false,"receipt":{"operationRef":"a-half","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"0234c4570bc9ba6567dd8240eda2438299a9961fbc600a312b225c635e990bf4","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":11,"last":11}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:292:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:310:3
+✖ memory R3-1 duplicates never inflate the overlap, on either side (86.843822ms)
+  AssertionError [ERR_ASSERTION]: a-rec-dup {"status":"succeeded","operationRef":"a-rec-dup","replayed":false,"receipt":{"operationRef":"a-rec-dup","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"d87a03d3d4c13bfa9ebbd19783c503f5d06790240feac58c284034b2c261e21b","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:326:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:329:3
+✖ memory R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (40.983071ms)
+  AssertionError [ERR_ASSERTION]: a-z-same {"status":"succeeded","operationRef":"a-z-same","replayed":false,"receipt":{"operationRef":"a-z-same","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"c69f81f63be7d8c3dd335f795566776813128d3f74de276d0f07845a130f3ab9","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:338:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:344:3
+✖ memory R3-1 binding is measured against the recused package, so padding a candidate does not escape it (40.504112ms)
+  AssertionError [ERR_ASSERTION]: a-padded {"status":"succeeded","operationRef":"a-padded","replayed":false,"receipt":{"operationRef":"a-padded","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"2ab1fe084b2738bc5d8704b059ab519e63c0531540d05aba4fec93664504e41d","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":23,"last":23}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:348:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:398:3
+✖ memory R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (54.332803ms)
+  AssertionError [ERR_ASSERTION]: xa2-u1 {"status":"denied","operationRef":"xa2-u1","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:109:14)
+      at async q2 (file://<scratch>:379:5)
+      at async TestContext.<anonymous> (file://<scratch>:399:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:413:3
+✖ memory R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (57.405319ms)
+  AssertionError [ERR_ASSERTION]: x-f {"status":"denied","operationRef":"x-f","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:109:14)
+      at async TestContext.<anonymous> (file://<scratch>:433:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:517:3
+✖ memory R3-4 a submitter's retry of a published held request answers received after restore (23.057816ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'z',
+  +   receipt: {
+  +     actorId: 'submitter-sb',
+  +     capabilityId: 'submit-sb',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 8,
+  +       last: 8
+  +     },
+  +     operationRef: 'z',
+  +     requestDigest: 'fcaeb9b4bf1aa3701b204d77dcdd756780a94dfc13205cf4469de7cb9f33cb4d',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000005204',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000005200'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: true,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:530:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'z', replayed: true, receipt: { actorId: 'submitter-sb', capabilityId: 'submit-sb', committedAt: '2026-03-01T10:00:00.000Z', events: [Object], operationRef: 'z', requestDigest: 'fcaeb9b4bf1aa3701b204d77dcdd756780a94dfc13205cf4469de7cb9f33cb4d', revisions: [Array], type: 'records.create' } },
+    expected: { status: 'received', operationRef: 'z' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:547:3
+✖ memory R3-1 restore replays the content rule (18.506508ms)
+  AssertionError [ERR_ASSERTION]: a-renamed {"status":"succeeded","operationRef":"a-renamed","replayed":false,"receipt":{"operationRef":"a-renamed","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a050108b50c85f11992c1bf201c6832fc812f4f6baca1b19775238f77a4e3de6","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:550:31)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ PGlite R3-1 bound: one file renamed (1325.0492ms)
+  AssertionError [ERR_ASSERTION]: a-renamed {"status":"succeeded","operationRef":"a-renamed","replayed":false,"receipt":{"operationRef":"a-renamed","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"aaf64defdf3be548857875fc8fae2eb0ae49fda8555661db66c7fb677b9db87c","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ PGlite R3-1 bound: every file moved under a subdirectory (1035.519779ms)
+  AssertionError [ERR_ASSERTION]: a-subdir {"status":"succeeded","operationRef":"a-subdir","replayed":false,"receipt":{"operationRef":"a-subdir","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"0d86ab31bf070d6727ac306c92d2c4a4f181588d034043b76ae31d0d6fa84411","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ PGlite R3-1 bound: every path upper-cased (1039.005684ms)
+  AssertionError [ERR_ASSERTION]: a-case {"status":"succeeded","operationRef":"a-case","replayed":false,"receipt":{"operationRef":"a-case","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"2b17afd689411b1bf84b41278925b1192be2513c6e48b3a255c734657ad85e5d","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ PGlite R3-1 bound: one extra file added (1094.216163ms)
+  AssertionError [ERR_ASSERTION]: a-extra {"status":"succeeded","operationRef":"a-extra","replayed":false,"receipt":{"operationRef":"a-extra","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e8c9cb5e927cf9bdace171ad0b012d7063240cb419a030a2e785194608a6aabf","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ PGlite R3-1 bound: one extra file added, admitted partially without it (1001.857505ms)
+  AssertionError [ERR_ASSERTION]: a-extra-partial {"status":"succeeded","operationRef":"a-extra-partial","replayed":false,"receipt":{"operationRef":"a-extra-partial","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4785b7a1ef368868071b174fe3ccdde2daae170a29f3e248a7d19134e7ab2849","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ PGlite R3-1 bound: one file duplicated under a second path (989.547807ms)
+  AssertionError [ERR_ASSERTION]: a-dup {"status":"succeeded","operationRef":"a-dup","replayed":false,"receipt":{"operationRef":"a-dup","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"ab05b2347905b9caccfc5fca1840c1c47c84e6b165b54f3175097b555a675341","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:262:5
+✖ PGlite R3-1 bound: the smallest file dropped (12 of 13) (985.580469ms)
+  AssertionError [ERR_ASSERTION]: a-dropped {"status":"succeeded","operationRef":"a-dropped","replayed":false,"receipt":{"operationRef":"a-dropped","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"d4e7900d441cf9ead06f2acc7101a2db53a306db9e127351f3dfa5ebda86225e","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":15,"last":15}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:265:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:269:3
+✖ PGlite R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (935.971752ms)
+  AssertionError [ERR_ASSERTION]: q1-s-renamed {"status":"succeeded","operationRef":"q1-s-renamed","replayed":false,"receipt":{"operationRef":"q1-s-renamed","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"c2eea0deebfd39afe4d034cb599d55c4d367c7ed085d1a6fcfc74cb5d28a8dfc","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000100200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000100204","previousRevisionId":null}],"events":{"first":16,"last":16}}}
+      at Object.call (file://<scratch>:112:12)
+      at async TestContext.<anonymous> (file://<scratch>:276:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:288:3
+✖ PGlite R3-1 exactly 50% of the recused bytes binds; one byte less does not (803.962025ms)
+  AssertionError [ERR_ASSERTION]: a-half {"status":"succeeded","operationRef":"a-half","replayed":false,"receipt":{"operationRef":"a-half","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"d752e01a744ecd82df60ba8d47352a38a14ee19a9959ea183118ac774703b416","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":11,"last":11}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:292:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:310:3
+✖ PGlite R3-1 duplicates never inflate the overlap, on either side (2446.664198ms)
+  AssertionError [ERR_ASSERTION]: a-rec-dup {"status":"succeeded","operationRef":"a-rec-dup","replayed":false,"receipt":{"operationRef":"a-rec-dup","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"95d2b146de70a53d5859adcb045e2b8690a28f366edd6b1f702b8598e9eea3ac","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:326:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:329:3
+✖ PGlite R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (1796.74158ms)
+  AssertionError [ERR_ASSERTION]: a-z-same {"status":"succeeded","operationRef":"a-z-same","replayed":false,"receipt":{"operationRef":"a-z-same","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"aa301a641d5ae7c5f1945fcff120a08bb22e25780dc9b8b62f00bfae1d819683","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":10,"last":10}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:338:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:344:3
+✖ PGlite R3-1 binding is measured against the recused package, so padding a candidate does not escape it (1476.330231ms)
+  AssertionError [ERR_ASSERTION]: a-padded {"status":"succeeded","operationRef":"a-padded","replayed":false,"receipt":{"operationRef":"a-padded","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"79100190eed1fef6f2ccc3d70f84f66c02c7c50d69d4841896011020a713806a","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":23,"last":23}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:348:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:398:3
+✖ PGlite R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (1324.196499ms)
+  AssertionError [ERR_ASSERTION]: xa2-u1 {"status":"denied","operationRef":"xa2-u1","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:109:14)
+      at async q2 (file://<scratch>:379:5)
+      at async TestContext.<anonymous> (file://<scratch>:399:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:413:3
+✖ PGlite R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (1199.221684ms)
+  AssertionError [ERR_ASSERTION]: x-f {"status":"denied","operationRef":"x-f","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at Object.call (file://<scratch>:109:14)
+      at async TestContext.<anonymous> (file://<scratch>:433:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:517:3
+✖ PGlite R3-4 a submitter's retry of a published held request answers received after restore (781.232081ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      operationRef: 'z',
+  +   receipt: {
+  +     actorId: 'submitter-sb',
+  +     capabilityId: 'submit-sb',
+  +     committedAt: '2026-03-01T10:00:00.000Z',
+  +     events: {
+  +       first: 8,
+  +       last: 8
+  +     },
+  +     operationRef: 'z',
+  +     requestDigest: 'e7552235a2ac3318cd7446fa1c5d4a20ab2cbc3c877671f47abc39df1cc497dc',
+  +     revisions: [
+  +       {
+  +         previousRevisionId: null,
+  +         recordType: 'archive-candidate',
+  +         revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000005204',
+  +         subjectId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000005200'
+  +       }
+  +     ],
+  +     type: 'records.create'
+  +   },
+  +   replayed: true,
+  +   status: 'succeeded'
+  -   status: 'received'
+    }
+  
+      at TestContext.<anonymous> (file://<scratch>:530:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'succeeded', operationRef: 'z', replayed: true, receipt: { actorId: 'submitter-sb', capabilityId: 'submit-sb', committedAt: '2026-03-01T10:00:00.000Z', events: [Object], operationRef: 'z', requestDigest: 'e7552235a2ac3318cd7446fa1c5d4a20ab2cbc3c877671f47abc39df1cc497dc', revisions: [Array], type: 'records.create' } },
+    expected: { status: 'received', operationRef: 'z' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r6-recusal.mjs:547:3
+✖ PGlite R3-1 restore replays the content rule (844.326571ms)
+  AssertionError [ERR_ASSERTION]: a-renamed {"status":"succeeded","operationRef":"a-renamed","replayed":false,"receipt":{"operationRef":"a-renamed","type":"records.create","actorId":"curator-2","capabilityId":"a-submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4341a552109e4e03f6e453865729cb30abc1c1e4ae9ab3dc3c300e7913a85e99","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000050200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000050204","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at Object.call (file://<scratch>:112:12)
+      at async expectBound (file://<scratch>:216:3)
+      at async TestContext.<anonymous> (file://<scratch>:550:31)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

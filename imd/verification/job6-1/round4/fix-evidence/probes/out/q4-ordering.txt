@@ -1,0 +1,10 @@
+policy succeeded
+c1 (P) by submitter received->succeeded
+cA (Q, identical) by A BEFORE recusal succeeded
+c3 (Q) by submitter-b BEFORE recusal received->succeeded
+A self-recuses on c3 succeeded
+A assesses c1 (earlier, other intake, same package) denied/denied
+A revises own cA denied/denied
+determine Q succeeded
+A admits own cA denied/denied
+A (as submitter) withdraws own cA succeeded

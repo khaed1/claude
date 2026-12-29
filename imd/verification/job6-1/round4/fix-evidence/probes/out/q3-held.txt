@@ -1,0 +1,30 @@
+policy succeeded
+N2 sb holds x twice: received received
+N2 sc holds a copy of x's revision id: received
+N2 sb withdraws held x: received
+N2 states: wx:applied(w x-1) x-1:withdrawn x-2:withdrawn x-c:held
+N2 publish x-1 / x-2 (closed): invalid/invalid-request invalid/invalid-request
+N2 publish sc's copy x-c: succeeded
+y published: received->succeeded
+sc withdraws sb's y (held): received publish: denied/denied
+sb withdraws y (held): received
+B defers y: succeeded
+publish held withdrawal after decision: conflict/stale-revision
+z held: received
+z published: succeeded
+sb withdraws published z: received publish: succeeded
+N5 sb holds q under 'shared': received
+N5 sc uses held 'shared' for own request: conflict/operation-ref-reused
+N5 sc retries sb's exact body under 'shared' (identity differs): conflict/operation-ref-reused
+N5 sb hold 'y' (ref of a published op of sb, different body): conflict/operation-ref-reused
+N5 sc hold 'y' (ref of sb's published op): conflict/operation-ref-reused
+N5 sc hold 'policy' (curator's ref): conflict/operation-ref-reused
+N5 curator A (own submit grant) directly submits under held ref 'shared': succeeded
+N5 publish sb's 'shared' now: conflict/operation-ref-reused
+N5 sb retry 'shared': received
+N5 status('shared'): succeeded
+N3 hold under expiring grant: received
+N3 publish after expiry while the actor holds another valid submit grant: denied/denied
+restore: sb retries published 'z': received | retries withdrawn-held 'x-1': received
+restore: held after retries: x-1:held
+restore: publish re-held x-1 (was withdrawn before restore): conflict/stale-revision
