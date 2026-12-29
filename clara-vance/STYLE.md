@@ -46,3 +46,8 @@
 
 ## المرجع الكامل
 الألوان والخطوط وصور Clara والانتقالات في الستايل جايد: https://claude.ai/artifact/4SXZgs1FUXs5QoJjmveRgd (ملفاته في `style-guide/`، وصور Clara تتولد بـ `scripts/sheet.sh`).
+
+## Continuity check (before every final render)
+- An object looks the same in every shot. If one shot explains how it is made, all other shots show it made that way.
+- If something burns, breaks or gets wet, everything it touches reacts too.
+- Look for what the sources really say. When we fill a gap ourselves, write it in the episode notes and keep a short answer ready for the comments.
