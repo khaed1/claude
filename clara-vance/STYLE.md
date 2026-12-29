@@ -51,3 +51,4 @@
 - An object looks the same in every shot. If one shot explains how it is made, all other shots show it made that way.
 - If something burns, breaks or gets wet, everything it touches reacts too.
 - Look for what the sources really say. When we fill a gap ourselves, write it in the episode notes and keep a short answer ready for the comments.
+- Every small thing the script or the source mentions has its own place in the picture. The episode file lists these details before we build, and we tick them off before we deliver.
