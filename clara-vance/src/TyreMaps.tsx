@@ -37,9 +37,9 @@ export const IslandMap: React.FC = () => {
       <path d={march} fill="none" stroke={RED} strokeWidth="17" strokeLinecap="round" pathLength={1} strokeDasharray={`${go} 2`} filter="url(#tw)" />
       <path d="M 790 850 L 830 905 L 880 860" fill="none" stroke={RED} strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" opacity={go > 0.97 ? 1 : 0} />
       <g fontFamily='"IM Fell English"' fill={INKC}>
-        <text x="330" y="680" fontSize="124" textAnchor="middle" opacity={interpolate(f, [8, 14], [0, 1], cb)}>Tyre</text>
+        <text x="330" y="1210" fontSize="124" textAnchor="middle" opacity={interpolate(f, [8, 14], [0, 1], cb)}>Tyre</text>
         <text x="900" y="1010" fontSize="66" textAnchor="middle" fill={RED} opacity={interpolate(f, [74, 80], [0, 1], cb)}>Alexander</text>
-        <text x="300" y="1340" fontSize="58" fontStyle="italic" textAnchor="middle" fill="#2f5460">the sea</text>
+        <text x="300" y="1420" fontSize="58" fontStyle="italic" textAnchor="middle" fill="#2f5460">the sea</text>
         <text x="470" y="1520" fontSize="40" textAnchor="middle" opacity=".75">sketch, not to scale</text>
       </g>
     </Sheet>
@@ -53,12 +53,12 @@ export const TodayMap: React.FC = () => {
       <rect x="-200" y="-200" width="1480" height="2320" fill="#9db0a4" /><Waves seed={1} />
       <g filter="url(#tw)" fill="none" stroke={INKC} strokeLinecap="round"><path d={LAND} fill="#e2cfa3" stroke="none" /><path d={COAST} strokeWidth="9" />
         <path d={`M 330 ${900 - h * 0.62} C 480 ${900 - h * 0.5}, 640 ${900 - h * 0.75}, 830 ${900 - h * 1.35} L 830 ${900 + h * 1.35} C 640 ${900 + h * 0.75}, 480 ${900 + h * 0.5}, 330 ${900 + h * 0.62} Z`} fill="#e2cfa3" strokeWidth="9" />
-        <rect x="764" y={900 - h * 1.34} width="90" height={h * 2.68} fill="#e2cfa3" stroke="none" />
+        <rect x="764" y={900 - h * 1.34} width="90" height={h * 2.68} fill="#e2cfa3" stroke="none" /><rect x="800" y={900 - h * 1.5} width="70" height={h * 3} fill="#e2cfa3" stroke="none" />
         <Hills /><Town s={1} />
-        {Array.from({ length: 16 }, (_, i) => { const s = spring(f, 14 + i * 1.1), x = 480 + ((i * 83) % 270), y = 830 + ((i * 47) % 150); return <rect key={i} x={x} y={y} width={30 * s} height={26 * s} fill="#efe0b8" strokeWidth="5" />; })}
+        {Array.from({ length: 16 }, (_, i) => { const s = spring(f, 14 + i * 1.1), x = 480 + ((i * 0.618) % 1) * 280, y = [820, 850, 935, 965][i % 4] + ((i * 0.37) % 1) * 14; return <rect key={i} x={x} y={y} width={30 * s} height={26 * s} fill="#efe0b8" strokeWidth="5" />; })}
       </g>
       <path d="M 470 900 L 800 905" stroke={RED} strokeWidth="13" strokeDasharray="24 18" opacity={0.85} filter="url(#tw)" />
-      <g fontFamily='"IM Fell English"' fill={INKC}><text x="330" y="680" fontSize="124" textAnchor="middle">Tyre</text><text x="330" y="1330" fontSize="58" fontStyle="italic" textAnchor="middle" fill="#2f5460">the sea</text><text x="470" y="1520" fontSize="40" textAnchor="middle" opacity=".75">sketch, not to scale</text></g>
+      <g fontFamily='"IM Fell English"' fill={INKC}><text x="330" y="1210" fontSize="124" textAnchor="middle">Tyre</text><text x="300" y="1420" fontSize="58" fontStyle="italic" textAnchor="middle" fill="#2f5460">the sea</text><text x="470" y="1520" fontSize="40" textAnchor="middle" opacity=".75">sketch, not to scale</text></g>
     </Sheet>
   );
 };

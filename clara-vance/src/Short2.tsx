@@ -36,12 +36,12 @@ export const Short2: React.FC = () => {
   const hundred = g('climb', 'walls', 'a', 3), two = g('fleet', 'fleet', 'more'), onMap = (f >= S('map') + 5 && f < S('gate') + 5) || (f >= S('today') + 5 && f < S('end') + 4);
   return (
     <AbsoluteFill style={{ backgroundColor: '#140d08' }}>
-      <TransitionSeries>
+      <AbsoluteFill style={{ isolation: 'isolate' }}><TransitionSeries>
         {tl.scenes.flatMap((s) => [
           <TransitionSeries.Sequence key={s.name} name={s.name} durationInFrames={s.dur + s.tail}><Clip name={s.name} /></TransitionSeries.Sequence>,
           ...(s.tail ? [<TransitionSeries.Transition key={s.name + 't'} presentation={CUTS[s.name]()} timing={linearTiming({ durationInFrames: s.tail })} />] : []),
         ])}
-      </TransitionSeries>
+      </TransitionSeries></AbsoluteFill>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(16,9,4,.6), rgba(16,9,4,.34) 24%, rgba(16,9,4,0) 38%)', opacity: onMap ? 0 : 1 }} />
 
       <Captions top={250} voice={tl.voice} chunks={[
