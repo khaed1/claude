@@ -119,7 +119,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
   const place = (d: number, w: number) => [A.x + dir.x * d + side.x * w, A.y + dir.y * d + side.y * w];
   type St = { d: number; w: number; y: number; sz: number[]; ry: number; k: number };
   const fixed: St[] = []; const pick = (d: number, w: number, y: number, sz: number[]): St => ({ d, w, y, sz, ry: (r() - 0.5) * 0.12, k: r() });
-  for (let i = 0; i < Math.max(26, D0 / 0.92); i++) for (let j = 0; j < 8; j++) { const d = D0 - 0.45 - i * 0.92, w = (j - 3.5) * 1.05 + (i % 2) * 0.2 - 0.1; fixed.push(pick(d, w, TOP - 0.24 + r() * 0.05, [0.88, 0.46, 1.0])); if (j === 0 || j === 7 || i < 2) fixed.push(pick(d, w * 1.06, 0.25, [0.95, 0.6, 1.1])); }
+  for (let i = 0; i < Math.max(26, D0 / 0.92); i++) for (let j = 0; j < 8; j++) { const d = D0 - 0.45 - i * 0.92, w = (j - 3.5) * 1.05 + (i % 2) * 0.2 - 0.1; fixed.push(pick(d, w, TOP - 0.24 + r() * 0.05 - (i > 1 ? 0.13 : 0), [0.88, 0.46, 1.0])); if (j === 0 || j === 7 || i < 2) fixed.push(pick(d, w * 1.06, 0.25, [0.95, 0.6, 1.1])); }
   for (let i = 0; i < (cfg.full ? 200 : 90); i++) fixed.push(pick(D0 - r() * (cfg.full ? D0 : 24), (r() < 0.6 ? -1 : 1) * (HALF + 0.45 + r() * 0.5), -0.05 + r() * 0.22, [0.7 + r() * 0.5, 0.5, 0.7 + r() * 0.4]));
   const ROW = [0, 2, 1, 3, 5, 4, 6, 7], STEP = 11, FLY = 16;
   const thrown = Array.from({ length: 26 }, (_, i) => { const q = i >> 1, row = q >> 3, w = (ROW[q % 8] - 3.5) * 1.05, top = i % 2; return { ...pick(D0 + 0.45 + row * 0.92, w, top ? TOP - 0.22 : 0.22, top ? [0.88, 0.46, 1.0] : [0.95, 0.62, 1.05]), land: 12 + i * STEP, lane: [-3.3, -1.0, -2.15][i % 3] }; });
@@ -128,6 +128,15 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
   const stoneMesh = blocks(thrown.map((q) => ({ p: [0, 0, 0], s: q.sz, ...tint(q) })), std({ roughness: 0.95 }));
   const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), std({ color: '#f3e8cd', roughness: 0.3 }), 420); drops.frustumCulled = false; scene.add(drops);
   const headAt = (f: number) => (D0 + 1.1 * cl(f / 140)) / len;
+
+  // timber on top of the stones, as in the cutaway: two planks side by side, and the heads of the stakes along both edges.
+  // Only the newest stones at the end are still bare.
+  const fr = (x: number) => x - Math.floor(x), PLK = Array.from({ length: Math.ceil((cfg.full ? D0 : 40) / 0.66) * 2 }, (_, i) => { const row = i >> 1, cut = (fr(row * 0.618) - 0.5) * 3, e = i % 2, a = e ? cut + 0.03 : -4.05 + fr(row * 0.37) * 0.3, b = e ? 4.05 - fr(row * 0.71) * 0.3 : cut - 0.03; return { d: D0 - 1.75 - row * 0.66, w: (a + b) / 2, l: b - a, k: 0.8 + fr(i * 0.445) * 0.26, ry: (fr(i * 0.29) - 0.5) * 0.03 }; });
+  const plankMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.14, 0.62), std({ map: pine }), PLK.length); plankMesh.castShadow = plankMesh.receiveShadow = true; plankMesh.frustumCulled = false; scene.add(plankMesh);
+  // burn: 0 fresh, 1 charcoal. grey: 0 fresh, 1 old wood. drop: how far it has sunk into the stones
+  const plank = (i: number, burn = 0, grey = 0, drop = 0) => { const q = PLK[i], [x, z] = place(q.d, q.w); plankMesh.setMatrixAt(i, M.compose(P.set(x, TOP - 0.02 - drop, z), Q.setFromEuler(new THREE.Euler(0, yaw + Math.PI / 2 + q.ry, 0)), S.set(q.l, 1, 1))); plankMesh.setColorAt(i, C.setRGB(q.k * mix(mix(1.02, 0.62, grey), 0.025, burn), q.k * mix(mix(0.98, 0.6, grey), 0.018, burn), q.k * mix(mix(0.92, 0.62, grey), 0.016, burn))); plankMesh.instanceMatrix.needsUpdate = true; if (plankMesh.instanceColor) plankMesh.instanceColor.needsUpdate = true; };
+  PLK.forEach((_, i) => plank(i));
+  let stakes: THREE.Object3D; { const n = Math.floor(PLK.length * 0.33 / 2.1) * 2, st = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17, 0.17, 1.9, 10), std({ map: oak, color: '#e8c9a2' }), n); st.castShadow = st.receiveShadow = true; st.frustumCulled = false; for (let i = 0; i < n; i++) { const [x, z] = place(D0 - 1.6 - (i >> 1) * 2.1, (i % 2 ? 1 : -1) * 4.32); st.setMatrixAt(i, M.compose(P.set(x, TOP - 0.72 + fr(i * 0.618) * 0.16, z), Q.identity(), S.setScalar(1))); } scene.add(st); stakes = st; }
 
   // workers: one per thrown stone, plus the men on the towers
   const peg = new THREE.LatheGeometry([[0, 0], [0.42, 0], [0.5, 0.04], [0.47, 0.3], [0.34, 0.6], [0.2, 0.68], [0, 0.68]].map(([x, y]) => new THREE.Vector2(x * 0.13, y * 0.27)), 18);
@@ -200,7 +209,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
     u.boat.value.set(BOAT.x, BOAT.z, cx, -sx);
     seat.position.set(BOAT.x, y - 0.02, BOAT.z); seat.quaternion.copy(boat.quaternion).multiply(Q.setFromEuler(E.set(0, -ry, 0)));
   };
-  if (CFG[shot]) return direct(shot, cfg, { scene, std, add, inst, blocks, stoneBox, at, off, place, boat, seat, clara, camera, u, key, dome, sun, work, ride, BOAT, roadThings, cityThings, siege, men: [wB, wH, wC, wA, drops], peg, skin, armGeo, pine, oak, stoneMat, GATE, GAP, len, dir, side, yaw, D0, waveAt, rnd: r });
+  if (CFG[shot]) return direct(shot, cfg, { scene, std, add, inst, blocks, stoneBox, at, off, place, boat, seat, clara, camera, u, key, dome, sun, work, ride, BOAT, roadThings, cityThings, siege, PLK, plank, stakes, men: [wB, wH, wC, wA, drops], peg, skin, armGeo, pine, oak, stoneMat, GATE, GAP, len, dir, side, yaw, D0, waveAt, rnd: r });
   const update = (f: number) => {
     const t = f / 30; u.t.value = t; work(f); ride(t);
     const k = sm(f, 0, SEA_FRAMES); camera.position.set(mix(-0.75, -0.35, k), mix(5.0, 4.5, k), mix(11.8, 10.9, k)); camera.lookAt(mix(0.3, 0.16, k), mix(3.45, 3.3, k), -1); camera.updateMatrixWorld();

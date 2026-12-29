@@ -20,6 +20,9 @@ Notes
 - The dead and the enslaved differ between Diodorus and Arrian, so the script says "thousands".
 - A sandbank was already growing under the water before Alexander (Marriner). The post text should mention it.
 - The temple and the houses on the island are our own design, not a reconstruction.
+- The road has timber on top in every shot, because Arrian 2.18 puts wood on top of the stones. No source says exactly what men walked on (Curtius 4.3 also has earth on the stones), so the plank deck is our reading.
+- Fire: Arrian 2.19 and Curtius 4.3 say the towers and siege works burned. Neither says the road itself burned. The stone core stays, and we show only the boards around the towers burning, which is our inference. A storm then broke part of the road (Diodorus 17.42, Curtius 4.3).
+- In the sand scene the timber goes grey and rots away, and the stones stay. Our inference too.
 
 Post text
 > In 332 BC, Alexander the Great wanted a city that stood in the sea. So he built a road to it.
