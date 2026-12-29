@@ -17,5 +17,5 @@ air = band(R.normal(size=n), 100, 900); fx[:n] += (air / np.std(air) * .006)[:, 
 talk = np.zeros(n)
 for w in TL['voice'][0]['words']: talk[int((w['s'] - 2) / 30 * SR):int((w['e'] + 5) / 30 * SR)] = 1
 K = int(SR * .12); talk = np.convolve(talk, np.ones(K) / K, 'same'); mix = (fx[:n] + hit[:n] + mus[:n]) * (1 - .38 * talk)[:, None]
-out = np.tanh(mix * 1.1) * .62; out[-3000:] *= np.linspace(1, 0, 3000)[:, None]
+out = np.tanh(mix * 2.0) * .62; out[-3000:] *= np.linspace(1, 0, 3000)[:, None]
 w = wave.open('public/paper-test.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype('<i2').tobytes()); print(np.abs(out).max(), 20 * np.log10(np.sqrt((out ** 2).mean())))
