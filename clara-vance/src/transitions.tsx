@@ -52,3 +52,11 @@ export const wave = (dir: 1 | -1 = 1) => make(({ children, presentationDirection
     </AbsoluteFill>
   );
 });
+
+// The red theatre curtain closes on one scene and opens on the next
+export const curtain = () => make(({ children, presentationDirection: d, presentationProgress: p }) => {
+  if (d === 'exiting') return <AbsoluteFill style={{ opacity: p < 0.5 ? 1 : 0 }}>{children}</AbsoluteFill>;
+  const k = p < 0.5 ? interpolate(p, [0, 0.42], [0, 1], { ...cb, easing: Easing.out(Easing.cubic) }) : interpolate(p, [0.56, 1], [1, 0], { ...cb, easing: Easing.in(Easing.cubic) });
+  const half = (s: 1 | -1) => <div style={{ position: 'absolute', top: -20, bottom: -20, [s > 0 ? 'right' : 'left']: -40, width: 600, translate: `${s * (1 - k) * 108}% 0`, background: 'repeating-linear-gradient(90deg,#5e1512 0,#a5281f 34px,#c23a2b 52px,#8c1f18 80px,#5e1512 100px)', boxShadow: '0 0 60px rgba(0,0,0,.75)', [s > 0 ? 'borderLeft' : 'borderRight']: '14px solid #c79a3b' }} />;
+  return <AbsoluteFill><AbsoluteFill style={{ opacity: p < 0.5 ? 0 : 1 }}>{children}</AbsoluteFill>{half(-1)}{half(1)}</AbsoluteFill>;
+});

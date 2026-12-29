@@ -1,0 +1,23 @@
+// Scene timings for short 3 (Medusa), from the recorded voice. Run after voice.py.
+import fs from 'node:fs';
+const id = 'short3', v = JSON.parse(fs.readFileSync(`voice/${id}.json`)), fr = (s) => Math.round(s * 30);
+const W = Object.fromEntries(v.lines.map((l, i) => [l.id, JSON.parse(fs.readFileSync(`voice/${id}/${String(i).padStart(2, '0')}.json`)).words]));
+const at = (l, w, n = 0) => fr(W[l].filter((x) => x.w.toLowerCase().startsWith(w))[n].s), end = (l) => fr(W[l].at(-1).e);
+const scenes = [], voice = []; let t = 0;
+const scene = (name, dur, tail = 0, kind = '3d') => { scenes.push({ name, start: t, dur, tail, kind }); t += dur; };
+const say = (line, d) => { const i = v.lines.findIndex((l) => l.id === line); voice.push({ line, file: `${id}/${String(i).padStart(2, '0')}.mp3`, start: t + d, words: W[line].map((w) => ({ w: w.w, s: t + d + fr(w.s), e: t + d + fr(w.e) })) }); return (w, n) => d + at(line, w, n); };
+let c, m;
+say('hook', 8); scene('hook', 8 + end('hook') + 14, 10);
+say('hair', 6); scene('hair', 6 + end('hair') + 12, 10);
+say('temple', 6); scene('temple', 6 + end('temple') + 22, 0);
+say('turn', 8); scene('turn', 8 + end('turn') + 12, 0);
+say('snakes', 6); scene('snakes', 186, 10);
+say('stone', 6); scene('stone', 6 + end('stone') + 28, 10);
+c = say('perseus', 8); m = c('he') - 5; scene('sleep', m, 0); const m2 = c('and') - 3; scene('shield', m2 - m, 0); scene('blow', 8 + end('perseus') + 12 - m2, 0);
+say('pegasus', 8); scene('pegasus', 8 + end('pegasus') + 22, 10);
+say('chest', 6); scene('chest', 6 + end('chest') + 14, 10);
+say('hesiod', 6); scene('hesiod', 6 + end('hesiod') + 16, 10);
+say('end', 12); scene('end', 12 + end('end') + 44, 0);
+fs.writeFileSync('src/timeline3.json', JSON.stringify({ fps: 30, total: t, scenes, voice }, null, 1));
+console.log(t, (t / 30).toFixed(1) + 's', scenes.map((s) => `${s.name}:${s.dur}+${s.tail}`).join(' '));
+for (const v of voice) console.log(v.line, v.words.map((w) => w.w + ' ' + (w.s - scenes.filter((s) => s.start <= w.s).at(-1).start)).join(' '));
