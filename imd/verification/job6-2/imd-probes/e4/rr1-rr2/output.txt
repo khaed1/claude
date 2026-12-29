@@ -1,0 +1,90 @@
+PASS memory live refusal policy publishedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS memory live refusal policy publishedBy!=actor zero writes: {"counts":{"revisions":7,"subjects":7,"operations":6,"events":7},"rows":["urn:tessera:revision:6f626810-4ff7-448d-b4f1-4
+PASS memory live refusal determinedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal determinedAt future zero writes: {"counts":{"revisions":8,"subjects":8,"operations":7,"events":8},"rows":["urn:tessera:revision:6f626810-4ff7-448d-b4f1-4
+PASS memory live refusal assessedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal assessedAt future zero writes: {"counts":{"revisions":9,"subjects":9,"operations":8,"events":9},"rows":["urn:tessera:revision:6f626810-4ff7-448d-b4f1-4
+PASS memory live refusal assessedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS memory live refusal assessedBy!=actor zero writes: {"counts":{"revisions":9,"subjects":9,"operations":8,"events":9},"rows":["urn:tessera:revision:6f626810-4ff7-448d-b4f1-4
+PASS memory live refusal reviewedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal reviewedAt future zero writes: {"counts":{"revisions":10,"subjects":10,"operations":9,"events":10},"rows":["urn:tessera:revision:6f626810-4ff7-448d-b4f
+PASS memory live refusal recordedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS memory live refusal recordedBy!=actor zero writes: {"counts":{"revisions":10,"subjects":10,"operations":9,"events":10},"rows":["urn:tessera:revision:6f626810-4ff7-448d-b4f
+PASS memory live refusal decidedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal decidedAt future zero writes: {"counts":{"revisions":11,"subjects":11,"operations":10,"events":11},"rows":["urn:tessera:revision:6f626810-4ff7-448d-b4
+PASS memory live baseline exportArchive: "succeeded"
+PASS memory baseline admission-decision.decidedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline admission-review.reviewedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline admission-assessment.assessedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline access-determination.determinedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline core-archive-record.createdAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline admission-policy.publishedBy.actorId == own receipt actorId: "steward"
+PASS memory baseline admission-assessment.assessedBy.actorId == own receipt actorId: "steward"
+PASS memory baseline admission-review.recordedBy.actorId == own receipt actorId: "steward"
+PASS memory control untouched import: "succeeded"
+PASS memory control untouched re-export identical: true
+PASS memory control rehash-noop identical: true
+PASS memory control decision authority.actorId mismatch: "archive-invalid"
+PASS memory control rejection zero writes: true
+PASS memory RR-1 admission-decision.decidedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS memory RR-1 admission-decision re-exported decidedAt is future: "2099-01-01T00:00:00.000Z"
+PASS memory RR-1 admission-review.reviewedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS memory RR-1 admission-review re-exported reviewedAt is future: "2099-01-01T00:00:00.000Z"
+PASS memory RR-1 admission-assessment.assessedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS memory RR-1 admission-assessment re-exported assessedAt is future: "2099-01-01T00:00:00.000Z"
+PASS memory RR-1 access-determination.determinedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS memory RR-1 access-determination re-exported determinedAt is future: "2099-01-01T00:00:00.000Z"
+PASS memory RR-1 core-archive-record.createdAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS memory RR-1 core-archive-record re-exported createdAt is future: "2099-01-01T00:00:00.000Z"
+PASS memory RR-2 admission-policy.publishedBy.actorId=e4-impostor import: "succeeded" | re-exported=e4-impostor ownReceipt=steward
+PASS memory RR-2 admission-policy re-exported publishedBy.actorId: "e4-impostor"
+PASS memory RR-2 admission-assessment.assessedBy.actorId=e4-impostor import: "succeeded" | re-exported=e4-impostor ownReceipt=steward
+PASS memory RR-2 admission-assessment re-exported assessedBy.actorId: "e4-impostor"
+PASS memory RR-2 admission-review.recordedBy.actorId=e4-impostor import: "succeeded" | re-exported=e4-impostor ownReceipt=steward
+PASS memory RR-2 admission-review re-exported recordedBy.actorId: "e4-impostor"
+PASS pglite live refusal policy publishedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS pglite live refusal policy publishedBy!=actor zero writes: {"counts":{"revisions":7,"subjects":7,"operations":6,"events":7},"rows":["urn:tessera:revision:70189f0e-e627-45cc-b4d4-c
+PASS pglite live refusal determinedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS pglite live refusal determinedAt future zero writes: {"counts":{"revisions":8,"subjects":8,"operations":7,"events":8},"rows":["urn:tessera:revision:70189f0e-e627-45cc-b4d4-c
+PASS pglite live refusal assessedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS pglite live refusal assessedAt future zero writes: {"counts":{"revisions":9,"subjects":9,"operations":8,"events":9},"rows":["urn:tessera:revision:70189f0e-e627-45cc-b4d4-c
+PASS pglite live refusal assessedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS pglite live refusal assessedBy!=actor zero writes: {"counts":{"revisions":9,"subjects":9,"operations":8,"events":9},"rows":["urn:tessera:revision:70189f0e-e627-45cc-b4d4-c
+PASS pglite live refusal reviewedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS pglite live refusal reviewedAt future zero writes: {"counts":{"revisions":10,"subjects":10,"operations":9,"events":10},"rows":["urn:tessera:revision:70189f0e-e627-45cc-b4d
+PASS pglite live refusal recordedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS pglite live refusal recordedBy!=actor zero writes: {"counts":{"revisions":10,"subjects":10,"operations":9,"events":10},"rows":["urn:tessera:revision:70189f0e-e627-45cc-b4d
+PASS pglite live refusal decidedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS pglite live refusal decidedAt future zero writes: {"counts":{"revisions":11,"subjects":11,"operations":10,"events":11},"rows":["urn:tessera:revision:70189f0e-e627-45cc-b4
+PASS pglite live baseline exportArchive: "succeeded"
+PASS pglite baseline admission-decision.decidedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS pglite baseline admission-review.reviewedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS pglite baseline admission-assessment.assessedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS pglite baseline access-determination.determinedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS pglite baseline core-archive-record.createdAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS pglite baseline admission-policy.publishedBy.actorId == own receipt actorId: "steward"
+PASS pglite baseline admission-assessment.assessedBy.actorId == own receipt actorId: "steward"
+PASS pglite baseline admission-review.recordedBy.actorId == own receipt actorId: "steward"
+PASS pglite control untouched import: "succeeded"
+PASS pglite control untouched re-export identical: true
+PASS pglite control rehash-noop identical: true
+PASS pglite control decision authority.actorId mismatch: "archive-invalid"
+PASS pglite control rejection zero writes: true
+PASS pglite RR-1 admission-decision.decidedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS pglite RR-1 admission-decision re-exported decidedAt is future: "2099-01-01T00:00:00.000Z"
+PASS pglite RR-1 admission-review.reviewedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS pglite RR-1 admission-review re-exported reviewedAt is future: "2099-01-01T00:00:00.000Z"
+PASS pglite RR-1 admission-assessment.assessedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS pglite RR-1 admission-assessment re-exported assessedAt is future: "2099-01-01T00:00:00.000Z"
+PASS pglite RR-1 access-determination.determinedAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS pglite RR-1 access-determination re-exported determinedAt is future: "2099-01-01T00:00:00.000Z"
+PASS pglite RR-1 core-archive-record.createdAt=2099-01-01T00:00:00.000Z import: "succeeded" | re-exported=2099-01-01T00:00:00.000Z ownReceipt=2026-03-01T10:00:00.000Z
+PASS pglite RR-1 core-archive-record re-exported createdAt is future: "2099-01-01T00:00:00.000Z"
+PASS pglite RR-2 admission-policy.publishedBy.actorId=e4-impostor import: "succeeded" | re-exported=e4-impostor ownReceipt=steward
+PASS pglite RR-2 admission-policy re-exported publishedBy.actorId: "e4-impostor"
+PASS pglite RR-2 admission-assessment.assessedBy.actorId=e4-impostor import: "succeeded" | re-exported=e4-impostor ownReceipt=steward
+PASS pglite RR-2 admission-assessment re-exported assessedBy.actorId: "e4-impostor"
+PASS pglite RR-2 admission-review.recordedBy.actorId=e4-impostor import: "succeeded" | re-exported=e4-impostor ownReceipt=steward
+PASS pglite RR-2 admission-review re-exported recordedBy.actorId: "e4-impostor"
+SUMMARY 88 assertions; exit 0
+EXIT 0

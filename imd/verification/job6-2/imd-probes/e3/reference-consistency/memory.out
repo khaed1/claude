@@ -1,0 +1,29 @@
+store=memory node=v24.21.0
+Identity: V1->M1, V2->M2, V3->modelId "unresolved"; RA1 names V1. Tessera Core collection T, designated authority steward.
+MATCH DEFECT? R1 subject M2/V2 + releaseAssertion RA1 (which names V1): publish/decide/restore
+  observed: succeeded/succeeded/restored
+  expected: succeeded/succeeded/restored
+MATCH CONTROL R1c consistent M1/V1/RA1 publish
+  observed: succeeded
+  expected: succeeded
+MATCH DEFECT? R2 subject M2/V3 (V3.modelId="unresolved"): publish/decide/restore
+  observed: succeeded/succeeded/restored
+  expected: succeeded/succeeded/restored
+MATCH CONTROL R3 assess X, then review of Y citing X's assessment
+  observed: succeeded then invalid-record
+  expected: succeeded then invalid-record
+MATCH CONTROL R4 review X, then decision of Y citing X's review (field "reviews" if the schema has it)
+  observed: succeeded then invalid-record
+  expected: succeeded then invalid-record
+MATCH CONTROL R5 decide X, then reassessment with candidate Y but decision pin of X
+  observed: succeeded then received/stale-revision
+  expected: succeeded then received/stale-revision
+MATCH CONTROL R6c recusal recorded on X=M1; steward publishes candidate M1/V1
+  observed: succeeded; denied
+  expected: succeeded; denied
+MATCH DEFECT? R6 recused steward on Y=M2/V1: publish/assess/review/decide/reassess
+  observed: succeeded/succeeded/succeeded/succeeded/succeeded
+  expected: succeeded/succeeded/succeeded/succeeded/succeeded
+MATCH NOTE R6r export+restore of R6 ledger
+  observed: restored
+  expected: restored

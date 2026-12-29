@@ -1,0 +1,17 @@
+node v24.21.0 backend memory
+control HOLDS: S. other-collection admission.decide cannot publish a Core policy
+  observed as expected 'denied'
+control HOLDS: C.control ordinary scheduled date (2027-01-15T00:00:00Z)
+  observed as expected { dateParse: 'finite', wrote: 'succeeded', appended: 1, search: 'ok', getArchiveRecord: 'ok', coreDecide: 'succeeded', coreDetermine: 'succeeded', coreSubmit: 'succeeded', corePolicy: 'succeeded' }
+control HOLDS: C.control non-canonical but parseable (lowercase t/z) (2027-01-15t00:00:00z)
+  observed as expected { dateParse: 'finite', wrote: 'succeeded', appended: 1, search: 'ok', getArchiveRecord: 'ok', coreDecide: 'succeeded', coreDetermine: 'succeeded', coreSubmit: 'succeeded', corePolicy: 'succeeded' }
+contract VIOLATED: V.leap second Z (2026-12-31T23:59:60Z): write refused, or Core stays readable/writable
+  expected 'refused or healthy'
+  observed { dateParse: 'NaN', wrote: 'succeeded', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreDecide: 'integrity', coreDetermine: 'integrity', coreSubmit: 'integrity', corePolicy: 'integrity' }
+{ detail: 'leap second Z', schemaValidator: 'ok', dateParse: 'NaN', wrote: 'succeeded', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreDecide: 'integrity', coreDetermine: 'integrity', coreSubmit: 'integrity', corePolicy: 'integrity', recovery: { correctionRevision: 'integrity', newPolicyOtherCollection: 'integrity' }, unaffected: { rawStoreRead: 'ok', intakePublish: 'ok' }, exportImport: 'restored into empty memory store', restoredCopy: { search: 'throws integrity', revisions: 11, readable: 'ok' } }
+contract VIOLATED: V.leap second with offset (2026-12-31T23:59:60+00:00): write refused, or Core stays readable/writable
+  expected 'refused or healthy'
+  observed { dateParse: 'NaN', wrote: 'succeeded', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreDecide: 'integrity', coreDetermine: 'integrity', coreSubmit: 'integrity', corePolicy: 'integrity' }
+{ detail: 'leap second with offset', schemaValidator: 'ok', dateParse: 'NaN', wrote: 'succeeded', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreDecide: 'integrity', coreDetermine: 'integrity', coreSubmit: 'integrity', corePolicy: 'integrity', recovery: { correctionRevision: 'integrity', newPolicyOtherCollection: 'integrity' }, unaffected: { rawStoreRead: 'ok', intakePublish: 'ok' }, exportImport: 'restored into empty memory store', restoredCopy: { search: 'throws integrity', revisions: 11, readable: 'ok' } }
+SUMMARY controls: 3 hold, 0 fail; contract checks: 0 hold, 2 violated
+rc=0

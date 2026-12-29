@@ -1,0 +1,82 @@
+$ node probes/e2/recusal-limits/probe.mjs <checkout>
+
+== 1. RL-1/RE-L1: revisions of recused X (collection 2, curators A-D; A recused on X, replacement pending)
+PASS Y, X revision none: A assess ok; A decide core ok; B assess ok; B defer ok; B decide core ok; C decide core ok
+PASS Y, X revision held: A assess ok; A decide core ok; B assess ok; B defer ok; B decide core ok; C decide core ok
+PASS Y, X revision published: A assess denied; A decide core denied; B assess ok; B defer ok; B decide core denied; C decide core denied
+PASS Y, X revision reverted: A assess denied; A decide core denied; B assess ok; B defer ok; B decide core denied; C decide core denied
+PASS Y, X revision designated on X: A assess denied; A decide core denied; B assess ok; B defer denied; B decide core denied; C decide core ok
+PASS Y, X revision designated on Y: A assess denied; A decide core denied; B assess ok; B defer denied; B decide core denied; C decide core ok
+
+== 2. RL-1: who can revise and publish, and recovery
+PASS another submitter's revision of X, published by D: denied
+PASS X's own submitter; recused A publishes it: denied
+PASS X's own submitter; unrecused D publishes it: succeeded
+PASS recused A designates a replacement on Y: denied
+PASS unrecused B designates itself on Y: denied
+PASS D restates A's recusal as not-required to lift the freeze: denied
+PASS recovery: Y's package under a new candidate id and description, A assesses: succeeded
+PASS recovery: B admits it to Core class while old Y stays frozen: succeeded
+PASS X submitted by curator D: D revises it with no hold or second curator: succeeded
+PASS   and B's decision on unrelated Y is then frozen: denied
+PASS two-curator collection: B decides Y: denied
+PASS two-curator collection: B designates itself: denied
+
+== 3. RL-2/RE-L2: unrelated packages, identical generic description against one character less (collection 2)
+PASS identical 'Unknown model.': A assess denied; A decide core denied; B assess ok; B defer ok; B decide core denied; C decide core denied
+PASS one character less 'Unknown model': A assess ok; A decide core ok; B assess ok; B defer ok; B decide core ok; C decide core ok
+PASS breadth: later-bound candidates sharing the text, of 25: 25
+PASS a new held submission with that text: A publishes: denied
+PASS the same request: unrecused D publishes: succeeded
+PASS other-collection control: A assesses the same text in collection 1: succeeded
+
+== 4. Tessera Core: A is the only designated authority
+PASS A decides generic Y: denied
+PASS A defers generic Y: denied
+PASS A decides one-character control: succeeded
+PASS A designates B on X: denied
+PASS B, holding an issued Core decide grant, designates C: denied
+PASS B, holding an issued Core decide grant, defers Y: denied
+PASS post-recusal revision of X: A publishes: denied
+PASS post-recusal revision of X: B publishes: denied
+PASS recovery without reconfiguration: Y's package as a new candidate, A decides: succeeded
+PASS host redesignates B: B decides Y (pending): denied
+PASS host redesignates B: B designates itself: denied
+PASS host redesignates B: B designates C: succeeded
+PASS C before a second redesignation: denied
+PASS host redesignates C: C decides Y: succeeded
+PASS A recused 'not-required': A decides Y: denied
+PASS   one redesignation: B decides Y: succeeded
+PASS Y already admitted, then A recused on X: A reassesses Y: denied
+PASS   A can still record a public-download denial for Y's scope: succeeded
+
+== 5. Bridge: X(package p, 'alpha') - G(package p, 'omega') - Z(package u, 'omega') - W(package u, 'psi'); A recused on X, collection 2
+PASS bridge G itself: A assesses: denied
+PASS Z, no record on G: A assess ok; A decide core ok; B assess ok; B defer ok; B decide core ok; C decide core ok
+PASS Z, plain deferral on G: A assess ok; A decide core ok; B assess ok; B defer ok; B decide core ok; C decide core ok
+PASS Z, C designated on X: A assess ok; A decide core ok; B assess ok; B defer ok; B decide core ok; C decide core ok
+PASS Z, deferral on G disclosing A's stored recusal: A assess denied; A decide core denied; B assess ok; B defer ok; B decide core denied; C decide core denied
+PASS Z, C designated on G: A assess denied; A decide core denied; B assess ok; B defer denied; B decide core denied; C decide core ok
+PASS Z, C designated on X, C declines G disclosing it: A assess denied; A decide core denied; B assess ok; B defer denied; B decide core denied; C decide core ok
+PASS W, disclosed on G only: A assess ok; A decide core ok; B assess ok; B defer ok; B decide core ok; C decide core ok
+PASS W, disclosed on G then on Z: A assess denied; A decide core denied; B assess ok; B defer ok; B decide core denied; C decide core denied
+PASS recovery on Z: B designates C there: succeeded
+PASS   C decides Z: succeeded
+PASS   A stays bound on Z: denied
+PASS recovery by a new candidate for Z's package with its own description: A assesses: denied
+PASS   (that one is one hop from Z, where C was designated; without that record:): succeeded
+
+== 6. Export and restore keep the bindings
+PASS RL-1 reverted, restored: A assesses: denied
+PASS RL-1 reverted, restored: B declines: denied
+PASS RL-1 unwidened control, restored: A assesses: succeeded
+PASS RL-1 unwidened control, restored: B declines: succeeded
+PASS RL-1 unwidened control, second restore: B decides core (private coverage is not archived, F13/N7): invalid-record
+PASS bridge disclosed, Z, restored: A assesses: denied
+PASS bridge disclosed, Z, restored: B declines: denied
+PASS bridge undisclosed control, Z, restored: A assesses: succeeded
+PASS bridge undisclosed control, Z, restored: B declines: succeeded
+PASS bridge undisclosed control, Z, second restore: B decides core (private coverage is not archived, F13/N7): invalid-record
+
+RESULT 146 pass, 0 fail (Node v24.21.0)
+exit status 0
