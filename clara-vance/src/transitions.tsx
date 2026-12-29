@@ -39,3 +39,16 @@ export const planks = () => make(({ children, presentationDirection: d, presenta
     </AbsoluteFill>
   );
 });
+
+// A wave washes across the frame and leaves the next scene behind it
+const crest = (x: number, dir: number, off: number) => Array.from({ length: 41 }, (_, i) => { const y = i * 48; return `${(dir > 0 ? x : 1080 - x) + off + Math.sin(y * 0.0105 + x * 0.006) * 46 + Math.sin(y * 0.027) * 17},${y}`; });
+export const wave = (dir: 1 | -1 = 1) => make(({ children, presentationDirection: d, presentationProgress: p }) => {
+  if (d === 'exiting') return <AbsoluteFill>{children}</AbsoluteFill>;
+  const x = interpolate(Easing.inOut(Easing.quad)(p), [0, 1], [-620, 1500]), side = dir > 0 ? 0 : 1080, band = (a: number, b: number, c: string) => <polygon points={[...crest(x + a, dir, 0), ...crest(x + b, dir, 0).reverse()].join(' ')} fill={c} />;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ clipPath: `path("M ${side} 0 L ${crest(x, dir, 0).join(' L ').replace(/,/g, ' ')} L ${side} 1920 Z")` }}>{children}</AbsoluteFill>
+      <AbsoluteFill><svg viewBox="0 0 1080 1920" width="1080" height="1920">{band(-24, 380, '#0f3b43')}{band(-24, 250, '#17555c')}{band(60, 130, '#1f6d70')}{band(-60, -8, '#f3e8cd')}{band(352, 392, '#f3e8cd')}</svg></AbsoluteFill>
+    </AbsoluteFill>
+  );
+});

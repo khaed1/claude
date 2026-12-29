@@ -4,6 +4,7 @@ import { makeClara } from './clara';
 import { woodTexture } from './textures';
 import type { SceneApi } from './scene';
 import { makeCut } from './cutaway';
+import { CFG, direct, MOODS } from './tyre';
 
 // Look test for the war format: no workbench. A carved-model sea at dusk, the island of Tyre, the causeway
 // growing stone by stone, and Clara in a small painted boat. One scale for everything: Clara is as tall as the soldiers,
@@ -14,17 +15,18 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // The same waves drive the water in the shader and everything that floats on it.
 const WAVES = [[0.95, 0.3, 0.55, 0.12, 1.0], [-0.4, 0.92, 0.95, 0.075, 1.45], [0.66, -0.75, 1.8, 0.034, 2.1], [0.2, 0.98, 3.3, 0.014, 2.9]];
-const waveAt = (x: number, z: number, t: number) => WAVES.reduce((s, [dx, dz, k, a, w]) => s + a * (2 * Math.pow(Math.sin((x * dx + z * dz) * k + t * w) * 0.5 + 0.5, 1.7) - 0.9), 0);
+const waveAt = (x: number, z: number, t: number) => WAVES.reduce((s, [dx, dz, k, a, w]) => s + a * (2 * Math.pow(Math.sin((x * dx + z * dz) * k + t * w) * 0.5 + 0.5, 1.7) - 0.9), 0) * (1 - 0.65 * sm(-z, 22, 48));
 const GL_WAVE = `float wv(vec2 p, float t){ float s = 0.; ${WAVES.map(([dx, dz, k, a, w]) => `s += ${a.toFixed(4)} * (2. * pow(sin(dot(p, vec2(${dx.toFixed(3)}, ${dz.toFixed(3)})) * ${k.toFixed(3)} + t * ${w.toFixed(3)}) * .5 + .5, 1.7) - .9);`).join(' ')} return s * mix(1., .35, smoothstep(22., 48., -p.y)); }`;
 const GL_NOISE = `float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }`;
 
 const A = new THREE.Vector2(10.2, -0.8), B = new THREE.Vector2(-15.8, -45.5); // mainland end, island end of the causeway
-const ISLE = new THREE.Vector3(-2.5, 0, -58), MAN = 6.4, HALF = 4.2, TOP = 1.0, D0 = 17.2, BOAT = new THREE.Vector3(-0.42, 0, 2.4);
+const ISLE = new THREE.Vector3(-2.5, 0, -58), MAN = 6.4, HALF = 4.2, TOP = 1.0;
 
 export const SEA_FRAMES = 150;
 export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 'sea'): SceneApi => {
-  const cut = shot === 'cut';
+  const cut = shot === 'cut', cfg = CFG[shot] ?? { mood: 'dusk', road: true }, mood = MOODS[cfg.mood], [m0, m1, m2, m3] = mood.sky;
+  const D0 = cfg.full ? B.distanceTo(A) - 1.5 : 17.2, BOAT = new THREE.Vector3(-0.42, 0, 2.4);
   const scene = new THREE.Scene(), r = rng(77);
   const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: 0.75, ...o });
   const pine = woodTexture({ base: '#d3a873', dark: '#a06f3f', seed: 1, rings: 26 }), oak = woodTexture({ base: '#8a5d3a', dark: '#51321d', seed: 2, rings: 34 });
@@ -34,35 +36,35 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
   const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec3 d; ${GL_NOISE}
       void main(){ vec3 n = normalize(d); float h = max(n.y, 0.);
-        vec3 c = mix(vec3(.60,.22,.065), vec3(.24,.085,.07), smoothstep(0., .15, h)); c = mix(c, vec3(.028,.040,.066), smoothstep(.08, .38, h)); c = mix(c, vec3(.012,.014,.024), smoothstep(.3, .8, h));
-        float g = max(dot(n, normalize(vec3(-.165, .125, -1.))), 0.); c += vec3(1.3,.45,.11) * pow(g, 90.) * .45 + vec3(3.4, 1.35, .38) * smoothstep(.9990, .99915, g);
-        vec2 q = vec2(atan(n.x, -n.z) * 5., h * 26.); float cl = smoothstep(.52, .8, ns(q + 3.) * .65 + ns(q * 2.3) * .35) * smoothstep(.04, .12, h) * smoothstep(.6, .25, h); c = mix(c, vec3(.40,.12,.06) * (1. - h * 1.2), cl * .6);
+        vec3 c = mix(vec3(${m0}), vec3(${m1}), smoothstep(0., .15, h)); c = mix(c, vec3(${m2}), smoothstep(.08, .38, h)); c = mix(c, vec3(${m3}), smoothstep(.3, .8, h));
+        float g = max(dot(n, normalize(vec3(${mood.sunDir}))), 0.); c += vec3(${mood.glow}) * pow(g, 90.) * .45 + vec3(${mood.disc}) * smoothstep(.9990, .99915, g);
+        vec2 q = vec2(atan(n.x, -n.z) * 5., h * 26.); float cl = smoothstep(.52, .8, ns(q + 3.) * .65 + ns(q * 2.3) * .35) * smoothstep(.04, .12, h) * smoothstep(.6, .25, h); c = mix(c, vec3(${mood.cloud}) * (1. - h * 1.2), cl * .6); ${mood.stars ? 'vec2 sq = vec2(atan(n.x, -n.z), n.y) * 90.; float st = h2(floor(sq)); c += vec3(.8,.85,1.) * step(.985, st) * smoothstep(.28, .05, length(fract(sq) - .5)) * smoothstep(.08, .3, h) * fract(st * 91.);' : ''}
         gl_FragColor = vec4(c, 1.); }` });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 48, 32), skyMat); scene.add(sky);
   const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(40, 32, 16), skyMat));
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, 0.02).texture; scene.environmentIntensity = 0.75;
-  scene.fog = new THREE.Fog('#5a2a1a', 25, 190);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, 0.02).texture; scene.environmentIntensity = mood.env;
+  scene.fog = new THREE.Fog(mood.fog[0], mood.fog[1], mood.fog[2]);
 
   // ---- the sea
-  const u = { t: { value: 0 }, tip: { value: 0.5 }, boat: { value: new THREE.Vector4(BOAT.x, BOAT.z, 1, 0) } };
+  const u = { t: { value: 0 }, tip: { value: 0.5 }, half: { value: 4.7 }, boat: { value: new THREE.Vector4(BOAT.x, BOAT.z, 1, 0) } };
   const seaGeo = new THREE.PlaneGeometry(360, 360, 460, 460); seaGeo.rotateX(-Math.PI / 2);
   { const p = seaGeo.attributes.position; for (let i = 0; i < p.count; i++) { const f = (v: number) => Math.sign(v) * Math.pow(Math.abs(v) / 180, 2.3) * 180; p.setX(i, f(p.getX(i))); p.setZ(i, f(p.getZ(i))); } } // fine near the camera
   const seaMat = std({ color: '#ffffff', roughness: 0.24 });
   seaMat.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uT: u.t, uTip: u.tip, uBoat: u.boat });
+    Object.assign(s.uniforms, { uT: u.t, uTip: u.tip, uBoat: u.boat, uHalf: u.half });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform float uT; varying vec3 wp; ${GL_WAVE}`)
       .replace('#include <beginnormal_vertex>', 'float e = .03; float h0 = wv(position.xz, uT); vec3 objectNormal = normalize(vec3(h0 - wv(position.xz + vec2(e, 0.), uT), e, h0 - wv(position.xz + vec2(0., e), uT)));')
       .replace('#include <begin_vertex>', 'vec3 transformed = position + vec3(0., h0, 0.); wp = transformed;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT, uTip; uniform vec4 uBoat; varying vec3 wp; ${GL_NOISE}
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT, uTip, uHalf; uniform vec4 uBoat; varying vec3 wp; ${GL_NOISE}
       float seg(vec2 p, vec2 a, vec2 b){ vec2 q = b - a; float k = clamp(dot(p - a, q) / dot(q, q), 0., 1.); return length(p - a - q * k); }`)
       .replace('#include <color_fragment>', `
         float n1 = ns(wp.xz * 3.2 + vec2(uT * .5, -uT * .3)), n2 = ns(wp.xz * 9. - vec2(uT * .7, uT * .2));
         ${cut ? 'if (wp.z > 2.85) discard;' : ''} vec3 sea = mix(vec3(.006,.030,.050), vec3(.022,.105,.125), smoothstep(-.16, .2, wp.y));
         vec2 A = vec2(${A.x.toFixed(2)}, ${A.y.toFixed(2)}), B = vec2(${B.x.toFixed(2)}, ${B.y.toFixed(2)});
-        float dc = (seg(wp.xz, A, mix(A, B, uTip)) - 4.7) * .4;
+        float dc = (seg(wp.xz, A, mix(A, B, uTip)) - uHalf) * .4;
         vec2 iq = (wp.xz - vec2(${ISLE.x.toFixed(2)}, ${ISLE.z.toFixed(2)})) / vec2(19.6, 13.6); float di = (length(iq) - 1.) * 6.;
         vec2 bq = wp.xz - uBoat.xy; bq = vec2(uBoat.z * bq.x + uBoat.w * bq.y, -uBoat.w * bq.x + uBoat.z * bq.y); float db = (length(bq / vec2(1.62, .62)) - 1.) * .55 + .07;
-        ${cut ? 'dc = 9.; db = 9.;' : ''} float edge = min(min(dc, di), db), lace = n1 * .6 + n2 * .4;
+        ${cut || !cfg.road ? 'dc = 9.;' : ''} ${cut || cfg.boat === false ? 'db = 9.;' : ''} ${cfg.city === false ? 'di = 99.;' : ''} ${cfg.shore !== undefined ? `dc = min(dc, (${cfg.shore.toFixed(2)} + sin(wp.x * .21) * 1.2 + sin(wp.x * .53 + 1.) * .5 - wp.z) * -.5 * -1.);` : ''} float edge = min(min(dc, di), db), lace = n1 * .6 + n2 * .4;
         float foam = smoothstep(.20 + .1 * sin(uT * 1.6 + wp.x), 0., edge - lace * .22 + .06) + smoothstep(.03, 0., abs(edge - .34 - .1 * sin(uT * .9) - lace * .3)) * .2 * smoothstep(.35, .6, n2);
         foam += smoothstep(.17, .27, wp.y + (lace - .5) * .16) * .55 * smoothstep(.45, .7, n2);
         foam = clamp(foam, 0., 1.);
@@ -84,16 +86,17 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
   const ashlar = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d')!; x.fillStyle = '#8f7c5e'; x.fillRect(0, 0, 512, 512); for (let j = 0; j < 8; j++) for (let i = -1; i < 5; i++) { const v = 0.93 + r() * 0.12; x.fillStyle = `rgb(${206 * v},${187 * v},${152 * v})`; x.fillRect(i * 128 + (j % 2) * 64 + 2, j * 64 + 2, 124, 60); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
   const stoneMat = std({ map: ashlar, roughness: 0.9 }), TILE = 5; // metres covered by one tile
   const at = (a: number, k = 1): [number, number, number] => [ISLE.x + Math.cos(a) * RX * k, ISLE.z + Math.sin(a) * RZ * k, Math.atan2(Math.cos(a) / RX, Math.sin(a) / RZ)]; // x, z, yaw that faces the sea
-  const ring = (k: number, y0: number, y1: number, k1 = k, mat: THREE.Material = stoneMat) => { const n = 160, pos: number[] = [], uv: number[] = [], ix: number[] = []; let l = 0; for (let i = 0; i <= n; i++) { const t = (i / n) * Math.PI * 2, [x, z] = at(t, k), [x1, z1] = at(t, k1); if (i) { const [px, pz] = at(((i - 1) / n) * Math.PI * 2, k); l += Math.hypot(x - px, z - pz); } pos.push(x, y0, z, x1, y1, z1); uv.push(l / TILE, y0 / TILE, l / TILE, y1 / TILE); if (i < n) { const q = i * 2; ix.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return add(new THREE.Mesh(g, mat)); };
+  const ring = (k: number, y0: number, y1: number, k1 = k, mat: THREE.Material = stoneMat, open = false) => { const n = 160, pos: number[] = [], uv: number[] = [], ix: number[] = []; let l = 0; for (let i = 0; i <= n; i++) { const t = (i / n) * Math.PI * 2, [x, z] = at(t, k), [x1, z1] = at(t, k1); if (i) { const [px, pz] = at(((i - 1) / n) * Math.PI * 2, k); l += Math.hypot(x - px, z - pz); } pos.push(x, y0, z, x1, y1, z1); uv.push(l / TILE, y0 / TILE, l / TILE, y1 / TILE); if (i < n && !(open && inGap(t + Math.PI / n))) { const q = i * 2; ix.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return add(new THREE.Mesh(g, mat)); };
   const deck = (k: number, y: number, c: string) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 96), std({ color: c, roughness: 1 })); m.rotation.x = -Math.PI / 2; m.scale.set(RX * k, RZ * k, 1); m.position.set(ISLE.x, y, ISLE.z); add(m); };
   const stoneBox = (w: number, h: number, d: number, x: number, y: number, z: number, ry: number) => { const g = new THREE.BoxGeometry(w, h, d), q = g.attributes.uv; for (let i = 0; i < q.count; i++) { const f = Math.floor(i / 4); q.setXY(i, (q.getX(i) * (f < 2 ? d : w)) / TILE, (q.getY(i) * (f === 2 || f === 3 ? d : h)) / TILE); } const m = new THREE.Mesh(g, stoneMat); m.position.set(x, y, z); m.rotation.y = ry; add(m); };
   const parts: B[] = [], off = (x: number, z: number, ry: number, lx: number, lz: number) => [x + lx * Math.cos(ry) + lz * Math.sin(ry), z - lx * Math.sin(ry) + lz * Math.cos(ry)];
   const part = (x: number, z: number, ry: number, lx: number, y: number, lz: number, size: number[], c: string, v = 1) => { const [px, pz] = off(x, z, ry, lx, lz); parts.push({ p: [px, y, pz], s: size, ry, c, v }); };
-  ring(1, 0.6, WALL); deck(1, WALL - 0.5, '#b8a27a'); ring(1.012, WALL - 0.75, WALL - 0.5, 1.012, std({ color: '#a58f69' }));
-  for (let i = 0; i < 108; i++) { const [x, z, ry] = at((i / 108) * Math.PI * 2); part(x, z, ry, 0, WALL + 0.35, -0.2, [0.52, 0.75, 0.45], '#cdb88f'); }
-  const GATE = Math.atan2((B.y - ISLE.z) / RZ, (B.x - ISLE.x) / RX), towersAt = Array.from({ length: 11 }, (_, i) => GATE + 0.17 - (i - 2) * 0.34 - 0.34);
+  const GATE = Math.atan2((B.y - ISLE.z) / RZ, (B.x - ISLE.x) / RX), towersAt = Array.from({ length: 11 }, (_, i) => GATE + 0.17 - (i - 2) * 0.34 - 0.34), GAP = towersAt[3] - 0.17, inGap = (a: number) => !!cfg.gap && Math.abs(a - GAP) < 0.1;
+  const n0 = scene.children.length;
+  ring(1, 0.6, WALL, 1, stoneMat, true); deck(cfg.gap ? 0.94 : 1, WALL - 0.5, '#b8a27a'); if (cfg.gap) ring(0.94, 0, WALL - 0.5, 0.94, std({ color: '#7d6646', roughness: 1 })); ring(1.012, WALL - 0.75, WALL - 0.5, 1.012, std({ color: '#a58f69' }), true);
+  for (let i = 0; i < 108; i++) { const [x, z, ry] = at((i / 108) * Math.PI * 2); if (inGap((i / 108) * Math.PI * 2)) continue; part(x, z, ry, 0, WALL + 0.35, -0.2, [0.52, 0.75, 0.45], '#cdb88f'); }
   for (const a of towersAt) { const [x, z, ry] = at(a), H = WALL + 2.4; stoneBox(2.7, H, 2.7, x, H / 2, z, ry); part(x, z, ry, 0, H + 0.12, 0, [3.05, 0.3, 3.05], '#b39c74'); for (const lx of [-1.2, -0.4, 0.4, 1.2]) for (const lz of [-1.2, 1.2]) { part(x, z, ry, lx, H + 0.6, lz, [0.46, 0.7, 0.46], '#cdb88f'); if (Math.abs(lx) < 1) part(x, z, ry, lz, H + 0.6, lx, [0.46, 0.7, 0.46], '#cdb88f'); } for (const y of [5, 8.6]) part(x, z, ry, 0, y, 1.35, [0.24, 0.95, 0.04], '#2a1c12'); }
-  { const [x, z, ry] = at(GATE); part(x, z, ry, 0, 2.6, 0.25, [2.6, 4, 0.5], '#5a3420'); for (const lx of [-0.65, 0, 0.65]) part(x, z, ry, lx, 2.6, 0.52, [0.08, 4, 0.05], '#2f1a10'); for (const y of [1.6, 3.4]) part(x, z, ry, 0, y, 0.53, [2.5, 0.16, 0.06], '#c08a35'); part(x, z, ry, 0, 4.8, 0.3, [3.3, 0.55, 0.7], '#b39c74'); }
+  if (!cfg.gate) { const [x, z, ry] = at(GATE); part(x, z, ry, 0, 2.6, 0.25, [2.6, 4, 0.5], '#5a3420'); for (const lx of [-0.65, 0, 0.65]) part(x, z, ry, lx, 2.6, 0.52, [0.08, 4, 0.05], '#2f1a10'); for (const y of [1.6, 3.4]) part(x, z, ry, 0, y, 0.53, [2.5, 0.16, 0.06], '#c08a35'); part(x, z, ry, 0, 4.8, 0.3, [3.3, 0.55, 0.7], '#b39c74'); }
   // terraces with one tidy row of houses each
   const tiers = [[0.8, WALL - 0.5, 0.88], [0.6, 11.3, 0.66], [0.4, 14, 0.46]];
   tiers.forEach(([, y, edge], t) => { if (t) { ring(edge, y - 3, y); deck(edge, y, '#b8a27a'); } });
@@ -110,14 +113,14 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
   const rock = std({ color: '#8d7a5c', roughness: 1, flatShading: true }); ring(1.09, -2, 0.75, 1.0, rock);
   { const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), rock, 170); for (let i = 0; i < 170; i++) { const [x, z] = at((i / 170) * Math.PI * 2, 1.05 + r() * 0.06), q = 0.6 + r() * 0.8; m.setMatrixAt(i, M.compose(P.set(x, 0.1, z), Q.setFromEuler(E.set(r() * 3, r() * 3, r() * 3)), S.set(q * 1.3, q * 0.8, q))); } add(m); }
 
-  const nCity = scene.children.length;
+  const nCity = scene.children.length, cityThings = scene.children.slice(n0);
   // ---- the causeway: workers carry stones to the end and throw them in, and the road gets longer
   const dir = B.clone().sub(A), len = dir.length(); dir.normalize(); const side = new THREE.Vector2(-dir.y, dir.x), yaw = Math.atan2(-dir.y, dir.x);
   const place = (d: number, w: number) => [A.x + dir.x * d + side.x * w, A.y + dir.y * d + side.y * w];
   type St = { d: number; w: number; y: number; sz: number[]; ry: number; k: number };
   const fixed: St[] = []; const pick = (d: number, w: number, y: number, sz: number[]): St => ({ d, w, y, sz, ry: (r() - 0.5) * 0.12, k: r() });
-  for (let i = 0; i < 26; i++) for (let j = 0; j < 8; j++) { const d = D0 - 0.45 - i * 0.92, w = (j - 3.5) * 1.05 + (i % 2) * 0.2 - 0.1; fixed.push(pick(d, w, TOP - 0.24 + r() * 0.05, [0.88, 0.46, 1.0])); if (j === 0 || j === 7 || i < 2) fixed.push(pick(d, w * 1.06, 0.25, [0.95, 0.6, 1.1])); }
-  for (let i = 0; i < 90; i++) fixed.push(pick(D0 - r() * 24, (r() < 0.6 ? -1 : 1) * (HALF + 0.45 + r() * 0.5), -0.05 + r() * 0.22, [0.7 + r() * 0.5, 0.5, 0.7 + r() * 0.4]));
+  for (let i = 0; i < Math.max(26, D0 / 0.92); i++) for (let j = 0; j < 8; j++) { const d = D0 - 0.45 - i * 0.92, w = (j - 3.5) * 1.05 + (i % 2) * 0.2 - 0.1; fixed.push(pick(d, w, TOP - 0.24 + r() * 0.05, [0.88, 0.46, 1.0])); if (j === 0 || j === 7 || i < 2) fixed.push(pick(d, w * 1.06, 0.25, [0.95, 0.6, 1.1])); }
+  for (let i = 0; i < (cfg.full ? 200 : 90); i++) fixed.push(pick(D0 - r() * (cfg.full ? D0 : 24), (r() < 0.6 ? -1 : 1) * (HALF + 0.45 + r() * 0.5), -0.05 + r() * 0.22, [0.7 + r() * 0.5, 0.5, 0.7 + r() * 0.4]));
   const ROW = [0, 2, 1, 3, 5, 4, 6, 7], STEP = 11, FLY = 16;
   const thrown = Array.from({ length: 26 }, (_, i) => { const q = i >> 1, row = q >> 3, w = (ROW[q % 8] - 3.5) * 1.05, top = i % 2; return { ...pick(D0 + 0.45 + row * 0.92, w, top ? TOP - 0.22 : 0.22, top ? [0.88, 0.46, 1.0] : [0.95, 0.62, 1.05]), land: 12 + i * STEP, lane: [-3.3, -1.0, -2.15][i % 3] }; });
   const tint = (q: St) => ({ c: ['#cdbf9f', '#bfae8a', '#d8cba8', '#b7a480'][Math.floor(q.k * 4)], v: 0.82 + q.k * 0.2 });
@@ -144,9 +147,9 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
     for (const x of [-0.95, 0.95]) for (const z of [-1.4, 1.4]) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.2, 28), dk), h = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.26, 12), std({ color: '#c08a35', metalness: 0.6, roughness: 0.35 })); for (const q of [o, h]) { q.rotation.x = Math.PI / 2; q.position.set(x, 0.5, z); g.add(q); } }
     beam([-0.7, yT, -0.5], [-0.7, yT + 3, -0.5], 0.08, dk); box(1.5, 0.95, 0.04, [0.09, yT + 2.45, -0.5], std({ color: '#a83222' })); const sun = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 8), std({ color: '#d9a62e' })); sun.rotation.x = Math.PI / 2; sun.position.set(0.09, yT + 2.45, -0.5); g.add(sun);
     add(g); const ar = [[0.55, 0.5], [0.6, -0.45], [-0.3, 0.55]]; const ab = inst(peg, std({ color: '#33566e', roughness: 0.6 }), 3, g), ah = inst(new THREE.SphereGeometry(0.27, 18, 14), std({ color: '#d9a62e', roughness: 0.3, metalness: 0.6 }), 3, g); ar.forEach(([x, z], i) => { ab.setMatrixAt(i, M.compose(P.set(x, yT + 0.07, z), Q.identity(), S.setScalar(MAN))); ah.setMatrixAt(i, M.compose(P.set(x, yT + 1.5, z), Q.identity(), S.setScalar(1))); });
-    const [x, z] = place(D0 - back, w); g.position.set(x, TOP, z); g.rotation.y = yaw; return g; }); void siege;
+    const [x, z] = place(D0 - back, w); g.position.set(x, TOP, z); g.rotation.y = yaw; return g; });
 
-  const roadThings = cut ? scene.children.slice(nCity) : [];
+  const roadThings = scene.children.slice(nCity);
   // ---- Clara's boat: lofted hull, painted eye, oar and a lamp
   const boat = new THREE.Group(); scene.add(boat);
   { const U = 40, V = 18, pos: number[] = [], uv: number[] = [], ix: number[] = []; const rim = (a: number) => 0.4 + 0.42 * Math.pow(Math.abs(a), 2.6), hw = (a: number) => 0.5 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(a), 2.4)), 0.75) + 0.012;
@@ -162,15 +165,14 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
   const clara = makeClara(woodTexture({ base: '#e2bb8a', dark: '#c4935f', seed: 9, rings: 12 }), oak); const seat = new THREE.Group(); add(clara.root, seat); scene.add(seat);
 
   // ---- light: low sun behind the city, warm key on Clara, cool sky
-  const key = new THREE.SpotLight('#ffd0a0', 2.5, 0, 0.52, 0.5, 0); key.target.position.set(2, 2, -24); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.camera.near = 20; key.shadow.camera.far = 170; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03;
-  const dome = new THREE.DirectionalLight('#8fa9cc', 0.8); dome.castShadow = true; dome.shadow.mapSize.set(2048, 2048); Object.assign(dome.shadow.camera, { left: -72, right: 72, top: 72, bottom: -72, near: -80, far: 110 }); dome.shadow.bias = -0.001; dome.shadow.normalBias = 0.09;
-  const sun = new THREE.DirectionalLight('#ff8a3c', 2.2); sun.position.set(-5, 5, -30); scene.add(key, key.target, dome, dome.target, sun);
+  const key = new THREE.SpotLight(mood.key[0], mood.key[1], 0, 0.52, 0.5, 0); key.target.position.set(2, 2, -24); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.camera.near = 20; key.shadow.camera.far = 170; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03;
+  const dome = new THREE.DirectionalLight(mood.dome[0], mood.dome[1]); dome.castShadow = true; dome.shadow.mapSize.set(2048, 2048); Object.assign(dome.shadow.camera, { left: -72, right: 72, top: 72, bottom: -72, near: -80, far: 110 }); dome.shadow.bias = -0.001; dome.shadow.normalBias = 0.09;
+  const sun = new THREE.DirectionalLight(mood.sun[0], mood.sun[1]); sun.position.set(-5, 5, -30); scene.add(key, key.target, dome, dome.target, sun);
 
   if (cut) { roadThings.forEach((o) => { o.visible = false; }); boat.visible = false; seaMat.side = THREE.DoubleSide; const c = makeCut(scene, clara, seat, u.t, GL_WAVE, waveAt, aspect); return { scene, camera: c.camera, key, dome, update: c.update, keyAt: [-24, 26, 44], lens: 0.03 }; }
-  const camera = new THREE.PerspectiveCamera(45, aspect, 0.4, 420), ry = 0.62;
-  const update = (f: number) => {
-    const t = f / 30, head = headAt(f);
-    u.t.value = t; u.tip.value = head;
+  const camera = new THREE.PerspectiveCamera(45, aspect, 0.4, 420);
+  const work = (f: number) => {
+    const t = f / 30; u.tip.value = headAt(f);
     let d = 0; const Z = new THREE.Matrix4().makeScale(0, 0, 0), lift = TOP + 1.98, R = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), AX = new THREE.Vector3(side.x, 0, side.y);
     thrown.forEach((q, i) => {
       const rel = q.land - FLY, td = q.d - 1.5, a = f - rel, WALK = 2.1; // the throw happens at a = 0
@@ -190,12 +192,18 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
       const w = f - q.land + 2; if (w > 0 && w < 30) for (let j = 0; j < 110 && d < 420; j++) { const an = j * 2.4 + q.k * 9, v = 0.8 + ((q.k * 7 + j * 0.37) % 1) * 1.3, T = w / 30; drops.setMatrixAt(d++, M.compose(P.set(lx + dir.x * 0.4 + Math.cos(an) * (0.4 + v * T), 0.1 + (3.1 + v * 1.7) * T - 6.4 * T * T, lz + dir.y * 0.4 + Math.sin(an) * (0.4 + v * T)), Q.identity(), S.setScalar((0.45 + ((j * 0.31) % 1) * 0.75) * (1 - 0.5 * T)))); }
     });
     while (d < 420) drops.setMatrixAt(d++, Z); for (const m of [drops, stoneMesh, wB, wH, wC, wA]) m.instanceMatrix.needsUpdate = true;
-    // the boat rides the same waves
+  };
+  // the boat rides the same waves; returns her place in it
+  const ride = (t: number, ry = 0.62) => {
     const cx = Math.cos(ry), sx = Math.sin(ry), h = (a: number, b: number) => waveAt(BOAT.x + cx * a + sx * b, BOAT.z - sx * a + cx * b, t), y = (h(0.9, 0) + h(-0.9, 0) + h(0, 0.4) + h(0, -0.4)) / 4;
     boat.position.set(BOAT.x, y + 0.02, BOAT.z); boat.rotation.set(0, ry, 0); const pitch = Math.atan2(h(0.9, 0) - h(-0.9, 0), 1.8) * 0.8, roll = Math.atan2(h(0, -0.4) - h(0, 0.4), 0.8) * 0.45; boat.rotateZ(pitch); boat.rotateX(roll);
     u.boat.value.set(BOAT.x, BOAT.z, cx, -sx);
-    const k = sm(f, 0, SEA_FRAMES); camera.position.set(mix(-0.75, -0.35, k), mix(5.0, 4.5, k), mix(11.8, 10.9, k)); camera.lookAt(mix(0.3, 0.16, k), mix(3.45, 3.3, k), -1); camera.updateMatrixWorld();
     seat.position.set(BOAT.x, y - 0.02, BOAT.z); seat.quaternion.copy(boat.quaternion).multiply(Q.setFromEuler(E.set(0, -ry, 0)));
+  };
+  if (CFG[shot]) return direct(shot, cfg, { scene, std, add, inst, blocks, stoneBox, at, off, place, boat, seat, clara, camera, u, key, dome, sun, work, ride, BOAT, roadThings, cityThings, siege, men: [wB, wH, wC, wA, drops], peg, skin, armGeo, pine, oak, stoneMat, GATE, GAP, len, dir, side, yaw, D0, waveAt, rnd: r });
+  const update = (f: number) => {
+    const t = f / 30; u.t.value = t; work(f); ride(t);
+    const k = sm(f, 0, SEA_FRAMES); camera.position.set(mix(-0.75, -0.35, k), mix(5.0, 4.5, k), mix(11.8, 10.9, k)); camera.lookAt(mix(0.3, 0.16, k), mix(3.45, 3.3, k), -1); camera.updateMatrixWorld();
     const back = sm(f, 96, 118); clara.update({ x: 0, z: 0, look: [3, -20], turn: 0.52 * (1 - back) + 0.06, conduct: sm(f, 4, 18) * (1 - back), point: 0, headTurn: 0.75 * (1 - back) }, f, camera.position.clone().sub(seat.position));
     return { focus: 9.5, exposure: 1.0 };
   };

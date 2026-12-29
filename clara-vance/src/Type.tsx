@@ -22,9 +22,9 @@ const Word: React.FC<{ w: string; s: number; mark?: Mark; i: number }> = ({ w, s
   return body;
 };
 
-export const Captions: React.FC<{ chunks: Chunk[]; top?: number }> = ({ chunks, top = 270 }) => {
+export const Captions: React.FC<{ chunks: Chunk[]; top?: number; voice?: typeof tl.voice }> = ({ chunks, top = 270, voice = tl.voice }) => {
   const f = useCurrentFrame();
-  const list = chunks.map((c) => { const w = tl.voice.find((v) => v.line === c.line)!.words.slice(c.from, c.to + 1); return { c, w, a: w[0].s - 2, b: w[w.length - 1].e }; });
+  const list = chunks.map((c) => { const w = voice.find((v) => v.line === c.line)!.words.slice(c.from, c.to + 1); return { c, w, a: w[0].s - 2, b: w[w.length - 1].e }; });
   const i = list.findIndex((x, k) => f >= x.a && f < Math.min(x.b + (x.c.hold ?? 14), list[k + 1]?.a ?? Infinity));
   if (i < 0) return null;
   const { c, w, b } = list[i], end = Math.min(b + (c.hold ?? 14), list[i + 1]?.a ?? Infinity);
@@ -81,9 +81,9 @@ export const Tag: React.FC<{ at: number; n: string; text: string; top: number; l
   );
 };
 
-export const Source: React.FC<{ from: number; to: number; text: string }> = ({ from, to, text }) => {
+export const Source: React.FC<{ from: number; to: number; text: string; top?: number }> = ({ from, to, text, top = 1430 }) => {
   const f = useCurrentFrame();
-  return <div style={{ position: 'absolute', top: 1430, left: 0, right: 0, textAlign: 'center', fontFamily: '"IM Fell English"', fontSize: 46, color: '#f6e9cd', opacity: interpolate(f, [from, from + 8, to - 6, to], [0, 1, 1, 0], clampBoth) }}><span style={{ background: 'rgba(24,13,6,.72)', padding: '10px 28px 14px', borderRadius: 8 }}>{text}</span></div>;
+  return <div style={{ position: 'absolute', top, left: 0, right: 0, textAlign: 'center', fontFamily: '"IM Fell English"', fontSize: 46, color: '#f6e9cd', opacity: interpolate(f, [from, from + 8, to - 6, to], [0, 1, 1, 0], clampBoth) }}><span style={{ background: 'rgba(24,13,6,.72)', padding: '10px 28px 14px', borderRadius: 8 }}>{text}</span></div>;
 };
 
 // Painted name blocks that hop with the crowd

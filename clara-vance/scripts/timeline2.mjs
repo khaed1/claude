@@ -1,0 +1,21 @@
+// Scene timings for short 2 (Tyre), from the recorded voice. Run after voice.py.
+import fs from 'node:fs';
+const id = 'short2', v = JSON.parse(fs.readFileSync(`voice/${id}.json`)), fr = (s) => Math.round(s * 30);
+const W = Object.fromEntries(v.lines.map((l, i) => [l.id, JSON.parse(fs.readFileSync(`voice/${id}/${String(i).padStart(2, '0')}.json`)).words]));
+const at = (l, w, n = 0) => fr(W[l].filter((x) => x.w.toLowerCase().startsWith(w))[n].s), end = (l) => fr(W[l].at(-1).e);
+const scenes = [], voice = []; let t = 0;
+const scene = (name, dur, tail = 0, kind = '3d') => { scenes.push({ name, start: t, dur, tail, kind }); t += dur; };
+const say = (line, d) => { const i = v.lines.findIndex((l) => l.id === line); voice.push({ line, file: `${id}/${String(i).padStart(2, '0')}.mp3`, start: t + d, words: W[line].map((w) => ({ w: w.w, s: t + d + fr(w.s), e: t + d + fr(w.e) })) }); return (w, n) => d + at(line, w, n); };
+let c = say('hook', 4), m = c('alexander') - 3; scene('throw', m); scene('wide', 4 + end('hook') + 10 - m, 10);
+c = say('refuse', 8); m = c('the') - 3; scene('map', m, 10, '2d'); scene('gate', 8 + end('refuse') + 16 - m, 10);
+c = say('walls', 6); m = c('and') - 6; scene('strait', m); scene('climb', 6 + end('walls') + 12 - m, 10);
+c = say('old', 6); scene('old', 6 + end('old') + 8, 10);
+c = say('build', 4); scene('build', 4 + end('build') + 12, 10);
+c = say('fire', 5); scene('fire', 5 + end('fire') + 6);
+c = say('burn', 3); scene('burn', 3 + end('burn') + 32, 12);
+c = say('fleet', 6); scene('fleet', 6 + end('fleet') + 10, 10);
+c = say('breach', 5); m = c('thousands') + 14; scene('breach', m, 12); scene('after', 5 + end('breach') + 14 - m, 12);
+c = say('sand', 6); scene('sand', 6 + end('sand') + 10, 10);
+c = say('end', 5); m = c('it') - 3; scene('today', m, 8, '2d'); scene('end', 5 + end('end') + 36 - m);
+fs.writeFileSync('src/timeline2.json', JSON.stringify({ fps: 30, total: t, scenes, voice }, null, 1));
+console.log(t, (t / 30).toFixed(1) + 's', scenes.map((s) => `${s.name}:${s.dur}+${s.tail}`).join(' '));
