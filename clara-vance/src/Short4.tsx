@@ -44,9 +44,9 @@ export const Short4: React.FC = () => {
         { line: 'bend', from: 0, to: 5, marks: { 1: { color: AMBER }, 5: { color: AMBER } } }, { line: 'bend', from: 6, to: 8, marks: { 2: { color: AMBER } } },
         { line: 'charge', from: 0, to: 5, marks: { 1: { color: AMBER }, 5: { color: AMBER, under: true } } }, { line: 'charge', from: 6, to: 10, marks: { 0: { color: AMBER } }, hold: 6 },
         { line: 'fall', from: 0, to: 3, marks: { 2: { color: AMBER }, 3: { color: AMBER } } }, { line: 'fall', from: 4, to: 9, marks: { 3: { color: AMBER }, 5: { color: AMBER, under: true } }, hold: 8 },
-        { line: 'pocket', from: 0, to: 6, marks: { 6: { color: RED, under: true } }, hold: 24 }, { line: 'pocket', from: 7, to: 12, marks: { 4: { color: AMBER }, 5: { color: AMBER } } }, { line: 'pocket', from: 13, to: 16, marks: { 2: { color: RED }, 3: { color: RED, under: true } } },
+        { line: 'pocket', from: 0, to: 6, marks: { 6: { color: AMBER, under: true } }, hold: 24 }, { line: 'pocket', from: 7, to: 12, marks: { 4: { color: AMBER }, 5: { color: AMBER } } }, { line: 'pocket', from: 13, to: 16, marks: { 2: { color: RED }, 3: { color: RED, under: true } } },
         { line: 'close', from: 0, to: 2, marks: { 2: { color: AMBER } } }, { line: 'close', from: 3, to: 7, marks: { 2: { color: AMBER }, 4: { color: AMBER, under: true } }, hold: 22 },
-        { line: 'circle', from: 0, to: 4, marks: { 4: { color: AMBER } }, hold: 20 }, { line: 'circle', from: 5, to: 6, marks: { 1: { color: AMBER, under: true } }, hold: 18 },
+        { line: 'circle', from: 0, to: 4, marks: { 4: { color: AMBER } }, hold: 20 }, { line: 'circle', from: 5, to: 6, marks: { 1: { color: AMBER, under: true } }, hold: 10 },
         { line: 'rings', from: 0, to: 5, marks: { 4: { color: AMBER }, 5: { color: AMBER } } }, { line: 'rings', from: 6, to: 8 }, { line: 'rings', from: 9, to: 13, marks: { 3: { color: AMBER } }, hold: 10 },
         { line: 'end', from: 0, to: 3 }, { line: 'end', from: 4, to: 7, marks: { 2: { color: RED, under: true } }, hold: 16 }, { line: 'end', from: 8, to: 9, marks: { 0: { color: AMBER } }, hold: 18 }, { line: 'end', from: 10, to: 11, marks: { 0: { color: AMBER, under: true }, 1: { color: AMBER, under: true } }, hold: 44 },
       ]} />
