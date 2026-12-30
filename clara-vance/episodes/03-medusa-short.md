@@ -1,6 +1,6 @@
 # Short 3: Medusa was punished for being a victim
 
-Status: look approved, v1 rendered (`out/medusa-short3-v1.mp4`), waiting for approval. About 60 seconds. Category: myth (first of its format): a paper theatre with shadows, lit by a lamp. Same colours, fonts and Clara.
+Status: look approved, v1 APPROVED (`out/medusa-short3-v1.mp4`). About 60 seconds. Category: myth (first of its format): a paper theatre with shadows, lit by a lamp. Same colours, fonts and Clara.
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
