@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, continueRender, delayRender, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { linearTiming, TransitionSeries } from '@remotion/transitions';
 import '@fontsource/libre-franklin/800.css';
 import '@fontsource/im-fell-english/400.css';
@@ -11,6 +11,12 @@ import { AMBER, Captions, Count, RED, Source, Stamp } from './Type';
 
 const S = (n: string) => scene4(n).start, E = (n: string) => S(n) + scene4(n).dur, g = (sc: string, w: string, n = 0) => S(sc) + cue4(sc, sc, w, n);
 const CUTS: Record<string, () => ReturnType<typeof planks>> = { hook: planks, count: sheetDrop, rings: sheetPull };
+
+// The rendered shot. Only the overview gets a slow push while the camera waits, and settles before it pulls back.
+const Shot: React.FC<{ name: string }> = ({ name }) => {
+  const f = useCurrentFrame(), z = name === 'cannae' ? interpolate(f, [0, 72, 104], [1, 1.055, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin) }) : 1;
+  return <OffthreadVideo src={staticFile(`plates/c-${name}.mp4`)} muted style={{ width: '100%', height: '100%', scale: String(z) }} />;
+};
 
 // A paper label pinned to an army
 const Label: React.FC<{ from: number; to: number; big: string; small: string; y: number; color: string }> = ({ from, to, big, small, y, color }) => {
@@ -26,7 +32,7 @@ export const Short4: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#120d0a' }}>
       <AbsoluteFill style={{ isolation: 'isolate' }}><TransitionSeries>
         {tl.scenes.flatMap((s) => [
-          <TransitionSeries.Sequence key={s.name} name={s.name} durationInFrames={s.dur + s.tail}><OffthreadVideo src={staticFile(`plates/c-${s.name}.mp4`)} muted style={{ width: '100%', height: '100%' }} /></TransitionSeries.Sequence>,
+          <TransitionSeries.Sequence key={s.name} name={s.name} durationInFrames={s.dur + s.tail}><Shot name={s.name} /></TransitionSeries.Sequence>,
           ...(s.tail ? [<TransitionSeries.Transition key={s.name + 't'} presentation={CUTS[s.name]()} timing={linearTiming({ durationInFrames: s.tail })} />] : []),
         ])}
       </TransitionSeries></AbsoluteFill>
@@ -47,9 +53,9 @@ export const Short4: React.FC = () => {
 
       <Source from={S('hook') + 40} to={E('hook')} text="Polybius 3.113 and 3.117" top={1690} />
       <Stamp at={g('cannae', 'cannae')} out={g('cannae', 'hannibal') - 8} text="216 BC" top={250} size={150} angle={-5} />
-      <Label from={g('cannae', 'hannibal') - 4} to={E('cannae') - 3} big="86,000" small="Rome" y={560} color="#b5342a" />
-      <Label from={g('cannae', 'fifty') - 2} to={E('cannae') - 3} big="50,000" small="Hannibal" y={1180} color="#28507c" />
-      <Source from={S('cannae') + 12} to={E('cannae')} text="One peg = 50 men" top={1775} />
+      <Label from={g('cannae', 'hannibal') - 4} to={E('cannae') - 3} big="86,000" small="Rome" y={840} color="#b5342a" />
+      <Label from={g('cannae', 'fifty') - 2} to={E('cannae') - 3} big="50,000" small="Hannibal" y={1230} color="#28507c" />
+      <Source from={S('cannae') + 12} to={E('cannae')} text="One peg = 50 men" top={1095} />
       <Source from={S('bend') + 10} to={E('bend')} text="Polybius 3.113" top={1775} />
       <Source from={g('charge', 'dust') - 4} to={E('charge')} text="Dust: Livy 22.46" top={1690} />
       <Source from={S('fall') + 12} to={E('fall')} text="Polybius 3.115" top={1775} />
