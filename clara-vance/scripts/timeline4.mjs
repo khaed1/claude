@@ -14,7 +14,7 @@ say('bend', 4); scene('bend', 4 + end('bend') + 4, 0);
 say('charge', 4); scene('charge', 4 + end('charge') + 6, 0);
 say('fall', 4); scene('fall', 4 + end('fall') + 8, 0);
 say('pocket', 4); scene('pocket', 4 + end('pocket') + 4, 0);
-say('close', 4); scene('close', 4 + end('close') + 4, 0);
+say('close', 4); scene('close', 4 + end('close') + 22, 0);
 say('circle', 6); scene('circle', 6 + end('circle') + 10, 0);
 say('count', 6); scene('count', 6 + end('count') + 8, 8);
 say('rings', 4); scene('rings', 4 + end('rings') + 6, 8);
