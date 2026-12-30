@@ -222,6 +222,26 @@ still under active development with auto-updates. Possible later use: a read-onl
 discovery index, plus a Hub UI served from the network; files stay on the Job 7 storage network. **Revisit only after
 Jobs 7 and 8 are done.**
 
+**Interoperability with NostrFace, proposal recorded by the owner (2026-12-30); not decided, not scheduled.**
+NostrFace (nostrface.co, github.com/nostrface, MIT) is a live, Nostr-native discovery and P2P distribution layer for
+open-weight models, datasets and static Spaces. It has signed NIP-35 `kind:2003` manifests on any relay set, hybrid
+BitTorrent v1+v2 with HTTPS web seeds and IPFS as fallback, per-file SHA-256 checks, no accounts or KYC, a Tor mirror,
+and Rust/Go/TypeScript CLIs. It self-reports 4,676 archives and 472 TB (not verified here). It has no admission
+governance and no paid preservation: survival depends on volunteer seeders and Hugging Face web seeds. Tessera's
+difference: curated Core/Registry admission (Contract 3), intake Findings and provenance, access determinations, and
+guaranteed copies (Job 7). Proposal, both directions:
+- **Out:** also publish Tessera manifests of admitted models as NIP-35 events, so the NostrFace network can carry and
+  seed them next to Tessera's own paid copies.
+- **In:** read their public catalog as a source of admission candidates, through normal intake and admission. No
+  trust is taken from their signatures alone.
+
+Questions for the owner when revisited:
+- Event format mapping and which relays to use.
+- Whether admission status should travel in the event.
+- Legal exposure of seeding through public trackers.
+
+**Revisit after Jobs 7 and 8**, with the Freenet item.
+
 **Open owner decisions (assessment section 11):**
 - Write down the stack decision as a decision record (B:754-765); it is used but not recorded.
 - Minimum number of independent copies before "preserved" is shown.
