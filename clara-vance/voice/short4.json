@@ -1,0 +1,62 @@
+{
+  "voice": "Lily (ElevenLabs, paid plan)",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true,
+    "speed": 1.06
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Rome sent eighty-six thousand men to crush Hannibal. Most of them were dead in one day."
+    },
+    {
+      "id": "cannae",
+      "text": "Cannae, 216 BC. Hannibal has only fifty thousand."
+    },
+    {
+      "id": "trap",
+      "text": "So he sets a trap. And it looks like a mistake."
+    },
+    {
+      "id": "bend",
+      "text": "He bends his thin centre forward, toward the Romans."
+    },
+    {
+      "id": "charge",
+      "text": "The Romans pack together and charge. Dust blows in their eyes."
+    },
+    {
+      "id": "fall",
+      "text": "The centre falls back. It looks like Rome is winning."
+    },
+    {
+      "id": "pocket",
+      "text": "But they are walking into a pocket. On both sides wait Hannibal's Africans, wearing captured Roman armour."
+    },
+    {
+      "id": "close",
+      "text": "They turn inward. His cavalry closes the back."
+    },
+    {
+      "id": "circle",
+      "text": "And the circle gets smaller. And smaller."
+    },
+    {
+      "id": "count",
+      "text": "Polybius counts seventy thousand dead. Livy, forty-eight thousand."
+    },
+    {
+      "id": "rings",
+      "text": "Hannibal's brother poured their gold rings on the floor, at the door of Carthage's senate."
+    },
+    {
+      "id": "end",
+      "text": "His cavalry chief said: march on Rome, now. Hannibal waited. Would you?"
+    }
+  ]
+}

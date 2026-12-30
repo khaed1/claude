@@ -1,0 +1,23 @@
+// Scene timings for short 4 (Cannae), from the recorded voice. Run after voice.py.
+import fs from 'node:fs';
+const id = 'short4', v = JSON.parse(fs.readFileSync(`voice/${id}.json`)), fr = (s) => Math.round(s * 30);
+const W = Object.fromEntries(v.lines.map((l, i) => [l.id, JSON.parse(fs.readFileSync(`voice/${id}/${String(i).padStart(2, '0')}.json`)).words]));
+const at = (l, w, n = 0) => fr(W[l].filter((x) => x.w.toLowerCase().startsWith(w))[n].s), end = (l) => fr(W[l].at(-1).e);
+const scenes = [], voice = []; let t = 0;
+const scene = (name, dur, tail = 0, kind = '3d') => { scenes.push({ name, start: t, dur, tail, kind }); t += dur; };
+const say = (line, d) => { const i = v.lines.findIndex((l) => l.id === line); voice.push({ line, file: `${id}/${String(i).padStart(2, '0')}.mp3`, start: t + d, words: W[line].map((w) => ({ w: w.w, s: t + d + fr(w.s), e: t + d + fr(w.e) })) }); return (w, n) => d + at(line, w, n); };
+let c;
+say('hook', 6); scene('hook', 6 + end('hook') + 8, 8);
+say('cannae', 4); scene('cannae', 4 + end('cannae') + 4, 0);
+say('trap', 4); scene('trap', 4 + end('trap') + 4, 0);
+say('bend', 4); scene('bend', 4 + end('bend') + 4, 0);
+say('charge', 4); scene('charge', 4 + end('charge') + 6, 0);
+say('fall', 4); scene('fall', 4 + end('fall') + 8, 0);
+say('pocket', 4); scene('pocket', 4 + end('pocket') + 4, 0);
+say('close', 4); scene('close', 4 + end('close') + 4, 0);
+say('circle', 6); scene('circle', 6 + end('circle') + 10, 0);
+say('count', 6); scene('count', 6 + end('count') + 8, 8);
+say('rings', 4); scene('rings', 4 + end('rings') + 6, 8);
+say('end', 6); scene('end', 6 + end('end') + 34, 0);
+fs.writeFileSync('src/timeline4.json', JSON.stringify({ fps: 30, total: t, scenes, voice }, null, 1));
+console.log(t, (t / 30).toFixed(1) + 's', scenes.map((s) => `${s.name}:${s.start}:${s.dur}+${s.tail}`).join(' '));
