@@ -20,7 +20,7 @@ export const BattleTest: React.FC = () => {
       { line: 'fall', from: 0, to: 3, marks: { 2: { color: AMBER }, 3: { color: AMBER } } }, { line: 'fall', from: 4, to: 9, marks: { 3: { color: RED }, 5: { color: RED, under: true } }, hold: 8 },
     ]} />
     <Source from={A + 60} to={scene4('charge').start + scene4('charge').dur} text="Dust: Livy 22.46" top={1690} />
-    <Source from={scene4('fall').start + 12} to={scene4('pocket').start} text="Polybius 3.115. One peg = 50 men" top={1690} />
+    <Source from={scene4('fall').start + 12} to={scene4('pocket').start} text="Polybius 3.115. One peg = 50 men" top={1775} />
     {tl.voice.filter((v) => SC.includes(v.line)).map((v) => <Sequence key={v.line} from={v.start} layout="none"><Audio src={staticFile(`voice/${v.file}`)} /></Sequence>)}
   </Sequence><Audio src={staticFile('battle-test.wav')} /></AbsoluteFill>;
 };
