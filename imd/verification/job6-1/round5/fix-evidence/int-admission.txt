@@ -1,0 +1,1032 @@
+✔ memory restores all nine admission types and keeps original policy and access pins (162.52932ms)
+✔ PGlite restores all nine admission types and keeps original policy and access pins (1958.741964ms)
+✔ rehashed forgeries are rejected before restore (441.521624ms)
+✔ failed commit after admission batches rolls back the entire mixed restore (58.872902ms)
+✔ multipart public intake survives restore without its private embargoed findings (66.035303ms)
+✔ linked supersession retains the old decision, rejects a fork or a missing prior (77.297788ms)
+▶ admission atomicity (memory)
+  ✔ atomicity: public admission services expose all five admission operations and status (6.055084ms)
+  ✔ §41 row 20: submit lost response resolves by status and replays its original receipt (175.777846ms)
+  ✔ atomicity: submit rejects unauthorized, unissued, wrong, expired and foreign grants without writes (46.887428ms)
+  ✔ atomicity: submit rechecks grant expiry inside the writer transaction (38.994657ms)
+  ✔ §41 row 20: decide lost response resolves by status and replays its original receipt (61.81543ms)
+  ✔ atomicity: decide rejects unauthorized, unissued, wrong, expired and foreign grants without writes (37.782576ms)
+  ✔ atomicity: decide rechecks grant expiry inside the writer transaction (35.551678ms)
+  ✔ §41 row 20: determine lost response resolves by status and replays its original receipt (45.426674ms)
+  ✔ atomicity: determine rejects unauthorized, unissued, wrong, expired and foreign grants without writes (53.793222ms)
+  ✔ atomicity: determine rechecks grant expiry inside the writer transaction (34.40283ms)
+  ✔ §41 row 20: withdraw lost response resolves by status and replays its original receipt (56.548284ms)
+  ✔ atomicity: withdraw rejects unauthorized, unissued, wrong, expired and foreign grants without writes (32.131791ms)
+  ✔ atomicity: withdraw rechecks grant expiry inside the writer transaction (30.026872ms)
+  ✔ §41 row 20: reassess lost response resolves by status and replays its original receipt (63.93622ms)
+  ✔ atomicity: reassess rejects unauthorized, unissued, wrong, expired and foreign grants without writes (39.97912ms)
+  ✔ atomicity: reassess rechecks grant expiry inside the writer transaction (56.246477ms)
+  ✔ atomicity: an authorized non-submitter cannot withdraw another actor's candidate (57.937136ms)
+  ✔ atomicity: a collection grant cannot decide using foreign policy or candidate pins (67.942035ms)
+  ✔ atomicity: decision rechecks the policy head after an intervening commit (33.27725ms)
+  ✔ atomicity: decision rechecks the candidate head after an intervening commit (43.99406ms)
+  ✔ atomicity: decision rechecks the prior head after an intervening commit (72.843814ms)
+  ✔ atomicity: an original decision replays after policy, candidate and prior decision advance (72.893127ms)
+  ✔ atomicity: six distinct decision IDs race on one candidate; one wins and every loser conflicts (83.177116ms)
+  ✔ §41 row 20: lost database COMMIT reply recovers the durable decision through status (59.060888ms)
+  ✔ atomicity: declined failure at private-evidence rolls back public rows, private evidence, receipt and events (53.790643ms)
+  ✔ atomicity: declined failure at before-commit rolls back public rows, private evidence, receipt and events (50.468852ms)
+  ✔ atomicity: both failure at private-evidence rolls back public rows, private evidence, receipt and events (90.026251ms)
+  ✔ atomicity: both failure at before-commit rolls back public rows, private evidence, receipt and events (76.268949ms)
+  ✔ atomicity: Core private input is bound to retries independently of public input (65.743416ms)
+  ✔ atomicity: a later D-08 denial invalidates a pending Core decision's older allowance (41.868302ms)
+✔ admission atomicity (memory) (1689.164252ms)
+▶ admission atomicity (PGlite)
+  ✔ atomicity: public admission services expose all five admission operations and status (1577.673812ms)
+  ✔ §41 row 20: submit lost response resolves by status and replays its original receipt (1988.840132ms)
+  ✔ atomicity: submit rejects unauthorized, unissued, wrong, expired and foreign grants without writes (1477.540114ms)
+  ✔ atomicity: submit rechecks grant expiry inside the writer transaction (1534.950444ms)
+  ✔ §41 row 20: decide lost response resolves by status and replays its original receipt (1859.5996ms)
+  ✔ atomicity: decide rejects unauthorized, unissued, wrong, expired and foreign grants without writes (1635.042064ms)
+  ✔ atomicity: decide rechecks grant expiry inside the writer transaction (1518.258879ms)
+  ✔ §41 row 20: determine lost response resolves by status and replays its original receipt (1589.868148ms)
+  ✔ atomicity: determine rejects unauthorized, unissued, wrong, expired and foreign grants without writes (1809.643235ms)
+  ✔ atomicity: determine rechecks grant expiry inside the writer transaction (1534.546217ms)
+  ✔ §41 row 20: withdraw lost response resolves by status and replays its original receipt (1791.398278ms)
+  ✔ atomicity: withdraw rejects unauthorized, unissued, wrong, expired and foreign grants without writes (1880.763459ms)
+  ✔ atomicity: withdraw rechecks grant expiry inside the writer transaction (1410.471031ms)
+  ✔ §41 row 20: reassess lost response resolves by status and replays its original receipt (1933.008564ms)
+  ✔ atomicity: reassess rejects unauthorized, unissued, wrong, expired and foreign grants without writes (1756.244397ms)
+  ✔ atomicity: reassess rechecks grant expiry inside the writer transaction (1869.56991ms)
+  ✔ atomicity: an authorized non-submitter cannot withdraw another actor's candidate (1736.57932ms)
+  ✔ atomicity: a collection grant cannot decide using foreign policy or candidate pins (1764.533132ms)
+  ✔ atomicity: decision rechecks the policy head after an intervening commit (1920.649787ms)
+  ✔ atomicity: decision rechecks the candidate head after an intervening commit (1582.560998ms)
+  ✔ atomicity: decision rechecks the prior head after an intervening commit (2410.080529ms)
+  ✔ atomicity: an original decision replays after policy, candidate and prior decision advance (2314.219953ms)
+  ✔ atomicity: six distinct decision IDs race on one candidate; one wins and every loser conflicts (2249.590133ms)
+  ✔ §41 row 20: lost database COMMIT reply recovers the durable decision through status (1861.334514ms)
+  ✔ atomicity: declined failure at private-evidence rolls back public rows, private evidence, receipt and events (1967.366556ms)
+  ✔ atomicity: declined failure at before-commit rolls back public rows, private evidence, receipt and events (2316.620745ms)
+  ✔ atomicity: both failure at private-evidence rolls back public rows, private evidence, receipt and events (2260.824448ms)
+  ✔ atomicity: both failure at before-commit rolls back public rows, private evidence, receipt and events (2219.863749ms)
+  ✔ atomicity: Core private input is bound to retries independently of public input (2121.738669ms)
+  ✔ atomicity: a later D-08 denial invalidates a pending Core decision's older allowance (1722.084994ms)
+✔ admission atomicity (PGlite) (55620.384301ms)
+✔ admission actions are a separate frozen list; the unscoped lists are unchanged (2.055873ms)
+✔ each action is allowed only by a grant naming it, and never by another (3.615413ms)
+✔ grants of two collections stay isolated for all three actions, with the same holder (0.570327ms)
+✔ one check per affected collection allows an operation only when every grant holds (0.484934ms)
+✔ a request must name exactly one collection (1.733618ms)
+✔ an admission grant names one action and one collection, with no record filter (4.267329ms)
+✔ only the collection's own curators judge; submitting needs a grant but no curatorship (1.575607ms)
+✔ Tessera Core is judged only by its designated authority, with a grant for each action (0.971925ms)
+✔ request data cannot claim designation, curatorship or another actor's grant (0.493735ms)
+✔ without an admission authority every admission action is denied (0.625897ms)
+✔ forged and mutated grants are refused, and an exact restoration works again (0.81472ms)
+✔ the authority is copied once: later edits change nothing (0.32598ms)
+✔ a malformed authority fails at configuration (1.805021ms)
+✔ validity uses the supplied clock and a half-open interval (1.691395ms)
+✔ hostile inputs are denied without running grant getters or throwing (0.619944ms)
+✔ legacy grants work as before beside an authority, and take no collection (6.643002ms)
+✔ memory records a submission, advisory assessments and review without deciding (154.732681ms)
+✔ memory checks exact D-08 predecessors across all four results and immutable retries (54.211636ms)
+✔ PGlite records a submission, advisory assessments and review without deciding (2318.287837ms)
+✔ PGlite checks exact D-08 predecessors across all four results and immutable retries (1658.171057ms)
+✔ all methods bind actor, capability, collection and record type (20.470066ms)
+✔ Core rejects unappointed curators and ungranted replacements (9.364728ms)
+✔ candidate revision requires original submitter and latest head, retries retain original receipt (15.716112ms)
+✔ advice uses current effective policy, clause kinds and same-collection pins (24.389616ms)
+✔ D-08 requires an explicit basis and an exact verified multipart scope (46.246032ms)
+✔ sealed and restricted Finding identities stay out of public text, pins and error details (75.227487ms)
+✔ reassessment pins the latest decision, permits either named grant and leaves prior history intact (39.783326ms)
+✔ access-change reassessment requires current access for the prior Core scope (73.966136ms)
+✔ grant validity is rechecked inside the writer and a denial leaves the reference free (3.29449ms)
+✔ concurrent D-08 replacements cannot fork one scope (21.58412ms)
+✔ backdated denied replaces allowed only for the same scope and collection (21.099927ms)
+✔ backdated restricted replaces allowed only for the same scope and collection (5.077821ms)
+✔ backdated unknown replaces allowed only for the same scope and collection (3.117369ms)
+✔ unlinked determinations still follow sequence, explicit broken links fail closed (7.47948ms)
+✔ effective policy follows ledger order across IDs and scheduled revisions (6.278312ms)
+✔ memory decision chain spans candidate heads and distinct decision IDs in a writer transaction (24.778744ms)
+✔ PGlite decision chain spans candidate heads and distinct decision IDs in a writer transaction (1662.199913ms)
+✔ missing candidate or a broken decision chain cannot supply current state (3.511773ms)
+✔ truncated pages, gaps and altered content cannot hide a restriction (2.148051ms)
+✔ the type map adds nine admission types without changing generic write types (3.832797ms)
+✔ admission links include public pins, not opaque evidence handles, with stable positions (2.807791ms)
+✔ memory discovers all admission records and preserves intake history and linked pins (41.602772ms)
+✔ PGlite discovers all admission records and preserves intake history and linked pins (1941.3331ms)
+✔ sealed-only gaps stay private (60.297473ms)
+✔ mixed gaps require separate exceptions (27.31285ms)
+✔ memory private evidence is atomic and replay compares the original input after release (61.469237ms)
+✔ PGlite private evidence is atomic and replay compares the original input after release (2143.190389ms)
+✔ a restored intake without its local settlement cannot establish complete coverage (19.219482ms)
+✔ a sealed summary must match the verified file within its manifest (10.205704ms)
+✔ core requires the verified intake, private facts and exact current D-08 permission (54.460385ms)
+✔ both requires the verified intake, private facts and exact current D-08 permission (12.538356ms)
+✔ partial requires the verified intake, private facts and exact current D-08 permission (13.163545ms)
+✔ policy and candidate pins, collection, class and named clauses are binding (6.940864ms)
+✔ manifest omissions, phantom keys, wrong manifests and non-present inclusions refuse (18.966504ms)
+✔ partial names a permitting clause and a valid exclusion clause per omitted entry (6.488653ms)
+✔ complete intake authenticates primary pin, counts and ordered digest independently of D-08 (9.24752ms)
+✔ each public gap needs an exact citation and a listed allowance, and remains incomplete (8.024079ms)
+✔ security observations require citation, never a security override (5.152205ms)
+✔ withheld security stays private and cannot supply a public gap pin (5.528588ms)
+✔ Registry is file-free with or without a parallel Core scope (5.620318ms)
+✔ deferred stays open with conditions, declined allows reconsideration, ambiguous labels refuse (4.572639ms)
+✔ withdrawal belongs to the submitter (2.518991ms)
+✔ a superseding decision resolves the exact prior and gates the replacement afresh (10.43401ms)
+✔ verified multipart publication feeds the gate with public observations and incomplete coverage (73.022107ms)
+✔ memory §41.10 unknown access blocks Core and leaves the candidate open (129.860139ms)
+✔ memory §41.11 conflicting authenticity evidence and uncertainty survive the decision (13.690812ms)
+✔ memory §41.12 integrity mismatch stays separate from the reference fingerprint (54.614173ms)
+✔ memory §41.14 an effective policy change requires explicit new review and preserves the old pin (37.549062ms)
+✔ memory §41.15 reconsideration links new review and evidence to the decline and rejects a stale prior (27.639457ms)
+✔ memory §41.16 recusal requires an authorized designated replacement (21.246473ms)
+✔ memory §41.17–18 denied supersedes an exact-scope allowance under another ID (103.71711ms)
+✔ memory §41.17–18 restricted supersedes an exact-scope allowance under another ID (97.369714ms)
+✔ memory §41.19 one operator's deletion request preserves admission evidence and leaves independent copies unresolved (41.581034ms)
+✔ PGlite §41.10 unknown access blocks Core and leaves the candidate open (2501.804667ms)
+✔ PGlite §41.11 conflicting authenticity evidence and uncertainty survive the decision (1143.872583ms)
+✔ PGlite §41.12 integrity mismatch stays separate from the reference fingerprint (1778.728743ms)
+✔ PGlite §41.14 an effective policy change requires explicit new review and preserves the old pin (1789.730253ms)
+✔ PGlite §41.15 reconsideration links new review and evidence to the decline and rejects a stale prior (1942.841764ms)
+✔ PGlite §41.16 recusal requires an authorized designated replacement (1579.340715ms)
+✔ PGlite §41.17–18 denied supersedes an exact-scope allowance under another ID (2903.256112ms)
+✔ PGlite §41.17–18 restricted supersedes an exact-scope allowance under another ID (2530.473101ms)
+✔ PGlite §41.19 one operator's deletion request preserves admission evidence and leaves independent copies unresolved (1752.45272ms)
+✔ v1 compact verifies both public pins and returns only scoped facts (37.491046ms)
+✔ v1 batched verifies both public pins and returns only scoped facts (16.837604ms)
+✔ v1 rejects recomputed public hashes, swapped pins, incorrect receipts and absent discovery (17.527962ms)
+✔ multipart keeps missing entries distinct from lost, reordered or corrupt parts (25.631025ms)
+✔ later part pagination preserves every observation and the independent coverage summary (161.680403ms)
+✔ sealed later-part observations appear only after release, with their own verified receipt (32.284525ms)
+✔ PostgreSQL adapter reads the exact multipart intake despite another intake with identical files (1893.162645ms)
+✔ rejects a receipted Finding whose coverage selects another part (16.241814ms)
+✔ package-level incomplete coverage carries no invented entry or eligibility (4.379246ms)
+✔ memory: retry checks private equality before fresh validation, status verifies the public digest (31.855589ms)
+✔ memory: failure after public and private writes rolls back and permits retry (10.626564ms)
+✔ PostgreSQL adapter (PGlite): retry checks private equality before fresh validation, status verifies the public digest (1771.931263ms)
+✔ PostgreSQL adapter (PGlite): failure after public and private writes rolls back and permits retry (1144.507382ms)
+✔ a lost commit reply returns the durable original receipt (9.645888ms)
+✔ transaction rechecks the grant and collection with the current clock (3.179505ms)
+✔ serialized fresh validation gives one winner on a contested candidate head (8.010219ms)
+▶ admission outcomes (memory)
+  ✔ §41.1 new upload and submission create no decision or archive (106.814372ms)
+  ✔ §41.2 Core pins every part and allowed scope and triggers download automatically (87.739669ms)
+  ✔ §41.3 Registry claims no files and keeps the intake visible (48.960846ms)
+  ✔ §41.8 unavailable historic files enter Registry without intake (14.41727ms)
+  ✔ §41.4 both creates reciprocal links across distinct scopes (79.900369ms)
+  ✔ §41.5 public source and high downloads still permit decline (44.101337ms)
+  ✔ §41.6 publisher disappearance records loss risk without transferring rights (45.122529ms)
+  ✔ §41.7 popularity alone leaves significance open (53.78726ms)
+  ✔ §41.13 a storage receipt alone proves neither admission nor retrievability (12.110282ms)
+  ✔ §41.9 partial accounts for an excluded missing entry (69.787943ms)
+  ✔ §41.9 partial accounts for an excluded present entry (61.008059ms)
+  ✔ withdrawal by the submitter affects only the request (38.724639ms)
+  ✔ supersession preserves the prior decline and applies deferred (48.814399ms)
+  ✔ supersession preserves the prior decline and applies core (63.301981ms)
+  ✔ Core refuses a candidate without verified intake despite an allowed manifest (33.612681ms)
+  ✔ Core refuses a missing entry included in the allowed scope (47.36689ms)
+  ✔ Core refuses an unaccounted omission even with matching access (49.337147ms)
+  ✔ Core refuses an allowance verified for a narrower scope (43.952974ms)
+  ✔ partial cannot include a missing file by excluding a different entry (56.886403ms)
+  ✔ partial refuses a criterion substituted for the partial clause (40.405972ms)
+  ✔ partial refuses a criterion substituted for the external clause (81.474134ms)
+  ✔ Core rechecks a missing continuation inside the decision transaction (45.511781ms)
+  ✔ Core rechecks a corrupt continuation inside the decision transaction (36.921311ms)
+✔ admission outcomes (memory) (1213.540452ms)
+▶ admission outcomes (PGlite)
+  ✔ §41.1 new upload and submission create no decision or archive (2256.53707ms)
+  ✔ §41.2 Core pins every part and allowed scope and triggers download automatically (2153.854976ms)
+  ✔ §41.3 Registry claims no files and keeps the intake visible (1780.502544ms)
+  ✔ §41.8 unavailable historic files enter Registry without intake (1229.954424ms)
+  ✔ §41.4 both creates reciprocal links across distinct scopes (1979.095937ms)
+  ✔ §41.5 public source and high downloads still permit decline (1626.715341ms)
+  ✔ §41.6 publisher disappearance records loss risk without transferring rights (1893.591048ms)
+  ✔ §41.7 popularity alone leaves significance open (2129.943948ms)
+  ✔ §41.13 a storage receipt alone proves neither admission nor retrievability (1352.329044ms)
+  ✔ §41.9 partial accounts for an excluded missing entry (2565.111933ms)
+  ✔ §41.9 partial accounts for an excluded present entry (2357.685204ms)
+  ✔ withdrawal by the submitter affects only the request (1739.980154ms)
+  ✔ supersession preserves the prior decline and applies deferred (2051.716007ms)
+  ✔ supersession preserves the prior decline and applies core (2880.827635ms)
+  ✔ Core refuses a candidate without verified intake despite an allowed manifest (1943.287009ms)
+  ✔ Core refuses a missing entry included in the allowed scope (1768.105598ms)
+  ✔ Core refuses an unaccounted omission even with matching access (2365.110582ms)
+  ✔ Core refuses an allowance verified for a narrower scope (1642.941777ms)
+  ✔ partial cannot include a missing file by excluding a different entry (2206.566699ms)
+  ✔ partial refuses a criterion substituted for the partial clause (1958.795063ms)
+  ✔ partial refuses a criterion substituted for the external clause (1879.740668ms)
+  ✔ Core rechecks a missing continuation inside the decision transaction (2049.549241ms)
+  ✔ Core rechecks a corrupt continuation inside the decision transaction (1664.738662ms)
+✔ admission outcomes (PGlite) (45480.447448ms)
+✔ privacy: export, restore, search and inspect keep sealed content opaque (1340.49688ms)
+✔ privacy: changing sealed content and IDs does not change public output (141.932574ms)
+✔ privacy: restored missing sealed evidence remains unknown, never complete (110.20093ms)
+✔ privacy: export, restore, search and inspect keep sealed content opaque (4361.937259ms)
+✔ privacy: changing sealed content and IDs does not change public output (4347.394923ms)
+✔ privacy: restored missing sealed evidence remains unknown, never complete (2238.3096ms)
+✔ memory: facts are derived from held seals, and every observation counts whatever its kind (67.720919ms)
+✔ memory: a sealed payload that cannot be cited stops the gate instead of being left out (12.975266ms)
+✔ memory: release moves a Finding from private to public citation and the past decision keeps its own (40.538955ms)
+✔ memory: evidence commits or rolls back with the decision, and a swallowed failure cannot commit (19.260289ms)
+✔ memory: only a decision of the same transaction that pins the intake can record evidence (11.680734ms)
+✔ memory: nothing withheld reaches a snapshot, receipt, error, export, search or the public module (25.440819ms)
+✔ postgres (PGlite): facts are derived from held seals, and every observation counts whatever its kind (2137.780353ms)
+✔ postgres (PGlite): a sealed payload that cannot be cited stops the gate instead of being left out (1284.053789ms)
+✔ postgres (PGlite): release moves a Finding from private to public citation and the past decision keeps its own (1998.684314ms)
+✔ postgres (PGlite): evidence commits or rolls back with the decision, and a swallowed failure cannot commit (1262.676907ms)
+✔ postgres (PGlite): only a decision of the same transaction that pins the intake can record evidence (1689.450626ms)
+✔ postgres (PGlite): nothing withheld reaches a snapshot, receipt, error, export, search or the public module (1291.494794ms)
+✔ postgres (PGlite): a database with released version 1 seals needs no migration and no backfill (1020.924103ms)
+✔ postgres (PGlite): without migration rights evidence is refused and the decision with it (1733.847719ms)
+✔ memory L1 entries allowance then denied across whole-intake encodings (293.525353ms)
+✔ memory L1 entries allowance then restricted across whole-intake encodings (176.30631ms)
+✔ memory L1 complete-intake allowance then denied across whole-intake encodings (206.988967ms)
+✔ memory L1 complete-intake allowance then restricted across whole-intake encodings (202.27339ms)
+✔ PGlite L1 entries allowance then denied across whole-intake encodings (3846.571714ms)
+✔ PGlite L1 entries allowance then restricted across whole-intake encodings (3060.71139ms)
+✔ PGlite L1 complete-intake allowance then denied across whole-intake encodings (3145.813514ms)
+✔ PGlite L1 complete-intake allowance then restricted across whole-intake encodings (3337.861394ms)
+✔ memory refuses a sealed revision as a public determination and preserves release (2477.524507ms)
+✔ memory refuses a sealed revision as a public decision and preserves release (2520.857947ms)
+✔ memory refuses a sealed revision as a public core and preserves release (2225.353438ms)
+✔ memory refuses a sealed revision as a public registry and preserves release (2410.682699ms)
+✔ memory refuses a restricted revision as a public determination and preserves release (2276.773868ms)
+✔ memory refuses a restricted revision as a public decision and preserves release (2374.55601ms)
+✔ memory refuses a restricted revision as a public core and preserves release (2231.698726ms)
+✔ memory refuses a restricted revision as a public registry and preserves release (2275.657038ms)
+✔ memory held revision checks include Findings from another intake (77.59597ms)
+✔ PGlite refuses a sealed revision as a public determination and preserves release (6966.15321ms)
+✔ PGlite refuses a sealed revision as a public decision and preserves release (6374.695782ms)
+✔ PGlite refuses a sealed revision as a public core and preserves release (6365.224542ms)
+✔ PGlite refuses a sealed revision as a public registry and preserves release (5723.097826ms)
+✔ PGlite refuses a restricted revision as a public determination and preserves release (5335.566243ms)
+✔ PGlite refuses a restricted revision as a public decision and preserves release (5859.879708ms)
+✔ PGlite refuses a restricted revision as a public core and preserves release (5786.648575ms)
+✔ PGlite refuses a restricted revision as a public registry and preserves release (5877.581178ms)
+✔ PGlite held revision checks include Findings from another intake (2038.843645ms)
+✔ memory filtered admission pages and linked history survive archive export (4492.28579ms)
+✔ PGlite filtered admission pages and linked history survive archive export (7314.913128ms)
+✔ openMemory core keeps mixed gap evidence private across restore, search and inspect (4778.849822ms)
+✔ openMemory partial keeps mixed gap evidence private across restore, search and inspect (4467.156772ms)
+✔ openPgliteStore core keeps mixed gap evidence private across restore, search and inspect (13402.087247ms)
+✔ openPgliteStore partial keeps mixed gap evidence private across restore, search and inspect (11717.090355ms)
+✔ memory refuses a decision rationale that repeats a sealed Finding (152.3877ms)
+✔ memory refuses a decision rationale that repeats a restricted Finding (73.688608ms)
+✔ memory accepts the same decision where no held Finding contains its text (41.662692ms)
+✔ memory refuses curation text that repeats a held Finding until its release (58.729624ms)
+✔ memory compares a record that names an intake with the seals of every intake (66.879516ms)
+✔ memory a swallowed prose refusal still aborts the transaction (15.828904ms)
+✔ PGlite refuses a decision rationale that repeats a sealed Finding (2673.452319ms)
+✔ PGlite refuses a decision rationale that repeats a restricted Finding (1932.564309ms)
+✔ PGlite accepts the same decision where no held Finding contains its text (1760.171246ms)
+✔ PGlite refuses curation text that repeats a held Finding until its release (1809.129203ms)
+✔ PGlite compares a record that names an intake with the seals of every intake (2308.446548ms)
+✔ PGlite a swallowed prose refusal still aborts the transaction (1378.627663ms)
+✔ sealed text matching ignores layout and catches excerpts and distinctive values (2.11901ms)
+✔ short sealed text matches whole words only and blank text matches nothing (0.318216ms)
+✔ a sealed pickle import is protected in its readable form, fixed summaries are not (36.110273ms)
+✔ memory L2 a reassessment of an earlier decision is refused and the ledger still exports (132.104647ms)
+✔ memory L2 a reassessment of the current prior is accepted, exported and restored (69.761633ms)
+✔ memory L2 a missing, mismatched or foreign reassessment is refused (88.240745ms)
+✔ PGlite L2 a reassessment of an earlier decision is refused and the ledger still exports (2963.544813ms)
+✔ PGlite L2 a reassessment of the current prior is accepted, exported and restored (2054.832971ms)
+✔ PGlite L2 a missing, mismatched or foreign reassessment is refused (2496.128682ms)
+✔ memory §41.16 cited review binds the deciding actor even with empty decision recusals (123.889424ms)
+✔ PGlite §41.16 cited review binds the deciding actor even with empty decision recusals (2616.976485ms)
+✔ memory restored public admission retries return the complete original receipts (249.461693ms)
+✔ memory restored admission cannot verify private coverage (156.979758ms)
+✔ PGlite restored public admission retries return the complete original receipts (4491.097136ms)
+✔ PGlite restored admission cannot verify private coverage (4028.712727ms)
+✔ public admission receipts and discovery compile against emitted declarations (3851.598205ms)
+✔ memory D1 control: a curator without any recusal decides (86.078456ms)
+✔ memory D1 a recused curator cannot decide by omitting the review that recuses them (60.433ms)
+✔ memory D1 a recusal recorded in an earlier decision binds the next decision (71.97745ms)
+✔ memory D1 a pending replacement in any applicable review blocks all but a deferral (45.803456ms)
+✔ memory D7a whole-scope entries allowance then a narrower denied (465.602304ms)
+✔ memory D7b narrower allowance then a wider denied (116.56065ms)
+✔ memory D7a whole-scope entries allowance then a narrower restricted (359.593243ms)
+✔ memory D7b narrower allowance then a wider restricted (89.936053ms)
+✔ memory D7a whole-scope entries allowance then a narrower unknown (370.244922ms)
+✔ memory D7b narrower allowance then a wider unknown (107.423952ms)
+✔ memory D7a whole-scope complete-intake allowance then a narrower denied (462.097592ms)
+✔ memory D7b narrower (whole as complete-intake) allowance then a wider denied (117.519451ms)
+✔ memory D7a whole-scope complete-intake allowance then a narrower restricted (334.364217ms)
+✔ memory D7b narrower (whole as complete-intake) allowance then a wider restricted (95.066932ms)
+✔ memory D7a whole-scope complete-intake allowance then a narrower unknown (360.747093ms)
+✔ memory D7b narrower (whole as complete-intake) allowance then a wider unknown (97.033946ms)
+✔ PGlite D1 control: a curator without any recusal decides (2231.48701ms)
+✔ PGlite D1 a recused curator cannot decide by omitting the review that recuses them (1820.919503ms)
+✔ PGlite D1 a recusal recorded in an earlier decision binds the next decision (1663.242959ms)
+✔ PGlite D1 a pending replacement in any applicable review blocks all but a deferral (2118.817373ms)
+✔ PGlite D7a whole-scope entries allowance then a narrower denied (5467.198087ms)
+✔ PGlite D7b narrower allowance then a wider denied (2613.349937ms)
+✔ PGlite D7a whole-scope entries allowance then a narrower restricted (5888.61234ms)
+✔ PGlite D7b narrower allowance then a wider restricted (2694.470874ms)
+✔ PGlite D7a whole-scope entries allowance then a narrower unknown (5223.125608ms)
+✔ PGlite D7b narrower allowance then a wider unknown (2443.234919ms)
+✔ PGlite D7a whole-scope complete-intake allowance then a narrower denied (4345.656474ms)
+✔ PGlite D7b narrower (whole as complete-intake) allowance then a wider denied (2530.967809ms)
+✔ PGlite D7a whole-scope complete-intake allowance then a narrower restricted (5221.729434ms)
+✔ PGlite D7b narrower (whole as complete-intake) allowance then a wider restricted (2905.702153ms)
+✔ PGlite D7a whole-scope complete-intake allowance then a narrower unknown (6650.11222ms)
+✔ PGlite D7b narrower (whole as complete-intake) allowance then a wider unknown (5131.854478ms)
+✔ memory r3 ledger: the source store replays only the identical private input (256.871848ms)
+✔ memory r3 ledger: a restored store answers every private-field variant of a Core retry as unknown (127.213ms)
+✔ memory r3 ledger: restored Core answers do not reveal whether the intake had sealed gaps (197.842635ms)
+✔ memory r3 ledger: restored decisions that cannot carry private input replay only empty input (191.199334ms)
+✔ memory r3 ledger: a lost COMMIT reply still recovers the private decision on the source store (121.39969ms)
+✔ PGlite r3 ledger: the source store replays only the identical private input (4936.382439ms)
+✔ PGlite r3 ledger: a restored store answers every private-field variant of a Core retry as unknown (3988.799137ms)
+✔ PGlite r3 ledger: restored Core answers do not reveal whether the intake had sealed gaps (6136.170098ms)
+✔ PGlite r3 ledger: restored decisions that cannot carry private input replay only empty input (6418.319291ms)
+✔ PGlite r3 ledger: a lost COMMIT reply still recovers the private decision on the source store (2984.332272ms)
+✔ memory D2 refuses a decision rationale that repeats a seal of another intake (309.284101ms)
+✔ memory D2 control: the same rationale on the sealed intake itself is refused (74.974572ms)
+✔ memory D2 refuses curation text on one intake that repeats a seal of another (124.974734ms)
+✔ memory D3 refuses a bare timestamp-shaped sealed text in public prose (88.564966ms)
+✔ memory D3 refuses a bare identity-shaped sealed text in public prose (95.682278ms)
+✔ memory D3 structural identity and time fields stay exempt by path (59.748039ms)
+✔ memory D4 refuses a private gap justification published in the same decision (127.038701ms)
+✔ memory D4 refuses a private justification held from an earlier decision (266.505027ms)
+✔ memory D4 held justifications are compared past the first page of evidence (60.616184ms)
+✔ PGlite D2 refuses a decision rationale that repeats a seal of another intake (3569.121132ms)
+✔ PGlite D2 control: the same rationale on the sealed intake itself is refused (1917.14277ms)
+✔ PGlite D2 refuses curation text on one intake that repeats a seal of another (2303.05476ms)
+✔ PGlite D3 refuses a bare timestamp-shaped sealed text in public prose (2495.231168ms)
+✔ PGlite D3 refuses a bare identity-shaped sealed text in public prose (2086.606157ms)
+✔ PGlite D3 structural identity and time fields stay exempt by path (2111.739046ms)
+✔ PGlite D4 refuses a private gap justification published in the same decision (2738.851552ms)
+✔ PGlite D4 refuses a private justification held from an earlier decision (2948.758277ms)
+✔ PGlite D4 held justifications are compared past the first page of evidence (2429.934148ms)
+✔ memory D5 ordinary inspect answers every query on a core archive, JSON and human, without sealed data (17697.876942ms)
+✔ memory D5 ordinary inspect answers every query on a registry archive, JSON and human, without sealed data (16113.652272ms)
+✔ memory D5 ordinary inspect answers every query on a both archive, JSON and human, without sealed data (17282.810175ms)
+✔ memory D5 ordinary inspect answers every query on a partial archive, JSON and human, without sealed data (16403.329714ms)
+✔ memory D5 ordinary inspect answers every query on a deferred archive, JSON and human, without sealed data (16947.579314ms)
+✔ memory D5 ordinary inspect answers every query on a declined archive, JSON and human, without sealed data (16265.851252ms)
+✔ memory D5 ordinary inspect answers every query on a withdrawn archive, JSON and human, without sealed data (16225.364745ms)
+✔ memory D5 ordinary inspect answers every query on a superseded archive, JSON and human, without sealed data (18733.796527ms)
+✔ memory D8 the public index carries every admission operation and view as one authorized surface (204.37223ms)
+✔ memory D8 the public index exposes no append helper or other admission internal (0.434268ms)
+✔ PGlite D5 ordinary inspect answers every query on a core archive, JSON and human, without sealed data (19864.649422ms)
+✔ PGlite D5 ordinary inspect answers every query on a registry archive, JSON and human, without sealed data (18992.330454ms)
+✔ PGlite D5 ordinary inspect answers every query on a both archive, JSON and human, without sealed data (21063.815861ms)
+✔ PGlite D5 ordinary inspect answers every query on a partial archive, JSON and human, without sealed data (20369.820666ms)
+✔ PGlite D5 ordinary inspect answers every query on a deferred archive, JSON and human, without sealed data (18021.610285ms)
+✔ PGlite D5 ordinary inspect answers every query on a declined archive, JSON and human, without sealed data (18937.369932ms)
+✔ PGlite D5 ordinary inspect answers every query on a withdrawn archive, JSON and human, without sealed data (20763.866274ms)
+✔ PGlite D5 ordinary inspect answers every query on a superseded archive, JSON and human, without sealed data (23653.140974ms)
+✔ PGlite D8 the public index carries every admission operation and view as one authorized surface (4205.486654ms)
+✔ PGlite D8 the public index exposes no append helper or other admission internal (0.409441ms)
+✔ D8 a package consumer reaches the public entry points and no admission internal (1031.062832ms)
+✔ D8 a strict NodeNext consumer types the admission surface through the package name (3676.020871ms)
+✔ D8 a strict NodeNext consumer cannot resolve the append helper through the package name (3969.922173ms)
+✔ memory F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (60.876236ms)
+✔ memory F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (82.044122ms)
+✔ memory F1 a recused curator cannot review, assess, recuse or decide (50.347295ms)
+✔ memory F8 a self-recusal cannot name a replacement; only another eligible curator designates (144.829617ms)
+✔ memory F1 a mutual recusal or a recused designee fails closed until a valid designation exists (119.594456ms)
+✔ memory F1 a designee who recuses leaves the decision closed until another designation (192.869888ms)
+✔ memory F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (233.358863ms)
+✔ memory F7 a recusal binds every candidate for the same model, and a revision cannot shed it (255.185943ms)
+✔ memory F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (161.299363ms)
+✔ memory F3 withdrawal before any decision works; after any curator decision it is refused (133.938976ms)
+✔ memory F3 with F6: a withdrawal held before a curator decision is refused when published after it (22.141408ms)
+✔ memory F1 with F6: a curator recused for the subject does not see its held requests; another curator does (21.355686ms)
+✔ memory F1 with F6: a curator recused for the subject cannot publish its held requests; another eligible curator can (29.662439ms)
+✔ memory F1 with F6: a curator recused for the subject cannot reject its held requests; another eligible curator can (17.112081ms)
+✔ PGlite F1/F8 reviewer probe p1: a peer cannot be recused by a curator who names themselves (1948.843715ms)
+✔ PGlite F1 reviewer probe p1: a recused curator cannot record a counter-recusal or decide (1649.043658ms)
+✔ PGlite F1 a recused curator cannot review, assess, recuse or decide (1675.799912ms)
+✔ PGlite F8 a self-recusal cannot name a replacement; only another eligible curator designates (2693.779559ms)
+✔ PGlite F1 a mutual recusal or a recused designee fails closed until a valid designation exists (3471.126595ms)
+✔ PGlite F1 a designee who recuses leaves the decision closed until another designation (3363.792823ms)
+✔ PGlite F7 reviewer probe p1: a recusal binds a later revision and a second candidate for the subject (2791.109535ms)
+✔ PGlite F7 a recusal binds every candidate for the same model, and a revision cannot shed it (1851.533237ms)
+✔ PGlite F3 reviewer probe p8 N1: a submitter cannot withdraw after a Core admission (1793.988448ms)
+✔ PGlite F3 withdrawal before any decision works; after any curator decision it is refused (2570.44605ms)
+✔ PGlite F3 with F6: a withdrawal held before a curator decision is refused when published after it (2626.089719ms)
+✔ PGlite F1 with F6: a curator recused for the subject does not see its held requests; another curator does (2065.226205ms)
+✔ PGlite F1 with F6: a curator recused for the subject cannot publish its held requests; another eligible curator can (2661.725741ms)
+✔ PGlite F1 with F6: a curator recused for the subject cannot reject its held requests; another eligible curator can (2340.072054ms)
+✔ memory F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (443.359033ms)
+✔ memory F6 the curator publishes a held submission and alone sees the sealed refusal (143.033268ms)
+✔ memory F6 a curator's own submission is not held and sees its refusal directly (52.512747ms)
+✔ memory F6 a submitter withdraws a held submission with the same reply (93.101985ms)
+✔ memory F6 a withdrawal of a published candidate is held, then published by the curator (64.233461ms)
+✔ memory F6 held submissions stay out of export, search, inspect and the ledger (1924.251402ms)
+✔ memory F6 a restored store carries no held submissions (77.403752ms)
+✔ memory F10 a sealed timestamp cannot be published in an author-chosen time field (202.432759ms)
+✔ memory F10 act times are bound to the operation clock; only the clock itself is exempt (109.174115ms)
+✔ PGlite F6 a submitter cannot tell sealed-matching from clean text by reply, status or public views (4566.284163ms)
+✔ PGlite F6 the curator publishes a held submission and alone sees the sealed refusal (3393.342679ms)
+✔ PGlite F6 a curator's own submission is not held and sees its refusal directly (3300.20551ms)
+✔ PGlite F6 a submitter withdraws a held submission with the same reply (2236.450737ms)
+✔ PGlite F6 a withdrawal of a published candidate is held, then published by the curator (1796.594416ms)
+✔ PGlite F6 held submissions stay out of export, search, inspect and the ledger (5001.800806ms)
+✔ PGlite F6 a restored store carries no held submissions (5263.675527ms)
+✔ PGlite F10 a sealed timestamp cannot be published in an author-chosen time field (4451.547167ms)
+✔ PGlite F10 act times are bound to the operation clock; only the clock itself is exempt (2389.361713ms)
+✔ F13a a strict NodeNext consumer narrows admission read rows by recordType (4520.000715ms)
+✔ memory F2 before release, every public view is the same with or without a sealed coverage gap (7133.827695ms)
+✔ memory F2 after release the Core record shows the released gap as incomplete in every view (1976.267872ms)
+✔ memory F2 a gap cited in the decision shows with its clause, before and after any release (59.271975ms)
+✔ memory F5 a package rejected at intake cannot be admitted to Core (core) (47.002207ms)
+✔ memory F5 a package rejected at intake cannot be admitted to Core (both) (56.363ms)
+✔ memory F5 a package rejected at intake cannot be admitted to Core (partial) (48.369151ms)
+✔ memory F5 a package rejected at intake cannot be admitted to Core (superseded) (51.787001ms)
+✔ memory F5 a rejected package may get a Registry record that implies no file (69.395534ms)
+✔ memory F5 restore refuses a Core admission whose intake was rejected (121.008338ms)
+✔ memory F4 a later decline leaves the Core record in history, no longer current (N2) (145.515321ms)
+✔ memory F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (148.707564ms)
+✔ memory F4 Core superseded by Core: the new record replaces the old one (72.203345ms)
+✔ memory F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (137.287926ms)
+✔ PGlite F2 before release, every public view is the same with or without a sealed coverage gap (14761.024093ms)
+✔ PGlite F2 after release the Core record shows the released gap as incomplete in every view (5322.842995ms)
+✔ PGlite F2 a gap cited in the decision shows with its clause, before and after any release (3196.16855ms)
+✔ PGlite F5 a package rejected at intake cannot be admitted to Core (core) (2598.788913ms)
+✔ PGlite F5 a package rejected at intake cannot be admitted to Core (both) (3398.247357ms)
+✔ PGlite F5 a package rejected at intake cannot be admitted to Core (partial) (2479.921171ms)
+✔ PGlite F5 a package rejected at intake cannot be admitted to Core (superseded) (2374.32996ms)
+✔ PGlite F5 a rejected package may get a Registry record that implies no file (1718.411932ms)
+✔ PGlite F5 restore refuses a Core admission whose intake was rejected (2165.989502ms)
+✔ PGlite F4 a later decline leaves the Core record in history, no longer current (N2) (3407.219525ms)
+✔ PGlite F4 Registry superseded by Core: the Core record links the Registry record, which is no longer current (p11) (3733.240561ms)
+✔ PGlite F4 Core superseded by Core: the new record replaces the old one (4414.085641ms)
+✔ PGlite F4 a decline after 'both' leaves both records non-current; a later Core links back through the decline (3210.057585ms)
+✔ memory N2 a withdrawal of a published candidate is not swallowed by a held duplicate (195.345743ms)
+✔ memory N2 a withdrawal of a held candidate closes every held copy of that revision, and only those (112.964326ms)
+✔ memory N3 publishHeld refuses when the submitter's grant has expired; nothing is written (125.642021ms)
+✔ memory N3 publishHeld refuses when the submitter's grant has revoked; nothing is written (114.872265ms)
+✔ memory N3 a valid submitter grant still publishes, and the check uses the submitter's own grant (48.010586ms)
+✔ memory N5 a held request does not squat a reference an intake run later uses (173.373879ms)
+✔ memory N5 a curator may use a held reference; held references still exclude other submitters (57.622462ms)
+✔ PGlite N2 a withdrawal of a published candidate is not swallowed by a held duplicate (3002.947587ms)
+✔ PGlite N2 a withdrawal of a held candidate closes every held copy of that revision, and only those (2309.716218ms)
+✔ PGlite N3 publishHeld refuses when the submitter's grant has expired; nothing is written (3623.630103ms)
+✔ PGlite N3 publishHeld refuses when the submitter's grant has revoked; nothing is written (3790.652892ms)
+✔ PGlite N3 a valid submitter grant still publishes, and the check uses the submitter's own grant (3098.9921ms)
+✔ PGlite N5 a held request does not squat a reference an intake run later uses (2616.989091ms)
+✔ PGlite N5 a curator may use a held reference; held references still exclude other submitters (1810.306457ms)
+✔ memory N1(f) reviewer probe p1b: a re-worded candidate for the same intake stays bound (208.589464ms)
+✔ memory N1(f) reviewer probe p1b self-dealing: the recused curator cannot submit the package and admit it (71.922374ms)
+✔ memory N1(a) every candidate pinning the same intake is bound, whatever its description (134.510518ms)
+✔ memory N1(b) the same package re-submitted through a new intake stays bound, and so does a superset of it (R3-1) (142.050766ms)
+✔ memory N1(c) a recused curator can neither submit nor request a reassessment in the group, nor decide (97.705502ms)
+✔ memory N1(d) a recusal stays in its collection, and only Tessera's authority decides its Core (102.702727ms)
+✔ memory N1(e) restore applies the same grouping and rules (169.187687ms)
+✔ PGlite N1(f) reviewer probe p1b: a re-worded candidate for the same intake stays bound (3886.65959ms)
+✔ PGlite N1(f) reviewer probe p1b self-dealing: the recused curator cannot submit the package and admit it (3565.000099ms)
+✔ PGlite N1(a) every candidate pinning the same intake is bound, whatever its description (5278.73464ms)
+✔ PGlite N1(b) the same package re-submitted through a new intake stays bound, and so does a superset of it (R3-1) (3932.529912ms)
+✔ PGlite N1(c) a recused curator can neither submit nor request a reassessment in the group, nor decide (2557.732136ms)
+✔ PGlite N1(d) a recusal stays in its collection, and only Tessera's authority decides its Core (3162.748983ms)
+✔ PGlite N1(e) restore applies the same grouping and rules (4388.219501ms)
+✔ memory R3-1 bound: one file renamed (286.790391ms)
+✔ memory R3-1 bound: every file moved under a subdirectory (183.847585ms)
+✔ memory R3-1 bound: every path upper-cased (159.348776ms)
+✔ memory R3-1 bound: one extra file added (206.495528ms)
+✔ memory R3-1 bound: one extra file added, admitted partially without it (150.712365ms)
+✔ memory R3-1 bound: one file duplicated under a second path (148.872715ms)
+✔ memory R3-1 bound: the smallest file dropped (12 of 13) (148.733352ms)
+✔ memory R3-1 bound: same files, reversed order (155.411861ms)
+✔ memory R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (760.297775ms)
+✔ memory R3-1 exactly 50% of the recused bytes binds; one byte less does not (288.473045ms)
+✔ memory R3-1 the small common files of the recused package do not bind (284.950491ms)
+✔ memory R3-1 duplicates never inflate the overlap, on either side (418.351381ms)
+✔ memory R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (279.015833ms)
+✔ memory R3-1 binding is measured against the recused package, so padding a candidate does not escape it (250.504278ms)
+✔ memory R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (496.110179ms)
+✔ memory R3-2 control: the same scenario without the bridge (380.965544ms)
+✔ memory R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (292.585237ms)
+✔ memory R3-2 a candidate's own revisions still count as its relations (96.26913ms)
+✔ memory R3-3 reviewer probe q4: recusal on a later candidate binds earlier ones; A may still withdraw its own (249.13919ms)
+✔ memory R3-3 after a curator decision the recused curator's withdrawal is refused (113.410949ms)
+✔ memory R3-4 a submitter's retry of a published held request answers received after restore (107.315273ms)
+✔ memory R3-1 restore replays the content rule (300.117962ms)
+✔ PGlite R3-1 bound: one file renamed (3377.079239ms)
+✔ PGlite R3-1 bound: every file moved under a subdirectory (2490.229277ms)
+✔ PGlite R3-1 bound: every path upper-cased (2167.336101ms)
+✔ PGlite R3-1 bound: one extra file added (3686.20959ms)
+✔ PGlite R3-1 bound: one extra file added, admitted partially without it (4598.452408ms)
+✔ PGlite R3-1 bound: one file duplicated under a second path (3433.432049ms)
+✔ PGlite R3-1 bound: the smallest file dropped (12 of 13) (2109.979298ms)
+✔ PGlite R3-1 bound: same files, reversed order (2252.08963ms)
+✔ PGlite R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (8427.761299ms)
+✔ PGlite R3-1 exactly 50% of the recused bytes binds; one byte less does not (5068.902366ms)
+✔ PGlite R3-1 the small common files of the recused package do not bind (3070.380314ms)
+✔ PGlite R3-1 duplicates never inflate the overlap, on either side (5128.63283ms)
+✔ PGlite R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (9845.242622ms)
+✔ PGlite R3-1 binding is measured against the recused package, so padding a candidate does not escape it (4448.235693ms)
+✔ PGlite R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (4603.344865ms)
+✔ PGlite R3-2 control: the same scenario without the bridge (5003.808868ms)
+✔ PGlite R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (6415.889376ms)
+✔ PGlite R3-2 a candidate's own revisions still count as its relations (3710.933835ms)
+✔ PGlite R3-3 reviewer probe q4: recusal on a later candidate binds earlier ones; A may still withdraw its own (4009.171578ms)
+✔ PGlite R3-3 after a curator decision the recused curator's withdrawal is refused (2051.066534ms)
+✔ PGlite R3-4 a submitter's retry of a published held request answers received after restore (1622.655238ms)
+✔ PGlite R3-1 restore replays the content rule (3294.151766ms)
+✔ memory CC-4 the review's bare-ID 'Proceed.' Core decision is refused and writes nothing (190.535855ms)
+✔ memory CC-4 both into Core needs an assessment basis too (92.145105ms)
+✔ memory CC-4 partial into Core needs an assessment basis too (90.218911ms)
+✔ memory CC-4 superseded into Core needs an assessment basis too (79.783281ms)
+✔ memory CC-4 controls: direct, indirect, external and disagreeing bases still admit, and survive restore (486.356434ms)
+✔ memory CC-4 an external completeness assessment of another intake is no basis (69.588037ms)
+✔ memory CC-4 Registry, declined and deferred outcomes keep their existing evidence rule (26.56237ms)
+✔ memory CC-4 restore refuses a history whose Core decision has no assessment basis (140.669768ms)
+✔ memory CC-3 positive eligibility needs a met criterion and a considered class (50.815701ms)
+✔ memory CC-6 'reaffirms' cannot change the outcome; supersession and true reaffirmation remain (84.628692ms)
+✔ memory CC-9 revising an admitted candidate to another subject is refused; its record stays current (44.828723ms)
+✔ memory CC-9 controls: a subject may change before any decision and after a decline (14.479803ms)
+✔ memory CC-7 an access-change reassessment pins a one-file restriction of the Core scope (200.96007ms)
+✔ memory CC-7 a package-wide restriction can be cited against a partial record (68.594797ms)
+✔ memory CC-10 getArchiveRecord shows the stored scope, coverage and file status (176.145409ms)
+✔ memory CC-11 freshness.asOf is the last commit time, whatever the caller passes (15.987402ms)
+✔ memory AV-1 a restored archive reports the last commit time when admission rows come last (4000.641297ms)
+✔ PGlite CC-4 the review's bare-ID 'Proceed.' Core decision is refused and writes nothing (3411.643598ms)
+✔ PGlite CC-4 both into Core needs an assessment basis too (2744.555845ms)
+✔ PGlite CC-4 partial into Core needs an assessment basis too (2299.700714ms)
+✔ PGlite CC-4 superseded into Core needs an assessment basis too (2580.128496ms)
+✔ PGlite CC-4 controls: direct, indirect, external and disagreeing bases still admit, and survive restore (8333.374983ms)
+✔ PGlite CC-4 an external completeness assessment of another intake is no basis (1999.938818ms)
+✔ PGlite CC-4 Registry, declined and deferred outcomes keep their existing evidence rule (4123.89213ms)
+✔ PGlite CC-4 restore refuses a history whose Core decision has no assessment basis (4208.92072ms)
+✔ PGlite CC-3 positive eligibility needs a met criterion and a considered class (1483.664734ms)
+✔ PGlite CC-6 'reaffirms' cannot change the outcome; supersession and true reaffirmation remain (5616.431183ms)
+✔ PGlite CC-9 revising an admitted candidate to another subject is refused; its record stays current (1628.891663ms)
+✔ PGlite CC-9 controls: a subject may change before any decision and after a decline (1673.81771ms)
+✔ PGlite CC-7 an access-change reassessment pins a one-file restriction of the Core scope (3110.113055ms)
+✔ PGlite CC-7 a package-wide restriction can be cited against a partial record (2171.430247ms)
+✔ PGlite CC-10 getArchiveRecord shows the stored scope, coverage and file status (7570.261785ms)
+✔ PGlite CC-11 freshness.asOf is the last commit time, whatever the caller passes (1400.79814ms)
+✔ PGlite AV-1 a restored archive reports the last commit time when admission rows come last (5961.012895ms)
+✔ EF-4 raw store reads are documented as unverified in the four reader descriptions (1.473577ms)
+✔ memory RO-1 a held reassessment of a held related candidate is hidden from the recused curator (candidate first) (98.943775ms)
+✔ memory RO-1 a held reassessment that arrives before its related candidate is hidden once the candidate is held (16.826456ms)
+✔ memory RO-1 a held withdrawal of a held related candidate is hidden, whichever arrives first (23.935975ms)
+✔ memory RO-1 control: work on an unrelated held candidate stays visible to and handled by A (12.887156ms)
+✔ memory HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (89.647892ms)
+✔ memory HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (54.100093ms)
+✔ memory HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (69.177762ms)
+✔ memory HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (57.277715ms)
+✔ memory HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (54.565447ms)
+✔ memory HO-1 control: grant and schema errors stay distinct on an occupied reference (6.373515ms)
+✔ memory HO-2 a committed curator retry marks the held entry published (held) (15.544182ms)
+✔ memory HO-2 a committed curator retry marks the held entry published (rejected) (14.05587ms)
+✔ memory HO-2 a committed curator retry marks the held entry published (withdrawn) (21.846537ms)
+✔ memory HO-2 control: a different direct operation under the reference does not mark the held entry published (7.450191ms)
+✔ memory HO-3 an oversize record is refused when held, not received then refused at publication (37.87982ms)
+✔ memory HO-4 a held withdrawal writes the same entries whatever the private state of its copies (100.761623ms)
+✔ PGlite RO-1 a held reassessment of a held related candidate is hidden from the recused curator (candidate first) (2823.785324ms)
+✔ PGlite RO-1 a held reassessment that arrives before its related candidate is hidden once the candidate is held (1796.059508ms)
+✔ PGlite RO-1 a held withdrawal of a held related candidate is hidden, whichever arrives first (1670.821131ms)
+✔ PGlite RO-1 control: work on an unrelated held candidate stays visible to and handled by A (1591.022148ms)
+✔ PGlite HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (1891.201069ms)
+✔ PGlite HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (1670.955212ms)
+✔ PGlite HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (1952.650045ms)
+✔ PGlite HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (1582.218745ms)
+✔ PGlite HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (1987.30019ms)
+✔ PGlite HO-1 control: grant and schema errors stay distinct on an occupied reference (1234.364048ms)
+✔ PGlite HO-2 a committed curator retry marks the held entry published (held) (1437.935597ms)
+✔ PGlite HO-2 a committed curator retry marks the held entry published (rejected) (1390.506402ms)
+✔ PGlite HO-2 a committed curator retry marks the held entry published (withdrawn) (1666.39286ms)
+✔ PGlite HO-2 control: a different direct operation under the reference does not mark the held entry published (1306.710665ms)
+✔ PGlite HO-3 an oversize record is refused when held, not received then refused at publication (1243.402867ms)
+✔ PGlite HO-4 a held withdrawal writes the same entries whatever the private state of its copies (2846.296285ms)
+✔ PGlite HO-4 a first held withdrawal runs the same number of SQL statements in every private state (2731.839165ms)
+✔ memory CC-2 V1 of M1 declared under M2: a held submission is refused at publication, nothing written (123.361291ms)
+✔ memory CC-2 V2 of M2 declared under M1, with V2's release: a held submission is refused at publication, nothing written (29.049081ms)
+✔ memory RC-1 M2/V2 with the release of V1: a held submission is refused at publication, nothing written (51.515637ms)
+✔ memory RC-1 M1/V1 with the release of V2: a held submission is refused at publication, nothing written (61.09243ms)
+✔ memory RC-1 M2 with only the release of V1 (a version of M1): a held submission is refused at publication, nothing written (56.891772ms)
+✔ memory RC-2 M2 with the explicitly unresolved version V3: a held submission is refused at publication, nothing written (31.428362ms)
+✔ memory CC-2 a candidate cannot be revised to a contradictory subject (28.41282ms)
+✔ memory CC-2 controls: consistent subjects are published and decided, Registry and Core (822.600479ms)
+✔ memory CC-2 reviewer scenario (registry): steward recused on M1 cannot act on V1 declared as M2/V1 (52.871897ms)
+✔ memory CC-2 reviewer scenario (core): steward recused on M1 cannot act on V1 declared as M2/V1 (95.118262ms)
+✔ memory CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (registry) (43.662989ms)
+✔ memory CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (core) (151.909419ms)
+✖ memory RL-3 control: A is bound on X and G; Z and W stay open (92.072165ms)
+✖ memory RL-3 control: plain review and deferral on G leave Z open (76.926591ms)
+✖ memory RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (64.815062ms)
+✖ memory RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (67.145886ms)
+✖ memory RL-3 designating C on G does not reserve Z to C (79.737105ms)
+✖ memory RL-3 a designation on X disclosed by C on G does not reach Z (55.109433ms)
+✖ memory RL-3 designating C on X fills the replacement for X's direct relations only (59.281901ms)
+✔ memory RL-3 restore replays one source per recusal (83.04294ms)
+✔ PGlite CC-2 V1 of M1 declared under M2: a held submission is refused at publication, nothing written (2630.640477ms)
+✔ PGlite CC-2 V2 of M2 declared under M1, with V2's release: a held submission is refused at publication, nothing written (1860.130788ms)
+✔ PGlite RC-1 M2/V2 with the release of V1: a held submission is refused at publication, nothing written (1711.001892ms)
+✔ PGlite RC-1 M1/V1 with the release of V2: a held submission is refused at publication, nothing written (1514.536807ms)
+✔ PGlite RC-1 M2 with only the release of V1 (a version of M1): a held submission is refused at publication, nothing written (1493.762404ms)
+✔ PGlite RC-2 M2 with the explicitly unresolved version V3: a held submission is refused at publication, nothing written (1542.692305ms)
+✔ PGlite CC-2 a candidate cannot be revised to a contradictory subject (1817.727599ms)
+✔ PGlite CC-2 controls: consistent subjects are published and decided, Registry and Core (6492.840612ms)
+✔ PGlite CC-2 reviewer scenario (registry): steward recused on M1 cannot act on V1 declared as M2/V1 (1986.617895ms)
+✔ PGlite CC-2 reviewer scenario (core): steward recused on M1 cannot act on V1 declared as M2/V1 (2382.457011ms)
+✔ PGlite CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (registry) (1634.509097ms)
+✔ PGlite CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (core) (2244.736627ms)
+✖ PGlite RL-3 control: A is bound on X and G; Z and W stay open (3094.950862ms)
+✖ PGlite RL-3 control: plain review and deferral on G leave Z open (2633.552968ms)
+✖ PGlite RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (2155.255736ms)
+✖ PGlite RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (2412.478941ms)
+✖ PGlite RL-3 designating C on G does not reserve Z to C (1880.478943ms)
+✖ PGlite RL-3 a designation on X disclosed by C on G does not reach Z (2537.826203ms)
+✖ PGlite RL-3 designating C on X fills the replacement for X's direct relations only (2526.403174ms)
+✔ PGlite RL-3 restore replays one source per recusal (2665.455621ms)
+✔ memory r7 CC-1 control: every unsupported form is schema-valid; supported forms parse (13.635085ms)
+✔ memory r7 CC-1 a policy dated 2026-12-31T23:59:60Z (leap second Z) is refused in every collection and breaks nothing (201.885546ms)
+✔ memory r7 CC-1 a policy dated 2026-12-31T23:59:60+00:00 (leap second +00:00) is refused in every collection and breaks nothing (132.61063ms)
+✔ memory r7 CC-1 a policy dated 2026-12-31T23:59:60.5Z (leap second with fraction) is refused in every collection and breaks nothing (101.729454ms)
+✔ memory r7 CC-1 a policy dated 2027-01-01T00:59:60+01:00 (leap second, non-zero offset) is refused in every collection and breaks nothing (98.134234ms)
+✔ memory r7 CC-1 a policy dated 2026-12-31T18:59:60-05:00 (leap second, negative offset) is refused in every collection and breaks nothing (85.332763ms)
+✔ memory r7 CC-1 a policy dated 2027-01-15 00:00:00Z (space separator) is refused in every collection and breaks nothing (129.061689ms)
+✔ memory r7 CC-1 a policy dated 2027-01-15T00:00:00+05 (offset hours only) is refused in every collection and breaks nothing (134.571842ms)
+✔ memory r7 CC-1 a policy dated 2027-01-15T00:00:00+0500 (offset without colon) is refused in every collection and breaks nothing (133.078016ms)
+✔ memory r7 CC-1 an act time in an unsupported form is refused on write (50.306857ms)
+✔ memory r7 CC-1 control: supported forms are accepted and a schedule takes effect at its time (101.888229ms)
+✔ memory r7 CC-1 a stored unsupported policy time is confined to its own collection and recoverable (222.248815ms)
+✔ memory r7 CC-1 a stored unsupported Core policy time blocks Core policy use only, until a new publication (107.740688ms)
+✔ memory r7 CC-1 restore refuses every unsupported time and accepts supported forms (252.651974ms)
+✔ memory r7 CAL-1 act times and schedules compare at full precision (74.482405ms)
+✔ memory r7 RR-1 restore refuses an act time after its own operation's commit (468.459594ms)
+✔ memory r7 RR-2 restore refuses an attribution other than its own operation's actor (271.93276ms)
+✔ memory r7 HR-1 an operation's grant identity is compared with sealed text (93.080681ms)
+✔ memory r7 HR-2 an identity a record creates is compared with sealed text; cited identities are not (102.663017ms)
+✔ PGlite r7 CC-1 control: every unsupported form is schema-valid; supported forms parse (1.798268ms)
+✔ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60Z (leap second Z) is refused in every collection and breaks nothing (3039.640352ms)
+✔ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60+00:00 (leap second +00:00) is refused in every collection and breaks nothing (2673.655378ms)
+✔ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60.5Z (leap second with fraction) is refused in every collection and breaks nothing (2432.696258ms)
+✔ PGlite r7 CC-1 a policy dated 2027-01-01T00:59:60+01:00 (leap second, non-zero offset) is refused in every collection and breaks nothing (2510.399142ms)
+✔ PGlite r7 CC-1 a policy dated 2026-12-31T18:59:60-05:00 (leap second, negative offset) is refused in every collection and breaks nothing (2418.115245ms)
+✔ PGlite r7 CC-1 a policy dated 2027-01-15 00:00:00Z (space separator) is refused in every collection and breaks nothing (2533.991587ms)
+✔ PGlite r7 CC-1 a policy dated 2027-01-15T00:00:00+05 (offset hours only) is refused in every collection and breaks nothing (2660.854716ms)
+✔ PGlite r7 CC-1 a policy dated 2027-01-15T00:00:00+0500 (offset without colon) is refused in every collection and breaks nothing (2903.03227ms)
+✔ PGlite r7 CC-1 an act time in an unsupported form is refused on write (2130.570889ms)
+✔ PGlite r7 CC-1 control: supported forms are accepted and a schedule takes effect at its time (2305.057633ms)
+✔ PGlite r7 CC-1 a stored unsupported policy time is confined to its own collection and recoverable (3764.732047ms)
+✔ PGlite r7 CC-1 a stored unsupported Core policy time blocks Core policy use only, until a new publication (2356.034527ms)
+✔ PGlite r7 CC-1 restore refuses every unsupported time and accepts supported forms (13634.014917ms)
+✔ PGlite r7 CAL-1 act times and schedules compare at full precision (1679.504336ms)
+✔ PGlite r7 RR-1 restore refuses an act time after its own operation's commit (18619.010291ms)
+✔ PGlite r7 RR-2 restore refuses an attribution other than its own operation's actor (6967.565343ms)
+✔ PGlite r7 HR-1 an operation's grant identity is compared with sealed text (1594.367619ms)
+✔ PGlite r7 HR-2 an identity a record creates is compared with sealed text; cited identities are not (2704.959112ms)
+✔ accepts every variant unchanged and names each type's subject field (57.721344ms)
+✔ the published schema compiles on its own and accepts the same variants (340.926923ms)
+✔ every object in every variant is closed and every member is required or declared optional (164.548956ms)
+✔ rejects non-records, unknown types, versions, inherited members and malformed ids (6.488175ms)
+✔ rejects bare and ambiguous verdicts (4.270025ms)
+✔ each outcome carries its own consequence and no other (2.376235ms)
+✔ a decision needs authority, policy, rationale and cited evidence (3.24249ms)
+✔ submit, decide and determine never stand in for each other (4.754511ms)
+✔ a superseding decision cites the prior one and states the new outcome (2.903559ms)
+✔ Core pins an allowed determination, the intake and the consequence without a second approval (2.672516ms)
+✔ rejects ambiguous scopes (4.320718ms)
+✔ compares scopes by exact entries (0.507546ms)
+✔ partial lists inclusions and exclusions, each by a clause of the pinned policy (2.661714ms)
+✔ incomplete coverage passes only by an explicit clause and stays incomplete (2.037429ms)
+✔ security and integrity findings are cited without blocking (0.94452ms)
+✔ both creates two linked records with separate scopes (1.050579ms)
+✔ a Registry record cannot claim files (1.685357ms)
+✔ an access determination qualifies one exact public download and grants nothing else (2.202695ms)
+✔ recusal removes an actor and names an authorized replacement or a reason (2.94947ms)
+✔ conflicting evidence keeps both sides and a stated uncertainty (0.688759ms)
+✔ assessments never turn an unknown into a positive assumption and carry no score (0.693064ms)
+✔ policy is versioned data with uniquely named clauses (0.925477ms)
+✔ immutable records take no predecessor revision (0.816181ms)
+✔ a reassessment points at a decision and changes nothing itself (0.431474ms)
+✔ private findings and private classifications have no public shape (4.563492ms)
+✔ withheld evidence makes the record mixed (2.359641ms)
+✔ handles large scopes and exclusion lists in reasonable time (68.595084ms)
+✔ memory records a declined decision once and replays the same request (122.914417ms)
+✔ memory refuses a decision without the decide grant and archive outcomes (48.07256ms)
+✔ memory lets only the submitter withdraw and reports status (15.337057ms)
+✔ PGlite records a declined decision once and replays the same request (2676.738019ms)
+✔ PGlite refuses a decision without the decide grant and archive outcomes (1981.520497ms)
+✔ PGlite lets only the submitter withdraw and reports status (1544.412014ms)
+✔ memory admission history, pins and atomic writes (82.168136ms)
+✔ postgres admission history, pins and atomic writes (2371.217981ms)
+✔ admission search options parse with paging and the admission types only (18.866296ms)
+✔ archive record lookups parse by id and reject mixed queries (1.466083ms)
+✔ legacy queries parse unchanged (0.819062ms)
+✔ an empty store has an empty search with freshness and no archive record (2.170711ms)
+✔ invalid view arguments are refused before reading (1.237003ms)
+✔ CLI admission search on an exported empty archive: JSON positive control (976.274348ms)
+✔ CLI admission search text output: text positive control (1039.166191ms)
+✔ CLI archive record lookup on an empty archive reports not in this store (2016.360969ms)
+✔ CLI usage errors exit 4 and keep legacy output shape (996.311959ms)
+ℹ tests 708
+ℹ suites 4
+ℹ pass 694
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 679036.383387
+
+✖ failing tests:
+
+test at test/support/admission/r7-recusal.mjs:484:3
+✖ memory RL-3 control: A is bound on X and G; Z and W stay open (92.072165ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-22","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:490:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:494:3
+✖ memory RL-3 control: plain review and deferral on G leave Z open (76.926591ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-20","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:498:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:501:3
+✖ memory RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (64.815062ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-21","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:507:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:510:3
+✖ memory RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (67.145886ms)
+  AssertionError [ERR_ASSERTION]: B decides core on W {"status":"invalid","operationRef":"d-21","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:516:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:520:3
+✖ memory RL-3 designating C on G does not reserve Z to C (79.737105ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-19","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:523:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:529:3
+✖ memory RL-3 a designation on X disclosed by C on G does not reach Z (55.109433ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-20","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:533:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:536:3
+✖ memory RL-3 designating C on X fills the replacement for X's direct relations only (59.281901ms)
+  AssertionError [ERR_ASSERTION]: C decides core on G {"status":"invalid","operationRef":"d-22","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:544:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:484:3
+✖ PGlite RL-3 control: A is bound on X and G; Z and W stay open (3094.950862ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-22","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:490:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:494:3
+✖ PGlite RL-3 control: plain review and deferral on G leave Z open (2633.552968ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-20","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:498:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:501:3
+✖ PGlite RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (2155.255736ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-21","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:507:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:510:3
+✖ PGlite RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (2412.478941ms)
+  AssertionError [ERR_ASSERTION]: B decides core on W {"status":"invalid","operationRef":"d-21","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:516:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:520:3
+✖ PGlite RL-3 designating C on G does not reserve Z to C (1880.478943ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-19","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:523:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:529:3
+✖ PGlite RL-3 a designation on X disclosed by C on G does not reach Z (2537.826203ms)
+  AssertionError [ERR_ASSERTION]: B decides core on Z {"status":"invalid","operationRef":"d-20","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:318:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:533:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:536:3
+✖ PGlite RL-3 designating C on X fills the replacement for X's direct relations only (2526.403174ms)
+  AssertionError [ERR_ASSERTION]: C decides core on G {"status":"invalid","operationRef":"d-22","error":{"code":"invalid-record","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:305:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-int/test/support/admission/r7-recusal.mjs:544:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

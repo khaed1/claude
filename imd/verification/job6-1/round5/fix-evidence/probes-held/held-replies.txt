@@ -1,0 +1,56 @@
+== A. HO-1 / N5: reply to another submitter's reference by private label (memory store)
+ok   victim submit (pendingClean) -> received
+ok   victim submit (pendingSealed) -> received
+ok   victim submit (refused) -> received
+ok   control: curator publish of sealed text refused (invalid/invalid-record)
+ok   victim submit (rejected) -> received
+ok   victim submit (withdrawn) -> received
+{
+ "pendingClean": {
+  "invalidInput": "invalid/invalid-record",
+  "publicStatus": "unknown",
+  "validInput": "received"
+ },
+ "pendingSealed": {
+  "invalidInput": "invalid/invalid-record",
+  "publicStatus": "unknown"
+ },
+ "refused": {
+  "invalidInput": "invalid/invalid-record",
+  "publicStatus": "unknown"
+ },
+ "rejected": {
+  "invalidInput": "invalid/invalid-record",
+  "publicStatus": "unknown"
+ },
+ "withdrawn": {
+  "invalidInput": "invalid/invalid-record",
+  "publicStatus": "unknown"
+ },
+ "free": {
+  "invalidInput": "invalid/invalid-record",
+  "publicStatus": "unknown",
+  "validInput": "received"
+ }
+}
+FAIL DEFECT HO-1: malformed input on any occupied reference -> conflict, on a free one -> invalid-record
+FAIL DEFECT HO-1: valid input on occupied ref -> conflict vs received on free ref
+ok   occupancy only: pending clean, pending sealed, refused, rejected, withdrawn give the same reply (no sealed content / reason / closure state)
+ok   public status is unknown for every label and for free
+ok   control: victim retries answer received in every private state ["received","received","received","received","received"]
+
+== B. HO-4: first withdrawal by private label (PGlite: SQL statement count + timing)
+copies=1 statements {"pendingClean":14,"pendingSealed":14,"refused":14,"rejected":14} replies {"pendingClean":"received","pendingSealed":"received","refused":"received","rejected":"received"}
+ok   replies identical (1)
+ok   control: sealed-match and refused cost = clean pending (1)
+FAIL DEFECT HO-4: pending costs 0 statements more than rejected (1)
+copies=5 statements {"pendingClean":22,"pendingSealed":22,"refused":22,"rejected":22} replies {"pendingClean":"received","pendingSealed":"received","refused":"received","rejected":"received"}
+ok   replies identical (5)
+ok   control: sealed-match and refused cost = clean pending (5)
+FAIL DEFECT HO-4: pending costs 0 statements more than rejected (5)
+timing pendingClean: n=15 p25=28.49 p50=31.70 p75=35.83 ms; AUC vs pendingClean=0.500
+timing pendingSealed: n=15 p25=28.97 p50=33.43 p75=42.45 ms; AUC vs pendingClean=0.591
+timing refused: n=15 p25=27.59 p50=31.88 p75=33.39 ms; AUC vs pendingClean=0.418
+timing rejected: n=15 p25=28.69 p50=33.62 p75=37.18 ms; AUC vs pendingClean=0.578
+note: timing grows with total held entries (full scan, N4), so later rounds are slower for all labels alike; statement counts are the primary evidence.
+17 checks, 4 failed

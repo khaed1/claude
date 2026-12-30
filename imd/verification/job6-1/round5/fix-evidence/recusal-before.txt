@@ -1,0 +1,592 @@
+# r7-recusal suite on unchanged source 1bf63b588d883a14a4b1ca1bceada47b9910ff75 (tests added, src untouched)
+ M test/postgres/admission.test.mjs
+?? test/admission-r7-recusal.test.mjs
+?? test/support/admission/r7-recusal.mjs
+✖ memory CC-2 V1 of M1 declared under M2: a held submission is refused at publication, nothing written (62.700071ms)
+✖ memory CC-2 V2 of M2 declared under M1, with V2's release: a held submission is refused at publication, nothing written (18.518821ms)
+✖ memory RC-1 M2/V2 with the release of V1: a held submission is refused at publication, nothing written (11.770361ms)
+✖ memory RC-1 M1/V1 with the release of V2: a held submission is refused at publication, nothing written (9.96045ms)
+✖ memory RC-1 M2 with only the release of V1 (a version of M1): a held submission is refused at publication, nothing written (14.864724ms)
+✖ memory RC-2 M2 with the explicitly unresolved version V3: a held submission is refused at publication, nothing written (10.126973ms)
+✖ memory CC-2 a candidate cannot be revised to a contradictory subject (11.303988ms)
+✔ memory CC-2 controls: consistent subjects are published and decided, Registry and Core (934.155901ms)
+✖ memory CC-2 reviewer scenario (registry): steward recused on M1 cannot act on V1 declared as M2/V1 (27.095047ms)
+✖ memory CC-2 reviewer scenario (core): steward recused on M1 cannot act on V1 declared as M2/V1 (41.791224ms)
+✖ memory CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (registry) (32.218771ms)
+✖ memory CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (core) (78.451519ms)
+✔ memory RL-3 control: A is bound on X and G; Z and W stay open (91.911088ms)
+✔ memory RL-3 control: plain review and deferral on G leave Z open (61.838864ms)
+✖ memory RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (60.196427ms)
+✖ memory RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (55.70992ms)
+✖ memory RL-3 designating C on G does not reserve Z to C (49.508455ms)
+✖ memory RL-3 a designation on X disclosed by C on G does not reach Z (37.102882ms)
+✔ memory RL-3 designating C on X fills the replacement for X's direct relations only (87.693598ms)
+✖ memory RL-3 restore replays one source per recusal (32.267048ms)
+✖ PGlite CC-2 V1 of M1 declared under M2: a held submission is refused at publication, nothing written (2338.384847ms)
+✖ PGlite CC-2 V2 of M2 declared under M1, with V2's release: a held submission is refused at publication, nothing written (1371.257337ms)
+✖ PGlite RC-1 M2/V2 with the release of V1: a held submission is refused at publication, nothing written (1276.438728ms)
+✖ PGlite RC-1 M1/V1 with the release of V2: a held submission is refused at publication, nothing written (1085.343483ms)
+✖ PGlite RC-1 M2 with only the release of V1 (a version of M1): a held submission is refused at publication, nothing written (1135.923572ms)
+✖ PGlite RC-2 M2 with the explicitly unresolved version V3: a held submission is refused at publication, nothing written (1238.989704ms)
+✖ PGlite CC-2 a candidate cannot be revised to a contradictory subject (1195.714636ms)
+✔ PGlite CC-2 controls: consistent subjects are published and decided, Registry and Core (5416.653297ms)
+✖ PGlite CC-2 reviewer scenario (registry): steward recused on M1 cannot act on V1 declared as M2/V1 (1421.726873ms)
+✖ PGlite CC-2 reviewer scenario (core): steward recused on M1 cannot act on V1 declared as M2/V1 (1543.092641ms)
+✖ PGlite CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (registry) (1276.627164ms)
+✖ PGlite CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (core) (2231.359779ms)
+✔ PGlite RL-3 control: A is bound on X and G; Z and W stay open (1947.722473ms)
+✔ PGlite RL-3 control: plain review and deferral on G leave Z open (1873.962053ms)
+✖ PGlite RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (2315.282108ms)
+✖ PGlite RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (2222.389788ms)
+✖ PGlite RL-3 designating C on G does not reserve Z to C (2760.818607ms)
+✖ PGlite RL-3 a designation on X disclosed by C on G does not reach Z (2092.907973ms)
+✔ PGlite RL-3 designating C on X fills the replacement for X's direct relations only (2732.206015ms)
+✖ PGlite RL-3 restore replays one source per recusal (1837.073896ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 8
+ℹ fail 32
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42180.629506
+
+✖ failing tests:
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ memory CC-2 V1 of M1 declared under M2: a held submission is refused at publication, nothing written (62.700071ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"9b74b92d03cb5d097a6587ef823414af3899dfbc9ac5dd45c90bbe07d6b484ea","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ memory CC-2 V2 of M2 declared under M1, with V2's release: a held submission is refused at publication, nothing written (18.518821ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"8f79e2f56629e3888ea0ce2d2d198ea9a494afe0d1d3ef07eaf080206d6655bf","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ memory RC-1 M2/V2 with the release of V1: a held submission is refused at publication, nothing written (11.770361ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e4fed9865ec70e26e33886137e93502da57c5cb7e092228097880063a20e0991","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ memory RC-1 M1/V1 with the release of V2: a held submission is refused at publication, nothing written (9.96045ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e8055189607b59e19cf12a6f52be89fa39b189f2c3d975e2d79abaddaa29d8d1","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ memory RC-1 M2 with only the release of V1 (a version of M1): a held submission is refused at publication, nothing written (14.864724ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"7849f402f4848ccd7095c31b038fde584d3866f84d11f08b89c3935cb5d0fe83","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ memory RC-2 M2 with the explicitly unresolved version V3: a held submission is refused at publication, nothing written (10.126973ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"bff15682e6510e648b40a6c48669fab4567af013a4bd003be42f7de3ec7d16ff","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:348:3
+✖ memory CC-2 a candidate cannot be revised to a contradictory subject (11.303988ms)
+  AssertionError [ERR_ASSERTION]: CC-2 V1 of M1 declared under M2 {"status":"succeeded","operationRef":"s2-0","replayed":false,"receipt":{"operationRef":"s2-0","type":"records.revise","actorId":"curator-2","capabilityId":"self-submit-2","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4dae02ccd28ba3a0e7d9a856b9041551eec152d8a225aaa9122a330a499f13d2","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000900000","previousRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012204"}],"events":{"first":13,"last":13}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:361:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:402:5
+✖ memory CC-2 reviewer scenario (registry): steward recused on M1 cannot act on V1 declared as M2/V1 (27.095047ms)
+  AssertionError [ERR_ASSERTION]: publish M2/V1 {"status":"succeeded","operationRef":"y","replayed":false,"receipt":{"operationRef":"y","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a53ad5cf207e44858e0c3cb45ac35ddea19efd47384f5dba0978fc44ae91691a","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000015100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000015104","previousRevisionId":null}],"events":{"first":14,"last":14}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:425:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:402:5
+✖ memory CC-2 reviewer scenario (core): steward recused on M1 cannot act on V1 declared as M2/V1 (41.791224ms)
+  AssertionError [ERR_ASSERTION]: publish M2/V1 {"status":"succeeded","operationRef":"y","replayed":false,"receipt":{"operationRef":"y","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"37f8c42e7af7bc3d58c300bfaffeb49c21407792ae3a04000db8a0da90fab1b1","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000015100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000015104","previousRevisionId":null}],"events":{"first":20,"last":20}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:425:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:453:5
+✖ memory CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (registry) (32.218771ms)
+  AssertionError [ERR_ASSERTION]: CC-2 V1 of M1 declared under M2
+  
+  null !== 'c'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:473:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'c',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:453:5
+✖ memory CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (core) (78.451519ms)
+  AssertionError [ERR_ASSERTION]: CC-2 V1 of M1 declared under M2
+  
+  null !== 'c'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:473:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'c',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:501:3
+✖ memory RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (60.196427ms)
+  AssertionError [ERR_ASSERTION]: A assesses Z {"status":"denied","operationRef":"a-3","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:317:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:507:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:510:3
+✖ memory RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (55.70992ms)
+  AssertionError [ERR_ASSERTION]: B decides deferred on Z {"status":"succeeded","operationRef":"d-18","replayed":false,"receipt":{"operationRef":"d-18","type":"records.create","actorId":"B","capabilityId":"B-other-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e10b721438dc35d91d247566ee6704d1b9e48159d0968633e2bc1b70114f29f7","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000018209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000018209","previousRevisionId":null}],"events":{"first":14,"last":14}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:305:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:514:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:520:3
+✖ memory RL-3 designating C on G does not reserve Z to C (49.508455ms)
+  AssertionError [ERR_ASSERTION]: A assesses Z {"status":"denied","operationRef":"a-3","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:317:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:523:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:529:3
+✖ memory RL-3 a designation on X disclosed by C on G does not reach Z (37.102882ms)
+  AssertionError [ERR_ASSERTION]: A assesses Z {"status":"denied","operationRef":"a-3","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:317:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:533:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:550:3
+✖ memory RL-3 restore replays one source per recusal (32.267048ms)
+  AssertionError [ERR_ASSERTION]: B decides deferred on Z {"status":"denied","operationRef":"d-19","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:305:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:554:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ PGlite CC-2 V1 of M1 declared under M2: a held submission is refused at publication, nothing written (2338.384847ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"9b74b92d03cb5d097a6587ef823414af3899dfbc9ac5dd45c90bbe07d6b484ea","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ PGlite CC-2 V2 of M2 declared under M1, with V2's release: a held submission is refused at publication, nothing written (1371.257337ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"8f79e2f56629e3888ea0ce2d2d198ea9a494afe0d1d3ef07eaf080206d6655bf","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ PGlite RC-1 M2/V2 with the release of V1: a held submission is refused at publication, nothing written (1276.438728ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e4fed9865ec70e26e33886137e93502da57c5cb7e092228097880063a20e0991","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ PGlite RC-1 M1/V1 with the release of V2: a held submission is refused at publication, nothing written (1085.343483ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e8055189607b59e19cf12a6f52be89fa39b189f2c3d975e2d79abaddaa29d8d1","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ PGlite RC-1 M2 with only the release of V1 (a version of M1): a held submission is refused at publication, nothing written (1135.923572ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"7849f402f4848ccd7095c31b038fde584d3866f84d11f08b89c3935cb5d0fe83","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:326:5
+✖ PGlite RC-2 M2 with the explicitly unresolved version V3: a held submission is refused at publication, nothing written (1238.989704ms)
+  AssertionError [ERR_ASSERTION]: publish held-1 {"status":"succeeded","operationRef":"held-1","replayed":false,"receipt":{"operationRef":"held-1","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"bff15682e6510e648b40a6c48669fab4567af013a4bd003be42f7de3ec7d16ff","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012104","previousRevisionId":null}],"events":{"first":12,"last":12}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:335:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:348:3
+✖ PGlite CC-2 a candidate cannot be revised to a contradictory subject (1195.714636ms)
+  AssertionError [ERR_ASSERTION]: CC-2 V1 of M1 declared under M2 {"status":"succeeded","operationRef":"s2-0","replayed":false,"receipt":{"operationRef":"s2-0","type":"records.revise","actorId":"curator-2","capabilityId":"self-submit-2","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"4dae02ccd28ba3a0e7d9a856b9041551eec152d8a225aaa9122a330a499f13d2","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000012200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000900000","previousRevisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000012204"}],"events":{"first":13,"last":13}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:361:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:402:5
+✖ PGlite CC-2 reviewer scenario (registry): steward recused on M1 cannot act on V1 declared as M2/V1 (1421.726873ms)
+  AssertionError [ERR_ASSERTION]: publish M2/V1 {"status":"succeeded","operationRef":"y","replayed":false,"receipt":{"operationRef":"y","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"a53ad5cf207e44858e0c3cb45ac35ddea19efd47384f5dba0978fc44ae91691a","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000015100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000015104","previousRevisionId":null}],"events":{"first":14,"last":14}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:425:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:402:5
+✖ PGlite CC-2 reviewer scenario (core): steward recused on M1 cannot act on V1 declared as M2/V1 (1543.092641ms)
+  AssertionError [ERR_ASSERTION]: publish M2/V1 {"status":"succeeded","operationRef":"y","replayed":false,"receipt":{"operationRef":"y","type":"records.create","actorId":"submitter-1","capabilityId":"grant-1-admission.submit","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"c77a0434e9448d25934ca02adb981ea80e71d8ee31c10dd2ac353786cdbeaea4","revisions":[{"recordType":"archive-candidate","subjectId":"urn:tessera:archive-candidate:00000000-0000-4000-8000-000000015100","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000015104","previousRevisionId":null}],"events":{"first":20,"last":20}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:425:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:453:5
+✖ PGlite CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (registry) (1276.627164ms)
+  AssertionError [ERR_ASSERTION]: CC-2 V1 of M1 declared under M2
+  
+  null !== 'c'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:473:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'c',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:453:5
+✖ PGlite CC-2/RC-1/RC-2 restore replay refuses a contradictory subject (core) (2231.359779ms)
+  AssertionError [ERR_ASSERTION]: CC-2 V1 of M1 declared under M2
+  
+  null !== 'c'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:473:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'c',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:501:3
+✖ PGlite RL-3 a peer's disclosure of A's pending recusal on G does not reach Z (2315.282108ms)
+  AssertionError [ERR_ASSERTION]: A assesses Z {"status":"denied","operationRef":"a-3","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:317:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:507:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:510:3
+✖ PGlite RL-3 a disclosure on G cannot be repeated on Z, so it never reaches W (2222.389788ms)
+  AssertionError [ERR_ASSERTION]: B decides deferred on Z {"status":"succeeded","operationRef":"d-18","replayed":false,"receipt":{"operationRef":"d-18","type":"records.create","actorId":"B","capabilityId":"B-other-grant","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"e10b721438dc35d91d247566ee6704d1b9e48159d0968633e2bc1b70114f29f7","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000018209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000018209","previousRevisionId":null}],"events":{"first":14,"last":14}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:61:10)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:305:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:514:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:520:3
+✖ PGlite RL-3 designating C on G does not reserve Z to C (2760.818607ms)
+  AssertionError [ERR_ASSERTION]: A assesses Z {"status":"denied","operationRef":"a-3","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:317:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:523:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:529:3
+✖ PGlite RL-3 a designation on X disclosed by C on G does not reach Z (2092.907973ms)
+  AssertionError [ERR_ASSERTION]: A assesses Z {"status":"denied","operationRef":"a-3","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async isOpen (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:317:3)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:533:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-recusal.mjs:550:3
+✖ PGlite RL-3 restore replays one source per recusal (1837.073896ms)
+  AssertionError [ERR_ASSERTION]: B decides deferred on Z {"status":"denied","operationRef":"d-19","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:58:12)
+      at async s.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:305:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-recusal/test/support/admission/r7-recusal.mjs:554:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,41 @@
+store: pglite tree: f18cdfc2c1963a8e68cc539d51619dc8a66cf0c1 node: v24.21.0
+ok   candidate tree f18cdfc
+
+== A. role transition vs unchanged-role control, per prior state
+held control : first received; before list=held status=unknown; retry received receipt.actorId=-; status=unknown; ledgerChanged=false; list=held; publishHeld succeeded -> published; rejectHeld invalid/invalid-request -> published
+ok   control(held): retry 'received', status unknown, ledger unchanged, private state unchanged
+held PROMOTED: first received; before list=held status=unknown; retry succeeded receipt.actorId=submitter-2; status=succeeded; ledgerChanged=true; list=published; publishHeld succeeded(replayed) -> published; rejectHeld invalid/invalid-request -> published
+FAIL DEFECT(held): public succeeded while private list says 'published'
+rejected control : first received; before list=rejected status=unknown; retry received receipt.actorId=-; status=unknown; ledgerChanged=false; list=rejected; publishHeld invalid/invalid-request -> rejected; rejectHeld succeeded -> rejected
+ok   control(rejected): retry 'received', status unknown, ledger unchanged, private state unchanged
+rejected PROMOTED: first received; before list=rejected status=unknown; retry succeeded receipt.actorId=submitter-2; status=succeeded; ledgerChanged=true; list=published; publishHeld succeeded(replayed) -> published; rejectHeld invalid/invalid-request -> published
+FAIL DEFECT(rejected): public succeeded while private list says 'published'
+withdrawn control : first received; before list=withdrawn status=unknown; retry received receipt.actorId=-; status=unknown; ledgerChanged=false; list=withdrawn; publishHeld invalid/invalid-request -> withdrawn; rejectHeld invalid/invalid-request -> withdrawn
+ok   control(withdrawn): retry 'received', status unknown, ledger unchanged, private state unchanged
+withdrawn PROMOTED: first received; before list=withdrawn status=unknown; retry succeeded receipt.actorId=submitter-2; status=succeeded; ledgerChanged=true; list=published; publishHeld succeeded(replayed) -> published; rejectHeld invalid/invalid-request -> published
+FAIL DEFECT(withdrawn): public succeeded while private list says 'published'
+
+== B. size bounds: receipt vs publication (configured limits)
+limits {"maxRecordBytes":20000,"maxRequestBytes":60000}; record JSON with empty scope ~700 B
+  scope 18700 (record ~19400 B): submit received; curator publish succeeded
+  scope 19000 (record ~19700 B): submit received; curator publish succeeded
+  scope 19250 (record ~19950 B): submit received; curator publish succeeded
+  scope 19350 (record ~20050 B): submit invalid/limit-exceeded; curator publish -
+  scope 20300 (record ~21000 B): submit invalid/limit-exceeded; curator publish -
+  scope 57300 (record ~58000 B): submit invalid/limit-exceeded; curator publish -
+  scope 61300 (record ~62000 B): submit invalid/limit-exceeded; curator publish -
+FAIL DEFECT(HO-3 confirmed): 0 sizes answered 'received' yet refused at publication for maxRecordBytes
+ok   control: well under maxRecordBytes publishes
+ok   control: over maxRequestBytes refused at receipt
+limits {"maxRecordBytes":262144,"maxRequestBytes":1048576}; record JSON with empty scope ~700 B
+  scope 260844 (record ~261544 B): submit received; curator publish succeeded
+  scope 261144 (record ~261844 B): submit received; curator publish succeeded
+  scope 261394 (record ~262094 B): submit received; curator publish succeeded
+  scope 261494 (record ~262194 B): submit invalid/limit-exceeded; curator publish -
+  scope 262444 (record ~263144 B): submit invalid/limit-exceeded; curator publish -
+  scope 1045876 (record ~1046576 B): submit invalid/limit-exceeded; curator publish -
+  scope 1049876 (record ~1050576 B): submit invalid/limit-exceeded; curator publish -
+FAIL DEFECT(HO-3 confirmed): 0 sizes answered 'received' yet refused at publication for maxRecordBytes
+ok   control: well under maxRecordBytes publishes
+ok   control: over maxRequestBytes refused at receipt
+13 assertions; exit 1

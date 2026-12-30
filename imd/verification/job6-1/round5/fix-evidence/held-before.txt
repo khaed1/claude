@@ -1,0 +1,978 @@
+✖ memory RO-1 a held reassessment of a held related candidate is hidden from the recused curator (candidate first) (51.829526ms)
+✖ memory RO-1 a held reassessment that arrives before its related candidate is hidden once the candidate is held (14.810747ms)
+✖ memory RO-1 a held withdrawal of a held related candidate is hidden, whichever arrives first (13.127681ms)
+✔ memory RO-1 control: work on an unrelated held candidate stays visible to and handled by A (16.387468ms)
+✖ memory HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (53.813155ms)
+✖ memory HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (24.402297ms)
+✖ memory HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (32.709425ms)
+✖ memory HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (23.650662ms)
+✖ memory HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (23.242529ms)
+✖ memory HO-1 control: grant and schema errors stay distinct on an occupied reference (3.986803ms)
+✖ memory HO-2 a committed curator retry marks the held entry published (held) (6.227103ms)
+✖ memory HO-2 a committed curator retry marks the held entry published (rejected) (5.23763ms)
+✖ memory HO-2 a committed curator retry marks the held entry published (withdrawn) (5.371035ms)
+✔ memory HO-2 control: a different direct operation under the reference does not mark the held entry published (7.354181ms)
+✖ memory HO-3 an oversize record is refused when held, not received then refused at publication (3.754861ms)
+✖ memory HO-4 a held withdrawal writes the same entries whatever the private state of its copies (35.847871ms)
+✖ PGlite RO-1 a held reassessment of a held related candidate is hidden from the recused curator (candidate first) (1441.036361ms)
+✖ PGlite RO-1 a held reassessment that arrives before its related candidate is hidden once the candidate is held (1044.016928ms)
+✖ PGlite RO-1 a held withdrawal of a held related candidate is hidden, whichever arrives first (1036.741075ms)
+✔ PGlite RO-1 control: work on an unrelated held candidate stays visible to and handled by A (1002.480528ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (1170.071818ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (1123.386261ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (1151.70455ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (1094.270476ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (1095.311454ms)
+✖ PGlite HO-1 control: grant and schema errors stay distinct on an occupied reference (797.817364ms)
+✖ PGlite HO-2 a committed curator retry marks the held entry published (held) (898.570367ms)
+✖ PGlite HO-2 a committed curator retry marks the held entry published (rejected) (957.403451ms)
+✖ PGlite HO-2 a committed curator retry marks the held entry published (withdrawn) (1028.383363ms)
+✔ PGlite HO-2 control: a different direct operation under the reference does not mark the held entry published (881.734877ms)
+✖ PGlite HO-3 an oversize record is refused when held, not received then refused at publication (940.006184ms)
+✖ PGlite HO-4 a held withdrawal writes the same entries whatever the private state of its copies (1813.33154ms)
+✖ PGlite HO-4 a first held withdrawal runs the same number of SQL statements in every private state (1402.479513ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 4
+ℹ fail 29
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20061.757416
+
+✖ failing tests:
+
+test at test/support/admission/r7-held.mjs:139:3
+✖ memory RO-1 a held reassessment of a held related candidate is hidden from the recused curator (candidate first) (51.829526ms)
+  AssertionError [ERR_ASSERTION]: A must not see early
+  + actual - expected
+  
+  + {
+  +   actorId: 'submitter-2',
+  +   capabilityId: 'grant-2-admission.submit',
+  +   collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +   kind: 'reassess',
+  +   operationRef: 'early',
+  +   receivedAt: '2026-03-01T10:00:00.000Z',
+  +   record: {
+  +     candidate: {
+  +       candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000003200',
+  +       candidateRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003204'
+  +     },
+  +     collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +     decision: {
+  +       decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000005209',
+  +       decisionRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000005209'
+  +     },
+  +     disclosure: {
+  +       classification: 'public'
+  +     },
+  +     effectOnPriorDecision: 'none',
+  +     evidence: [
+  +       {
+  +         evidenceId: 'urn:tessera:evidence:00000000-0000-4000-8000-000000006200',
+  +         kind: 'evidence'
+  +       }
+  +     ],
+  +     openedAt: '2026-03-01T10:00:00.000Z',
+  +     reason: 'Additional release notes recovered.',
+  +     reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200',
+  +     recordType: 'admission-reassessment',
+  +     requestedBy: {
+  +       action: 'admission.submit',
+  +       actorId: 'submitter-2',
+  +       basis: 'Collection charter section 2.',
+  +       capabilityId: 'grant-2-admission.submit'
+  +     },
+  +     revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212',
+  +     schemaVersion: '1',
+  +     trigger: 'new-evidence'
+  +   },
+  +   state: 'held'
+  + }
+  - undefined
+  
+      at hiddenFrom (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:132:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:146:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { operationRef: 'early', kind: 'reassess', state: 'held', collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', receivedAt: '2026-03-01T10:00:00.000Z', record: { candidate: [Object], collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', decision: [Object], disclosure: [Object], effectOnPriorDecision: 'none', evidence: [Array], openedAt: '2026-03-01T10:00:00.000Z', reason: 'Additional release notes recovered.', reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200', recordType: 'admission-reassessment', requestedBy: [Object], revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212', schemaVersion: '1', trigger: 'new-evidence' } },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:156:3
+✖ memory RO-1 a held reassessment that arrives before its related candidate is hidden once the candidate is held (14.810747ms)
+  AssertionError [ERR_ASSERTION]: A must not see first
+  + actual - expected
+  
+  + {
+  +   actorId: 'submitter-2',
+  +   capabilityId: 'grant-2-admission.submit',
+  +   collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +   kind: 'reassess',
+  +   operationRef: 'first',
+  +   receivedAt: '2026-03-01T10:00:00.000Z',
+  +   record: {
+  +     candidate: {
+  +       candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000003200',
+  +       candidateRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003204'
+  +     },
+  +     collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +     decision: {
+  +       decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000005209',
+  +       decisionRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000005209'
+  +     },
+  +     disclosure: {
+  +       classification: 'public'
+  +     },
+  +     effectOnPriorDecision: 'none',
+  +     evidence: [
+  +       {
+  +         evidenceId: 'urn:tessera:evidence:00000000-0000-4000-8000-000000006200',
+  +         kind: 'evidence'
+  +       }
+  +     ],
+  +     openedAt: '2026-03-01T10:00:00.000Z',
+  +     reason: 'Additional release notes recovered.',
+  +     reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200',
+  +     recordType: 'admission-reassessment',
+  +     requestedBy: {
+  +       action: 'admission.submit',
+  +       actorId: 'submitter-2',
+  +       basis: 'Collection charter section 2.',
+  +       capabilityId: 'grant-2-admission.submit'
+  +     },
+  +     revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212',
+  +     schemaVersion: '1',
+  +     trigger: 'new-evidence'
+  +   },
+  +   state: 'held'
+  + }
+  - undefined
+  
+      at hiddenFrom (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:132:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:163:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { operationRef: 'first', kind: 'reassess', state: 'held', collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', receivedAt: '2026-03-01T10:00:00.000Z', record: { candidate: [Object], collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', decision: [Object], disclosure: [Object], effectOnPriorDecision: 'none', evidence: [Array], openedAt: '2026-03-01T10:00:00.000Z', reason: 'Additional release notes recovered.', reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200', recordType: 'admission-reassessment', requestedBy: [Object], revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212', schemaVersion: '1', trigger: 'new-evidence' } },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:166:3
+✖ memory RO-1 a held withdrawal of a held related candidate is hidden, whichever arrives first (13.127681ms)
+  AssertionError [ERR_ASSERTION]: A must not see wd-after
+  + actual - expected
+  
+  + {
+  +   actorId: 'submitter-2',
+  +   capabilityId: 'grant-2-admission.submit',
+  +   collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +   kind: 'withdraw',
+  +   operationRef: 'wd-after',
+  +   receivedAt: '2026-03-01T10:00:00.000Z',
+  +   record: {
+  +     assessments: [],
+  +     authority: {
+  +       action: 'admission.submit',
+  +       actorId: 'submitter-2',
+  +       basis: 'Collection charter section 2.',
+  +       capabilityId: 'grant-2-admission.submit'
+  +     },
+  +     candidate: {
+  +       candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000003200',
+  +       candidateRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003204'
+  +     },
+  +     collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +     conditions: [],
+  +     conflicts: [],
+  +     decidedAt: '2026-03-01T10:00:00.000Z',
+  +     decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000006209',
+  +     disclosure: {
+  +       classification: 'public'
+  +     },
+  +     disposition: {
+  +       considered: [
+  +         'core',
+  +         'historical-registry'
+  +       ],
+  +       effect: 'request-only',
+  +       outcome: 'withdrawn'
+  +     },
+  +     evidence: [],
+  +     findings: [],
+  +     policy: {
+  +       clauseKeys: [],
+  +       policyId: 'urn:tessera:admission-policy:00000000-0000-4000-8000-000000001200',
+  +       policyRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001201',
+  +       policyVersion: '2026.1'
+  +     },
+  +     rationale: 'No further interest.',
+  +     recordType: 'admission-decision',
+  +     recusals: [],
+  +     reviews: [],
+  +     revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006209',
+  +     schemaVersion: '1',
+  +     scope: 'Release history and any available files.',
+  +     uncertainty: []
+  +   },
+  +   state: 'applied',
+  +   withdraws: 'H'
+  + }
+  - undefined
+  
+      at hiddenFrom (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:132:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:172:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { operationRef: 'wd-after', kind: 'withdraw', state: 'applied', collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', receivedAt: '2026-03-01T10:00:00.000Z', record: { assessments: [], authority: [Object], candidate: [Object], collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', conditions: [], conflicts: [], decidedAt: '2026-03-01T10:00:00.000Z', decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000006209', disclosure: [Object], disposition: [Object], evidence: [], findings: [], policy: [Object], rationale: 'No further interest.', recordType: 'admission-decision', recusals: [], reviews: [], revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006209', schemaVersion: '1', scope: 'Release history and any available files.', uncertainty: [] }, withdraws: 'H' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ memory HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (53.813155ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ memory HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (24.402297ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ memory HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (32.709425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ memory HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (23.650662ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ memory HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (23.242529ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:251:3
+✖ memory HO-1 control: grant and schema errors stay distinct on an occupied reference (3.986803ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'conflict/operation-ref-reused'
+  - 'invalid/invalid-record'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:260:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'conflict/operation-ref-reused',
+    expected: 'invalid/invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:265:5
+✖ memory HO-2 a committed curator retry marks the held entry published (held) (6.227103ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'held'
+  - 'published'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'held',
+    expected: 'published',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:265:5
+✖ memory HO-2 a committed curator retry marks the held entry published (rejected) (5.23763ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'published'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'published',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:265:5
+✖ memory HO-2 a committed curator retry marks the held entry published (withdrawn) (5.371035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'withdrawn'
+  - 'published'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'withdrawn',
+    expected: 'published',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:324:3
+✖ memory HO-3 an oversize record is refused when held, not received then refused at publication (3.754861ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'received'
+  - 'invalid/limit-exceeded'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:337:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'received',
+    expected: 'invalid/limit-exceeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:380:3
+✖ memory HO-4 a held withdrawal writes the same entries whatever the private state of its copies (35.847871ms)
+  AssertionError [ERR_ASSERTION]: rejected (1)
+  + actual - expected
+  
+    [
+  -   'cM-0/withdrawn',
+      'wM/request'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:399:40)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'wM/request' ],
+    expected: [ 'cM-0/withdrawn', 'wM/request' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:139:3
+✖ PGlite RO-1 a held reassessment of a held related candidate is hidden from the recused curator (candidate first) (1441.036361ms)
+  AssertionError [ERR_ASSERTION]: A must not see early
+  + actual - expected
+  
+  + {
+  +   actorId: 'submitter-2',
+  +   capabilityId: 'grant-2-admission.submit',
+  +   collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +   kind: 'reassess',
+  +   operationRef: 'early',
+  +   receivedAt: '2026-03-01T10:00:00.000Z',
+  +   record: {
+  +     candidate: {
+  +       candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000003200',
+  +       candidateRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003204'
+  +     },
+  +     collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +     decision: {
+  +       decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000005209',
+  +       decisionRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000005209'
+  +     },
+  +     disclosure: {
+  +       classification: 'public'
+  +     },
+  +     effectOnPriorDecision: 'none',
+  +     evidence: [
+  +       {
+  +         evidenceId: 'urn:tessera:evidence:00000000-0000-4000-8000-000000006200',
+  +         kind: 'evidence'
+  +       }
+  +     ],
+  +     openedAt: '2026-03-01T10:00:00.000Z',
+  +     reason: 'Additional release notes recovered.',
+  +     reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200',
+  +     recordType: 'admission-reassessment',
+  +     requestedBy: {
+  +       action: 'admission.submit',
+  +       actorId: 'submitter-2',
+  +       basis: 'Collection charter section 2.',
+  +       capabilityId: 'grant-2-admission.submit'
+  +     },
+  +     revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212',
+  +     schemaVersion: '1',
+  +     trigger: 'new-evidence'
+  +   },
+  +   state: 'held'
+  + }
+  - undefined
+  
+      at hiddenFrom (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:132:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:146:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { operationRef: 'early', kind: 'reassess', state: 'held', collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', receivedAt: '2026-03-01T10:00:00.000Z', record: { candidate: [Object], collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', decision: [Object], disclosure: [Object], effectOnPriorDecision: 'none', evidence: [Array], openedAt: '2026-03-01T10:00:00.000Z', reason: 'Additional release notes recovered.', reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200', recordType: 'admission-reassessment', requestedBy: [Object], revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212', schemaVersion: '1', trigger: 'new-evidence' } },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:156:3
+✖ PGlite RO-1 a held reassessment that arrives before its related candidate is hidden once the candidate is held (1044.016928ms)
+  AssertionError [ERR_ASSERTION]: A must not see first
+  + actual - expected
+  
+  + {
+  +   actorId: 'submitter-2',
+  +   capabilityId: 'grant-2-admission.submit',
+  +   collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +   kind: 'reassess',
+  +   operationRef: 'first',
+  +   receivedAt: '2026-03-01T10:00:00.000Z',
+  +   record: {
+  +     candidate: {
+  +       candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000003200',
+  +       candidateRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003204'
+  +     },
+  +     collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +     decision: {
+  +       decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000005209',
+  +       decisionRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000005209'
+  +     },
+  +     disclosure: {
+  +       classification: 'public'
+  +     },
+  +     effectOnPriorDecision: 'none',
+  +     evidence: [
+  +       {
+  +         evidenceId: 'urn:tessera:evidence:00000000-0000-4000-8000-000000006200',
+  +         kind: 'evidence'
+  +       }
+  +     ],
+  +     openedAt: '2026-03-01T10:00:00.000Z',
+  +     reason: 'Additional release notes recovered.',
+  +     reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200',
+  +     recordType: 'admission-reassessment',
+  +     requestedBy: {
+  +       action: 'admission.submit',
+  +       actorId: 'submitter-2',
+  +       basis: 'Collection charter section 2.',
+  +       capabilityId: 'grant-2-admission.submit'
+  +     },
+  +     revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212',
+  +     schemaVersion: '1',
+  +     trigger: 'new-evidence'
+  +   },
+  +   state: 'held'
+  + }
+  - undefined
+  
+      at hiddenFrom (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:132:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:163:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { operationRef: 'first', kind: 'reassess', state: 'held', collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', receivedAt: '2026-03-01T10:00:00.000Z', record: { candidate: [Object], collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', decision: [Object], disclosure: [Object], effectOnPriorDecision: 'none', evidence: [Array], openedAt: '2026-03-01T10:00:00.000Z', reason: 'Additional release notes recovered.', reassessmentId: 'urn:tessera:admission-reassessment:00000000-0000-4000-8000-000000006200', recordType: 'admission-reassessment', requestedBy: [Object], revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006212', schemaVersion: '1', trigger: 'new-evidence' } },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:166:3
+✖ PGlite RO-1 a held withdrawal of a held related candidate is hidden, whichever arrives first (1036.741075ms)
+  AssertionError [ERR_ASSERTION]: A must not see wd-after
+  + actual - expected
+  
+  + {
+  +   actorId: 'submitter-2',
+  +   capabilityId: 'grant-2-admission.submit',
+  +   collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +   kind: 'withdraw',
+  +   operationRef: 'wd-after',
+  +   receivedAt: '2026-03-01T10:00:00.000Z',
+  +   record: {
+  +     assessments: [],
+  +     authority: {
+  +       action: 'admission.submit',
+  +       actorId: 'submitter-2',
+  +       basis: 'Collection charter section 2.',
+  +       capabilityId: 'grant-2-admission.submit'
+  +     },
+  +     candidate: {
+  +       candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000003200',
+  +       candidateRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000003204'
+  +     },
+  +     collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002',
+  +     conditions: [],
+  +     conflicts: [],
+  +     decidedAt: '2026-03-01T10:00:00.000Z',
+  +     decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000006209',
+  +     disclosure: {
+  +       classification: 'public'
+  +     },
+  +     disposition: {
+  +       considered: [
+  +         'core',
+  +         'historical-registry'
+  +       ],
+  +       effect: 'request-only',
+  +       outcome: 'withdrawn'
+  +     },
+  +     evidence: [],
+  +     findings: [],
+  +     policy: {
+  +       clauseKeys: [],
+  +       policyId: 'urn:tessera:admission-policy:00000000-0000-4000-8000-000000001200',
+  +       policyRevisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000001201',
+  +       policyVersion: '2026.1'
+  +     },
+  +     rationale: 'No further interest.',
+  +     recordType: 'admission-decision',
+  +     recusals: [],
+  +     reviews: [],
+  +     revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006209',
+  +     schemaVersion: '1',
+  +     scope: 'Release history and any available files.',
+  +     uncertainty: []
+  +   },
+  +   state: 'applied',
+  +   withdraws: 'H'
+  + }
+  - undefined
+  
+      at hiddenFrom (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:132:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:172:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { operationRef: 'wd-after', kind: 'withdraw', state: 'applied', collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', actorId: 'submitter-2', capabilityId: 'grant-2-admission.submit', receivedAt: '2026-03-01T10:00:00.000Z', record: { assessments: [], authority: [Object], candidate: [Object], collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000002', conditions: [], conflicts: [], decidedAt: '2026-03-01T10:00:00.000Z', decisionId: 'urn:tessera:admission-decision:00000000-0000-4000-8000-000000006209', disclosure: [Object], disposition: [Object], evidence: [], findings: [], policy: [Object], rationale: 'No further interest.', recordType: 'admission-decision', recusals: [], reviews: [], revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000006209', schemaVersion: '1', scope: 'Release history and any available files.', uncertainty: [] }, withdraws: 'H' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ PGlite HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (1170.071818ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ PGlite HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (1123.386261ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ PGlite HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (1151.70455ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ PGlite HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (1094.270476ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:211:5
+✖ PGlite HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (1095.311454ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  -   '{"status":"received","operationRef":"<ref>"}',
+      '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}',
+  +   '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    expected: [ '{"status":"invalid","operationRef":"<ref>","error":{"code":"invalid-record","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}', '{"status":"received","operationRef":"<ref>"}', '{"status":"conflict","operationRef":"<ref>","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:251:3
+✖ PGlite HO-1 control: grant and schema errors stay distinct on an occupied reference (797.817364ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'conflict/operation-ref-reused'
+  - 'invalid/invalid-record'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:260:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'conflict/operation-ref-reused',
+    expected: 'invalid/invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:265:5
+✖ PGlite HO-2 a committed curator retry marks the held entry published (held) (898.570367ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'held'
+  - 'published'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'held',
+    expected: 'published',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:265:5
+✖ PGlite HO-2 a committed curator retry marks the held entry published (rejected) (957.403451ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'published'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'published',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:265:5
+✖ PGlite HO-2 a committed curator retry marks the held entry published (withdrawn) (1028.383363ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'withdrawn'
+  - 'published'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'withdrawn',
+    expected: 'published',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:324:3
+✖ PGlite HO-3 an oversize record is refused when held, not received then refused at publication (940.006184ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'received'
+  - 'invalid/limit-exceeded'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:337:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'received',
+    expected: 'invalid/limit-exceeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:380:3
+✖ PGlite HO-4 a held withdrawal writes the same entries whatever the private state of its copies (1813.33154ms)
+  AssertionError [ERR_ASSERTION]: rejected (1)
+  + actual - expected
+  
+    [
+  -   'cM-0/withdrawn',
+      'wM/request'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:399:40)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'wM/request' ],
+    expected: [ 'cM-0/withdrawn', 'wM/request' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-held.mjs:405:5
+✖ PGlite HO-4 a first held withdrawal runs the same number of SQL statements in every private state (1402.479513ms)
+  AssertionError [ERR_ASSERTION]: 1 copies: {"pendingClean":14,"pendingSealed":14,"refused":14,"rejected":12}
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-held/test/support/admission/r7-held.mjs:417:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

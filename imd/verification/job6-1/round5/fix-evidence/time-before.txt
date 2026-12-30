@@ -1,0 +1,1479 @@
+# r7-time suite (final test files) on a clean checkout of 1bf63b5: 1bf63b588d883a14a4b1ca1bceada47b9910ff75; src unchanged, only the two test files added
+# sha256 r7-time.mjs: 5da84a0c9bbaf62f55788666c442f20423ad6c05dace9b71bf9d0302168ac823
+✔ memory r7 CC-1 control: every unsupported form is schema-valid; supported forms parse (14.836343ms)
+✖ memory r7 CC-1 a policy dated 2026-12-31T23:59:60Z (leap second Z) is refused in every collection and breaks nothing (160.962174ms)
+✖ memory r7 CC-1 a policy dated 2026-12-31T23:59:60+00:00 (leap second +00:00) is refused in every collection and breaks nothing (78.55398ms)
+✖ memory r7 CC-1 a policy dated 2026-12-31T23:59:60.5Z (leap second with fraction) is refused in every collection and breaks nothing (53.180907ms)
+✖ memory r7 CC-1 a policy dated 2027-01-01T00:59:60+01:00 (leap second, non-zero offset) is refused in every collection and breaks nothing (97.877032ms)
+✖ memory r7 CC-1 a policy dated 2026-12-31T18:59:60-05:00 (leap second, negative offset) is refused in every collection and breaks nothing (128.194869ms)
+✖ memory r7 CC-1 a policy dated 2027-01-15 00:00:00Z (space separator) is refused in every collection and breaks nothing (136.448962ms)
+✖ memory r7 CC-1 a policy dated 2027-01-15T00:00:00+05 (offset hours only) is refused in every collection and breaks nothing (80.015215ms)
+✖ memory r7 CC-1 a policy dated 2027-01-15T00:00:00+0500 (offset without colon) is refused in every collection and breaks nothing (139.109536ms)
+✔ memory r7 CC-1 an act time in an unsupported form is refused on write (56.984581ms)
+✔ memory r7 CC-1 control: supported forms are accepted and a schedule takes effect at its time (105.419614ms)
+✖ memory r7 CC-1 a stored unsupported policy time is confined to its own collection and recoverable (108.297307ms)
+✖ memory r7 CC-1 a stored unsupported Core policy time blocks Core policy use only, until a new publication (73.800034ms)
+✖ memory r7 CC-1 restore refuses every unsupported time and accepts supported forms (371.426755ms)
+✖ memory r7 CAL-1 act times and schedules compare at full precision (49.944858ms)
+✖ memory r7 RR-1 restore refuses an act time after its own operation's commit (734.302294ms)
+✖ memory r7 RR-2 restore refuses an attribution other than its own operation's actor (255.221285ms)
+✖ memory r7 HR-1 an operation's grant identity is compared with sealed text (95.612937ms)
+✖ memory r7 HR-2 an identity a record creates is compared with sealed text; cited identities are not (147.14262ms)
+✔ PGlite r7 CC-1 control: every unsupported form is schema-valid; supported forms parse (1.547575ms)
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60Z (leap second Z) is refused in every collection and breaks nothing (4915.07572ms)
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60+00:00 (leap second +00:00) is refused in every collection and breaks nothing (2706.947049ms)
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60.5Z (leap second with fraction) is refused in every collection and breaks nothing (2215.922677ms)
+✖ PGlite r7 CC-1 a policy dated 2027-01-01T00:59:60+01:00 (leap second, non-zero offset) is refused in every collection and breaks nothing (2090.054333ms)
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T18:59:60-05:00 (leap second, negative offset) is refused in every collection and breaks nothing (2054.841146ms)
+✖ PGlite r7 CC-1 a policy dated 2027-01-15 00:00:00Z (space separator) is refused in every collection and breaks nothing (2153.176594ms)
+✖ PGlite r7 CC-1 a policy dated 2027-01-15T00:00:00+05 (offset hours only) is refused in every collection and breaks nothing (2049.229857ms)
+✖ PGlite r7 CC-1 a policy dated 2027-01-15T00:00:00+0500 (offset without colon) is refused in every collection and breaks nothing (2377.963362ms)
+✔ PGlite r7 CC-1 an act time in an unsupported form is refused on write (1729.781933ms)
+✔ PGlite r7 CC-1 control: supported forms are accepted and a schedule takes effect at its time (2199.913797ms)
+✖ PGlite r7 CC-1 a stored unsupported policy time is confined to its own collection and recoverable (2125.013305ms)
+✖ PGlite r7 CC-1 a stored unsupported Core policy time blocks Core policy use only, until a new publication (1821.865813ms)
+✖ PGlite r7 CC-1 restore refuses every unsupported time and accepts supported forms (18727.847147ms)
+✖ PGlite r7 CAL-1 act times and schedules compare at full precision (1680.263702ms)
+✖ PGlite r7 RR-1 restore refuses an act time after its own operation's commit (25554.635685ms)
+✖ PGlite r7 RR-2 restore refuses an attribution other than its own operation's actor (12219.690289ms)
+✖ PGlite r7 HR-1 an operation's grant identity is compared with sealed text (2418.447049ms)
+✖ PGlite r7 HR-2 an identity a record creates is compared with sealed text; cited identities are not (4194.965387ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 6
+ℹ fail 32
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97458.200275
+
+✖ failing tests:
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2026-12-31T23:59:60Z (leap second Z) is refused in every collection and breaks nothing (160.962174ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2026-12-31T23:59:60+00:00 (leap second +00:00) is refused in every collection and breaks nothing (78.55398ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2026-12-31T23:59:60.5Z (leap second with fraction) is refused in every collection and breaks nothing (53.180907ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2027-01-01T00:59:60+01:00 (leap second, non-zero offset) is refused in every collection and breaks nothing (97.877032ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2026-12-31T18:59:60-05:00 (leap second, negative offset) is refused in every collection and breaks nothing (128.194869ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2027-01-15 00:00:00Z (space separator) is refused in every collection and breaks nothing (136.448962ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 3,
+  -   appended: 0,
+      coreDecide: 'succeeded',
+      coreDetermine: 'succeeded',
+      corePolicy: 'succeeded',
+      coreSubmit: 'succeeded',
+  +   coreWrite: 'succeeded',
+  +   correction: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+      getArchiveRecord: 'ok',
+      otherAssess: 'succeeded',
+      otherPolicy: 'succeeded',
+      otherSubmit: 'succeeded',
+  +   otherWrite: 'succeeded',
+  -   otherWrite: 'invalid-record',
+      search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'succeeded', correction: 'succeeded', appended: 3, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2027-01-15T00:00:00+05 (offset hours only) is refused in every collection and breaks nothing (80.015215ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ memory r7 CC-1 a policy dated 2027-01-15T00:00:00+0500 (offset without colon) is refused in every collection and breaks nothing (139.109536ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 3,
+  -   appended: 0,
+      coreDecide: 'succeeded',
+      coreDetermine: 'succeeded',
+      corePolicy: 'succeeded',
+      coreSubmit: 'succeeded',
+  +   coreWrite: 'succeeded',
+  +   correction: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+      getArchiveRecord: 'ok',
+      otherAssess: 'succeeded',
+      otherPolicy: 'succeeded',
+      otherSubmit: 'succeeded',
+  +   otherWrite: 'succeeded',
+  -   otherWrite: 'invalid-record',
+      search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'succeeded', correction: 'succeeded', appended: 3, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:283:3
+✖ memory r7 CC-1 a stored unsupported policy time is confined to its own collection and recoverable (108.297307ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   search: 'throws integrity'
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'stale-revision',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:292:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'stale-revision', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:315:3
+✖ memory r7 CC-1 a stored unsupported Core policy time blocks Core policy use only, until a new publication (73.800034ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   search: 'throws integrity'
+  -   coreDecide: 'stale-revision',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   getArchiveRecord: 'ok',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:321:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity' },
+    expected: { search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'stale-revision', corePolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:332:3
+✖ memory r7 CC-1 restore refuses every unsupported time and accepts supported forms (371.426755ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'control effectiveFrom +05:30': {
+        code: 'succeeded',
+        written: true
+      },
+      'effectiveFrom leap second +00:00': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second Z': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second with fraction': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second, negative offset': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second, non-zero offset': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom offset hours only': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom offset without colon': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom space separator': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      submittedAt: {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      untouched: {
+        code: 'succeeded',
+        written: true
+      }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:349:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { untouched: { code: 'succeeded', written: true }, 'effectiveFrom leap second Z': { code: 'succeeded', written: true }, 'effectiveFrom leap second +00:00': { code: 'succeeded', written: true }, 'effectiveFrom leap second with fraction': { code: 'succeeded', written: true }, 'effectiveFrom leap second, non-zero offset': { code: 'succeeded', written: true }, 'effectiveFrom leap second, negative offset': { code: 'succeeded', written: true }, 'effectiveFrom space separator': { code: 'succeeded', written: true }, 'effectiveFrom offset hours only': { code: 'succeeded', written: true }, 'effectiveFrom offset without colon': { code: 'succeeded', written: true }, submittedAt: { code: 'succeeded', written: true }, 'control effectiveFrom +05:30': { code: 'succeeded', written: true } },
+    expected: { untouched: { code: 'succeeded', written: true }, 'effectiveFrom leap second Z': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second +00:00': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second with fraction': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second, non-zero offset': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second, negative offset': { code: 'archive-invalid', written: false }, 'effectiveFrom space separator': { code: 'archive-invalid', written: false }, 'effectiveFrom offset hours only': { code: 'archive-invalid', written: false }, 'effectiveFrom offset without colon': { code: 'archive-invalid', written: false }, submittedAt: { code: 'archive-invalid', written: false }, 'control effectiveFrom +05:30': { code: 'succeeded', written: true } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:360:3
+✖ memory r7 CAL-1 act times and schedules compare at full precision (49.944858ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 4,
+  +   assess: 'succeeded',
+  +   decide: 'succeeded',
+  +   submit: 'succeeded'
+  -   appended: 0,
+  -   assess: 'invalid-record',
+  -   decide: 'invalid-record',
+  -   submit: 'invalid-record'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:374:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { decide: 'succeeded', assess: 'succeeded', submit: 'succeeded', appended: 4 },
+    expected: { decide: 'invalid-record', assess: 'invalid-record', submit: 'invalid-record', appended: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:416:3
+✖ memory r7 RR-1 restore refuses an act time after its own operation's commit (734.302294ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'access-determination.determinedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'access-determination.determinedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-assessment.assessedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-assessment.assessedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-decision.decidedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-decision.decidedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-review.reviewedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-review.reviewedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'archive-candidate.submittedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'archive-candidate.submittedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'control decidedAt earlier': {
+        code: 'succeeded',
+        written: true
+      },
+      'core-archive-record.createdAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'core-archive-record.createdAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'decidedAt +1ns': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      untouched: {
+        code: 'succeeded',
+        written: true
+      }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:433:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { untouched: { code: 'succeeded', written: true }, 'admission-decision.decidedAt 2099': { code: 'succeeded', written: true }, 'admission-decision.decidedAt +1ms': { code: 'succeeded', written: true }, 'admission-review.reviewedAt 2099': { code: 'succeeded', written: true }, 'admission-review.reviewedAt +1ms': { code: 'succeeded', written: true }, 'admission-assessment.assessedAt 2099': { code: 'succeeded', written: true }, 'admission-assessment.assessedAt +1ms': { code: 'succeeded', written: true }, 'access-determination.determinedAt 2099': { code: 'succeeded', written: true }, 'access-determination.determinedAt +1ms': { code: 'succeeded', written: true }, 'archive-candidate.submittedAt 2099': { code: 'succeeded', written: true }, 'archive-candidate.submittedAt +1ms': { code: 'succeeded', written: true }, 'core-archive-record.createdAt 2099': { code: 'succeeded', written: true }, 'core-archive-record.createdAt +1ms': { code: 'succeeded', written: true }, 'decidedAt +1ns': { code: 'succeeded', written: true }, 'control decidedAt earlier': { code: 'succeeded', written: true } },
+    expected: { untouched: { code: 'succeeded', written: true }, 'admission-decision.decidedAt 2099': { code: 'archive-invalid', written: false }, 'admission-decision.decidedAt +1ms': { code: 'archive-invalid', written: false }, 'admission-review.reviewedAt 2099': { code: 'archive-invalid', written: false }, 'admission-review.reviewedAt +1ms': { code: 'archive-invalid', written: false }, 'admission-assessment.assessedAt 2099': { code: 'archive-invalid', written: false }, 'admission-assessment.assessedAt +1ms': { code: 'archive-invalid', written: false }, 'access-determination.determinedAt 2099': { code: 'archive-invalid', written: false }, 'access-determination.determinedAt +1ms': { code: 'archive-invalid', written: false }, 'archive-candidate.submittedAt 2099': { code: 'archive-invalid', written: false }, 'archive-candidate.submittedAt +1ms': { code: 'archive-invalid', written: false }, 'core-archive-record.createdAt 2099': { code: 'archive-invalid', written: false }, 'core-archive-record.createdAt +1ms': { code: 'archive-invalid', written: false }, 'decidedAt +1ns': { code: 'archive-invalid', written: false }, 'control decidedAt earlier': { code: 'succeeded', written: true } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:442:3
+✖ memory r7 RR-2 restore refuses an attribution other than its own operation's actor (255.221285ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'admission-assessment.assessedBy': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-policy.publishedBy': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-review.recordedBy': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'control decision authority': {
+        code: 'archive-invalid',
+        written: false
+      },
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:458:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { untouched: { code: 'succeeded', written: true }, 'control decision authority': { code: 'archive-invalid', written: false }, 'admission-policy.publishedBy': { code: 'succeeded', written: true }, 'admission-assessment.assessedBy': { code: 'succeeded', written: true }, 'admission-review.recordedBy': { code: 'succeeded', written: true } },
+    expected: { untouched: { code: 'succeeded', written: true }, 'control decision authority': { code: 'archive-invalid', written: false }, 'admission-policy.publishedBy': { code: 'archive-invalid', written: false }, 'admission-assessment.assessedBy': { code: 'archive-invalid', written: false }, 'admission-review.recordedBy': { code: 'archive-invalid', written: false } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:467:3
+✖ memory r7 HR-1 an operation's grant identity is compared with sealed text (95.612937ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  -   appended: 0,
+      coreDecide: 'invalid-record',
+  +   corePolicy: 'succeeded',
+  -   corePolicy: 'invalid-record',
+      otherPolicy: 'succeeded'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:480:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { coreDecide: 'invalid-record', corePolicy: 'succeeded', appended: 1, otherPolicy: 'succeeded' },
+    expected: { coreDecide: 'invalid-record', corePolicy: 'invalid-record', appended: 0, otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:483:3
+✖ memory r7 HR-2 an identity a record creates is compared with sealed text; cited identities are not (147.14262ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 2,
+  -   appended: 0,
+      citedCandidate: 'succeeded',
+  +   control: 'revision-exists',
+  +   newRevisionId: 'succeeded',
+  +   newSubjectId: 'succeeded'
+  -   control: 'succeeded',
+  -   newRevisionId: 'invalid-record',
+  -   newSubjectId: 'invalid-record'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:502:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { newSubjectId: 'succeeded', newRevisionId: 'succeeded', appended: 2, control: 'revision-exists', citedCandidate: 'succeeded' },
+    expected: { newSubjectId: 'invalid-record', newRevisionId: 'invalid-record', appended: 0, control: 'succeeded', citedCandidate: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60Z (leap second Z) is refused in every collection and breaks nothing (4915.07572ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60+00:00 (leap second +00:00) is refused in every collection and breaks nothing (2706.947049ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T23:59:60.5Z (leap second with fraction) is refused in every collection and breaks nothing (2215.922677ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2027-01-01T00:59:60+01:00 (leap second, non-zero offset) is refused in every collection and breaks nothing (2090.054333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2026-12-31T18:59:60-05:00 (leap second, negative offset) is refused in every collection and breaks nothing (2054.841146ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2027-01-15 00:00:00Z (space separator) is refused in every collection and breaks nothing (2153.176594ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 3,
+  -   appended: 0,
+      coreDecide: 'succeeded',
+      coreDetermine: 'succeeded',
+      corePolicy: 'succeeded',
+      coreSubmit: 'succeeded',
+  +   coreWrite: 'succeeded',
+  +   correction: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+      getArchiveRecord: 'ok',
+      otherAssess: 'succeeded',
+      otherPolicy: 'succeeded',
+      otherSubmit: 'succeeded',
+  +   otherWrite: 'succeeded',
+  -   otherWrite: 'invalid-record',
+      search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'succeeded', correction: 'succeeded', appended: 3, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2027-01-15T00:00:00+05 (offset hours only) is refused in every collection and breaks nothing (2049.229857ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   coreWrite: 'integrity',
+  +   correction: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   otherWrite: 'succeeded',
+  +   search: 'throws integrity'
+  -   appended: 0,
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'succeeded',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   otherWrite: 'invalid-record',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'integrity', correction: 'integrity', appended: 1, search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:226:5
+✖ PGlite r7 CC-1 a policy dated 2027-01-15T00:00:00+0500 (offset without colon) is refused in every collection and breaks nothing (2377.963362ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 3,
+  -   appended: 0,
+      coreDecide: 'succeeded',
+      coreDetermine: 'succeeded',
+      corePolicy: 'succeeded',
+      coreSubmit: 'succeeded',
+  +   coreWrite: 'succeeded',
+  +   correction: 'succeeded',
+  -   coreWrite: 'invalid-record',
+  -   correction: 'invalid-record',
+      getArchiveRecord: 'ok',
+      otherAssess: 'succeeded',
+      otherPolicy: 'succeeded',
+      otherSubmit: 'succeeded',
+  +   otherWrite: 'succeeded',
+  -   otherWrite: 'invalid-record',
+      search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:239:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { otherWrite: 'succeeded', coreWrite: 'succeeded', correction: 'succeeded', appended: 3, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    expected: { otherWrite: 'invalid-record', coreWrite: 'invalid-record', correction: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'succeeded', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:283:3
+✖ PGlite r7 CC-1 a stored unsupported policy time is confined to its own collection and recoverable (2125.013305ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   otherAssess: 'integrity',
+  +   otherPolicy: 'integrity',
+  +   otherSubmit: 'integrity',
+  +   search: 'throws integrity'
+  -   coreDecide: 'succeeded',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   getArchiveRecord: 'ok',
+  -   otherAssess: 'stale-revision',
+  -   otherPolicy: 'succeeded',
+  -   otherSubmit: 'succeeded',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:292:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity', otherSubmit: 'integrity', otherAssess: 'integrity', otherPolicy: 'integrity' },
+    expected: { search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'succeeded', corePolicy: 'succeeded', otherSubmit: 'succeeded', otherAssess: 'stale-revision', otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:315:3
+✖ PGlite r7 CC-1 a stored unsupported Core policy time blocks Core policy use only, until a new publication (1821.865813ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   coreDecide: 'integrity',
+  +   coreDetermine: 'integrity',
+  +   corePolicy: 'integrity',
+  +   coreSubmit: 'integrity',
+  +   getArchiveRecord: 'throws integrity',
+  +   search: 'throws integrity'
+  -   coreDecide: 'stale-revision',
+  -   coreDetermine: 'succeeded',
+  -   corePolicy: 'succeeded',
+  -   coreSubmit: 'succeeded',
+  -   getArchiveRecord: 'ok',
+  -   search: 'ok'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:321:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { search: 'throws integrity', getArchiveRecord: 'throws integrity', coreSubmit: 'integrity', coreDetermine: 'integrity', coreDecide: 'integrity', corePolicy: 'integrity' },
+    expected: { search: 'ok', getArchiveRecord: 'ok', coreSubmit: 'succeeded', coreDetermine: 'succeeded', coreDecide: 'stale-revision', corePolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:332:3
+✖ PGlite r7 CC-1 restore refuses every unsupported time and accepts supported forms (18727.847147ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'control effectiveFrom +05:30': {
+        code: 'succeeded',
+        written: true
+      },
+      'effectiveFrom leap second +00:00': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second Z': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second with fraction': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second, negative offset': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom leap second, non-zero offset': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom offset hours only': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom offset without colon': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'effectiveFrom space separator': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      submittedAt: {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      untouched: {
+        code: 'succeeded',
+        written: true
+      }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:349:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { untouched: { code: 'succeeded', written: true }, 'effectiveFrom leap second Z': { code: 'succeeded', written: true }, 'effectiveFrom leap second +00:00': { code: 'succeeded', written: true }, 'effectiveFrom leap second with fraction': { code: 'succeeded', written: true }, 'effectiveFrom leap second, non-zero offset': { code: 'succeeded', written: true }, 'effectiveFrom leap second, negative offset': { code: 'succeeded', written: true }, 'effectiveFrom space separator': { code: 'succeeded', written: true }, 'effectiveFrom offset hours only': { code: 'succeeded', written: true }, 'effectiveFrom offset without colon': { code: 'succeeded', written: true }, submittedAt: { code: 'succeeded', written: true }, 'control effectiveFrom +05:30': { code: 'succeeded', written: true } },
+    expected: { untouched: { code: 'succeeded', written: true }, 'effectiveFrom leap second Z': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second +00:00': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second with fraction': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second, non-zero offset': { code: 'archive-invalid', written: false }, 'effectiveFrom leap second, negative offset': { code: 'archive-invalid', written: false }, 'effectiveFrom space separator': { code: 'archive-invalid', written: false }, 'effectiveFrom offset hours only': { code: 'archive-invalid', written: false }, 'effectiveFrom offset without colon': { code: 'archive-invalid', written: false }, submittedAt: { code: 'archive-invalid', written: false }, 'control effectiveFrom +05:30': { code: 'succeeded', written: true } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:360:3
+✖ PGlite r7 CAL-1 act times and schedules compare at full precision (1680.263702ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 4,
+  +   assess: 'succeeded',
+  +   decide: 'succeeded',
+  +   submit: 'succeeded'
+  -   appended: 0,
+  -   assess: 'invalid-record',
+  -   decide: 'invalid-record',
+  -   submit: 'invalid-record'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:374:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { decide: 'succeeded', assess: 'succeeded', submit: 'succeeded', appended: 4 },
+    expected: { decide: 'invalid-record', assess: 'invalid-record', submit: 'invalid-record', appended: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:416:3
+✖ PGlite r7 RR-1 restore refuses an act time after its own operation's commit (25554.635685ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'access-determination.determinedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'access-determination.determinedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-assessment.assessedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-assessment.assessedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-decision.decidedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-decision.decidedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-review.reviewedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-review.reviewedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'archive-candidate.submittedAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'archive-candidate.submittedAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'control decidedAt earlier': {
+        code: 'succeeded',
+        written: true
+      },
+      'core-archive-record.createdAt +1ms': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'core-archive-record.createdAt 2099': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'decidedAt +1ns': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      untouched: {
+        code: 'succeeded',
+        written: true
+      }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:433:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { untouched: { code: 'succeeded', written: true }, 'admission-decision.decidedAt 2099': { code: 'succeeded', written: true }, 'admission-decision.decidedAt +1ms': { code: 'succeeded', written: true }, 'admission-review.reviewedAt 2099': { code: 'succeeded', written: true }, 'admission-review.reviewedAt +1ms': { code: 'succeeded', written: true }, 'admission-assessment.assessedAt 2099': { code: 'succeeded', written: true }, 'admission-assessment.assessedAt +1ms': { code: 'succeeded', written: true }, 'access-determination.determinedAt 2099': { code: 'succeeded', written: true }, 'access-determination.determinedAt +1ms': { code: 'succeeded', written: true }, 'archive-candidate.submittedAt 2099': { code: 'succeeded', written: true }, 'archive-candidate.submittedAt +1ms': { code: 'succeeded', written: true }, 'core-archive-record.createdAt 2099': { code: 'succeeded', written: true }, 'core-archive-record.createdAt +1ms': { code: 'succeeded', written: true }, 'decidedAt +1ns': { code: 'succeeded', written: true }, 'control decidedAt earlier': { code: 'succeeded', written: true } },
+    expected: { untouched: { code: 'succeeded', written: true }, 'admission-decision.decidedAt 2099': { code: 'archive-invalid', written: false }, 'admission-decision.decidedAt +1ms': { code: 'archive-invalid', written: false }, 'admission-review.reviewedAt 2099': { code: 'archive-invalid', written: false }, 'admission-review.reviewedAt +1ms': { code: 'archive-invalid', written: false }, 'admission-assessment.assessedAt 2099': { code: 'archive-invalid', written: false }, 'admission-assessment.assessedAt +1ms': { code: 'archive-invalid', written: false }, 'access-determination.determinedAt 2099': { code: 'archive-invalid', written: false }, 'access-determination.determinedAt +1ms': { code: 'archive-invalid', written: false }, 'archive-candidate.submittedAt 2099': { code: 'archive-invalid', written: false }, 'archive-candidate.submittedAt +1ms': { code: 'archive-invalid', written: false }, 'core-archive-record.createdAt 2099': { code: 'archive-invalid', written: false }, 'core-archive-record.createdAt +1ms': { code: 'archive-invalid', written: false }, 'decidedAt +1ns': { code: 'archive-invalid', written: false }, 'control decidedAt earlier': { code: 'succeeded', written: true } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:442:3
+✖ PGlite r7 RR-2 restore refuses an attribution other than its own operation's actor (12219.690289ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'admission-assessment.assessedBy': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-policy.publishedBy': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'admission-review.recordedBy': {
+  +     code: 'succeeded',
+  +     written: true
+  -     code: 'archive-invalid',
+  -     written: false
+      },
+      'control decision authority': {
+        code: 'archive-invalid',
+        written: false
+      },
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:458:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { untouched: { code: 'succeeded', written: true }, 'control decision authority': { code: 'archive-invalid', written: false }, 'admission-policy.publishedBy': { code: 'succeeded', written: true }, 'admission-assessment.assessedBy': { code: 'succeeded', written: true }, 'admission-review.recordedBy': { code: 'succeeded', written: true } },
+    expected: { untouched: { code: 'succeeded', written: true }, 'control decision authority': { code: 'archive-invalid', written: false }, 'admission-policy.publishedBy': { code: 'archive-invalid', written: false }, 'admission-assessment.assessedBy': { code: 'archive-invalid', written: false }, 'admission-review.recordedBy': { code: 'archive-invalid', written: false } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:467:3
+✖ PGlite r7 HR-1 an operation's grant identity is compared with sealed text (2418.447049ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 1,
+  -   appended: 0,
+      coreDecide: 'invalid-record',
+  +   corePolicy: 'succeeded',
+  -   corePolicy: 'invalid-record',
+      otherPolicy: 'succeeded'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:480:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { coreDecide: 'invalid-record', corePolicy: 'succeeded', appended: 1, otherPolicy: 'succeeded' },
+    expected: { coreDecide: 'invalid-record', corePolicy: 'invalid-record', appended: 0, otherPolicy: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-time.mjs:483:3
+✖ PGlite r7 HR-2 an identity a record creates is compared with sealed text; cited identities are not (4194.965387ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   appended: 2,
+  -   appended: 0,
+      citedCandidate: 'succeeded',
+  +   control: 'revision-exists',
+  +   newRevisionId: 'succeeded',
+  +   newSubjectId: 'succeeded'
+  -   control: 'succeeded',
+  -   newRevisionId: 'invalid-record',
+  -   newSubjectId: 'invalid-record'
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r5-time-before/test/support/admission/r7-time.mjs:502:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { newSubjectId: 'succeeded', newRevisionId: 'succeeded', appended: 2, control: 'revision-exists', citedCandidate: 'succeeded' },
+    expected: { newSubjectId: 'invalid-record', newRevisionId: 'invalid-record', appended: 0, control: 'succeeded', citedCandidate: 'succeeded' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+# rc=1

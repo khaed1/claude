@@ -1,0 +1,15 @@
+node v24.21.0 backend memory
+control HOLDS: S. other-collection admission.decide cannot publish a Core policy
+  observed as expected 'denied'
+control HOLDS: C.control ordinary scheduled date (2027-01-15T00:00:00Z)
+  observed as expected { dateParse: 'finite', wrote: 'succeeded', appended: 1, search: 'ok', getArchiveRecord: 'ok', coreDecide: 'succeeded', coreDetermine: 'succeeded', coreSubmit: 'succeeded', corePolicy: 'succeeded' }
+control HOLDS: C.control non-canonical but parseable (lowercase t/z) (2027-01-15t00:00:00z)
+  observed as expected { dateParse: 'finite', wrote: 'succeeded', appended: 1, search: 'ok', getArchiveRecord: 'ok', coreDecide: 'succeeded', coreDetermine: 'succeeded', coreSubmit: 'succeeded', corePolicy: 'succeeded' }
+contract HOLDS: V.leap second Z (2026-12-31T23:59:60Z): write refused, or Core stays readable/writable
+  observed as expected 'refused or healthy'
+{ detail: 'leap second Z', schemaValidator: 'ok', dateParse: 'NaN', wrote: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreDecide: 'succeeded', coreDetermine: 'succeeded', coreSubmit: 'succeeded', corePolicy: 'succeeded', recovery: { correctionRevision: 'invalid-record', newPolicyOtherCollection: 'succeeded' }, unaffected: { rawStoreRead: 'ok', intakePublish: 'ok' }, exportImport: 'restored into empty memory store', restoredCopy: { search: 'ok', revisions: 16, readable: 'ok' } }
+contract HOLDS: V.leap second with offset (2026-12-31T23:59:60+00:00): write refused, or Core stays readable/writable
+  observed as expected 'refused or healthy'
+{ detail: 'leap second with offset', schemaValidator: 'ok', dateParse: 'NaN', wrote: 'invalid-record', appended: 0, search: 'ok', getArchiveRecord: 'ok', coreDecide: 'succeeded', coreDetermine: 'succeeded', coreSubmit: 'succeeded', corePolicy: 'succeeded', recovery: { correctionRevision: 'invalid-record', newPolicyOtherCollection: 'succeeded' }, unaffected: { rawStoreRead: 'ok', intakePublish: 'ok' }, exportImport: 'restored into empty memory store', restoredCopy: { search: 'ok', revisions: 16, readable: 'ok' } }
+SUMMARY controls: 3 hold, 0 fail; contract checks: 2 hold, 0 violated
+rc=0

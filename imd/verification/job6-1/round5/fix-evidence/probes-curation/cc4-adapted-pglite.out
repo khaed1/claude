@@ -1,0 +1,10 @@
+v24.21.0 pglite 
+PASS empty-basis decide=invalid-record (rules.ts:159 any-of check)
+PASS nonexistent-assessment decide=invalid-record
+PASS unauthorized-submitter decide=denied
+PASS bare-evidence-minimal-rationale decide=invalid-record (CC-4 fixed)
+PASS valid-direct archive=current/core/allowed assessments=1 reviews=0 findings=0 evidence=- rationale="Documents an early use of the technique." restore=equal
+PASS valid-indirect-review review->assessment archive=current/core/allowed assessments=0 reviews=1 findings=0 evidence=- rationale="Documents an early use of the technique." restore=equal
+PASS external-assessment-as-record-ref opaque evidence only: decide=invalid-record (CC-4 fixed)
+DONE all assertions held
+exit=0

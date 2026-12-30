@@ -1,0 +1,710 @@
+# r7-curation suite, final test files, against unchanged 1bf63b5 src (copy at /tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before)
+# src identical to 1bf63b5: 90 files from git archive
+✖ memory CC-4 the review's bare-ID 'Proceed.' Core decision is refused and writes nothing (239.546316ms)
+✖ memory CC-4 both into Core needs an assessment basis too (71.105193ms)
+✖ memory CC-4 partial into Core needs an assessment basis too (71.954518ms)
+✖ memory CC-4 superseded into Core needs an assessment basis too (97.43655ms)
+✔ memory CC-4 controls: direct, indirect, external and disagreeing bases still admit, and survive restore (624.475855ms)
+✖ memory CC-4 an external completeness assessment of another intake is no basis (70.240271ms)
+✔ memory CC-4 Registry, declined and deferred outcomes keep their existing evidence rule (43.08857ms)
+✖ memory CC-4 restore refuses a history whose Core decision has no assessment basis (137.093999ms)
+✖ memory CC-3 positive eligibility needs a met criterion and a considered class (27.451088ms)
+✖ memory CC-6 'reaffirms' cannot change the outcome; supersession and true reaffirmation remain (24.089005ms)
+✖ memory CC-9 revising an admitted candidate to another subject is refused; its record stays current (22.004679ms)
+✔ memory CC-9 controls: a subject may change before any decision and after a decline (26.055806ms)
+✖ memory CC-7 an access-change reassessment pins a one-file restriction of the Core scope (102.368774ms)
+✖ memory CC-7 a package-wide restriction can be cited against a partial record (85.476429ms)
+✖ memory CC-10 getArchiveRecord shows the stored scope, coverage and file status (88.167811ms)
+✖ memory CC-11 freshness.asOf is the last commit time, whatever the caller passes (1.567983ms)
+✖ memory AV-1 a restored archive reports the last commit time when admission rows come last (136.829285ms)
+✖ PGlite CC-4 the review's bare-ID 'Proceed.' Core decision is refused and writes nothing (3779.631965ms)
+✖ PGlite CC-4 both into Core needs an assessment basis too (2258.105858ms)
+✖ PGlite CC-4 partial into Core needs an assessment basis too (76411.850634ms)
+✖ PGlite CC-4 superseded into Core needs an assessment basis too (2294.731411ms)
+✔ PGlite CC-4 controls: direct, indirect, external and disagreeing bases still admit, and survive restore (9252.672782ms)
+✖ PGlite CC-4 an external completeness assessment of another intake is no basis (2025.156813ms)
+✔ PGlite CC-4 Registry, declined and deferred outcomes keep their existing evidence rule (4362.485009ms)
+✖ PGlite CC-4 restore refuses a history whose Core decision has no assessment basis (1667.916407ms)
+✖ PGlite CC-3 positive eligibility needs a met criterion and a considered class (1461.385358ms)
+✖ PGlite CC-6 'reaffirms' cannot change the outcome; supersession and true reaffirmation remain (1836.349536ms)
+✖ PGlite CC-9 revising an admitted candidate to another subject is refused; its record stays current (1245.277968ms)
+✔ PGlite CC-9 controls: a subject may change before any decision and after a decline (1459.900605ms)
+✖ PGlite CC-7 an access-change reassessment pins a one-file restriction of the Core scope (2645.740903ms)
+✖ PGlite CC-7 a package-wide restriction can be cited against a partial record (2209.957206ms)
+✖ PGlite CC-10 getArchiveRecord shows the stored scope, coverage and file status (2040.753637ms)
+✖ PGlite CC-11 freshness.asOf is the last commit time, whatever the caller passes (1188.397033ms)
+✖ PGlite AV-1 a restored archive reports the last commit time when admission rows come last (2189.73151ms)
+✖ EF-4 raw store reads are documented as unverified in the four reader descriptions (3.206159ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 6
+ℹ fail 29
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121949.75462
+
+✖ failing tests:
+
+test at test/support/admission/r7-curation.mjs:169:3
+✖ memory CC-4 the review's bare-ID 'Proceed.' Core decision is refused and writes nothing (239.546316ms)
+  AssertionError [ERR_ASSERTION]: decide r7-5: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:174:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:186:5
+✖ memory CC-4 both into Core needs an assessment basis too (71.105193ms)
+  AssertionError [ERR_ASSERTION]: decide r7-5: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:191:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:186:5
+✖ memory CC-4 partial into Core needs an assessment basis too (71.954518ms)
+  AssertionError [ERR_ASSERTION]: decide r7-5: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:191:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:186:5
+✖ memory CC-4 superseded into Core needs an assessment basis too (97.43655ms)
+  AssertionError [ERR_ASSERTION]: decide r7-6: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:191:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:228:3
+✖ memory CC-4 an external completeness assessment of another intake is no basis (70.240271ms)
+  AssertionError [ERR_ASSERTION]: decide r7-4: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:233:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:244:3
+✖ memory CC-4 restore refuses a history whose Core decision has no assessment basis (137.093999ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:250:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:266:3
+✖ memory CC-3 positive eligibility needs a met criterion and a considered class (27.451088ms)
+  AssertionError [ERR_ASSERTION]: assess r7-7: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:278:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:297:3
+✖ memory CC-6 'reaffirms' cannot change the outcome; supersession and true reaffirmation remain (24.089005ms)
+  AssertionError [ERR_ASSERTION]: decide r7-4: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:309:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:326:3
+✖ memory CC-9 revising an admitted candidate to another subject is refused; its record stays current (22.004679ms)
+  AssertionError [ERR_ASSERTION]: submit r7-4: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:333:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:369:3
+✖ memory CC-7 an access-change reassessment pins a one-file restriction of the Core scope (102.368774ms)
+  AssertionError [ERR_ASSERTION]: reassess r7-7: {"code":"invalid-record","message":"Admission operation failed"}
+  + actual - expected
+  
+  + 'invalid-record'
+  - 'succeeded'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:382:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid-record',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:398:3
+✖ memory CC-7 a package-wide restriction can be cited against a partial record (85.476429ms)
+  AssertionError [ERR_ASSERTION]: reassess r7-7: {"code":"invalid-record","message":"Admission operation failed"}
+  + actual - expected
+  
+  + 'invalid-record'
+  - 'succeeded'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:404:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid-record',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:412:3
+✖ memory CC-10 getArchiveRecord shows the stored scope, coverage and file status (88.167811ms)
+  AssertionError [ERR_ASSERTION]: core/core
+  + actual - expected
+  
+  + undefined
+  - {
+  -   description: 'All uploaded files.',
+  -   kind: 'entries',
+  -   manifests: [
+  -     {
+  -       entryKeys: [
+  -         'file-1',
+  -         'file-2',
+  -         'file-3',
+  -         'file-4'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:3a53d90d-dde3-4867-a057-a341d2331f72',
+  -       manifestRevisionId: 'urn:tessera:revision:39c1206e-f8d8-4299-b3fd-c90be2082174'
+  -     },
+  -     {
+  -       entryKeys: [
+  -         'file-5',
+  -         'file-6',
+  -         'file-7',
+  -         'file-8'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:895342cf-387f-4854-95d8-7adb93256c1d',
+  -       manifestRevisionId: 'urn:tessera:revision:864532e1-1119-40ae-994c-631630511087'
+  -     },
+  -     {
+  -       entryKeys: [
+  -         'file-9',
+  -         'file-10',
+  -         'file-11',
+  -         'file-12'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:a486fba7-3cf7-4187-bded-0937737eb4a2',
+  -       manifestRevisionId: 'urn:tessera:revision:c51bbb88-9945-48fe-bc87-4674aa6ef153'
+  -     },
+  -     {
+  -       entryKeys: [
+  -         'file-13'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:b759be70-c7d3-484f-8246-3639c71582b2',
+  -       manifestRevisionId: 'urn:tessera:revision:b6196019-5a8c-4345-b188-be8f97ce901b'
+  -     }
+  -   ]
+  - }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:422:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { description: 'All uploaded files.', kind: 'entries', manifests: [ [Object], [Object], [Object], [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:442:3
+✖ memory CC-11 freshness.asOf is the last commit time, whatever the caller passes (1.567983ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   asOf: '2000-01-01T00:00:00Z',
+  -   asOf: null,
+      indexedThrough: 0
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:445:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { indexedThrough: 0, asOf: '2000-01-01T00:00:00Z' },
+    expected: { indexedThrough: 0, asOf: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:463:3
+✖ memory AV-1 a restored archive reports the last commit time when admission rows come last (136.829285ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2026-12-29T21:55:10.359Z'
+  - '2026-03-01T10:00:00.000Z'
+          ^
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:472:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-12-29T21:55:10.359Z',
+    expected: '2026-03-01T10:00:00.000Z',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:169:3
+✖ PGlite CC-4 the review's bare-ID 'Proceed.' Core decision is refused and writes nothing (3779.631965ms)
+  AssertionError [ERR_ASSERTION]: decide r7-5: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:174:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:186:5
+✖ PGlite CC-4 both into Core needs an assessment basis too (2258.105858ms)
+  AssertionError [ERR_ASSERTION]: decide r7-5: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:191:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:186:5
+✖ PGlite CC-4 partial into Core needs an assessment basis too (76411.850634ms)
+  AssertionError [ERR_ASSERTION]: decide r7-5: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:191:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:186:5
+✖ PGlite CC-4 superseded into Core needs an assessment basis too (2294.731411ms)
+  AssertionError [ERR_ASSERTION]: decide r7-6: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:191:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:228:3
+✖ PGlite CC-4 an external completeness assessment of another intake is no basis (2025.156813ms)
+  AssertionError [ERR_ASSERTION]: decide r7-4: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:233:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:244:3
+✖ PGlite CC-4 restore refuses a history whose Core decision has no assessment basis (1667.916407ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:250:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:266:3
+✖ PGlite CC-3 positive eligibility needs a met criterion and a considered class (1461.385358ms)
+  AssertionError [ERR_ASSERTION]: assess r7-7: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:278:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:297:3
+✖ PGlite CC-6 'reaffirms' cannot change the outcome; supersession and true reaffirmation remain (1836.349536ms)
+  AssertionError [ERR_ASSERTION]: decide r7-4: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:309:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:326:3
+✖ PGlite CC-9 revising an admitted candidate to another subject is refused; its record stays current (1245.277968ms)
+  AssertionError [ERR_ASSERTION]: submit r7-4: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:333:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:369:3
+✖ PGlite CC-7 an access-change reassessment pins a one-file restriction of the Core scope (2645.740903ms)
+  AssertionError [ERR_ASSERTION]: reassess r7-7: {"code":"invalid-record","message":"Admission operation failed"}
+  + actual - expected
+  
+  + 'invalid-record'
+  - 'succeeded'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:382:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid-record',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:398:3
+✖ PGlite CC-7 a package-wide restriction can be cited against a partial record (2209.957206ms)
+  AssertionError [ERR_ASSERTION]: reassess r7-7: {"code":"invalid-record","message":"Admission operation failed"}
+  + actual - expected
+  
+  + 'invalid-record'
+  - 'succeeded'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:59:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:404:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid-record',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:412:3
+✖ PGlite CC-10 getArchiveRecord shows the stored scope, coverage and file status (2040.753637ms)
+  AssertionError [ERR_ASSERTION]: core/core
+  + actual - expected
+  
+  + undefined
+  - {
+  -   description: 'All uploaded files.',
+  -   kind: 'entries',
+  -   manifests: [
+  -     {
+  -       entryKeys: [
+  -         'file-1',
+  -         'file-2',
+  -         'file-3',
+  -         'file-4'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:78461b73-568d-422f-9ad9-bb7ca9f7d6c9',
+  -       manifestRevisionId: 'urn:tessera:revision:7eafa3ae-79c9-460c-82d9-503e1aa1ae92'
+  -     },
+  -     {
+  -       entryKeys: [
+  -         'file-5',
+  -         'file-6',
+  -         'file-7',
+  -         'file-8'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:3ed8d981-4643-4fea-ac54-5b08c9b490a6',
+  -       manifestRevisionId: 'urn:tessera:revision:d55e6e61-f08f-40b4-b2ce-fe605d9acc3e'
+  -     },
+  -     {
+  -       entryKeys: [
+  -         'file-9',
+  -         'file-10',
+  -         'file-11',
+  -         'file-12'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:24bb9620-e832-4bbd-b83b-b0332c0b407a',
+  -       manifestRevisionId: 'urn:tessera:revision:031b1b0c-7920-4e18-a8e3-ad398a7ff65f'
+  -     },
+  -     {
+  -       entryKeys: [
+  -         'file-13'
+  -       ],
+  -       manifestId: 'urn:tessera:manifest:f2cf9523-4fe3-42ef-8043-00dcfc1b8ed4',
+  -       manifestRevisionId: 'urn:tessera:revision:df922471-c6cf-4e11-bad4-e030dd422fa4'
+  -     }
+  -   ]
+  - }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:422:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { description: 'All uploaded files.', kind: 'entries', manifests: [ [Object], [Object], [Object], [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:442:3
+✖ PGlite CC-11 freshness.asOf is the last commit time, whatever the caller passes (1188.397033ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   asOf: '2000-01-01T00:00:00Z',
+  -   asOf: null,
+      indexedThrough: 0
+    }
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:445:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { indexedThrough: 0, asOf: '2000-01-01T00:00:00Z' },
+    expected: { indexedThrough: 0, asOf: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r7-curation.mjs:463:3
+✖ PGlite AV-1 a restored archive reports the last commit time when admission rows come last (2189.73151ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2026-12-29T21:57:08.686Z'
+  - '2026-03-01T10:00:00.000Z'
+          ^
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/support/admission/r7-curation.mjs:472:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-12-29T21:57:08.686Z',
+    expected: '2026-03-01T10:00:00.000Z',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/admission-r7-curation.test.mjs:11:1
+✖ EF-4 raw store reads are documented as unverified in the four reader descriptions (3.206159ms)
+  AssertionError [ERR_ASSERTION]: StoreReader.revision
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-before/test/admission-r7-curation.test.mjs:17:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/** Either family. Narrow on recordType before reading the record. */\n  ',
+    expected: /unverified/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+rc=1

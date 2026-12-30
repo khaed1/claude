@@ -1,0 +1,40 @@
+control HOLDS: C1.control eligible-core with met criterion
+  observed as expected 'succeeded'
+control HOLDS: C1.control pending with unknown criterion
+  observed as expected 'succeeded'
+contract HOLDS: C1.eligible-core with every criterion unknown
+  observed as expected 'invalid-record'
+contract HOLDS: C1.eligible-both with every criterion not-met
+  observed as expected 'invalid-record'
+contract HOLDS: C1.eligible-core while considering only historical-registry
+  observed as expected 'invalid-record'
+contract HOLDS: C2.Core admission with assessments:[] and reviews:[]
+  observed as expected 'invalid-record'
+contract VIOLATED: C2.Core admission whose only basis is an ineligible assessment, no stated uncertainty
+  expected 'invalid-record'
+  observed 'succeeded'
+contract HOLDS: C3.Core admission naming no criterion (policy.clauseKeys:[])
+  observed as expected 'invalid-record'
+control HOLDS: C4.prior declined, relation supersedes, new outcome registry
+  observed as expected { got: 'succeeded', registryRecords: 1 }
+control HOLDS: C4.prior declined, relation reaffirms, new outcome declined
+  observed as expected { got: 'succeeded', registryRecords: 0 }
+contract HOLDS: C4.prior declined, relation reaffirms, new outcome registry
+  observed as expected { got: 'invalid-record', registryRecords: 0 }
+control HOLDS: C5.Registry record for model 1 with own version
+  observed as expected { submit: 'succeeded', decide: 'succeeded' }
+contract VIOLATED: C5.Registry record for model 1 with version of another model
+  expected { submit: 'invalid-record', decide: 'not-run' }
+  observed { submit: 'succeeded', decide: 'succeeded' }
+control HOLDS: C6.access-change reassessment, whole scope restricted
+  observed as expected { currentAccess: 'restricted', got: 'succeeded' }
+contract HOLDS: C6.access-change reassessment, one file restricted
+  observed as expected { currentAccess: 'restricted', got: 'succeeded' }
+{ detail: 'C6', uncitedRightsChange: 'succeeded' }
+contract VIOLATED: C7.asOf 2000 must not present a 2026 decision as current then
+  expected { current: false, asOf: '2000-01-01T00:00:00Z' }
+  observed { current: true, asOf: '2026-03-01T10:00:00.000Z' }
+contract HOLDS: C8.another model admitted through a revised candidate leaves the first record current
+  observed as expected { current: true }
+{ detail: 'C8', submit: 'invalid-record', decide: 'stale-revision', secondModelsRecordListedAsCurrent: false }
+SUMMARY controls: 6 hold, 0 fail; contract checks: 8 hold, 3 violated

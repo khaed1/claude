@@ -1,0 +1,53 @@
+control HOLDS A0 before any change: got {'latest':'allowed','restrictions':[],'current':true}
+control HOLDS A1 whole-scope restriction shown: got {'latest':'restricted','restrictions':[['restricted',13]],'current':true}
+control HOLDS A1 access-change pinning it: got 'succeeded'
+control HOLDS A1 access-change pinning the superseded allowance: got 'stale-revision'
+control HOLDS A1 archive record row unchanged by the restriction: got true
+control HOLDS A2 one-file restriction shown with its entry: got {'latest':'restricted','restrictions':[['restricted',1]],'current':true}
+claim FAILED A2 access-change pinning the determination that changed access: got 'succeeded'
+claim FAILED A2 rights-change pinning it: got 'succeeded'
+claim FAILED A2 access-change pinning the old allowance (no longer the current access): want 'refused', got 'invalid-record'
+control HOLDS A2 rights-change naming the revision in prose: got 'succeeded'
+control HOLDS A2 linked partial decision excluding the restricted file: got 'succeeded'
+control HOLDS A2 old record stays, new one is current and allowed: got [['restricted',false,'core'],['allowed',true,'partial']]
+control HOLDS A3 restriction of the excluded file only: got {'latest':'allowed','restrictions':[],'current':true}
+control HOLDS A3 package-wide restriction shown: got {'latest':'restricted','restrictions':[['restricted',12]],'current':true}
+claim FAILED A3 access-change pinning the package-wide restriction: got 'succeeded'
+control HOLDS A4 same one-file pin once the case is deferred: got 'succeeded'
+control HOLDS A5 lifted restriction: got {'latest':'allowed','restrictions':[],'current':true}
+control HOLDS B core/core view status; record at its revisionId: got [true,'core','core',13,'stated-scope',0]
+claim FAILED B core/core absent from getArchiveRecord: got []
+control HOLDS B core/core inspect, search, link, no file claim: got [true,true,true,true]
+control HOLDS B partial/core view status; record at its revisionId: got [true,'core','partial',12,'partial',1]
+claim FAILED B partial/core absent from getArchiveRecord: got []
+control HOLDS B partial/core inspect, search, link, no file claim: got [true,true,true,true]
+control HOLDS B registry/registry view status; record at its revisionId: got [true,'registry','registry',false,'unavailable',1]
+claim FAILED B registry/registry absent from getArchiveRecord: got []
+control HOLDS B registry/registry inspect, search, link, no file claim: got [true,true,true,true]
+control HOLDS B both/core view status; record at its revisionId: got [true,'core','both',13,'stated-scope',0]
+claim FAILED B both/core absent from getArchiveRecord: got []
+control HOLDS B both/core inspect, search, link, no file claim: got [true,true,true,true]
+control HOLDS B both/registry view status; record at its revisionId: got [true,'registry','both',false,'unavailable',1]
+claim FAILED B both/registry absent from getArchiveRecord: got []
+control HOLDS B both/registry inspect, search, link, no file claim: got [true,true,true,true]
+control FAILED C1 getArchiveRecord and search at three asOf values echo the label: want true, got false
+claim REPRODUCED C1 distinct bodies for the three asOf values (get, search): want 'state evaluated at asOf', got [1,1]
+control HOLDS C1 under a one-file restriction search and get agree: got [true,{'latest':'restricted','restrictions':[['restricted',1]],'current':true}]
+claim FAILED C2 asOf 2000: record created 2026-03-01: want {'current':false}, got {'current':true,'latest':'restricted','asOf':'2026-03-01T10:00:00.000Z','createdAt':'2026-03-01T10:00:00.000Z'}
+control HOLDS C3 indexedThrough is the snapshot ledger length whatever asOf says: got [14,14]
+claim FAILED C4 loose asOf text accepted and echoed: want 'invalid-request', got '2026-03-01T10:00:00.000Z'
+control HOLDS C4 unreadable asOf: got 'invalid-request'
+claim FAILED C5 default asOf comes from the surface clock (fixed at F.AT): got true
+control HOLDS C6 inspect index.updatedAt, archive without admission rows: got [0,'source-ledger','last commit']
+claim FAILED C6 inspect index.updatedAt, archive ending in an admission row: got [0,'source-ledger','last commit']
+claim FAILED C6 inspect --admission freshness.asOf: got [0,'source-ledger','last commit']
+claim FAILED C6 inspect --archive-record --json: timeBasis, updatedAt is the last commit: got ['source-ledger',true]
+control HOLDS C6 same ledger with a later intake appended last: got [0,'source-ledger','last commit']
+control HOLDS C7 restored store gives the same view body: got true
+control HOLDS D1 determination answers download only and names what it leaves open: got ['public-download',['redistribution','mirroring','modification','execution']]
+claim REPRODUCED D1 retention stated among the open rights (preference): want true, got false
+control HOLDS D2 Core record disclaims rights and preservation: got [true,true]
+control HOLDS D3 denied download: admission history kept, no retention statement: got [true,'core','denied',true,false]
+claim REPRODUCED D4 view, record or determination states that independent copies cannot be recalled: want true, got false
+SUMMARY controls 32 hold, 1 fail; claims 3 reproduced, 15 not
+exit=1

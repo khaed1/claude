@@ -1,0 +1,143 @@
+# Files whose worker exited without a failing subtest in time-after.txt (memory pressure on the shared host), re-run one at a time on the same tree
+## test/admission-r2-held-ids.test.mjs
+✔ memory refuses a sealed revision as a public determination and preserves release (2972.339611ms)
+✔ memory refuses a sealed revision as a public decision and preserves release (3767.139189ms)
+✔ memory refuses a sealed revision as a public core and preserves release (3618.797506ms)
+✔ memory refuses a sealed revision as a public registry and preserves release (3286.273932ms)
+✔ memory refuses a restricted revision as a public determination and preserves release (3800.265225ms)
+✔ memory refuses a restricted revision as a public decision and preserves release (2809.640482ms)
+✔ memory refuses a restricted revision as a public core and preserves release (3824.490356ms)
+✔ memory refuses a restricted revision as a public registry and preserves release (2516.946638ms)
+✔ memory held revision checks include Findings from another intake (71.151269ms)
+✔ PGlite refuses a sealed revision as a public determination and preserves release (9460.167347ms)
+✔ PGlite refuses a sealed revision as a public decision and preserves release (7912.030368ms)
+✔ PGlite refuses a sealed revision as a public core and preserves release (7475.565489ms)
+✔ PGlite refuses a sealed revision as a public registry and preserves release (7652.990935ms)
+✔ PGlite refuses a restricted revision as a public determination and preserves release (7629.737812ms)
+✔ PGlite refuses a restricted revision as a public decision and preserves release (6785.927319ms)
+✔ PGlite refuses a restricted revision as a public core and preserves release (6679.330648ms)
+✔ PGlite refuses a restricted revision as a public registry and preserves release (6766.267166ms)
+✔ PGlite held revision checks include Findings from another intake (2068.150371ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90572.890703
+## rc=0
+## test/admission-outcomes.test.mjs
+▶ admission outcomes (memory)
+  ✔ §41.1 new upload and submission create no decision or archive (142.441575ms)
+  ✔ §41.2 Core pins every part and allowed scope and triggers download automatically (99.804077ms)
+  ✔ §41.3 Registry claims no files and keeps the intake visible (60.39974ms)
+  ✔ §41.8 unavailable historic files enter Registry without intake (9.824111ms)
+  ✔ §41.4 both creates reciprocal links across distinct scopes (99.218881ms)
+  ✔ §41.5 public source and high downloads still permit decline (47.626521ms)
+  ✔ §41.6 publisher disappearance records loss risk without transferring rights (55.303704ms)
+  ✔ §41.7 popularity alone leaves significance open (49.71776ms)
+  ✔ §41.13 a storage receipt alone proves neither admission nor retrievability (15.919159ms)
+  ✔ §41.9 partial accounts for an excluded missing entry (74.4724ms)
+  ✔ §41.9 partial accounts for an excluded present entry (62.27656ms)
+  ✔ withdrawal by the submitter affects only the request (41.394902ms)
+  ✔ supersession preserves the prior decline and applies deferred (53.378657ms)
+  ✔ supersession preserves the prior decline and applies core (67.888965ms)
+  ✔ Core refuses a candidate without verified intake despite an allowed manifest (37.321966ms)
+  ✔ Core refuses a missing entry included in the allowed scope (42.620083ms)
+  ✔ Core refuses an unaccounted omission even with matching access (46.979813ms)
+  ✔ Core refuses an allowance verified for a narrower scope (47.217038ms)
+  ✔ partial cannot include a missing file by excluding a different entry (44.281003ms)
+  ✔ partial refuses a criterion substituted for the partial clause (36.278477ms)
+  ✔ partial refuses a criterion substituted for the external clause (45.429001ms)
+  ✔ Core rechecks a missing continuation inside the decision transaction (38.228593ms)
+  ✔ Core rechecks a corrupt continuation inside the decision transaction (35.781412ms)
+✔ admission outcomes (memory) (1256.65739ms)
+▶ admission outcomes (PGlite)
+  ✔ §41.1 new upload and submission create no decision or archive (2946.797119ms)
+  ✔ §41.2 Core pins every part and allowed scope and triggers download automatically (2518.692528ms)
+  ✔ §41.3 Registry claims no files and keeps the intake visible (2371.131974ms)
+  ✔ §41.8 unavailable historic files enter Registry without intake (1431.648164ms)
+  ✔ §41.4 both creates reciprocal links across distinct scopes (2399.846066ms)
+  ✔ §41.5 public source and high downloads still permit decline (1797.971816ms)
+  ✔ §41.6 publisher disappearance records loss risk without transferring rights (1922.628296ms)
+  ✔ §41.7 popularity alone leaves significance open (2366.770577ms)
+  ✔ §41.13 a storage receipt alone proves neither admission nor retrievability (1897.428384ms)
+  ✔ §41.9 partial accounts for an excluded missing entry (2566.484358ms)
+  ✔ §41.9 partial accounts for an excluded present entry (2112.172012ms)
+  ✔ withdrawal by the submitter affects only the request (1763.204731ms)
+  ✔ supersession preserves the prior decline and applies deferred (2148.408923ms)
+  ✔ supersession preserves the prior decline and applies core (2274.147515ms)
+  ✔ Core refuses a candidate without verified intake despite an allowed manifest (1803.708651ms)
+  ✔ Core refuses a missing entry included in the allowed scope (2521.870245ms)
+  ✔ Core refuses an unaccounted omission even with matching access (2160.038997ms)
+  ✔ Core refuses an allowance verified for a narrower scope (2012.632397ms)
+  ✔ partial cannot include a missing file by excluding a different entry (1987.020285ms)
+  ✔ partial refuses a criterion substituted for the partial clause (1834.905374ms)
+  ✔ partial refuses a criterion substituted for the external clause (2018.64951ms)
+  ✔ Core rechecks a missing continuation inside the decision transaction (2811.268284ms)
+  ✔ Core rechecks a corrupt continuation inside the decision transaction (2750.565221ms)
+✔ admission outcomes (PGlite) (50421.366246ms)
+ℹ tests 46
+ℹ suites 2
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53206.039076
+## rc=0
+## test/admission-r6-recusal.test.mjs
+✔ memory R3-1 bound: one file renamed (228.482536ms)
+✔ memory R3-1 bound: every file moved under a subdirectory (96.040699ms)
+✔ memory R3-1 bound: every path upper-cased (89.825551ms)
+✔ memory R3-1 bound: one extra file added (142.139323ms)
+✔ memory R3-1 bound: one extra file added, admitted partially without it (121.544849ms)
+✔ memory R3-1 bound: one file duplicated under a second path (119.377758ms)
+✔ memory R3-1 bound: the smallest file dropped (12 of 13) (123.477793ms)
+✔ memory R3-1 bound: same files, reversed order (133.778195ms)
+✔ memory R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (511.003204ms)
+✔ memory R3-1 exactly 50% of the recused bytes binds; one byte less does not (147.522926ms)
+✔ memory R3-1 the small common files of the recused package do not bind (153.889914ms)
+✔ memory R3-1 duplicates never inflate the overlap, on either side (268.5854ms)
+✔ memory R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (221.414214ms)
+✔ memory R3-1 binding is measured against the recused package, so padding a candidate does not escape it (160.369911ms)
+✔ memory R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (338.445909ms)
+✔ memory R3-2 control: the same scenario without the bridge (193.164769ms)
+✔ memory R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (134.426402ms)
+✔ memory R3-2 a candidate's own revisions still count as its relations (52.382402ms)
+✔ memory R3-3 reviewer probe q4: recusal on a later candidate binds earlier ones; A may still withdraw its own (142.57291ms)
+✔ memory R3-3 after a curator decision the recused curator's withdrawal is refused (97.144553ms)
+✔ memory R3-4 a submitter's retry of a published held request answers received after restore (72.856586ms)
+✔ memory R3-1 restore replays the content rule (219.384216ms)
+✔ PGlite R3-1 bound: one file renamed (4764.336329ms)
+✔ PGlite R3-1 bound: every file moved under a subdirectory (2451.235326ms)
+✔ PGlite R3-1 bound: every path upper-cased (2281.688765ms)
+✔ PGlite R3-1 bound: one extra file added (2175.245904ms)
+✔ PGlite R3-1 bound: one extra file added, admitted partially without it (2690.554671ms)
+✔ PGlite R3-1 bound: one file duplicated under a second path (2157.223208ms)
+✔ PGlite R3-1 bound: the smallest file dropped (12 of 13) (2030.705271ms)
+✔ PGlite R3-1 bound: same files, reversed order (3121.141484ms)
+✔ PGlite R3-1 reviewer probe q1: no re-upload of the recused bytes reaches Core through A (6803.987501ms)
+✔ PGlite R3-1 exactly 50% of the recused bytes binds; one byte less does not (2899.703046ms)
+✔ PGlite R3-1 the small common files of the recused package do not bind (3202.345483ms)
+✔ PGlite R3-1 duplicates never inflate the overlap, on either side (5408.030802ms)
+✔ PGlite R3-1 zero-byte files contribute nothing; an all-empty package binds only on identical contents (6323.543624ms)
+✔ PGlite R3-1 binding is measured against the recused package, so padding a candidate does not escape it (2901.373535ms)
+✔ PGlite R3-2 reviewer probe q2: a bridging candidate is bound but does not pull unrelated candidates in (4794.641529ms)
+✔ PGlite R3-2 control: the same scenario without the bridge (4021.838587ms)
+✔ PGlite R3-2 relations are direct: a recusal on a middle candidate binds its neighbours, not theirs (3149.09834ms)
+✔ PGlite R3-2 a candidate's own revisions still count as its relations (2036.019912ms)
+✔ PGlite R3-3 reviewer probe q4: recusal on a later candidate binds earlier ones; A may still withdraw its own (2738.608452ms)
+✔ PGlite R3-3 after a curator decision the recused curator's withdrawal is refused (2134.117365ms)
+✔ PGlite R3-4 a submitter's retry of a published held request answers received after restore (1932.056881ms)
+✔ PGlite R3-1 restore replays the content rule (2498.719403ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78210.954157
+## rc=0

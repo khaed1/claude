@@ -1,0 +1,38 @@
+PASS memory live refusal policy publishedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS memory live refusal policy publishedBy!=actor zero writes: {"counts":{"revisions":7,"subjects":7,"operations":6,"events":7},"rows":["urn:tessera:revision:9a65fb8f-298e-4d8c-9b98-6
+PASS memory live refusal determinedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal determinedAt future zero writes: {"counts":{"revisions":8,"subjects":8,"operations":7,"events":8},"rows":["urn:tessera:revision:9a65fb8f-298e-4d8c-9b98-6
+PASS memory live refusal assessedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal assessedAt future zero writes: {"counts":{"revisions":9,"subjects":9,"operations":8,"events":9},"rows":["urn:tessera:revision:9a65fb8f-298e-4d8c-9b98-6
+PASS memory live refusal assessedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS memory live refusal assessedBy!=actor zero writes: {"counts":{"revisions":9,"subjects":9,"operations":8,"events":9},"rows":["urn:tessera:revision:9a65fb8f-298e-4d8c-9b98-6
+PASS memory live refusal reviewedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal reviewedAt future zero writes: {"counts":{"revisions":10,"subjects":10,"operations":9,"events":10},"rows":["urn:tessera:revision:9a65fb8f-298e-4d8c-9b9
+PASS memory live refusal recordedBy!=actor: "denied/denied" | asserted status!=succeeded
+PASS memory live refusal recordedBy!=actor zero writes: {"counts":{"revisions":10,"subjects":10,"operations":9,"events":10},"rows":["urn:tessera:revision:9a65fb8f-298e-4d8c-9b9
+PASS memory live refusal decidedAt future: "invalid/invalid-record" | asserted status!=succeeded
+PASS memory live refusal decidedAt future zero writes: {"counts":{"revisions":11,"subjects":11,"operations":10,"events":11},"rows":["urn:tessera:revision:9a65fb8f-298e-4d8c-9b
+PASS memory live baseline exportArchive: "succeeded"
+PASS memory baseline admission-decision.decidedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline admission-review.reviewedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline admission-assessment.assessedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline access-determination.determinedAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline core-archive-record.createdAt == own receipt committedAt: "2026-03-01T10:00:00.000Z"
+PASS memory baseline admission-policy.publishedBy.actorId == own receipt actorId: "steward"
+PASS memory baseline admission-assessment.assessedBy.actorId == own receipt actorId: "steward"
+PASS memory baseline admission-review.recordedBy.actorId == own receipt actorId: "steward"
+PASS memory control untouched import: "succeeded"
+PASS memory control untouched re-export identical: true
+PASS memory control rehash-noop identical: true
+PASS memory control decision authority.actorId mismatch: "archive-invalid"
+PASS memory control rejection zero writes: true
+PASS memory RR-1 admission-decision.decidedAt=2099-01-01T00:00:00.000Z import refused zero writes: true | code=archive-invalid
+PASS memory RR-1 admission-review.reviewedAt=2099-01-01T00:00:00.000Z import refused zero writes: true | code=archive-invalid
+PASS memory RR-1 admission-assessment.assessedAt=2099-01-01T00:00:00.000Z import refused zero writes: true | code=archive-invalid
+PASS memory RR-1 access-determination.determinedAt=2099-01-01T00:00:00.000Z import refused zero writes: true | code=archive-invalid
+PASS memory RR-1 core-archive-record.createdAt=2099-01-01T00:00:00.000Z import refused zero writes: true | code=archive-invalid
+PASS memory RR-2 admission-policy.publishedBy.actorId=e4-impostor import refused zero writes: true | code=archive-invalid
+PASS memory RR-2 admission-assessment.assessedBy.actorId=e4-impostor import refused zero writes: true | code=archive-invalid
+PASS memory RR-2 admission-review.recordedBy.actorId=e4-impostor import refused zero writes: true | code=archive-invalid
+SUMMARY 36 assertions; exit 0
+rc=0

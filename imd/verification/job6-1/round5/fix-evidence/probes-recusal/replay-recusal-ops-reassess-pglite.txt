@@ -1,0 +1,5 @@
+pglite ok same description, distinct candidates. A recused on X, H hidden, rejection denied, peer sees H held
+ok DEFECT RO-1 unpublished H: A sees both full reassessments, rejects early, peer sees rejected, public snapshot unchanged
+ok H published before decision: same twin hidden, A reject denied, peer sees held
+ok peer commits pinned deferral, publication of rejected early invalid-request, surviving twin published
+ok fresh published-candidate control: hidden, A reject and publish denied, peer publishes

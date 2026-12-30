@@ -1,0 +1,21 @@
+pglite ok same description, distinct candidates. A recused on X, H hidden, rejection denied, peer sees H held
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'held'
+
+    at file:///home/user/claude/imd/verification/job6-2/imd-probes/e3/replay-recusal-ops/reassess.mjs:53:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 'held',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0

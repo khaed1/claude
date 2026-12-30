@@ -1,0 +1,10 @@
+✔ memory CC-2 held: a recused curator does not list, publish or reject V1 of M1 declared as M2/V1 (84.758846ms)
+✔ PGlite CC-2 held: a recused curator does not list, publish or reject V1 of M1 declared as M2/V1 (1979.774655ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2924.841697

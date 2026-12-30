@@ -1,0 +1,28 @@
+v24.21.0 memory 
+PASS empty-basis decide=invalid-record (rules.ts:159 any-of check)
+PASS nonexistent-assessment decide=invalid-record
+PASS unauthorized-submitter decide=denied
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: bare-evidence-minimal-rationale decide: expected succeeded got invalid-record {"code":"invalid-record","message":"Admission operation failed"}
++ actual - expected
+
++ 'invalid-record'
+- 'succeeded'
+
+    at write (file:///home/user/claude/imd/verification/job6-2/imd-probes/e4/cc4/probe.mjs:25:11)
+    at async file:///home/user/claude/imd/verification/job6-2/imd-probes/e4/cc4/probe.mjs:68:2
+    at async caseRun (file:///home/user/claude/imd/verification/job6-2/imd-probes/e4/cc4/probe.mjs:51:13)
+    at async file:///home/user/claude/imd/verification/job6-2/imd-probes/e4/cc4/probe.mjs:65:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'invalid-record',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0
+exit=1

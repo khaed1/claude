@@ -1,0 +1,10 @@
+Probes from /home/user/claude/imd/verification/job6-2/imd-probes, run against
+  before = git archive of 1bf63b5 (/tmp/claude-0/s/737402252396/scratchpad/j61/r5-curation-pristine)
+  after  = r5-curation working tree (the commit's tree)
+cc4-before.out            e4/cc4/probe.mjs memory, base: bare decision and opaque-external admitted
+cc4-original-after.out    same probe after: aborts at the bare case (invalid-record) -- the fix, probe asserts success
+cc4-adapted.mjs           copy of the probe with the two "admits" expectations flipped (marked ADAPTED)
+cc4-adapted-{memory,pglite}.out   adapted probe after: all assertions hold
+p2-before.out / p2-after.out      contract-coverage/p2-coverage.mjs, unmodified
+p2-adapted/ , p2-adapted-{before,after}.out  p2 with C2a stripped of the fixture's new completeness reference
+access-views-before.out / access-views-after.out  e2/access-views/probe.mjs memory
