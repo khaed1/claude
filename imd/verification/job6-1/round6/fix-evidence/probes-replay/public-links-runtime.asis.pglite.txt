@@ -1,0 +1,31 @@
+pglite publishPolicy public-links-1: succeeded; public=1/1/1
+pglite submit public-links-2: succeeded; public=1/1/1
+pglite submit public-links-3: denied; public=0/0/0
+pglite submit public-links-4: succeeded; public=1/1/1
+pglite assess public-links-5: invalid-record; public=0/0/0
+pglite assess urn:tessera:revision:00000000-0000-4000-8000-000000999999: invalid-record; public=0/0/0
+pglite assess public-links-6: invalid-record; public=0/0/0
+pglite assess urn:tessera:finding:00000000-0000-4000-8000-000000999999: invalid-record; public=0/0/0
+pglite assess public-links-7: succeeded; public=1/1/1
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: decide {"status":"invalid","operationRef":"public-links-8","error":{"code":"invalid-record","message":"Admission operation failed"}}
++ actual - expected
+
++ 'invalid-record'
+- 'succeeded'
+
+    at call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/[eval1]:23:12)
+    at async file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/[eval1]:47:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'invalid-record',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0
+exit=1

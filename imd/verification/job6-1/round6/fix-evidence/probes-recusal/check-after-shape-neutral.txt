@@ -1,0 +1,6 @@
+Z: A-eligible latest C-decline C-defer
+single true none true true
+before false designated true true
+after false designated true true
+stable true
+exit 0

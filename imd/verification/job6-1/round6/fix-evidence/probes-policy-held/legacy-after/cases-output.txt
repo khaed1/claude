@@ -1,0 +1,124 @@
+clean 2027-01-01T00:00:00Z linked
+r4 export succeeded 5/3/5/5
+r5 export succeeded 5/3/5/5
+same archive true
+r4 import5 succeeded 0/0/0/0 -> 5/3/5/5 selected 1/3/2
+r5 import5 succeeded 0/0/0/0 -> 5/3/5/5 selected 1/3/2
+before 1/3/2 base succeeded
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 17/15/13/17
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 24/21/18/24
+repaired import5 succeeded 0/0/0/0 -> 24/21/18/24 selected 1/7/2
+exit 0
+leap 2026-12-31T23:59:60Z linked
+r4 export succeeded 5/3/5/5
+r5 export succeeded 5/3/5/5
+same archive true
+r4 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 write invalid-record 5/3/5/5
+before 1/-/2 base stale-revision
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 15/13/12/15
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 22/19/17/22
+repaired import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+exit 0
+space 2027-01-01 00:00:00Z linked
+r4 export succeeded 5/3/5/5
+r5 export succeeded 5/3/5/5
+same archive true
+r4 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 write invalid-record 5/3/5/5
+before 1/-/2 base stale-revision
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 15/13/12/15
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 22/19/17/22
+repaired import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+exit 0
+hour 2027-01-01T05:00:00+05 linked
+r4 export succeeded 5/3/5/5
+r5 export succeeded 5/3/5/5
+same archive true
+r4 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 write invalid-record 5/3/5/5
+before 1/-/2 base stale-revision
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 15/13/12/15
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 22/19/17/22
+repaired import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+exit 0
+compact 2027-01-01T05:00:00+0500 linked
+r4 export succeeded 5/3/5/5
+r5 export succeeded 5/3/5/5
+same archive true
+r4 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 write invalid-record 5/3/5/5
+before 1/-/2 base stale-revision
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 15/13/12/15
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 22/19/17/22
+repaired import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+exit 0
+leap 2026-12-31T23:59:60Z independent
+r4 export succeeded 5/4/5/5
+r5 export succeeded 5/4/5/5
+same archive true
+r4 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 write invalid-record 5/4/5/5
+before 1/-/2 base stale-revision
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 15/14/12/15
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 22/20/17/22
+repaired import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+exit 0
+clean 2027-01-01T00:00:00Z used
+r4 at 1/4/2 scheduled succeeded
+r4 export succeeded 8/6/7/8
+r5 export succeeded 8/6/7/8
+same archive true
+r4 import5 succeeded 0/0/0/0 -> 8/6/7/8 selected 1/4/2
+r5 import5 succeeded 0/0/0/0 -> 8/6/7/8 selected 1/4/2
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 17/15/13/17
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 24/21/18/24
+repaired import5 succeeded 0/0/0/0 -> 24/21/18/24 selected 1/7/2
+exit 0
+space 2027-01-01 00:00:00Z used
+r4 at 1/4/2 scheduled succeeded
+r4 export succeeded 8/6/7/8
+r5 export succeeded 8/6/7/8
+same archive true
+r4 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 write invalid-record 8/6/7/8
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 17/15/13/17
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 24/21/18/24
+repaired import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+exit 0
+compact 2027-01-01T05:00:00+0500 used
+r4 at 1/4/2 scheduled succeeded
+r4 export succeeded 8/6/7/8
+r5 export succeeded 8/6/7/8
+same archive true
+r4 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+r5 write invalid-record 8/6/7/8
+at 1/4/2 scheduled succeeded Core succeeded third succeeded 17/15/13/17
+after 1/4/2 scheduled succeeded
+repair 1/7/2 new succeeded
+repaired export succeeded 24/21/18/24
+repaired import5 archive-invalid 0/0/0/0 -> 0/0/0/0 selected -/-/-
+exit 0

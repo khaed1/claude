@@ -1,0 +1,37 @@
+R1 assessment criteria must be criterion-kind clauses (adviceFitsPolicy)
+   live: CU:135
+   replay: AR:317, AR:334  => present in both
+R2 considered classes subset of policy.archiveClasses (adviceFitsPolicy)
+   live: CU:135
+   replay: AR:317, AR:334  => present in both
+R3 review's cited assessment policy current at review time
+   live: CU:144
+   replay: AR:323  => present in both
+R4 decision's cited review has same policy id/revision/version (citedReviewMatches)
+   live: OP:109
+   replay: AR:50  => present in both
+R5 D-08 allowed statement not bare URL / bare 'public' (allowanceStated)
+   live: CU:74
+   replay: AR:241  => present in both
+R6 access-change trigger governs now (stale otherwise)
+   live: CU:170
+   replay: AR:264  => present in both
+R7 access-change within prior Core scope and not the decision's own allowance
+   live: CU:171
+   replay: AR:264  => present in both
+R8 non-Core prior: access pin is latest on its scope
+   live: CU:174
+   replay: AR:269  => present in both
+C1 (control) eligibility support CC-3 shared
+   live: CU:138
+   replay: AR:333  => present in both
+C2 (control) clause keys exist in policy (shared delegate)
+   live: CU:13, CU:138
+   replay: ST:179, RU:101, RU:185  => present in both
+C3 (control) decision considered subset of policy classes
+   live: GA:192
+   replay: AR:44, RU:323  => present in both
+live-only rules: 0
+memory: policy,candidate,assess,review,allow,decide(review-cited),restrict-1-file OK; reassess(restriction)=succeeded; reassess(own allowance)=invalid-record; lift; reassess(lifted)=stale-revision; export->import->re-export identical 
+PGlite: policy,candidate,assess,review,allow,decide(review-cited),restrict-1-file OK; reassess(restriction)=succeeded; reassess(own allowance)=invalid-record; lift; reassess(lifted)=stale-revision; export->import->re-export identical 
+exit=0

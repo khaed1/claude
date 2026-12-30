@@ -1,0 +1,16 @@
+memory publishPolicy public-links-1: succeeded; public=1/1/1
+memory submit public-links-2: succeeded; public=1/1/1
+memory submit public-links-3: denied; public=0/0/0
+memory submit public-links-4: succeeded; public=1/1/1
+memory assess public-links-5: invalid-record; public=0/0/0
+memory assess urn:tessera:revision:00000000-0000-4000-8000-000000999999: invalid-record; public=0/0/0
+memory assess public-links-6: invalid-record; public=0/0/0
+memory assess urn:tessera:finding:00000000-0000-4000-8000-000000999999: invalid-record; public=0/0/0
+memory assess public-links-7: succeeded; public=1/1/1
+memory decide public-links-8: succeeded; public=2/1/2
+memory submit public-links-9: succeeded; public=1/1/1
+memory decide public-links-10: invalid-record; public=0/0/0
+memory decide public-links-11: invalid-record; public=0/0/0
+memory decide public-links-12: succeeded; public=2/1/2
+memory normal revision + non-Core public evidence: import succeeded; re-export identical; counts={"revisions":25,"subjects":24,"operations":21,"events":25}
+exit=0

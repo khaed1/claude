@@ -1,0 +1,246 @@
+POL-1 / COLL-1 / CF-1 tests on UNCHANGED 1ab6b93 (r5-final build), run from mirror /tmp/claude-0/s/737402252396/scratchpad/j61/before-r8
+(dist, node_modules, fixtures, schemas symlinked to wt/r5-final; test/support copied from r5-final plus the new/changed suites). Node v24.21.0.
+
+=== test/admission-r8-policy-held.test.mjs (memory + PGlite): all 31 non-control cases fail, all 14 controls pass ===
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later leap second row; the old fallback stays blocked (81.779419ms)
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later space separator row; the old fallback stays blocked (35.833419ms)
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset hours only row; the old fallback stays blocked (40.745502ms)
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset without colon row; the old fallback stays blocked (45.11427ms)
+✖ memory r8 POL-1 an independent bad policy (another policy ID) does not suppress the earlier schedule either (19.411502ms)
+✖ memory r8 POL-1 a bad Core row: the Core schedule activates, the Core fallback stays blocked, the other collection works (27.339307ms)
+✔ memory r8 POL-1 control: a schedule already in effect when the bad row was committed is the old fallback and stays blocked (35.537676ms)
+✖ memory r8 POL-1 a second bad row after the schedule took effect blocks it from then on (15.280726ms)
+✔ memory r8 POL-1 control: a later publication recovers the affected collection (24.652993ms)
+✖ memory r8 POL-1 a legacy store whose decisions used the schedule exports; restore still refuses the unsupported time (14.108155ms)
+✔ memory r8 POL-1 control: a legacy history that used the blocked old fallback after the bad row is still refused on export (36.779017ms)
+✔ memory r8 POL-1 control: a reader that cannot read the bad row's operation blocks every earlier policy (fails closed) (13.42417ms)
+✔ memory r8 POL-1 control: with a supported time the same history selects base, then the schedule, and round-trips (41.754943ms)
+✔ memory r8 POL-1 control: fresh writes still refuse every unsupported form (15.453615ms)
+✖ memory r8 COLL-1 another actor's request under an occupied reference (same collection) is kept, listed and publishable as its own entry (8.498849ms)
+✖ memory r8 COLL-1 another actor's request under an occupied reference (Core) is kept, listed and publishable as its own entry (6.163483ms)
+✖ memory r8 COLL-1 a withdrawal under an occupied reference applies to the actor's held copies, as on a free reference (21.070749ms)
+✖ memory r8 COLL-1 the actor's own withdrawal closes their entry beside another's; a curator can reject it (6.645172ms)
+✖ memory r8 COLL-1 listHeld pages through entries beside an owner's by held reference (6.980182ms)
+✖ memory r8 COLL-1 a committed curator retry marks the actor's entry beside another's published (HO-2) (6.842596ms)
+✔ memory r8 COLL-1 control: the replies on an occupied reference equal those on a free one (HO-1) (13.892828ms)
+✖ memory r8 COLL-1 HO-4 a withdrawal beside another's entry writes the same entries in every private state (90.821301ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later leap second row; the old fallback stays blocked (1775.488803ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later space separator row; the old fallback stays blocked (1533.868793ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset hours only row; the old fallback stays blocked (1490.44245ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset without colon row; the old fallback stays blocked (1265.245164ms)
+✖ PGlite r8 POL-1 an independent bad policy (another policy ID) does not suppress the earlier schedule either (1168.134691ms)
+✖ PGlite r8 POL-1 a bad Core row: the Core schedule activates, the Core fallback stays blocked, the other collection works (1166.607007ms)
+✔ PGlite r8 POL-1 control: a schedule already in effect when the bad row was committed is the old fallback and stays blocked (2250.469294ms)
+✖ PGlite r8 POL-1 a second bad row after the schedule took effect blocks it from then on (990.373564ms)
+✔ PGlite r8 POL-1 control: a later publication recovers the affected collection (1147.202836ms)
+✖ PGlite r8 POL-1 a legacy store whose decisions used the schedule exports; restore still refuses the unsupported time (1033.780255ms)
+✔ PGlite r8 POL-1 control: a legacy history that used the blocked old fallback after the bad row is still refused on export (1437.027611ms)
+✔ PGlite r8 POL-1 control: a reader that cannot read the bad row's operation blocks every earlier policy (fails closed) (1228.72373ms)
+✔ PGlite r8 POL-1 control: with a supported time the same history selects base, then the schedule, and round-trips (2256.937268ms)
+✔ PGlite r8 POL-1 control: fresh writes still refuse every unsupported form (1152.251038ms)
+✖ PGlite r8 COLL-1 another actor's request under an occupied reference (same collection) is kept, listed and publishable as its own entry (785.56902ms)
+✖ PGlite r8 COLL-1 another actor's request under an occupied reference (Core) is kept, listed and publishable as its own entry (978.96437ms)
+✖ PGlite r8 COLL-1 a withdrawal under an occupied reference applies to the actor's held copies, as on a free reference (2022.38354ms)
+✖ PGlite r8 COLL-1 the actor's own withdrawal closes their entry beside another's; a curator can reject it (854.842609ms)
+✖ PGlite r8 COLL-1 listHeld pages through entries beside an owner's by held reference (888.479117ms)
+✖ PGlite r8 COLL-1 a committed curator retry marks the actor's entry beside another's published (HO-2) (846.613343ms)
+✔ PGlite r8 COLL-1 control: the replies on an occupied reference equal those on a free one (HO-1) (932.973801ms)
+✖ PGlite r8 COLL-1 HO-4 a withdrawal beside another's entry writes the same entries in every private state (1759.856983ms)
+✖ PGlite r8 COLL-1 HO-4 a first withdrawal runs the same number of SQL statements on a free and an occupied reference (1583.212947ms)
+ℹ tests 45
+ℹ pass 14
+ℹ fail 31
+ℹ tests 45
+ℹ pass 14
+ℹ fail 31
+
+=== test/admission-history.test.mjs --test-name-pattern=CF-1 (test breadth only; passes before too: no defect exposed) ===
+✔ memory §41.11 (CF-1) an admitting registry decision references both sides and keeps the uncertainty (124.407869ms)
+✔ memory §41.11 (CF-1) an admitting core decision references both sides and keeps the uncertainty (103.208315ms)
+✔ memory §41.11 (CF-1) an admitting both decision references both sides and keeps the uncertainty (110.792365ms)
+✔ memory §41.12 (CF-1) a Core admission keeps an integrity mismatch separate from the reference fingerprint (118.854013ms)
+✔ memory §41.17 (CF-1) an older restored copy reports stale access; the canonical record is unaltered (124.78992ms)
+✔ memory §41.19 (CF-1) a deletion request after core admission keeps the record and an independent copy (116.535088ms)
+✔ memory §41.19 (CF-1) a deletion request after registry admission keeps the record and an independent copy (60.614257ms)
+✔ PGlite §41.11 (CF-1) an admitting registry decision references both sides and keeps the uncertainty (3210.401434ms)
+✔ PGlite §41.11 (CF-1) an admitting core decision references both sides and keeps the uncertainty (2741.242542ms)
+✔ PGlite §41.11 (CF-1) an admitting both decision references both sides and keeps the uncertainty (3058.276961ms)
+✔ PGlite §41.12 (CF-1) a Core admission keeps an integrity mismatch separate from the reference fingerprint (3075.257672ms)
+✔ PGlite §41.17 (CF-1) an older restored copy reports stale access; the canonical record is unaltered (2687.351454ms)
+✔ PGlite §41.19 (CF-1) a deletion request after core admission keeps the record and an independent copy (2813.714872ms)
+✔ PGlite §41.19 (CF-1) a deletion request after registry admission keeps the record and an independent copy (2312.445533ms)
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+
+=== test/admission-r7-held.test.mjs --test-name-pattern=HO-1, with the updated HO-1 assertion (guesses now held as own entries) ===
+✖ memory HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (113.618246ms)
+✖ memory HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (31.302922ms)
+✖ memory HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (29.344072ms)
+✖ memory HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (29.963258ms)
+✖ memory HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (46.929396ms)
+✔ memory HO-1 control: grant and schema errors stay distinct on an occupied reference (5.202681ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (pending) gets the free-reference replies (1891.49431ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (sealed) gets the free-reference replies (1317.133438ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (refused) gets the free-reference replies (1312.297035ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (rejected) gets the free-reference replies (1290.804611ms)
+✖ PGlite HO-1 another actor guessing an occupied held reference (withdrawn) gets the free-reference replies (1525.195137ms)
+✔ PGlite HO-1 control: grant and schema errors stay distinct on an occupied reference (744.579284ms)
+ℹ tests 12
+ℹ pass 2
+ℹ fail 10
+ℹ tests 12
+ℹ pass 2
+ℹ fail 10
+
+=== failure details (r8 suite, first of each) ===
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later leap second row; the old fallback stays blocked (81.779419ms)
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later space separator row; the old fallback stays blocked (35.833419ms)
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset hours only row; the old fallback stays blocked (40.745502ms)
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset without colon row; the old fallback stays blocked (45.11427ms)
+✖ memory r8 POL-1 an independent bad policy (another policy ID) does not suppress the earlier schedule either (19.411502ms)
+✖ memory r8 POL-1 a bad Core row: the Core schedule activates, the Core fallback stays blocked, the other collection works (27.339307ms)
+✖ memory r8 POL-1 a second bad row after the schedule took effect blocks it from then on (15.280726ms)
+✖ memory r8 POL-1 a legacy store whose decisions used the schedule exports; restore still refuses the unsupported time (14.108155ms)
+✖ memory r8 COLL-1 another actor's request under an occupied reference (same collection) is kept, listed and publishable as its own entry (8.498849ms)
+✖ memory r8 COLL-1 another actor's request under an occupied reference (Core) is kept, listed and publishable as its own entry (6.163483ms)
+✖ memory r8 COLL-1 a withdrawal under an occupied reference applies to the actor's held copies, as on a free reference (21.070749ms)
+✖ memory r8 COLL-1 the actor's own withdrawal closes their entry beside another's; a curator can reject it (6.645172ms)
+✖ memory r8 COLL-1 listHeld pages through entries beside an owner's by held reference (6.980182ms)
+✖ memory r8 COLL-1 a committed curator retry marks the actor's entry beside another's published (HO-2) (6.842596ms)
+✖ memory r8 COLL-1 HO-4 a withdrawal beside another's entry writes the same entries in every private state (90.821301ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later leap second row; the old fallback stays blocked (1775.488803ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later space separator row; the old fallback stays blocked (1533.868793ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset hours only row; the old fallback stays blocked (1490.44245ms)
+✖ PGlite r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset without colon row; the old fallback stays blocked (1265.245164ms)
+✖ PGlite r8 POL-1 an independent bad policy (another policy ID) does not suppress the earlier schedule either (1168.134691ms)
+✖ PGlite r8 POL-1 a bad Core row: the Core schedule activates, the Core fallback stays blocked, the other collection works (1166.607007ms)
+✖ PGlite r8 POL-1 a second bad row after the schedule took effect blocks it from then on (990.373564ms)
+✖ PGlite r8 POL-1 a legacy store whose decisions used the schedule exports; restore still refuses the unsupported time (1033.780255ms)
+--
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later leap second row; the old fallback stays blocked (81.779419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      '1 ms after': {
+        base: 'stale-revision',
+  +     scheduled: 'stale-revision',
+  +     selected: '-/2026.1',
+  -     scheduled: 'succeeded',
+  -     selected: '2026.scheduled/2026.1',
+        unaffected: 'succeeded'
+--
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later space separator row; the old fallback stays blocked (35.833419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      '1 ms after': {
+        base: 'stale-revision',
+  +     scheduled: 'stale-revision',
+  +     selected: '-/2026.1',
+  -     scheduled: 'succeeded',
+  -     selected: '2026.scheduled/2026.1',
+        unaffected: 'succeeded'
+--
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset hours only row; the old fallback stays blocked (40.745502ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      '1 ms after': {
+        base: 'stale-revision',
+  +     scheduled: 'stale-revision',
+  +     selected: '-/2026.1',
+  -     scheduled: 'succeeded',
+  -     selected: '2026.scheduled/2026.1',
+        unaffected: 'succeeded'
+--
+✖ memory r8 POL-1 an earlier valid schedule takes effect at its time despite a later offset without colon row; the old fallback stays blocked (45.11427ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      '1 ms after': {
+        base: 'stale-revision',
+  +     scheduled: 'stale-revision',
+  +     selected: '-/2026.1',
+  -     scheduled: 'succeeded',
+  -     selected: '2026.scheduled/2026.1',
+        unaffected: 'succeeded'
+--
+✖ memory r8 POL-1 an independent bad policy (another policy ID) does not suppress the earlier schedule either (19.411502ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'succeeded',
+      'stale-revision',
+  +   'stale-revision'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/before-r8/test/support/admission/r8-policy-held.mjs:168:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+--
+✖ memory r8 POL-1 a bad Core row: the Core schedule activates, the Core fallback stays blocked, the other collection works (27.339307ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '-/2026.1',
+  -   '2026.scheduled/2026.1',
+  -   'succeeded',
+      'stale-revision',
+  +   'stale-revision',
+      'succeeded'
+    ]
+  
+--
+✖ memory r8 POL-1 a second bad row after the schedule took effect blocks it from then on (15.280726ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'stale-revision'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/before-r8/test/support/admission/r8-policy-held.mjs:196:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stale-revision',
+--
+✖ memory r8 POL-1 a legacy store whose decisions used the schedule exports; restore still refuses the unsupported time (14.108155ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'stale-revision'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/before-r8/test/support/admission/r8-policy-held.mjs:220:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stale-revision',
+--
+✖ memory r8 COLL-1 another actor's request under an occupied reference (same collection) is kept, listed and publishable as its own entry (8.498849ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   heldRef: undefined,
+  +   kind: undefined,
+  +   record: undefined,
+  +   state: undefined
+  -   heldRef: 'shared/7d63d4b01e208bbd1ddc32ce1157f0e54243883baa2c08d7e3f08945bf1e4785',
+  -   kind: 'submit',
+  -   record: {
+  -     candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000020200',
+--

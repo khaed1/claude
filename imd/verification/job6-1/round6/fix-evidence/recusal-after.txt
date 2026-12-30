@@ -1,0 +1,144 @@
+# RL-3-R after fix on r6-recusal (base 1ab6b93 + working tree); Wed Dec 30 16:06:43 UTC 2026
+=== test/admission-r8-recusal.test.mjs
+exit 0
+ℹ tests 50
+ℹ pass 50
+ℹ fail 0
+=== test/admission-archive.test.mjs
+exit 0
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+=== test/admission-atomicity.test.mjs
+exit 1
+✖ test/admission-atomicity.test.mjs (38772.430722ms)
+ℹ tests 56
+ℹ pass 55
+ℹ fail 1
+✖ test/admission-atomicity.test.mjs (38772.430722ms)
+=== test/admission-curation.test.mjs
+exit 0
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+=== test/admission-current.test.mjs
+exit 0
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+=== test/admission-discovery.test.mjs
+exit 0
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+=== test/admission-gap-policy.test.mjs
+(admission-atomicity.test.mjs stopped by me: not recusal-specific, uses >4 GB; list narrowed to files whose own suite mentions recusals, plus outcomes/authz)
+=== test/admission-r6-recusal.test.mjs
+exit 0
+ℹ tests 44
+ℹ pass 44
+ℹ fail 0
+=== test/admission-r7-recusal.test.mjs
+exit 0
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+=== test/admission-r5-recusal.test.mjs
+exit 0
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+=== test/admission-r2-recusal.test.mjs
+exit 0
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+=== test/admission-r3-decisions.test.mjs
+exit 0
+ℹ tests 32
+ℹ pass 32
+ℹ fail 0
+=== test/admission-r4-governance.test.mjs
+exit 0
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+=== test/admission-r7-held.test.mjs
+exit 0
+ℹ tests 33
+ℹ pass 33
+ℹ fail 0
+=== test/admission-outcomes.test.mjs
+exit 0
+ℹ tests 46
+ℹ pass 46
+ℹ fail 0
+=== test/admission-authz.test.mjs
+exit 0
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+=== test/admission-curation.test.mjs
+exit 0
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+=== test/admission-current.test.mjs
+exit 0
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+=== test/admission-history.test.mjs
+exit 0
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0
+=== test/admission-records.test.mjs
+exit 0
+ℹ tests 27
+ℹ pass 27
+ℹ fail 0
+=== test/admission-discovery.test.mjs
+exit 0
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+=== test/admission-gap-policy.test.mjs
+exit 0
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+=== test/admission-gates.test.mjs
+exit 0
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+=== test/admission-private.test.mjs
+exit 0
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+=== test/admission-store.test.mjs
+exit 0
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+DONE
+
+# Rerun after final rebuild (Note type moved above the recusalIndex doc comment; no logic change); Wed Dec 30 16:13:51 UTC 2026
+=== test/admission-r8-recusal.test.mjs
+ℹ tests 50
+ℹ pass 50
+ℹ fail 0
+=== test/admission-r7-recusal.test.mjs
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+=== test/admission-r6-recusal.test.mjs
+ℹ tests 44
+ℹ pass 44
+ℹ fail 0
+=== test/admission-atomicity.test.mjs (rerun alone, after final build)
+ℹ tests 60
+ℹ pass 60
+ℹ fail 0

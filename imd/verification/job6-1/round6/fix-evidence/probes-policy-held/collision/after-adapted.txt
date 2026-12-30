@@ -1,0 +1,43 @@
+openMemory
+submit free B/shared/held digestOnly=false publish B=succeeded A=- status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=B/fresh/held,B/shared/published
+submit occupied A/shared/held,B/shared/held digestOnly=true publish B=succeeded A=conflict/operation-ref-reused status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=A/shared/held,B/fresh/held,B/shared/published
+submit B end states equal: B/fresh/held,B/shared/published
+reply examples [{"status":"denied","operationRef":"shared","error":{"code":"denied","message":"Admission operation failed"}},{"status":"invalid","operationRef":"shared","error":{"code":"invalid-record","message":"Admission operation failed"}},{"status":"unknown"},{"status":"received","operationRef":"shared"},{"status":"received","operationRef":"shared"},{"status":"conflict","operationRef":"shared","error":{"code":"operation-ref-reused","message":"Admission operation failed"}}]
+submit equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+seal free B/shared/held digestOnly=false publish B=succeeded A=- status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=B/fresh/held,B/shared/published
+seal occupied A/shared/held,B/shared/held digestOnly=true publish B=succeeded A=conflict/operation-ref-reused status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=A/shared/held,B/fresh/held,B/shared/published
+seal B end states equal: B/fresh/held,B/shared/published
+seal equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+review free B/shared/held digestOnly=false B curator reject=succeeded retry=received end=B/shared/rejected
+review occupied A/shared/held,B/shared/held digestOnly=true B curator reject=succeeded retry=received end=A/shared/held,B/shared/rejected
+review B end states equal: B/shared/rejected
+review equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+withdraw free B/shared/applied,B/target/withdrawn digestOnly=false target publish=invalid/invalid-request publicB=false retry=received end=B/shared/applied,B/target/withdrawn
+withdraw occupied A/shared/held,B/shared/applied,B/target/withdrawn digestOnly=true target publish=invalid/invalid-request publicB=false retry=received end=A/shared/held,B/shared/applied,B/target/withdrawn
+withdraw B end states equal: B/shared/applied,B/target/withdrawn
+withdraw equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+follow free B/shared/held digestOnly=false withdraw after submit end=B/followup/applied,B/shared/withdrawn
+follow occupied A/shared/held,B/shared/held digestOnly=true withdraw after submit end=A/shared/held,B/followup/applied,B/shared/withdrawn
+follow B end states equal: B/followup/applied,B/shared/withdrawn
+follow equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied received received unknown received
+openPgliteStore
+submit free B/shared/held digestOnly=false publish B=succeeded A=- status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=B/fresh/held,B/shared/published
+submit occupied A/shared/held,B/shared/held digestOnly=true publish B=succeeded A=conflict/operation-ref-reused status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=A/shared/held,B/fresh/held,B/shared/published
+submit B end states equal: B/fresh/held,B/shared/published
+submit equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+seal free B/shared/held digestOnly=false publish B=succeeded A=- status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=B/fresh/held,B/shared/published
+seal occupied A/shared/held,B/shared/held digestOnly=true publish B=succeeded A=conflict/operation-ref-reused status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=A/shared/held,B/fresh/held,B/shared/published
+seal B end states equal: B/fresh/held,B/shared/published
+seal equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+review free B/shared/held digestOnly=false B curator reject=succeeded retry=received end=B/shared/rejected
+review occupied A/shared/held,B/shared/held digestOnly=true B curator reject=succeeded retry=received end=A/shared/held,B/shared/rejected
+review B end states equal: B/shared/rejected
+review equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+withdraw free B/shared/applied,B/target/withdrawn digestOnly=false target publish=invalid/invalid-request publicB=false retry=received end=B/shared/applied,B/target/withdrawn
+withdraw occupied A/shared/held,B/shared/applied,B/target/withdrawn digestOnly=true target publish=invalid/invalid-request publicB=false retry=received end=A/shared/held,B/shared/applied,B/target/withdrawn
+withdraw B end states equal: B/shared/applied,B/target/withdrawn
+withdraw equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied
+follow free B/shared/held digestOnly=false withdraw after submit end=B/followup/applied,B/shared/withdrawn
+follow occupied A/shared/held,B/shared/held digestOnly=true withdraw after submit end=A/shared/held,B/followup/applied,B/shared/withdrawn
+follow B end states equal: B/followup/applied,B/shared/withdrawn
+follow equal full replies denied/denied invalid/invalid-record unknown received received conflict/operation-ref-reused conflict/operation-ref-reused conflict/operation-ref-reused received unknown denied/denied denied/denied denied/denied denied/denied denied/denied denied/denied received received unknown received

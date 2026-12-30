@@ -1,0 +1,53 @@
+R4 bareOld core succeeded succeeded 2/1/2 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed
+R4 none core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R4 dangling core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 complete core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R5 direct core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R5 dissent core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R5 review core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R5 none core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 dangling core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 opaque core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 prose core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 emptyReview core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 otherRun core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 mixedId core invalid-record invalid-record 0/0/0 absent retry=succeeded
+R5 submitter core denied denied 0/0/0 absent retry=succeeded
+R5 outsider core denied denied 0/0/0 absent retry=succeeded
+R5 misbound core denied denied 0/0/0 absent retry=succeeded
+R4 complete core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R4 direct core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R4 dissent core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R4 review core succeeded succeeded 2/1/2 current/allowed export=ok import5=succeeded equal
+R4 opaque core succeeded succeeded 2/1/2 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed linked=ok old-current=false new-current=true export5=archive-invalid
+R4 prose core succeeded succeeded 2/1/2 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed
+R4 emptyReview core succeeded succeeded 2/1/2 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed
+R4 otherRun core succeeded succeeded 2/1/2 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed
+R5 opaque both invalid-record invalid-record 0/0/0 absent retry=succeeded
+R4 opaque both succeeded succeeded 3/1/3 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed
+R5 opaque partial invalid-record invalid-record 0/0/0 absent retry=succeeded
+R4 opaque partial succeeded succeeded 2/1/2 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed
+R5 opaque superseded invalid-record invalid-record 0/0/0 absent retry=succeeded
+R4 opaque superseded succeeded succeeded 2/1/2 current/allowed export=ok import5=archive-invalid empty import4=ok export5=archive-invalid/no-file replayed
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"code":"invalid-record","message":"Admission operation failed"}
++ actual - expected
+
++ 'invalid-record'
+- 'succeeded'
+
+    at test (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/[eval1]:95:9)
+    at async file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/[eval1]:174:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'invalid-record',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0
+exit=1

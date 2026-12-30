@@ -1,0 +1,71 @@
+openMemory
+submit free B/shared/held digestOnly=false publish B=succeeded A=- status=succeeded/submitter-1 B retry=received changed=conflict fresh=received/conflict/stale-revision end=B/fresh/held,B/shared/published
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ {
++   candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000022100',
++   collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000001',
++   disclosure: {
++     classification: 'public'
++   },
++   evidence: [],
++   openQuestions: [
++     'Who published it?'
++   ],
++   proposedClasses: [
++     'core',
++     'historical-registry'
++   ],
++   proposedScope: 'Scope B',
++   recordType: 'archive-candidate',
++   revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000022104',
++   schemaVersion: '1',
++   subject: {
++     description: 'Object 22',
++     kind: 'unresolved'
++   },
++   submittedAt: '2026-03-01T10:00:00.000Z',
++   submittedBy: {
++     action: 'admission.submit',
++     actorId: 'submitter-1',
++     basis: 'Collection charter section 2.',
++     capabilityId: 'grant-1-admission.submit'
++   }
++ }
+- undefined
+
+    at run (file:///tmp/claude-0/s/737402252396/scratchpad/j61/evidence6/probes-policy-held/src/collision/collision.mjs:63:12)
+    at async file:///tmp/claude-0/s/737402252396/scratchpad/j61/evidence6/probes-policy-held/src/collision/collision.mjs:108:50 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    candidateId: 'urn:tessera:archive-candidate:00000000-0000-4000-8000-000000022100',
+    collectionId: 'urn:tessera:collection:00000000-0000-4000-8000-000000000001',
+    disclosure: { classification: 'public' },
+    evidence: [],
+    openQuestions: [ 'Who published it?' ],
+    proposedClasses: [ 'core', 'historical-registry' ],
+    proposedScope: 'Scope B',
+    recordType: 'archive-candidate',
+    revisionId: 'urn:tessera:revision:00000000-0000-4000-8000-000000022104',
+    schemaVersion: '1',
+    subject: { description: 'Object 22', kind: 'unresolved' },
+    submittedAt: '2026-03-01T10:00:00.000Z',
+    submittedBy: {
+      action: 'admission.submit',
+      actorId: 'submitter-1',
+      basis: 'Collection charter section 2.',
+      capabilityId: 'grant-1-admission.submit'
+    }
+  },
+  expected: undefined,
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0

@@ -1,0 +1,27 @@
+openMemory
+portfolio 1 decisions 0 scoreValid false
+fileStates 5 retainedTrue false
+transformationShape true
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"code":"invalid-record","message":"Admission operation failed"}
++ actual - expected
+
++ 'invalid'
+- 'succeeded'
+
+    at put (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/[eval1]:19:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/[eval1]:85:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'invalid',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0
+exit=1

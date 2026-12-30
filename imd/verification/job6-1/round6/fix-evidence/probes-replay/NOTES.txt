@@ -1,0 +1,33 @@
+IMD Job 6.3 probes rerun on r6-replay (after the RP-1..RP-6 / RMA fix).
+Originals copied unchanged to src/<name>.mjs; adapted copies are src/<name>.adapted.mjs
+(every adaptation is marked "(adapted ...)" in the file). Run from the worktree root:
+  node --input-type=module - [arg] < probe.mjs
+
+public-links-source.asis.txt     original: exits 1 at its own pin (HEAD must be 1ab6b93, clean src). Expected.
+public-links-source.adapted.txt  pins removed; source groups now: submitter 4 defs, intake 11, findings 5,
+                                 embedded 3 (counts grew: replay now calls the shared guards). exit 0.
+public-links-runtime.asis.*.txt  original: everything up to public-links-7 unchanged (peer revision denied,
+                                 dangling text/operationRef refused, valid text accepted); then
+                                 "decide public-links-8: invalid-record" where it expected succeeded:
+                                 that Registry decision has no assessment basis (RMA, intended change).
+public-links-runtime.adapted.*.txt  decision 8 pins the assessment made at step 7: all steps as in 6.3
+                                 (uncited/foreign Finding invalid, valid decision succeeds), import
+                                 succeeded, re-export identical, memory and PGlite.
+curation-parity.asis.txt         original grep rows R1,R2,R4,R5 now print "live: -" because the live
+                                 inline checks moved into shared functions (adviceFitsPolicy,
+                                 citedReviewMatches, allowanceStated); R3 greps the replay for
+                                 "assessment.policy", which the new code spells "cited.policy". Runtime
+                                 part unchanged: restriction=succeeded, own allowance=invalid-record,
+                                 lifted=stale-revision, round trip identical.
+curation-parity.adapted.txt      regexes point at the shared call sites: live-only rules: 0 (was 8).
+records-check.asis.txt           original: registry 1 (opaque evidence only) is now refused at decide
+                                 (RMA, intended), so the probe stops there.
+records-check.adapted.txt        both Registry decisions cite an assessment: "registry 1 evidence 1 0 0"
+                                 and "registry 2 evidence 1 0 0" (was "1 evidence 0 0 0"); rest unchanged.
+basis.asis.txt                   all Core lines as in 6.3; stops at "R5 opaque registry": now
+                                 invalid-record where it expected succeeded (RMA, intended).
+basis.adapted.txt                expects that: "R5 opaque registry invalid-record ... retry=succeeded";
+                                 "R4 opaque registry succeeded ... import5=archive-invalid empty
+                                 import4=ok export5=archive-invalid": a bare Registry decision written
+                                 by the round-4 build is refused on import, exactly as CC-4 already
+                                 does for Core. reopen lines unchanged.

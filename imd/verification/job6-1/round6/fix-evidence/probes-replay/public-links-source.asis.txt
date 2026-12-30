@@ -1,0 +1,364 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'diff --git a/docs/persistence/README.md b/docs/persistence/README.md\n' +
++   'index 8fcc052..151eca0 100644\n' +
++   '--- a/docs/persistence/README.md\n' +
++   '+++ b/docs/persistence/README.md\n' +
++   '@@ -228,12 +228,14 @@ and rolls back as a whole:\n' +
++   ' | `getArchiveRecord(id, options)` | GetArchiveRecord | none, public |\n' +
++   ' \n' +
++   ' **Curation rules** (IMD final review; restore replays each). A decision that\n' +
++   '-admits to Core (`core`, `both`, `partial`, or a supersession into one of them)\n' +
++   '-identifies a documented assessment: it cites an admission assessment (whatever\n' +
++   '-that assessment concluded), a review that cites one, or, as evidence, a\n' +
++   '-published completeness assessment of a manifest part of its pinned intake. A\n' +
++   '-rationale with only an opaque evidence ID is refused with `invalid-record`\n' +
++   '-(CC-4). A positive eligibility outcome needs at least one `met` criterion and\n' +
++   '+admits to Core or to the Historical Registry (`core`, `registry`, `both`,\n' +
++   '+`partial`, or a supersession into one of them) identifies a documented\n' +
++   '+assessment: it cites an admission assessment (whatever that assessment\n' +
++   '+concluded), a review that cites one, or, as evidence, a published completeness\n' +
++   '+assessment of a manifest part of its pinned intake (a Registry candidate without\n' +
++   '+an intake has only the first two). A rationale with only an opaque evidence ID\n' +
++   '+is refused with `invalid-record` (CC-4, review 6.3 RMA); declined and deferred\n' +
++   '+outcomes keep the plain evidence rule. A positive eligibility outcome needs at least one `met` criterion and\n' +
++   ' names only classes the assessment considered (CC-3). A `reaffirms` prior keeps\n' +
++   ' the prior effective outcome; a change is a supersession, correction or\n' +
++   " reconsideration (CC-6). While a candidate's latest decision holds archive\n" +
++   "@@ -429,6 +431,24 @@ operation's `committedAt`, whatever the importing clock, and `publishedBy`,\n" +
++   " `assessedBy` and `recordedBy` must name its operation's actor, as the live\n" +
++   ' operations require. Otherwise the import is `archive-invalid`.\n' +
++   ' \n' +
++   '+**Restore replays the other live write rules too (review 6.3, RP-1 to RP-6).**\n' +
++   '+An archive cannot hold a history that the live operations would have refused,\n' +
++   '+whoever wrote it. Each operation is checked against the ledger before it, with\n' +
++   '+the same rule functions as the writer: a candidate revision names the\n' +
++   "+candidate's submitter; assessments and reviews consider only classes their\n" +
++   '+policy offers and evaluate only its criterion clauses, a review cites\n' +
++   '+assessments made under the policy in effect, and a decision cites reviews of its\n' +
++   "+own candidate revision and policy; identifiers embedded in an operation's\n" +
++   '+`operationRef` or records, in any letter case, name stored Findings and existing\n' +
++   '+revisions; an allowance does not rest on a lone link or bare "public" wording;\n' +
++   '+and an `access-change` trigger follows the CC-7 rule above (over a prior that\n' +
++   '+is not Core, the head of its own scope). Wherever a write reads a pinned intake\n' +
++   "+(a candidate's, any decision's, a Core record's), restore re-reads it as public\n" +
++   '+evidence, and a decision cites only public Findings of that intake, each\n' +
++   '+published observation among them. Sealed and withheld Findings are not in an archive, so\n' +
++   '+their checks stay with the writer. A breach is `archive-invalid` and nothing is\n' +
++   '+written.\n' +
++   '+\n' +
++   ' **Introduced identities (review 4, HR-1, HR-2).** The sealed-text comparison\n' +
++   " also covers the operation's actor and grant, which every receipt and event\n" +
++   ' carries, and the UUID of each identity a record creates (its revision, and its\n' +
++   'diff --git a/src/admission/current.ts b/src/admission/current.ts\n' +
++   'index 43c507d..8ec70d8 100644\n' +
++   '--- a/src/admission/current.ts\n' +
++   '+++ b/src/admission/current.ts\n' +
++   '@@ -437,6 +437,31 @@ export function entryAccess() {\n' +
++   '   return { observe, head, allowed };\n' +
++   ' }\n' +
++   ' \n' +
++   '+/**\n' +
++   '+ * Which determinations are in effect (CC-7). The reader and restore replay\n' +
++   '+ * (RP-6) build it from their own scope, entry and chain indexes.\n' +
++   '+ */\n' +
++   '+export function accessGovernance(scopes: ReturnType<typeof accessScopes>, entryHeads: ReturnType<typeof entryAccess>,\n' +
++   '+  latestAccess: (collectionId: string, scope: ArtifactScope) => AccessDeterminationRecord | null | undefined) {\n' +
++   '+  /** Whether a determination still governs any entry, or heads its chain when entries are unknown. */\n' +
++   '+  function governs(record: AccessDeterminationRecord): boolean {\n' +
++   '+    const covered = scopes.entries(record.scope);\n' +
++   '+    if (covered === undefined) return latestAccess(record.collectionId, record.scope)?.revisionId === record.revisionId;\n' +
++   '+    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
++   '+  }\n' +
++   '+\n' +
++   '+  /** Whether a determination is in effect for at least one entry of `scope` (CC-7).\n' +
++   "+   * Without resolvable entries, whether it heads that exact scope's chain. */\n" +
++   '+  function governsWithin(record: AccessDeterminationRecord, scope: ArtifactScope): boolean {\n' +
++   '+    const covered = scopes.entries(scope);\n' +
++   '+    if (covered === undefined) {\n' +
++   '+      return sameArtifactScope(record.scope, scope) && latestAccess(record.collectionId, scope)?.revisionId === record.revisionId;\n' +
++   '+    }\n' +
++   '+    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
++   '+  }\n' +
++   '+  return { governs, governsWithin };\n' +
++   '+}\n' +
++   '+\n' +
++   ' function stale(): never {\n' +
++   '   throw new PersistenceError("stale-revision", "Admission reference does not match current state");\n' +
++   ' }\n' +
++   '@@ -616,22 +641,7 @@ export async function readAdmissionCurrent(reader: Reader, asOf: string | number\n' +
++   '     return { exact, effective, restrictions, allowed };\n' +
++   '   }\n' +
++   ' \n' +
++   '-  /** Whether a determination still governs any entry, or heads its chain when entries are unknown. */\n' +
++   '-  function governs(record: AccessDeterminationRecord): boolean {\n' +
++   '-    const covered = scopes.entries(record.scope);\n' +
++   '-    if (covered === undefined) return latestAccess(record.collectionId, record.scope)?.revisionId === record.revisionId;\n' +
++   '-    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
++   '-  }\n' +
++   '-\n' +
++   '-  /** Whether a determination is in effect for at least one entry of `scope` (CC-7).\n' +
++   "-   * Without resolvable entries, whether it heads that exact scope's chain. */\n" +
++   '-  function governsWithin(record: AccessDeterminationRecord, scope: ArtifactScope): boolean {\n' +
++   '-    const covered = scopes.entries(scope);\n' +
++   '-    if (covered === undefined) {\n' +
++   '-      return sameArtifactScope(record.scope, scope) && latestAccess(record.collectionId, scope)?.revisionId === record.revisionId;\n' +
++   '-    }\n' +
++   '-    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
++   '-  }\n' +
++   '+  const { governs, governsWithin } = accessGovernance(scopes, entryHeads, latestAccess);\n' +
++   ' \n' +
++   "   /** The archive records of the candidate's latest decision that created any. */\n" +
++   '   function latestArchives(collectionId: string, candidateId: string): readonly ArchivePin[] {\n' +
++   'diff --git a/src/admission/gates.ts b/src/admission/gates.ts\n' +
++   'index e318ac6..0999b88 100644\n' +
++   '--- a/src/admission/gates.ts\n' +
++   '+++ b/src/admission/gates.ts\n' +
++   '@@ -66,6 +66,40 @@ function coversIntake(scope: ArtifactScope, exclusions: readonly ExcludedEntry[]\n' +
++   '   return remaining.size === 0;\n' +
++   ' }\n' +
++   ' \n' +
++   '+/**\n' +
++   '+ * The public Finding rules of a decision on a candidate with an intake, which\n' +
++   '+ * restore replays for every outcome (RP-3): embedded Finding identifiers name\n' +
++   '+ * public Findings of the verified intake (and no `hidden` one or sealed\n' +
++   "+ * revision, which only the writer knows); each citation names such a Finding's\n" +
++   '+ * revision with its recorded coverage; and every published observation is cited.\n' +
++   '+ * Returns which rule fails first, or undefined.\n' +
++   '+ */\n' +
++   '+export function publicFindingIssue(decision: AdmissionDecisionRecord, findings: readonly AdmissionFinding[],\n' +
++   '+  requireObservations: boolean,\n' +
++   '+  hidden: { readonly findings: ReadonlySet<string>; readonly revisions: ReadonlySet<string> }\n' +
++   '+    = { findings: new Set(), revisions: new Set() }): "embedded" | "citation" | "observation" | undefined {\n' +
++   '+  const published = new Map<string, AdmissionFinding>(findings.map(f => [f.findingId, f]));\n' +
++   '+  // A sealed id must not be copied into the rationale or another text\n' +
++   '+  // field either. The caller still owns disclosure review of the prose.\n' +
++   '+  for (const [id, kind] of JSON.stringify(decision).matchAll(/urn:tessera:(finding|revision):[a-f0-9-]{36}/g)) {\n' +
++   '+    if (kind === "revision" ? hidden.revisions.has(id) : !published.has(id) || hidden.findings.has(id)) {\n' +
++   '+      return "embedded";\n' +
++   '+    }\n' +
++   '+  }\n' +
++   '+  const cited = new Map(decision.findings.map(f => [f.findingId, f]));\n' +
++   '+  for (const citation of cited.values()) {\n' +
++   '+    const finding = published.get(citation.findingId);\n' +
++   '+    if (!finding || finding.revisionId !== citation.findingRevisionId ||\n' +
++   '+        (citation.concern === "incomplete-coverage" && finding.kind !== "incomplete-coverage")) {\n' +
++   '+      return "citation";\n' +
++   '+    }\n' +
++   '+  }\n' +
++   '+  if (requireObservations && findings.some(f => f.kind === "observation" && !cited.has(f.findingId))) {\n' +
++   '+    return "observation";\n' +
++   '+  }\n' +
++   '+  return undefined;\n' +
++   '+}\n' +
++   '+\n' +
++   ' function checkFindings(input: AdmissionGateInput, core: CoreAdmission | undefined, refuse: Refuse): void {\n' +
++   '   const { decision, intake, privateFacts } = input;\n' +
++   '   const published = new Map<string, AdmissionFinding>(intake?.findings.map(f => [f.findingId, f]));\n' +
++   '@@ -77,22 +111,14 @@ function checkFindings(input: AdmissionGateInput, core: CoreAdmission | undefine\n' +
++   '     withheld.add(finding.findingId);\n' +
++   '     sealedRevisions.add(finding.findingRevisionId);\n' +
++   '   }\n' +
++   '-  const cited = new Map(decision.findings.map(f => [f.findingId, f]));\n' +
++   '-  // A sealed id must not be copied into the rationale or another text\n' +
++   '-  // field either. The caller still owns disclosure review of the prose.\n' +
++   '-  for (const [id, kind] of JSON.stringify(decision).matchAll(/urn:tessera:(finding|revision):[a-f0-9-]{36}/g)) {\n' +
++   '-    if (kind === "revision" ? sealedRevisions.has(id) : !published.has(id) || withheld.has(id)) {\n' +
++   '-      refuse("finding-reference", "Use only public Finding references.");\n' +
++   '-      return;\n' +
++   '-    }\n' +
++   '-  }\n' +
++   '-  for (const citation of cited.values()) {\n' +
++   '-  '... 33315 more characters
+- ''
+
+    at file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/[eval1]:7:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:223:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'diff --git a/docs/persistence/README.md b/docs/persistence/README.md\n' +
+    'index 8fcc052..151eca0 100644\n' +
+    '--- a/docs/persistence/README.md\n' +
+    '+++ b/docs/persistence/README.md\n' +
+    '@@ -228,12 +228,14 @@ and rolls back as a whole:\n' +
+    ' | `getArchiveRecord(id, options)` | GetArchiveRecord | none, public |\n' +
+    ' \n' +
+    ' **Curation rules** (IMD final review; restore replays each). A decision that\n' +
+    '-admits to Core (`core`, `both`, `partial`, or a supersession into one of them)\n' +
+    '-identifies a documented assessment: it cites an admission assessment (whatever\n' +
+    '-that assessment concluded), a review that cites one, or, as evidence, a\n' +
+    '-published completeness assessment of a manifest part of its pinned intake. A\n' +
+    '-rationale with only an opaque evidence ID is refused with `invalid-record`\n' +
+    '-(CC-4). A positive eligibility outcome needs at least one `met` criterion and\n' +
+    '+admits to Core or to the Historical Registry (`core`, `registry`, `both`,\n' +
+    '+`partial`, or a supersession into one of them) identifies a documented\n' +
+    '+assessment: it cites an admission assessment (whatever that assessment\n' +
+    '+concluded), a review that cites one, or, as evidence, a published completeness\n' +
+    '+assessment of a manifest part of its pinned intake (a Registry candidate without\n' +
+    '+an intake has only the first two). A rationale with only an opaque evidence ID\n' +
+    '+is refused with `invalid-record` (CC-4, review 6.3 RMA); declined and deferred\n' +
+    '+outcomes keep the plain evidence rule. A positive eligibility outcome needs at least one `met` criterion and\n' +
+    ' names only classes the assessment considered (CC-3). A `reaffirms` prior keeps\n' +
+    ' the prior effective outcome; a change is a supersession, correction or\n' +
+    " reconsideration (CC-6). While a candidate's latest decision holds archive\n" +
+    "@@ -429,6 +431,24 @@ operation's `committedAt`, whatever the importing clock, and `publishedBy`,\n" +
+    " `assessedBy` and `recordedBy` must name its operation's actor, as the live\n" +
+    ' operations require. Otherwise the import is `archive-invalid`.\n' +
+    ' \n' +
+    '+**Restore replays the other live write rules too (review 6.3, RP-1 to RP-6).**\n' +
+    '+An archive cannot hold a history that the live operations would have refused,\n' +
+    '+whoever wrote it. Each operation is checked against the ledger before it, with\n' +
+    '+the same rule functions as the writer: a candidate revision names the\n' +
+    "+candidate's submitter; assessments and reviews consider only classes their\n" +
+    '+policy offers and evaluate only its criterion clauses, a review cites\n' +
+    '+assessments made under the policy in effect, and a decision cites reviews of its\n' +
+    "+own candidate revision and policy; identifiers embedded in an operation's\n" +
+    '+`operationRef` or records, in any letter case, name stored Findings and existing\n' +
+    '+revisions; an allowance does not rest on a lone link or bare "public" wording;\n' +
+    '+and an `access-change` trigger follows the CC-7 rule above (over a prior that\n' +
+    '+is not Core, the head of its own scope). Wherever a write reads a pinned intake\n' +
+    "+(a candidate's, any decision's, a Core record's), restore re-reads it as public\n" +
+    '+evidence, and a decision cites only public Findings of that intake, each\n' +
+    '+published observation among them. Sealed and withheld Findings are not in an archive, so\n' +
+    '+their checks stay with the writer. A breach is `archive-invalid` and nothing is\n' +
+    '+written.\n' +
+    '+\n' +
+    ' **Introduced identities (review 4, HR-1, HR-2).** The sealed-text comparison\n' +
+    " also covers the operation's actor and grant, which every receipt and event\n" +
+    ' carries, and the UUID of each identity a record creates (its revision, and its\n' +
+    'diff --git a/src/admission/current.ts b/src/admission/current.ts\n' +
+    'index 43c507d..8ec70d8 100644\n' +
+    '--- a/src/admission/current.ts\n' +
+    '+++ b/src/admission/current.ts\n' +
+    '@@ -437,6 +437,31 @@ export function entryAccess() {\n' +
+    '   return { observe, head, allowed };\n' +
+    ' }\n' +
+    ' \n' +
+    '+/**\n' +
+    '+ * Which determinations are in effect (CC-7). The reader and restore replay\n' +
+    '+ * (RP-6) build it from their own scope, entry and chain indexes.\n' +
+    '+ */\n' +
+    '+export function accessGovernance(scopes: ReturnType<typeof accessScopes>, entryHeads: ReturnType<typeof entryAccess>,\n' +
+    '+  latestAccess: (collectionId: string, scope: ArtifactScope) => AccessDeterminationRecord | null | undefined) {\n' +
+    '+  /** Whether a determination still governs any entry, or heads its chain when entries are unknown. */\n' +
+    '+  function governs(record: AccessDeterminationRecord): boolean {\n' +
+    '+    const covered = scopes.entries(record.scope);\n' +
+    '+    if (covered === undefined) return latestAccess(record.collectionId, record.scope)?.revisionId === record.revisionId;\n' +
+    '+    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
+    '+  }\n' +
+    '+\n' +
+    '+  /** Whether a determination is in effect for at least one entry of `scope` (CC-7).\n' +
+    "+   * Without resolvable entries, whether it heads that exact scope's chain. */\n" +
+    '+  function governsWithin(record: AccessDeterminationRecord, scope: ArtifactScope): boolean {\n' +
+    '+    const covered = scopes.entries(scope);\n' +
+    '+    if (covered === undefined) {\n' +
+    '+      return sameArtifactScope(record.scope, scope) && latestAccess(record.collectionId, scope)?.revisionId === record.revisionId;\n' +
+    '+    }\n' +
+    '+    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
+    '+  }\n' +
+    '+  return { governs, governsWithin };\n' +
+    '+}\n' +
+    '+\n' +
+    ' function stale(): never {\n' +
+    '   throw new PersistenceError("stale-revision", "Admission reference does not match current state");\n' +
+    ' }\n' +
+    '@@ -616,22 +641,7 @@ export async function readAdmissionCurrent(reader: Reader, asOf: string | number\n' +
+    '     return { exact, effective, restrictions, allowed };\n' +
+    '   }\n' +
+    ' \n' +
+    '-  /** Whether a determination still governs any entry, or heads its chain when entries are unknown. */\n' +
+    '-  function governs(record: AccessDeterminationRecord): boolean {\n' +
+    '-    const covered = scopes.entries(record.scope);\n' +
+    '-    if (covered === undefined) return latestAccess(record.collectionId, record.scope)?.revisionId === record.revisionId;\n' +
+    '-    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
+    '-  }\n' +
+    '-\n' +
+    '-  /** Whether a determination is in effect for at least one entry of `scope` (CC-7).\n' +
+    "-   * Without resolvable entries, whether it heads that exact scope's chain. */\n" +
+    '-  function governsWithin(record: AccessDeterminationRecord, scope: ArtifactScope): boolean {\n' +
+    '-    const covered = scopes.entries(scope);\n' +
+    '-    if (covered === undefined) {\n' +
+    '-      return sameArtifactScope(record.scope, scope) && latestAccess(record.collectionId, scope)?.revisionId === record.revisionId;\n' +
+    '-    }\n' +
+    '-    return covered.some(entry => entryHeads.head(record.collectionId, entry)?.revisionId === record.revisionId);\n' +
+    '-  }\n' +
+    '+  const { governs, governsWithin } = accessGovernance(scopes, entryHeads, latestAccess);\n' +
+    ' \n' +
+    "   /** The archive records of the candidate's latest decision that created any. */\n" +
+    '   function latestArchives(collectionId: string, candidateId: string): readonly ArchivePin[] {\n' +
+    'diff --git a/src/admission/gates.ts b/src/admission/gates.ts\n' +
+    'index e318ac6..0999b88 100644\n' +
+    '--- a/src/admission/gates.ts\n' +
+    '+++ b/src/admission/gates.ts\n' +
+    '@@ -66,6 +66,40 @@ function coversIntake(scope: ArtifactScope, exclusions: readonly ExcludedEntry[]\n' +
+    '   return remaining.size === 0;\n' +
+    ' }\n' +
+    ' \n' +
+    '+/**\n' +
+    '+ * The public Finding rules of a decision on a candidate with an intake, which\n' +
+    '+ * restore replays for every outcome (RP-3): embedded Finding identifiers name\n' +
+    '+ * public Findings of the verified intake (and no `hidden` one or sealed\n' +
+    "+ * revision, which only the writer knows); each citation names such a Finding's\n" +
+    '+ * revision with its recorded coverage; and every published observation is cited.\n' +
+    '+ * Returns which rule fails first, or undefined.\n' +
+    '+ */\n' +
+    '+export function publicFindingIssue(decision: AdmissionDecisionRecord, findings: readonly AdmissionFinding[],\n' +
+    '+  requireObservations: boolean,\n' +
+    '+  hidden: { readonly findings: ReadonlySet<string>; readonly revisions: ReadonlySet<string> }\n' +
+    '+    = { findings: new Set(), revisions: new Set() }): "embedded" | "citation" | "observation" | undefined {\n' +
+    '+  const published = new Map<string, AdmissionFinding>(findings.map(f => [f.findingId, f]));\n' +
+    '+  // A sealed id must not be copied into the rationale or another text\n' +
+    '+  // field either. The caller still owns disclosure review of the prose.\n' +
+    '+  for (const [id, kind] of JSON.stringify(decision).matchAll(/urn:tessera:(finding|revision):[a-f0-9-]{36}/g)) {\n' +
+    '+    if (kind === "revision" ? hidden.revisions.has(id) : !published.has(id) || hidden.findings.has(id)) {\n' +
+    '+      return "embedded";\n' +
+    '+    }\n' +
+    '+  }\n' +
+    '+  const cited = new Map(decision.findings.map(f => [f.findingId, f]));\n' +
+    '+  for (const citation of cited.values()) {\n' +
+    '+    const finding = published.get(citation.findingId);\n' +
+    '+    if (!finding || finding.revisionId !== citation.findingRevisionId ||\n' +
+    '+        (citation.concern === "incomplete-coverage" && finding.kind !== "incomplete-coverage")) {\n' +
+    '+      return "citation";\n' +
+    '+    }\n' +
+    '+  }\n' +
+    '+  if (requireObservations && findings.some(f => f.kind === "observation" && !cited.has(f.findingId))) {\n' +
+    '+    return "observation";\n' +
+    '+  }\n' +
+    '+  return undefined;\n' +
+    '+}\n' +
+    '+\n' +
+    ' function checkFindings(input: AdmissionGateInput, core: CoreAdmission | undefined, refuse: Refuse): void {\n' +
+    '   const { decision, intake, privateFacts } = input;\n' +
+    '   const published = new Map<string, AdmissionFinding>(intake?.findings.map(f => [f.findingId, f]));\n' +
+    '@@ -77,22 +111,14 @@ function checkFindings(input: AdmissionGateInput, core: CoreAdmission | undefine\n' +
+    '     withheld.add(finding.findingId);\n' +
+    '     sealedRevisions.add(finding.findingRevisionId);\n' +
+    '   }\n' +
+    '-  const cited = new Map(decision.findings.map(f => [f.findingId, f]));\n' +
+    '-  // A sealed id must not be copied into the rationale or another text\n' +
+    '-  // field either. The caller still owns disclosure review of the prose.\n' +
+    '-  for (const [id, kind] of JSON.stringify(decision).matchAll(/urn:tessera:(finding|revision):[a-f0-9-]{36}/g)) {\n' +
+    '-    if (kind === "revision" ? sealedRevisions.has(id) : !published.has(id) || withheld.has(id)) {\n' +
+    '-      refuse("finding-reference", "Use only public Finding references.");\n' +
+    '-      return;\n' +
+    '-    }\n' +
+    '-  }\n' +
+    '-  for (const citation of cited.values()) {\n' +
+    '-  '... 33315 more characters,
+  expected: '',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.21.0
+exit=1

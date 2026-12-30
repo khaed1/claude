@@ -1,0 +1,574 @@
+# Before: src at unchanged 1ab6b93 (src/ stashed, rebuilt), with the final suite test/support/admission/r8-replay.mjs and the final test fixture changes; command: node --test test/admission-r8-replay.test.mjs
+# Controls expected to pass: RMA direct/review-backed/disagreeing bases; RMA declined and deferred (memory and PGlite).
+✖ memory RP-1 only the submitter revises a candidate, live and on restore (58.187007ms)
+✖ memory RP-2 an eligibility criterion must be a criterion clause, live and on restore (32.634013ms)
+✖ memory RP-2 advice names only classes the policy offers, live and on restore (28.234644ms)
+✖ memory RP-2 a review cites assessments under the policy in effect; a decision cites reviews under its own (67.829958ms)
+✖ memory RP-3 a Registry decision on an intake cites its public observations, live and on restore (183.581858ms)
+✖ memory RP-3 a declined decision on an intake follows the same Finding rule, live and on restore (46.787151ms)
+✖ memory RP-3 a decision on a candidate without intake cites and names no Finding, live and on restore (86.552351ms)
+✖ memory RP-4 embedded identifiers in records and operationRef resolve, any case, live and on restore (24.979187ms)
+✖ memory RP-5 an allowance does not rest on a lone link or bare public wording, live and on restore (78.03057ms)
+✖ memory RP-6 an access-change trigger must be in effect over the prior Core scope, live and on restore (152.181872ms)
+✖ memory RP-6 over a non-Core prior the trigger heads its own scope, live and on restore (106.854046ms)
+✖ memory RP-1 to RP-6 an edited valid archive is refused by replay at the edited operation (71.714369ms)
+✖ memory RMA registry and both decisions without an assessment basis are refused and write nothing (6.571855ms)
+✔ memory RMA direct, review-backed and disagreeing bases admit to the Registry and restore (61.907141ms)
+✔ memory RMA declined and deferred keep their evidence rule (21.539557ms)
+✖ memory RMA restore refuses a history whose Registry decision has no assessment basis (12.242183ms)
+✖ PGlite RP-1 only the submitter revises a candidate, live and on restore (2111.445928ms)
+✖ PGlite RP-2 an eligibility criterion must be a criterion clause, live and on restore (1996.625619ms)
+✖ PGlite RP-2 advice names only classes the policy offers, live and on restore (1891.61415ms)
+✖ PGlite RP-2 a review cites assessments under the policy in effect; a decision cites reviews under its own (2073.729282ms)
+✖ PGlite RP-3 a Registry decision on an intake cites its public observations, live and on restore (3058.170505ms)
+✖ PGlite RP-3 a declined decision on an intake follows the same Finding rule, live and on restore (1208.524344ms)
+✖ PGlite RP-3 a decision on a candidate without intake cites and names no Finding, live and on restore (2285.765681ms)
+✖ PGlite RP-4 embedded identifiers in records and operationRef resolve, any case, live and on restore (1633.590092ms)
+✖ PGlite RP-5 an allowance does not rest on a lone link or bare public wording, live and on restore (2068.09038ms)
+✖ PGlite RP-6 an access-change trigger must be in effect over the prior Core scope, live and on restore (2775.311867ms)
+✖ PGlite RP-6 over a non-Core prior the trigger heads its own scope, live and on restore (2610.692319ms)
+✖ PGlite RP-1 to RP-6 an edited valid archive is refused by replay at the edited operation (1383.512346ms)
+✖ PGlite RMA registry and both decisions without an assessment basis are refused and write nothing (1194.39777ms)
+✔ PGlite RMA direct, review-backed and disagreeing bases admit to the Registry and restore (1459.0612ms)
+✔ PGlite RMA declined and deferred keep their evidence rule (997.298494ms)
+✖ PGlite RMA restore refuses a history whose Registry decision has no assessment basis (973.181712ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 4
+ℹ fail 28
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31542.605968
+
+✖ failing tests:
+
+test at test/support/admission/r8-replay.mjs:169:3
+✖ memory RP-1 only the submitter revises a candidate, live and on restore (58.187007ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:182:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:188:3
+✖ memory RP-2 an eligibility criterion must be a criterion clause, live and on restore (32.634013ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:203:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:206:3
+✖ memory RP-2 advice names only classes the policy offers, live and on restore (28.234644ms)
+  AssertionError [ERR_ASSERTION]: admission-review
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:221:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:226:3
+✖ memory RP-2 a review cites assessments under the policy in effect; a decision cites reviews under its own (67.829958ms)
+  AssertionError [ERR_ASSERTION]: review
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:258:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:266:3
+✖ memory RP-3 a Registry decision on an intake cites its public observations, live and on restore (183.581858ms)
+  AssertionError [ERR_ASSERTION]: uncited
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:294:3
+✖ memory RP-3 a declined decision on an intake follows the same Finding rule, live and on restore (46.787151ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:302:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:309:3
+✖ memory RP-3 a decision on a candidate without intake cites and names no Finding, live and on restore (86.552351ms)
+  AssertionError [ERR_ASSERTION]: cited
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:332:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:339:3
+✖ memory RP-4 embedded identifiers in records and operationRef resolve, any case, live and on restore (24.979187ms)
+  AssertionError [ERR_ASSERTION]: dangling revision in prose
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:360:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:367:3
+✖ memory RP-5 an allowance does not rest on a lone link or bare public wording, live and on restore (78.03057ms)
+  AssertionError [ERR_ASSERTION]: https://example.org/licence
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:389:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:416:3
+✖ memory RP-6 an access-change trigger must be in effect over the prior Core scope, live and on restore (152.181872ms)
+  AssertionError [ERR_ASSERTION]: own allowance
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:429:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:438:3
+✖ memory RP-6 over a non-Core prior the trigger heads its own scope, live and on restore (106.854046ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:458:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:461:3
+✖ memory RP-1 to RP-6 an edited valid archive is refused by replay at the edited operation (71.714369ms)
+  AssertionError [ERR_ASSERTION]: RP-1
+  
+  null !== 'r8-6'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:478:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'r8-6',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:502:3
+✖ memory RMA registry and both decisions without an assessment basis are refused and write nothing (6.571855ms)
+  AssertionError [ERR_ASSERTION]: decide r8-3: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:81:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:506:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:576:3
+✖ memory RMA restore refuses a history whose Registry decision has no assessment basis (12.242183ms)
+  AssertionError [ERR_ASSERTION]: registry
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:585:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:169:3
+✖ PGlite RP-1 only the submitter revises a candidate, live and on restore (2111.445928ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:182:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:188:3
+✖ PGlite RP-2 an eligibility criterion must be a criterion clause, live and on restore (1996.625619ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:203:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:206:3
+✖ PGlite RP-2 advice names only classes the policy offers, live and on restore (1891.61415ms)
+  AssertionError [ERR_ASSERTION]: admission-review
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:221:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:226:3
+✖ PGlite RP-2 a review cites assessments under the policy in effect; a decision cites reviews under its own (2073.729282ms)
+  AssertionError [ERR_ASSERTION]: review
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:258:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:266:3
+✖ PGlite RP-3 a Registry decision on an intake cites its public observations, live and on restore (3058.170505ms)
+  AssertionError [ERR_ASSERTION]: uncited
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:290:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:294:3
+✖ PGlite RP-3 a declined decision on an intake follows the same Finding rule, live and on restore (1208.524344ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:302:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:309:3
+✖ PGlite RP-3 a decision on a candidate without intake cites and names no Finding, live and on restore (2285.765681ms)
+  AssertionError [ERR_ASSERTION]: cited
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:332:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:339:3
+✖ PGlite RP-4 embedded identifiers in records and operationRef resolve, any case, live and on restore (1633.590092ms)
+  AssertionError [ERR_ASSERTION]: dangling revision in prose
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:360:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:367:3
+✖ PGlite RP-5 an allowance does not rest on a lone link or bare public wording, live and on restore (2068.09038ms)
+  AssertionError [ERR_ASSERTION]: https://example.org/licence
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:389:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:416:3
+✖ PGlite RP-6 an access-change trigger must be in effect over the prior Core scope, live and on restore (2775.311867ms)
+  AssertionError [ERR_ASSERTION]: own allowance
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:429:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:438:3
+✖ PGlite RP-6 over a non-Core prior the trigger heads its own scope, live and on restore (2610.692319ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:458:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:461:3
+✖ PGlite RP-1 to RP-6 an edited valid archive is refused by replay at the edited operation (1383.512346ms)
+  AssertionError [ERR_ASSERTION]: RP-1
+  
+  null !== 'r8-6'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:478:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'r8-6',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:502:3
+✖ PGlite RMA registry and both decisions without an assessment basis are refused and write nothing (1194.39777ms)
+  AssertionError [ERR_ASSERTION]: decide r8-3: "succeeded"
+  + actual - expected
+  
+  + 'succeeded'
+  - 'invalid-record'
+  
+      at Object.call (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:81:12)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:506:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'invalid-record',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-replay.mjs:576:3
+✖ PGlite RMA restore refuses a history whose Registry decision has no assessment basis (973.181712ms)
+  AssertionError [ERR_ASSERTION]: registry
+  + actual - expected
+  
+  + undefined
+  - 'archive-invalid'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-replay/test/support/admission/r8-replay.mjs:585:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'archive-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,53 @@
+IMD Job 6.3 probes rerun for POL-1 and COLL-1 (plus CF-1 scope-check), repair round 6, branch r6-policy-held.
+src/ holds unmodified copies of the handed probes (legacy/, collision/, scope-check.mjs).
+
+legacy/ (POL-1)
+  Only the setup step was adapted: setup.sh (clone/download/build) was NOT run. In legacy-before/ and
+  legacy-after/ the probe's ./v4 and ./v5 are symlinks: v4 -> wt/r4 (round 4, built), v5 -> wt/r5-final
+  (1ab6b93, built) for "before", v5 -> wt/r6-policy-held (fixed build) for "after". legacy.mjs and
+  cases.sh are byte-identical to the handed copies. Each dir has cases-output.txt; db-*/used-* are the
+  PGlite stores the probe created (real round-4 histories written through authorized operations).
+  diff legacy-before/cases-output.txt legacy-after/cases-output.txt, changed lines:
+   - linked/independent legacy forms (leap, space, hour, compact, independent):
+       "at 1/-/2 scheduled stale-revision"  ->  "at 1/4/2 scheduled succeeded"
+       "after 1/-/2 scheduled stale-revision" -> "after 1/4/2 scheduled succeeded"
+     The valid schedule published before the bad row now activates at its time and +1 ms.
+     "before 1/-/2 base stale-revision" is UNCHANGED: the old fallback stays blocked.
+     Core (1) and third (2) selections and their decisions are unchanged (succeeded).
+     "repaired export succeeded 18/.. -> 22/.." only counts the two extra decisions that now succeed.
+   - "used" histories (space, compact; round 4 decided under the schedule):
+       "r5 export archive-invalid" -> "r5 export succeeded" + "same archive true"
+       "r5 import5 skipped"        -> "r5 import5 archive-invalid 0/0/0/0 -> 0/0/0/0" (import of an
+                                       archive holding an unsupported time is still refused, bounded)
+       "repaired export archive-invalid" -> "repaired export succeeded";
+       "repaired import5 skipped" -> "repaired import5 archive-invalid" (same bounded refusal).
+   - clean controls: identical.
+
+collision/ (COLL-1)
+  before-original.txt: handed collision.mjs on 1ab6b93 (cwd wt/r5-final), exit 0, shows the defect.
+  after-original.txt: handed collision.mjs on the fix, exit 1: it asserts the round-5 behaviour
+    (line `assert.deepEqual(rows.find(...)?.record, occupied?undefined:record)` - B's request NOT listed).
+  collision-adapted.mjs (+ collision-adapted.diff): the handed probe with only the lines marked ADAPTED
+    changed: (1) curator acts name B's entry by the heldRef its list item shows; (2) expectations that
+    encoded the defect (occupied ? X : S, publicB === occupied, owner/status from A, digest-only
+    listing) now require the free-reference outcome; (3) each run returns B's end states and the
+    free and occupied runs must match. The submitter reply sequences (assert.deepEqual(taken, free))
+    are unchanged and still equal.
+  after-adapted.txt: exit 0, memory and PGlite. Withdraw case, before vs after:
+    before: withdraw occupied A/shared/held,B/target/held ... target publish=succeeded publicB=true end=...B/target/published
+    after : withdraw occupied A/shared/held,B/shared/applied,B/target/withdrawn ... target publish=invalid/invalid-request publicB=false
+    and "withdraw B end states equal: B/shared/applied,B/target/withdrawn" (same as free).
+  "digestOnly=true" in the occupied lines now means heldOther returned B's digest, read from B's full
+  entry (the old digest-only row no longer exists for new requests).
+
+digest-only/ (compatibility, not an IMD probe)
+  digest-only.mjs writes a store with round 5 (1ab6b93): owner holds "shared", submitter-x sends under it
+  (round 5 keeps only a digest). Reopened with the fixed build: the digest-only row is not listed and
+  does not break listing, submitter-x's retry is still "received" and a different request is still
+  "operation-ref-reused", the owner's entry still publishes. Output in output.txt (exit 0).
+
+scope-check-after.txt: handed scope-check.mjs on the fix, exit 0 (the original §41 tests are kept;
+  the CF-1 additions are separate tests in history.mjs).
+
+(The PGlite store directories the probes created, about 0.5 GB, were deleted after the runs; rerun
+cases.sh / digest-only.mjs to recreate them.)

@@ -1,0 +1,11 @@
+r5 policy succeeded
+r5 owner received
+r5 X received
+r5 list [["shared","submitter-2","held","-"]]
+fixed list [["shared","submitter-2","held","-"]]
+fixed X retry received
+fixed X other request conflict/operation-ref-reused
+fixed owner retry received
+fixed owner publish succeeded
+fixed X new reference received
+fixed list end [["fresh","submitter-x","held","-"],["shared","submitter-2","published","-"]]

@@ -1,0 +1,10 @@
+✔ memory a review recorded by a recused curator is refused live and on restore (58.787533ms)
+✔ PGlite a review recorded by a recused curator is refused live and on restore (1299.211692ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2038.111571

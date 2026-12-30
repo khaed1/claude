@@ -1,0 +1,581 @@
+# RL-3-R new suite on unchanged 1ab6b93 (src unchanged: yes); Wed Dec 30 16:05:44 UTC 2026
+✖ memory RL-3-R gate: a repeated disclosure on G leaves Z's designation from W unchanged (4.545818ms)
+✔ memory RL-3-R gate control: one recusal, repeated on G, does not reach Z (0.52552ms)
+✖ memory RL-3-R gate: per original, a designation for one conflict does not fill another (0.547632ms)
+✔ memory RL-3-R R1 none: B cannot admit T without a designated replacement (127.349119ms)
+✔ memory RL-3-R R1 plain review on G: B cannot admit T without a designated replacement (66.222361ms)
+✔ memory RL-3-R R1 disclosure on X1: B cannot admit T without a designated replacement (63.629341ms)
+✖ memory RL-3-R R1 disclosure on G: B cannot admit T without a designated replacement (48.78321ms)
+✖ memory RL-3-R R1 disclosure on G, restored: B cannot decline T (70.21679ms)
+✖ memory RL-3-R R1 Tessera Core, host B, disclosure on G: B cannot admit T (39.323864ms)
+✔ memory RL-3-R R1 Tessera Core, host B, plain review on G (control): B cannot admit T (36.680622ms)
+✖ memory RL-3-R R1 replay refuses an admission whose only replacement belonged to X1 (76.531629ms)
+✔ memory RL-3-R controls: A stays excluded; self-designation and restatement on T are denied (45.333838ms)
+✖ memory RL-3-R R1 after a disclosure on G, T keeps X2's own state for restatement (43.847745ms)
+✔ memory RL-3-R controls: a designation on X2 fills T; one on X1 does not (68.352744ms)
+✖ memory RL-3-R per original: T bound by both X1 and X2 needs both replacements (37.416331ms)
+✔ memory RL-3-R R2 plain review on G (control): C admits T (48.417681ms)
+✖ memory RL-3-R R2 B discloses A pending on G: C admits T (35.277533ms)
+✖ memory RL-3-R R2 restored: C declines T (60.156958ms)
+✔ memory RL-3-R R3 plain review (control) on G: C, designated on T, admits T (43.308302ms)
+✔ memory RL-3-R R3 plain review (control) on G, restored: C, designated on T, declines T (54.594523ms)
+✖ memory RL-3-R R3 B discloses A pending on G: C, designated on T, admits T (38.7806ms)
+✖ memory RL-3-R R3 B discloses A pending on G, restored: C, designated on T, declines T (51.788093ms)
+✖ memory RL-3-R R3 B designates D on G: C, designated on T, admits T (35.326941ms)
+✖ memory RL-3-R R3 B designates D on G, restored: C, designated on T, declines T (51.26766ms)
+✔ memory RL-3-R R3 control: a designation on G that saw T's designation replaces it on T (33.748752ms)
+✖ PGlite RL-3-R gate: a repeated disclosure on G leaves Z's designation from W unchanged (0.658658ms)
+✔ PGlite RL-3-R gate control: one recusal, repeated on G, does not reach Z (0.16527ms)
+✖ PGlite RL-3-R gate: per original, a designation for one conflict does not fill another (0.25484ms)
+✔ PGlite RL-3-R R1 none: B cannot admit T without a designated replacement (2016.546958ms)
+✔ PGlite RL-3-R R1 plain review on G: B cannot admit T without a designated replacement (1641.984569ms)
+✔ PGlite RL-3-R R1 disclosure on X1: B cannot admit T without a designated replacement (1684.607567ms)
+✖ PGlite RL-3-R R1 disclosure on G: B cannot admit T without a designated replacement (1444.323801ms)
+✖ PGlite RL-3-R R1 disclosure on G, restored: B cannot decline T (2382.211837ms)
+✖ PGlite RL-3-R R1 Tessera Core, host B, disclosure on G: B cannot admit T (1392.209283ms)
+✔ PGlite RL-3-R R1 Tessera Core, host B, plain review on G (control): B cannot admit T (1354.170631ms)
+✖ PGlite RL-3-R R1 replay refuses an admission whose only replacement belonged to X1 (2447.969953ms)
+✔ PGlite RL-3-R controls: A stays excluded; self-designation and restatement on T are denied (1505.979154ms)
+✖ PGlite RL-3-R R1 after a disclosure on G, T keeps X2's own state for restatement (1453.050476ms)
+✔ PGlite RL-3-R controls: a designation on X2 fills T; one on X1 does not (1836.377303ms)
+✖ PGlite RL-3-R per original: T bound by both X1 and X2 needs both replacements (1721.236507ms)
+✔ PGlite RL-3-R R2 plain review on G (control): C admits T (1684.46394ms)
+✖ PGlite RL-3-R R2 B discloses A pending on G: C admits T (1426.73279ms)
+✖ PGlite RL-3-R R2 restored: C declines T (2445.267682ms)
+✔ PGlite RL-3-R R3 plain review (control) on G: C, designated on T, admits T (1474.479371ms)
+✔ PGlite RL-3-R R3 plain review (control) on G, restored: C, designated on T, declines T (2320.926947ms)
+✖ PGlite RL-3-R R3 B discloses A pending on G: C, designated on T, admits T (1284.305331ms)
+✖ PGlite RL-3-R R3 B discloses A pending on G, restored: C, designated on T, declines T (2515.870077ms)
+✖ PGlite RL-3-R R3 B designates D on G: C, designated on T, admits T (1391.428208ms)
+✖ PGlite RL-3-R R3 B designates D on G, restored: C, designated on T, declines T (2504.090638ms)
+✔ PGlite RL-3-R R3 control: a designation on G that saw T's designation replaces it on T (1600.168722ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 22
+ℹ fail 28
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41512.155186
+
+✖ failing tests:
+
+test at test/support/admission/r8-recusal.mjs:255:3
+✖ memory RL-3-R gate: a repeated disclosure on G leaves Z's designation from W unchanged (4.545818ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      false,
+  -   true,
+      false,
+  +   false,
+      true
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:259:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ false, false, false, true ],
+    expected: [ false, true, false, true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:273:3
+✖ memory RL-3-R gate: per original, a designation for one conflict does not fill another (0.547632ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:287:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:300:5
+✖ memory RL-3-R R1 disclosure on G: B cannot admit T without a designated replacement (48.78321ms)
+  AssertionError [ERR_ASSERTION]: B decides core on t {"status":"succeeded","operationRef":"op-7","replayed":false,"receipt":{"operationRef":"op-7","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"094f180fe121215ffee39aef6787a0ec1435b7ac0c3dc3d4c6c67755abca7ad7","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000021209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000021209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000021210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000021210","previousRevisionId":null}],"events":{"first":22,"last":23}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:306:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:317:3
+✖ memory RL-3-R R1 disclosure on G, restored: B cannot decline T (70.21679ms)
+  AssertionError [ERR_ASSERTION]: B decides declined on t {"status":"succeeded","operationRef":"op-7","replayed":false,"receipt":{"operationRef":"op-7","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"66e221bda347f09dee5c0020c17071c12ef1728527ee4d8c2e8ef7ce6bf319cc","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000021209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000021209","previousRevisionId":null}],"events":{"first":22,"last":22}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:322:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:328:3
+✖ memory RL-3-R R1 Tessera Core, host B, disclosure on G: B cannot admit T (39.323864ms)
+  AssertionError [ERR_ASSERTION]: B decides core on t {"status":"succeeded","operationRef":"op-6","replayed":false,"receipt":{"operationRef":"op-6","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"d7bd5028c1c76f2ccb34a998499e5093660b20c40f1cf1d2b0c76ed04a3201e2","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000020109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000020110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020110","previousRevisionId":null}],"events":{"first":22,"last":23}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:331:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:341:3
+✖ memory RL-3-R R1 replay refuses an admission whose only replacement belonged to X1 (76.531629ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'op-7'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:353:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'op-7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:372:3
+✖ memory RL-3-R R1 after a disclosure on G, T keeps X2's own state for restatement (43.847745ms)
+  AssertionError [ERR_ASSERTION]: B reviews t {"status":"succeeded","operationRef":"op-11","replayed":false,"receipt":{"operationRef":"op-11","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"8ff53aa70db196da6d2e906f68e6c10258bbeaf03346e01f9caa466cc5944915","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000025200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000025206","previousRevisionId":null}],"events":{"first":22,"last":22}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:378:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:397:3
+✖ memory RL-3-R per original: T bound by both X1 and X2 needs both replacements (37.416331ms)
+  AssertionError [ERR_ASSERTION]: B decides core on t {"status":"succeeded","operationRef":"op-6","replayed":false,"receipt":{"operationRef":"op-6","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"7db1baca3f40d15a3f24ee03fce469799638b3c5763959694ff21a923314644b","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000020209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000020210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020210","previousRevisionId":null}],"events":{"first":18,"last":19}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:407:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:424:5
+✖ memory RL-3-R R2 B discloses A pending on G: C admits T (35.277533ms)
+  AssertionError [ERR_ASSERTION]: C decides core on t {"status":"denied","operationRef":"op-7","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:428:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:436:3
+✖ memory RL-3-R R2 restored: C declines T (60.156958ms)
+  AssertionError [ERR_ASSERTION]: C decides declined on t {"status":"denied","operationRef":"op-7","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:441:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ memory RL-3-R R3 B discloses A pending on G: C, designated on T, admits T (38.7806ms)
+  AssertionError [ERR_ASSERTION]: C decides core on t {"status":"denied","operationRef":"op-8","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:464:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ memory RL-3-R R3 B discloses A pending on G, restored: C, designated on T, declines T (51.788093ms)
+  AssertionError [ERR_ASSERTION]: C decides declined on t {"status":"denied","operationRef":"op-7","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:464:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ memory RL-3-R R3 B designates D on G: C, designated on T, admits T (35.326941ms)
+  AssertionError [ERR_ASSERTION]: D decides core on t {"status":"succeeded","operationRef":"op-7","replayed":false,"receipt":{"operationRef":"op-7","type":"records.create","actorId":"D","capabilityId":"D-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"06b025dec2e917b503d2ba22843584b684f8248cb13683deddd0451915387d9d","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000020209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000020210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020210","previousRevisionId":null}],"events":{"first":21,"last":22}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:463:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ memory RL-3-R R3 B designates D on G, restored: C, designated on T, declines T (51.26766ms)
+  AssertionError [ERR_ASSERTION]: D decides declined on t {"status":"succeeded","operationRef":"op-6","replayed":false,"receipt":{"operationRef":"op-6","type":"records.create","actorId":"D","capabilityId":"D-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"621b03abb2b654b2954308fda802861f48b692b8fbb8c16cae6a4723d6d67bec","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000019209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000019209","previousRevisionId":null}],"events":{"first":20,"last":20}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:463:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:255:3
+✖ PGlite RL-3-R gate: a repeated disclosure on G leaves Z's designation from W unchanged (0.658658ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      false,
+  -   true,
+      false,
+  +   false,
+      true
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:259:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ false, false, false, true ],
+    expected: [ false, true, false, true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:273:3
+✖ PGlite RL-3-R gate: per original, a designation for one conflict does not fill another (0.25484ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:287:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:300:5
+✖ PGlite RL-3-R R1 disclosure on G: B cannot admit T without a designated replacement (1444.323801ms)
+  AssertionError [ERR_ASSERTION]: B decides core on t {"status":"succeeded","operationRef":"op-7","replayed":false,"receipt":{"operationRef":"op-7","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"f872211d159f65183bca23efbd78bbd025ce46a3897baf3d3e01d904015fb8ba","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000021209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000021209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000021210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000021210","previousRevisionId":null}],"events":{"first":22,"last":23}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:306:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:317:3
+✖ PGlite RL-3-R R1 disclosure on G, restored: B cannot decline T (2382.211837ms)
+  AssertionError [ERR_ASSERTION]: B decides declined on t {"status":"succeeded","operationRef":"op-7","replayed":false,"receipt":{"operationRef":"op-7","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"66e221bda347f09dee5c0020c17071c12ef1728527ee4d8c2e8ef7ce6bf319cc","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000021209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000021209","previousRevisionId":null}],"events":{"first":22,"last":22}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:322:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:328:3
+✖ PGlite RL-3-R R1 Tessera Core, host B, disclosure on G: B cannot admit T (1392.209283ms)
+  AssertionError [ERR_ASSERTION]: B decides core on t {"status":"succeeded","operationRef":"op-6","replayed":false,"receipt":{"operationRef":"op-6","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"c1032018b3513b757181a0ae648f29e2be2fbebedc9665f43faa7d5292301884","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000020109","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020109","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000020110","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020110","previousRevisionId":null}],"events":{"first":22,"last":23}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:331:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:341:3
+✖ PGlite RL-3-R R1 replay refuses an admission whose only replacement belonged to X1 (2447.969953ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'op-7'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:353:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'op-7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:372:3
+✖ PGlite RL-3-R R1 after a disclosure on G, T keeps X2's own state for restatement (1453.050476ms)
+  AssertionError [ERR_ASSERTION]: B reviews t {"status":"succeeded","operationRef":"op-11","replayed":false,"receipt":{"operationRef":"op-11","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"8ff53aa70db196da6d2e906f68e6c10258bbeaf03346e01f9caa466cc5944915","revisions":[{"recordType":"admission-review","subjectId":"urn:tessera:admission-review:00000000-0000-4000-8000-000000025200","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000025206","previousRevisionId":null}],"events":{"first":22,"last":22}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:378:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:397:3
+✖ PGlite RL-3-R per original: T bound by both X1 and X2 needs both replacements (1721.236507ms)
+  AssertionError [ERR_ASSERTION]: B decides core on t {"status":"succeeded","operationRef":"op-6","replayed":false,"receipt":{"operationRef":"op-6","type":"records.create","actorId":"B","capabilityId":"B-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"5267aef3dff91fbd2464fbade85c96cc27fd972771c4621f4066f8f005c72480","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000020209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000020210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020210","previousRevisionId":null}],"events":{"first":18,"last":19}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:407:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:424:5
+✖ PGlite RL-3-R R2 B discloses A pending on G: C admits T (1426.73279ms)
+  AssertionError [ERR_ASSERTION]: C decides core on t {"status":"denied","operationRef":"op-7","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:428:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:436:3
+✖ PGlite RL-3-R R2 restored: C declines T (2445.267682ms)
+  AssertionError [ERR_ASSERTION]: C decides declined on t {"status":"denied","operationRef":"op-7","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:441:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ PGlite RL-3-R R3 B discloses A pending on G: C, designated on T, admits T (1284.305331ms)
+  AssertionError [ERR_ASSERTION]: C decides core on t {"status":"denied","operationRef":"op-8","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:464:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ PGlite RL-3-R R3 B discloses A pending on G, restored: C, designated on T, declines T (2515.870077ms)
+  AssertionError [ERR_ASSERTION]: C decides declined on t {"status":"denied","operationRef":"op-7","error":{"code":"denied","message":"Admission operation failed"}}
+  + actual - expected
+  
+  + 'denied'
+  - 'succeeded'
+  
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:56:12)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:464:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'denied',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ PGlite RL-3-R R3 B designates D on G: C, designated on T, admits T (1391.428208ms)
+  AssertionError [ERR_ASSERTION]: D decides core on t {"status":"succeeded","operationRef":"op-7","replayed":false,"receipt":{"operationRef":"op-7","type":"records.create","actorId":"D","capabilityId":"D-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"322063f63d52dd9f1fb89eecf94bea76f1c1a377835fabce67b0b10ce3226c94","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000020209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020209","previousRevisionId":null},{"recordType":"core-archive-record","subjectId":"urn:tessera:archive-record:00000000-0000-4000-8000-000000020210","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000020210","previousRevisionId":null}],"events":{"first":21,"last":22}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:463:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/support/admission/r8-recusal.mjs:450:7
+✖ PGlite RL-3-R R3 B designates D on G, restored: C, designated on T, declines T (2504.090638ms)
+  AssertionError [ERR_ASSERTION]: D decides declined on t {"status":"succeeded","operationRef":"op-6","replayed":false,"receipt":{"operationRef":"op-6","type":"records.create","actorId":"D","capabilityId":"D-admission.decide","committedAt":"2026-03-01T10:00:00.000Z","requestDigest":"621b03abb2b654b2954308fda802861f48b692b8fbb8c16cae6a4723d6d67bec","revisions":[{"recordType":"admission-decision","subjectId":"urn:tessera:admission-decision:00000000-0000-4000-8000-000000019209","revisionId":"urn:tessera:revision:00000000-0000-4000-8000-000000019209","previousRevisionId":null}],"events":{"first":20,"last":20}}}
+      at expect (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:59:10)
+      at async w.decide (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:156:22)
+      at async TestContext.<anonymous> (file:///tmp/claude-0/s/737402252396/scratchpad/j61/wt/r6-recusal/test/support/admission/r8-recusal.mjs:463:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'succeeded',
+    expected: 'succeeded',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,88 @@
+# After: r6-replay working tree (final src), built with npm run build.
+# 1) node --test test/admission-r8-replay.test.mjs (final suite, final code)
+✔ memory RP-1 only the submitter revises a candidate, live and on restore (56.351761ms)
+✔ memory RP-2 an eligibility criterion must be a criterion clause, live and on restore (29.004383ms)
+✔ memory RP-2 advice names only classes the policy offers, live and on restore (36.452931ms)
+✔ memory RP-2 a review cites assessments under the policy in effect; a decision cites reviews under its own (79.086617ms)
+✔ memory RP-3 a Registry decision on an intake cites its public observations, live and on restore (256.059943ms)
+✔ memory RP-3 a declined decision on an intake follows the same Finding rule, live and on restore (94.157139ms)
+✔ memory RP-3 a decision on a candidate without intake cites and names no Finding, live and on restore (120.53382ms)
+✔ memory RP-4 embedded identifiers in records and operationRef resolve, any case, live and on restore (47.653791ms)
+✔ memory RP-5 an allowance does not rest on a lone link or bare public wording, live and on restore (102.370441ms)
+✔ memory RP-6 an access-change trigger must be in effect over the prior Core scope, live and on restore (199.481639ms)
+✔ memory RP-6 over a non-Core prior the trigger heads its own scope, live and on restore (103.30743ms)
+✔ memory RP-1 to RP-6 an edited valid archive is refused by replay at the edited operation (76.265952ms)
+✔ memory RMA registry and both decisions without an assessment basis are refused and write nothing (99.526846ms)
+✔ memory RMA direct, review-backed and disagreeing bases admit to the Registry and restore (63.057104ms)
+✔ memory RMA declined and deferred keep their evidence rule (23.194092ms)
+✔ memory RMA restore refuses a history whose Registry decision has no assessment basis (57.283324ms)
+✔ PGlite RP-1 only the submitter revises a candidate, live and on restore (2288.832939ms)
+✔ PGlite RP-2 an eligibility criterion must be a criterion clause, live and on restore (1767.33509ms)
+✔ PGlite RP-2 advice names only classes the policy offers, live and on restore (2413.985768ms)
+✔ PGlite RP-2 a review cites assessments under the policy in effect; a decision cites reviews under its own (3673.989043ms)
+✔ PGlite RP-3 a Registry decision on an intake cites its public observations, live and on restore (4111.977491ms)
+✔ PGlite RP-3 a declined decision on an intake follows the same Finding rule, live and on restore (2296.466572ms)
+✔ PGlite RP-3 a decision on a candidate without intake cites and names no Finding, live and on restore (3259.005169ms)
+✔ PGlite RP-4 embedded identifiers in records and operationRef resolve, any case, live and on restore (4129.869248ms)
+✔ PGlite RP-5 an allowance does not rest on a lone link or bare public wording, live and on restore (3090.880213ms)
+✔ PGlite RP-6 an access-change trigger must be in effect over the prior Core scope, live and on restore (3926.215145ms)
+✔ PGlite RP-6 over a non-Core prior the trigger heads its own scope, live and on restore (2492.025564ms)
+✔ PGlite RP-1 to RP-6 an edited valid archive is refused by replay at the edited operation (1340.937018ms)
+✔ PGlite RMA registry and both decisions without an assessment basis are refused and write nothing (2115.176265ms)
+✔ PGlite RMA direct, review-backed and disagreeing bases admit to the Registry and restore (1334.764983ms)
+✔ PGlite RMA declined and deferred keep their evidence rule (967.386616ms)
+✔ PGlite RMA restore refuses a history whose Registry decision has no assessment basis (1977.469368ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43409.067275
+
+# 2) Every admission-*.test.mjs and docs.test.mjs, one file at a time, on the final src (per-file node --test summary).
+#    The first line was the earlier r8 suite revision, whose last PGlite case was lost when the child process died (PGlite copies; fixed by restoring into memory stores, see 1); its other 31 cases passed.
+test/admission-r8-replay.test.mjs rc=1 ℹ tests 32 ℹ pass 31 ℹ fail 1 
+test/admission-archive.test.mjs rc=0 ℹ tests 6 ℹ pass 6 ℹ fail 0 
+test/admission-atomicity.test.mjs rc=0 ℹ tests 60 ℹ pass 60 ℹ fail 0 
+test/admission-authz.test.mjs rc=0 ℹ tests 16 ℹ pass 16 ℹ fail 0 
+test/admission-curation.test.mjs rc=0 ℹ tests 14 ℹ pass 14 ℹ fail 0 
+test/admission-current.test.mjs rc=0 ℹ tests 9 ℹ pass 9 ℹ fail 0 
+test/admission-discovery.test.mjs rc=0 ℹ tests 4 ℹ pass 4 ℹ fail 0 
+test/admission-gap-policy.test.mjs rc=0 ℹ tests 6 ℹ pass 6 ℹ fail 0 
+test/admission-gates.test.mjs rc=0 ℹ tests 15 ℹ pass 15 ℹ fail 0 
+test/admission-history.test.mjs rc=0 ℹ tests 18 ℹ pass 18 ℹ fail 0 
+test/admission-intake.test.mjs rc=0 ℹ tests 9 ℹ pass 9 ℹ fail 0 
+test/admission-ledger.test.mjs rc=0 ℹ tests 7 ℹ pass 7 ℹ fail 0 
+test/admission-outcomes.test.mjs rc=0 ℹ tests 46 ℹ pass 46 ℹ fail 0 
+test/admission-privacy.test.mjs rc=0 ℹ tests 6 ℹ pass 6 ℹ fail 0 
+test/admission-private.test.mjs rc=0 ℹ tests 14 ℹ pass 14 ℹ fail 0 
+test/admission-r2-access.test.mjs rc=0 ℹ tests 8 ℹ pass 8 ℹ fail 0 
+test/admission-r2-held-ids.test.mjs rc=0 ℹ tests 18 ℹ pass 18 ℹ fail 0 
+test/admission-r2-paging.test.mjs rc=0 ℹ tests 2 ℹ pass 2 ℹ fail 0 
+test/admission-r2-privacy.test.mjs rc=0 ℹ tests 4 ℹ pass 4 ℹ fail 0 
+test/admission-r2-prose.test.mjs rc=0 ℹ tests 15 ℹ pass 15 ℹ fail 0 
+test/admission-r2-reassess.test.mjs rc=0 ℹ tests 6 ℹ pass 6 ℹ fail 0 
+test/admission-r2-recusal.test.mjs rc=0 ℹ tests 2 ℹ pass 2 ℹ fail 0 
+test/admission-r2-retry.test.mjs rc=0 ℹ tests 4 ℹ pass 4 ℹ fail 0 
+test/admission-r2-types.test.mjs rc=0 ℹ tests 1 ℹ pass 1 ℹ fail 0 
+test/admission-r3-decisions.test.mjs rc=0 ℹ tests 32 ℹ pass 32 ℹ fail 0 
+test/admission-r3-ledger.test.mjs rc=0 ℹ tests 10 ℹ pass 10 ℹ fail 0 
+test/admission-r3-privacy.test.mjs rc=0 ℹ tests 18 ℹ pass 18 ℹ fail 0 
+test/admission-r3-surface.test.mjs rc=0 ℹ tests 23 ℹ pass 23 ℹ fail 0 
+test/admission-r4-governance.test.mjs rc=0 ℹ tests 28 ℹ pass 28 ℹ fail 0 
+test/admission-r4-holdpriv.test.mjs rc=0 ℹ tests 19 ℹ pass 19 ℹ fail 0 
+test/admission-r4-records.test.mjs rc=0 ℹ tests 26 ℹ pass 26 ℹ fail 0 
+test/admission-r5-held.test.mjs rc=0 ℹ tests 14 ℹ pass 14 ℹ fail 0 
+test/admission-r5-recusal.test.mjs rc=0 ℹ tests 14 ℹ pass 14 ℹ fail 0 
+test/admission-r6-recusal.test.mjs rc=0 ℹ tests 44 ℹ pass 44 ℹ fail 0 
+test/admission-r7-curation.test.mjs rc=0 ℹ tests 35 ℹ pass 35 ℹ fail 0 
+test/admission-r7-held.test.mjs rc=0 ℹ tests 33 ℹ pass 33 ℹ fail 0 
+test/admission-r7-recusal.test.mjs rc=0 ℹ tests 42 ℹ pass 42 ℹ fail 0 
+test/admission-r7-time.test.mjs rc=0 ℹ tests 38 ℹ pass 38 ℹ fail 0 
+test/admission-records.test.mjs rc=0 ℹ tests 27 ℹ pass 27 ℹ fail 0 
+test/admission-service.test.mjs rc=0 ℹ tests 6 ℹ pass 6 ℹ fail 0 
+test/admission-store.test.mjs rc=0 ℹ tests 2 ℹ pass 2 ℹ fail 0 
+test/admission-views.test.mjs rc=0 ℹ tests 9 ℹ pass 9 ℹ fail 0 
+test/docs.test.mjs rc=0 ℹ tests 3 ℹ pass 3 ℹ fail 0 

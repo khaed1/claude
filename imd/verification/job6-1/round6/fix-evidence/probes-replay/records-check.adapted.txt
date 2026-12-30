@@ -1,0 +1,25 @@
+openMemory
+portfolio 1 decisions 0 scoreValid false
+fileStates 5 retainedTrue false
+transformationShape true
+registry 1 evidence 1 0 0 coreRecords 0
+registry 2 evidence 1 0 0 coreRecords 0
+public-download allowed redistribution,mirroring,modification,execution
+registry true unavailable out 0 inFromArchives 0
+registry true unavailable out 0 inFromArchives 0
+core true core-admission out 0 inFromArchives 0
+model linked archives 3
+version2 linked archives 2
+openPgliteStore
+portfolio 1 decisions 0 scoreValid false
+fileStates 5 retainedTrue false
+transformationShape true
+registry 1 evidence 1 0 0 coreRecords 0
+registry 2 evidence 1 0 0 coreRecords 0
+public-download allowed redistribution,mirroring,modification,execution
+registry true unavailable out 0 inFromArchives 0
+registry true unavailable out 0 inFromArchives 0
+core true core-admission out 0 inFromArchives 0
+model linked archives 3
+version2 linked archives 2
+exit=0

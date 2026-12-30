@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const s=readFileSync('test/support/admission/history.mjs','utf8');
+const section=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+a.length));
+assert.match(section('§41.11','§41.12'),/decisionSet\("deferred"/);
+assert.match(section('§41.12','§41.13'),/decisionSet\("declined"/);
+assert.match(section('§41.17','§41.19'),/const \[staleIndex\] = await searchAll/);
+assert.match(s.slice(s.indexOf('§41.19')),/decisionSet\("declined"/);
+const schema=JSON.parse(readFileSync('schemas/admission/admission-record.v1.schema.json','utf8'));
+const conflicts=Object.values(schema.$defs).find(d=>d?.properties?.evidence?.minItems===2);
+assert(conflicts);
+assert.equal(conflicts.properties.evidence.uniqueItems,true);
+console.log('CF-1 source: 11 deferred; 12 declined; 17 saved object; 19 declined');
+console.log('Conflict evidence schema: minItems=2; uniqueItems=true');

@@ -1,0 +1,7 @@
+submitter: definitions=4 calls=291 guards=117; live=P(i); replay=P(i)+local B(i)
+intake: definitions=11 calls=271 guards=108; live=P(i); replay=P(i)+local B(i)
+findings: definitions=5 calls=311 guards=134; live=P(i); replay=P(i)+local B(i)
+embedded: definitions=3 calls=173 guards=62; live=P(i); replay=P(i)+local B(i)
+delegates: definitions=17 calls=161 guards=49; live=P(i); replay=P(i)+local B(i)
+pinned source comparison: 40 definition visits; schema predecessor/reason dependency verified; exit 0
+exit=0

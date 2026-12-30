@@ -1,0 +1,2 @@
+CF-1 source: 11 deferred; 12 declined; 17 saved object; 19 declined
+Conflict evidence schema: minItems=2; uniqueItems=true
