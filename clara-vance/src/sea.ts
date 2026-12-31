@@ -15,9 +15,9 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // The same waves drive the water in the shader and everything that floats on it.
 const WAVES = [[0.95, 0.3, 0.55, 0.12, 1.0], [-0.4, 0.92, 0.95, 0.075, 1.45], [0.66, -0.75, 1.8, 0.034, 2.1], [0.2, 0.98, 3.3, 0.014, 2.9]];
-const waveAt = (x: number, z: number, t: number) => WAVES.reduce((s, [dx, dz, k, a, w]) => s + a * (2 * Math.pow(Math.sin((x * dx + z * dz) * k + t * w) * 0.5 + 0.5, 1.7) - 0.9), 0) * (1 - 0.65 * sm(-z, 22, 48));
-const GL_WAVE = `float wv(vec2 p, float t){ float s = 0.; ${WAVES.map(([dx, dz, k, a, w]) => `s += ${a.toFixed(4)} * (2. * pow(sin(dot(p, vec2(${dx.toFixed(3)}, ${dz.toFixed(3)})) * ${k.toFixed(3)} + t * ${w.toFixed(3)}) * .5 + .5, 1.7) - .9);`).join(' ')} return s * mix(1., .35, smoothstep(22., 48., -p.y)); }`;
-const GL_NOISE = `float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+export const waveAt = (x: number, z: number, t: number) => WAVES.reduce((s, [dx, dz, k, a, w]) => s + a * (2 * Math.pow(Math.sin((x * dx + z * dz) * k + t * w) * 0.5 + 0.5, 1.7) - 0.9), 0) * (1 - 0.65 * sm(-z, 22, 48));
+export const GL_WAVE = `float wv(vec2 p, float t){ float s = 0.; ${WAVES.map(([dx, dz, k, a, w]) => `s += ${a.toFixed(4)} * (2. * pow(sin(dot(p, vec2(${dx.toFixed(3)}, ${dz.toFixed(3)})) * ${k.toFixed(3)} + t * ${w.toFixed(3)}) * .5 + .5, 1.7) - .9);`).join(' ')} return s * mix(1., .35, smoothstep(22., 48., -p.y)); }`;
+export const GL_NOISE = `float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }`;
 
 const A = new THREE.Vector2(10.2, -0.8), B = new THREE.Vector2(-15.8, -45.5); // mainland end, island end of the causeway

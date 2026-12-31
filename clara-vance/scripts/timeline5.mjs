@@ -1,0 +1,23 @@
+// Scene timings for short 5 (the claw), from the recorded voice. Run after voice.py.
+import fs from 'node:fs';
+const id = 'short5', v = JSON.parse(fs.readFileSync(`voice/${id}.json`)), fr = (s) => Math.round(s * 30);
+const W = Object.fromEntries(v.lines.map((l, i) => [l.id, JSON.parse(fs.readFileSync(`voice/${id}/${String(i).padStart(2, '0')}.json`)).words]));
+const at = (l, w, n = 0) => fr(W[l].filter((x) => x.w.toLowerCase().startsWith(w))[n].s), end = (l) => fr(W[l].at(-1).e);
+const scenes = [], voice = []; let t = 0;
+const scene = (name, dur, tail = 0, kind = '3d') => { scenes.push({ name, start: t, dur, tail, kind }); t += dur; };
+const say = (line, d) => { const i = v.lines.findIndex((l) => l.id === line); voice.push({ line, file: `${id}/${String(i).padStart(2, '0')}.mp3`, start: t + d, words: W[line].map((w) => ({ w: w.w, s: t + d + fr(w.s), e: t + d + fr(w.e) })) }); return (w, n) => d + at(line, w, n); };
+let c;
+say('hook', 4); scene('hook', 4 + end('hook') + 8, 8);
+say('city', 4); scene('city', 4 + end('city') + 4, 0);
+say('ladder', 4); scene('ladder', 4 + end('ladder') + 6, 0);
+say('old', 4); scene('old', 4 + end('old') + 10, 0);
+say('stones', 4); scene('stones', 4 + end('stones') + 6, 0);
+say('claw', 4); scene('claw', 4 + end('claw') + 4, 0);
+say('grab', 4); scene('grab', 4 + end('grab') + 6, 0);
+say('tail', 4); scene('tail', 4 + end('tail') + 22, 0);
+say('sink', 4); scene('sink', 4 + end('sink') + 6, 0);
+say('rope', 4); scene('rope', 4 + end('rope') + 14, 0);
+say('fall', 4); scene('fall', 4 + end('fall') + 10, 8);
+say('end', 6); scene('end', 6 + end('end') + 34, 0);
+fs.writeFileSync('src/timeline5.json', JSON.stringify({ fps: 30, total: t, scenes, voice }, null, 1));
+console.log(t, (t / 30).toFixed(1) + 's', scenes.map((s) => `${s.name}:${s.start}:${s.dur}+${s.tail}`).join(' '));

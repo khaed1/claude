@@ -3,6 +3,7 @@ import { createScene, SceneApi } from './scene';
 import { createBattle } from './battle';
 import { createPaper } from './paper';
 import { createSea } from './sea';
+import { createSyracuse } from './syracuse';
 
 // Each video frame is the average of many cheap renders. Between them the lamp, the sky direction,
 // the lens position and the shutter time all move, which gives soft shadows, ambient occlusion,
@@ -18,7 +19,7 @@ export class Accumulator {
     this.r.setPixelRatio(1); this.r.setSize(w, h, false); this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.toneMapping = THREE.NoToneMapping;
     this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType });
     this.acc = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false });
-    this.api = shot.startsWith('c-') ? createBattle(this.r, w / h, shot.slice(2)) : shot.startsWith('m-') ? createPaper(this.r, w / h, shot.slice(2)) : shot === 'sea' || shot === 'cut' || shot.startsWith('t-') ? createSea(this.r, w / h, shot.replace('t-', '')) : createScene(this.r, sim, w / h, shot);
+    this.api = shot.startsWith('s-') ? createSyracuse(this.r, w / h, shot.slice(2)) : shot.startsWith('c-') ? createBattle(this.r, w / h, shot.slice(2)) : shot.startsWith('m-') ? createPaper(this.r, w / h, shot.slice(2)) : shot === 'sea' || shot === 'cut' || shot.startsWith('t-') ? createSea(this.r, w / h, shot.replace('t-', '')) : createScene(this.r, sim, w / h, shot);
     this.add = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'uniform sampler2D t; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(12.)) * k, 1.); }', uniforms: { t: { value: this.rt.texture }, k: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
     this.out = new THREE.ShaderMaterial({
       vertexShader: VERT, depthTest: false, uniforms: { t: { value: this.acc.texture }, f: { value: 0 }, asp: { value: w / h }, ex: { value: 1 } },

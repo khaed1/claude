@@ -1,0 +1,62 @@
+{
+  "voice": "Lily (ElevenLabs, paid plan)",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true,
+    "speed": 1.06
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "text": "A hand of iron reached over a city wall, and lifted a Roman warship by its nose."
+    },
+    {
+      "id": "city",
+      "text": "Syracuse, 213 BC. Rome attacks from the sea, with sixty warships."
+    },
+    {
+      "id": "ladder",
+      "text": "They bring ladders as high as the wall, on ships tied in pairs."
+    },
+    {
+      "id": "old",
+      "text": "But the city has Archimedes."
+    },
+    {
+      "id": "stones",
+      "text": "Far from the wall, his stones hit them. Close to it, arrows fly out of small holes."
+    },
+    {
+      "id": "claw",
+      "text": "Then a long beam swings out. A chain drops an iron claw."
+    },
+    {
+      "id": "grab",
+      "text": "It grabs the front of the ship. Behind the wall, a lead weight comes down."
+    },
+    {
+      "id": "tail",
+      "text": "The ship stands on its tail. And he lets go."
+    },
+    {
+      "id": "sink",
+      "text": "Some roll over. Most fill with water."
+    },
+    {
+      "id": "rope",
+      "text": "Soon, if the Romans saw a rope on the wall, they ran."
+    },
+    {
+      "id": "fall",
+      "text": "So Rome waited. In 212 BC the city fell, and a soldier killed Archimedes."
+    },
+    {
+      "id": "end",
+      "text": "No one has ever found the claw. Do you believe it was real?"
+    }
+  ]
+}

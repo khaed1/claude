@@ -1,6 +1,6 @@
 # Short 5: The claw that lifted Roman ships (Syracuse, 213 BC)
 
-Status: script written, waiting for approval. Nothing recorded or built yet. About 65 seconds. Category: invention (first of its format): a wooden working model on Clara's workbench, cut open so the inside of the machine shows. Same colours, fonts and Clara. The sea and ships follow short 2 (Tyre).
+Status: script approved, voice recorded, look test (the claw lifts a ship and lets go). 61 seconds. Category: invention (first of its format): a wooden working model on Clara's workbench, cut open so the inside of the machine shows. Same colours, fonts and Clara. The sea follows short 2 (Tyre).
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
@@ -29,5 +29,5 @@ Details that must match between shots
 Notes
 - Polybius: Romans thought five days of preparation would be enough. Marcellus joked that Archimedes used his ships to ladle sea water into his wine cups.
 - Engineers built working models (Harris and Rorres, 1999, 1:60). That shows it was possible, not that it existed.
-- The date 213 BC for the assault: some books give 214. Check again before the post text.
-- Livy 25.31 still has to be read in full before the last scenes are built.
+- Date checked: war with Syracuse began in 214, the assault from the sea was in 213 BC, the city fell in 212.
+- Livy 25.31: Archimedes was intent on figures drawn in the dust, killed by a soldier who did not know who he was. Marcellus was sorry and had him buried.
