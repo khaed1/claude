@@ -1,7 +1,7 @@
 #!/bin/sh
 # Renders the promo's 3D shots. Finished jobs are kept, so it can resume.
 # Usage: scripts/plates-promo.sh [samples] [res] ["shot:frames ..."]. Overlays (p-snakes, p-ring) become PNGs with alpha.
-S=${1:-10}; R=${2:-0.75}; SHOTS=${3:-"s-promo:93 t-promo:80 m-promo:95 c-promo:93 pfall:98 p-table:290 p-snakes:34 p-snakes-matte:34 p-ring:34 p-ring-matte:34"}
+S=${1:-10}; R=${2:-0.75}; SHOTS=${3:-"s-promo:93 t-promo:80 m-promo:112 c-promo:93 pfall:98 p-table:290 p-snakes:34 p-snakes-matte:34 p-ring:34 p-ring-matte:34"}
 D=out/plates-promo-$S-$R; B=out/bundle-promo-$$; mkdir -p $D public/plates
 npx remotion bundle --out-dir $B --public-dir public --log=error 2>&1 | grep -v webpack; echo bundled
 for q in $SHOTS; do s=${q%:*}; n=${q#*:}; a=0; while [ $a -lt $n ]; do b=$((a+15)); [ $b -ge $n ] && b=$((n-1)); [ -f $D/$s@$a/done ] || echo "$s $a $b"; a=$((b+1)); done; done > $D/jobs

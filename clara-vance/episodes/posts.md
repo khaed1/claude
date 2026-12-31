@@ -1,5 +1,20 @@
 # نصوص البوستات، بترتيب النشر
 
+## 0. البرومو (`out/promo-v1.mp4`)، يتثبّت في أعلى الصفحة
+YouTube: Real Ancient Stories, Small Enough for a Table
+
+```
+An iron claw. An island that became land. A stadium that fell with the crowd inside. 🏛️
+
+Real stories, from ancient writers. Small enough to fit on a table.
+
+This is Tiny Ancients. Which story should we build next?
+
+Made with AI.
+
+#AncientHistory #TinyAncients #HistoryShorts
+```
+
 ## 1. مخلب أرخميدس (`out/claw-short5-v3.mp4`)
 YouTube: The Claw That Lifted Roman Warships
 

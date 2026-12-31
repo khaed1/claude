@@ -31,7 +31,7 @@ export const Promo: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <Sequence durationInFrames={S('island')}><Shot src="s-promo" /></Sequence>
       <Sequence from={S('island')} durationInFrames={S('monster') - S('island')}><Shot src="t-promo" /></Sequence>
-      <Sequence from={S('monster')} durationInFrames={S('circle') - S('monster')}><Shot src="m-promo" /></Sequence>
+      <Sequence from={S('monster')} durationInFrames={S('circle') - S('monster') + RING_LEAD}><Shot src="m-promo" /></Sequence>
       <Sequence from={S('circle') - RING_LEAD} durationInFrames={S('arena') - S('circle') + RING_LEAD}><Inside><Shot src="c-promo" /></Inside></Sequence>
       <Sequence from={S('arena')} durationInFrames={S('dark') - S('arena')}><Shot src="pfall" /></Sequence>
       <Sequence from={S('table')}><Shot src="p-table" /></Sequence>
@@ -43,7 +43,8 @@ export const Promo: React.FC = () => {
         { line: 'island', from: 0, to: 0, hold: 5 },
         { line: 'island', from: 2, to: 3, hold: 10 },
         { line: 'monster', from: 0, to: 0, hold: 8 },
-        { line: 'monster', from: 2, to: 6, hold: 10 },
+        { line: 'monster', from: 2, to: 5, hold: 4 },
+        { line: 'monster', from: 6, to: 6, hold: 6 },
         { line: 'circle', from: 0, to: 2, marks: { 1: A }, hold: 8 },
         { line: 'stadium', from: 0, to: 0, hold: 4 },
         { line: 'stadium', from: 2, to: 7, marks: { 4: A }, hold: 6 },
