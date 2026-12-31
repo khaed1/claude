@@ -23,6 +23,8 @@ Details that must match between shots
 - Paired ships have oars on the outer sides only.
 - Claw: iron hand on a chain, beam over the wall, lead counterweight inside. Same machine in every shot.
 - Slits in the wall are at the height of a man and about a palm wide.
+- A man at the beam holds the release rope and Archimedes stands beside him and gives the word: Polybius says only "the operator".
+- The beam lies along the wall, out of sight, then turns out over the water (Rorres and Harris 2001). The lead weight comes down to the ground (Livy).
 - Archimedes is old (a late source, Tzetzes, says 75). Same clothes and beard alive and at the end. No blood.
 - No burning mirrors: Polybius, Livy and Plutarch do not mention them.
 
@@ -31,3 +33,5 @@ Notes
 - Engineers built working models (Harris and Rorres, 1999, 1:60). That shows it was possible, not that it existed.
 - Date checked: war with Syracuse began in 214, the assault from the sea was in 213 BC, the city fell in 212.
 - Livy 25.31: Archimedes was intent on figures drawn in the dust, killed by a soldier who did not know who he was. Marcellus was sorry and had him buried.
+- Checked against illustrations and models (Landels 1978, Lazos 1995, a siege engraving, Parigi 1599, Harris and Rorres 1:60): beam on a post behind the wall, chain and iron hook, weight inside. Not known: size, exact shape of the hook, the frame. No picture from the time survives. Polybius does not mention the weight, only the lever; Livy does. The large attack with the claw may have been at night (Polybius 8.5, Plutarch 15); the model shows it lit.
+- https://math.nyu.edu/Archimedes/Claw/harris/rorres_harris.pdf , https://math.nyu.edu/Archimedes/Claw/sources.html , https://math.nyu.edu/Archimedes/Claw/illustrations.html
