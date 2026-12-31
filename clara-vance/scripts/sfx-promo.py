@@ -51,7 +51,7 @@ for b in (fx, hit): b[int((D + 3) / 30 * SR):] = 0                      # silenc
 put(hit, thud(36, 1.9, 2.4), D + 10, 1.5); put(hit, pick(3), D + 10, .5)
 put(hit, pick(1), T0 + 1, .55, .1); put(hit, pick(0), T0 + 6, .4, .1); put(fx, creak(.5, 60, 40), T0 + 10, .2)
 TB = cue('table', 'fit') - 4
-for i, (dt, g) in enumerate([(0, 1.0), (9, .6), (14, .6), (14, .35), (21, .75), (29, .95)]): put(fx, whoosh(.4, 300, 2200), TB + dt + 2, .16, 0); put(hit, thud([58, 92, 98, 140, 78, 64][i], 9, .5), TB + dt + 17, .75 * g, [0, -.3, .3, .1, 0, 0][i]); put(hit, pick(2), TB + dt + 17, .45 * g)
+for i, (dt, g) in enumerate([(0, 1.0), (9, .6), (14, .6), (-13, .35), (21, .75), (29, .95)]): put(fx, whoosh(.4, 300, 2200), TB + dt + 2, .16, 0); put(hit, thud([58, 92, 98, 140, 78, 64][i], 9, .5), TB + dt + 17, .75 * g, [0, -.3, .3, .1, 0, 0][i]); put(hit, pick(2), TB + dt + 17, .45 * g)
 ti, an, cw = cue('name', 'tiny'), cue('name', 'ancients'), cue('start', 'claw')
 for i in range(4): put(hit, pick(1), ti - 26 + 6 * (i + 1), .3, -.4 + i * .13)
 letters(ti - 1, 4, 2, .5, 2, .2); letters(an - 4, 8, 1.6, .5, 2, .45); put(hit, thud(58, 5, 1), ti + 5, .5); put(hit, thud(44, 3.4, 1.5), an + 8, 1.0)
