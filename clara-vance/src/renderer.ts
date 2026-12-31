@@ -23,7 +23,7 @@ export class Accumulator {
     this.api = shot.startsWith('p-') ? createPromo(this.r, sim, w / h, shot.slice(2)) : shot.startsWith('s-') ? createSyracuse(this.r, w / h, shot.slice(2)) : shot.startsWith('c-') ? createBattle(this.r, w / h, shot.slice(2)) : shot.startsWith('m-') ? createPaper(this.r, w / h, shot.slice(2)) : shot === 'sea' || shot === 'cut' || shot.startsWith('t-') ? createSea(this.r, w / h, shot.replace('t-', '')) : createScene(this.r, sim, w / h, shot);
     this.add = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'uniform sampler2D t; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(12.)) * k, 1.); }', uniforms: { t: { value: this.rt.texture }, k: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false, transparent: true });
     this.out = new THREE.ShaderMaterial({
-      vertexShader: VERT, depthTest: false, uniforms: { t: { value: this.acc.texture }, f: { value: 0 }, raw: { value: (this.api as { raw?: boolean }).raw ? 1 : 0 }, asp: { value: w / h }, ex: { value: 1 } },
+      vertexShader: VERT, depthTest: false, uniforms: { t: { value: this.acc.texture }, f: { value: 0 }, raw: { value: shot.endsWith('-matte') ? 2 : (this.api as { raw?: boolean }).raw ? 1 : 0 }, asp: { value: w / h }, ex: { value: 1 } },
       fragmentShader: /* glsl */ `
         uniform sampler2D t; uniform float f, asp, ex, raw; varying vec2 vUv;
         float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -35,6 +35,7 @@ export class Accumulator {
           c = pow(c, vec3(1. / 2.2));
           c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, 1.06);
           c += (hash(gl_FragCoord.xy + f * 17.) - .5) * .022 * (1. - raw);
+          if (raw > 1.5) c = pow(clamp(texture2D(t, vUv).rgb, 0., 1.), vec3(1. / 2.2)); // how much of the pixel is covered
           gl_FragColor = vec4(c, 1.);
         }`,
     });
