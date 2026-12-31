@@ -1,6 +1,6 @@
 # Short 5: The claw that lifted Roman ships (Syracuse, 213 BC)
 
-Status: script approved, voice recorded, look test (the claw lifts a ship and lets go). 61 seconds. Category: invention (first of its format): a wooden working model on Clara's workbench, cut open so the inside of the machine shows. Same colours, fonts and Clara. The sea follows short 2 (Tyre).
+Status: script and look test approved; full video v1 (`out/claw-short5-v1.mp4`) waiting for approval. 61 seconds. Category: invention (first of its format): a wooden working model on Clara's workbench, cut open so the inside of the machine shows. Same colours, fonts and Clara. The sea follows short 2 (Tyre).
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
