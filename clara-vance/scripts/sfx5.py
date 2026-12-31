@@ -15,11 +15,11 @@ sea = [0, END('hook'), S('city') + 60, S('old'), S('old') + 6, END('old'), S('st
 bed(250, 1400, .016, sea, [1, .9, 1, 1, .4, .4, 1, 1, .15, .5, .5, 0], .5); bed(60, 260, .02, sea, [1, 1, 1, 1, .4, .4, 1, 1, .2, .5, .5, 0], .3)
 f = END('hook'); put(fx, whoosh(.55, 200, 3000), f - 1, .5); f = END('fall'); put(fx, whoosh(.4, 300, 3800), f - 1, .32); [put(hit, pick(3), f + 1.4 + i * .5, .34, (-1) ** i * .5) for i in range(6)]
 # 1 the hand over the wall
-wl, li, no = cue('hook', 'wall'), cue('hook', 'lifted'), cue('hook', 'nose'); put(hit, thud(44, 3.2, 1.6), 1, .9); put(fx, creak(1.4, 26, 26), 2, 1.1); chain(22, wl, 14, .06); put(hit, thud(150, 12, .4), wl + 2, .7, .2); put(hit, clink(), wl + 2, .3); put(fx, creak(1.7, 20, 34), li - 3, 1.2); bed(1800, 6000, .014, [li + 4, li + 18, END('hook') - 4, END('hook') + 4], [0, 1, 1, 0], .2)
+wl, li, no = cue('hook', 'wall'), cue('hook', 'lifted'), cue('hook', 'nose'); put(hit, thud(44, 3.2, 1.6), 1, .9); put(fx, creak(1.4, 26, 26), 2, 1.1); put(hit, thud(70, 8, .5), wl - 7, .35, -.2); chain(29, wl, 14, .06); put(hit, thud(150, 12, .4), wl + 2, .7, .2); put(hit, clink(), wl + 2, .3); put(fx, creak(1.7, 20, 34), li - 3, 1.2); bed(1800, 6000, .014, [li + 4, li + 18, END('hook') - 4, END('hook') + 4], [0, 1, 1, 0], .2)
 # 2 the city, sixty ships
 stamp(cue('city', 'syracuse') + 2); stamp(cue('city', '213')); oars(cue('city', 'rome') - 30, END('city'), .2)
 # 3 the ladder goes up
-oars(S('ladder'), cue('ladder', 'wall') - 6, .22); put(fx, creak(1.4, 30, 30), S('ladder') + 12, 1.0); put(hit, thud(120, 10, .4), cue('ladder', 'wall') + 4, .5, -.3)
+oars(S('ladder'), cue('ladder', 'wall') + 8, .22); put(fx, creak(1.4, 30, 30), S('ladder') + 12, 1.0); put(hit, thud(120, 10, .4), cue('ladder', 'wall') + 22, .4, -.3)
 # 4 the doll's house
 put(fx, creak(.8, 40, 40), S('old'), .9, .3); put(hit, thud(90, 12, .4), S('old') + 23, .55, .5); put(hit, pick(1), cue('old', 'archimedes') - 6, .3)
 # 5 stones, then bolts
@@ -29,7 +29,7 @@ splash(st + 32, .5, -.1, False); splash(st + 68, .5, -.2, False); splash(h1 + 17
 ar = cue('stones', 'arrows') + 4
 for i in range(48): f = ar + R.uniform(0, 48); f < END('stones') - 3 and (put(fx, whoosh(.13, 1500, 6500), f, .2, R.uniform(-.6, .4)), put(hit, pick(1), f + 7, .14, R.uniform(-.1, .6)))
 # 6 the beam turns, the chain runs
-be, ou, ch, cw = (cue('claw', w) for w in ('beam', 'out', 'chain', 'claw')); put(fx, creak(1.6, 22, 24), be - 12, 1.2, -.3); put(hit, thud(70, 8, .5), ou + 10, .5, -.2); chain(ch - 2, cw - 6, 26, .09); put(hit, clink(), cw - 5, .3, .2); oars(ch, END('claw'), .18)
+be, ou, ch, cw = (cue('claw', w) for w in ('beam', 'out', 'chain', 'claw')); put(fx, creak(.9, 28, 22), S('claw') + 2, 1.0, -.3); put(fx, creak(1.6, 22, 24), be - 4, 1.2, -.3); put(hit, thud(70, 8, .5), ch + 9, .5, -.2); chain(ch - 2, cw - 6, 26, .09); put(hit, clink(), cw - 5, .3, .2); oars(ch, END('claw'), .18)
 # 7, 8 grab, lift, drop
 G0, T0 = S('grab'), S('tail'); fr1, wt = cue('grab', 'front'), cue('grab', 'weight'); ta, go = cue('tail', 'tail'), cue('tail', 'go') + 2; HIT = go + 16.5
 chain(G0 + 2, fr1 - 5, 12, .06); put(hit, thud(150, 12, .4), fr1 - 1, .7, .3); put(hit, clink(), fr1 - 1, .3, .3); put(hit, pick(3), wt - 3, .6, -.5); put(hit, thud(60, 5, .9), wt, .9, -.4); chain(wt, wt + 22, 9, .05)
