@@ -124,7 +124,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
   const ROW = [0, 2, 1, 3, 5, 4, 6, 7], STEP = 11, FLY = 16;
   const thrown = Array.from({ length: 26 }, (_, i) => { const q = i >> 1, row = q >> 3, w = (ROW[q % 8] - 3.5) * 1.05, top = i % 2; return { ...pick(D0 + 0.45 + row * 0.92, w, top ? TOP - 0.22 : 0.22, top ? [0.88, 0.46, 1.0] : [0.95, 0.62, 1.05]), land: 12 + i * STEP, lane: [-3.3, -1.0, -2.15][i % 3] }; });
   const tint = (q: St) => ({ c: ['#cdbf9f', '#bfae8a', '#d8cba8', '#b7a480'][Math.floor(q.k * 4)], v: 0.82 + q.k * 0.2 });
-  blocks(fixed.map((q) => { const [x, z] = place(q.d, q.w); return { p: [x, q.y, z], s: q.sz, ry: yaw + q.ry, ...tint(q) }; }), std({ roughness: 0.95 }));
+  const fixedMesh = blocks(fixed.map((q) => { const [x, z] = place(q.d, q.w); return { p: [x, q.y, z], s: q.sz, ry: yaw + q.ry, ...tint(q) }; }), std({ roughness: 0.95 }));
   const stoneMesh = blocks(thrown.map((q) => ({ p: [0, 0, 0], s: q.sz, ...tint(q) })), std({ roughness: 0.95 }));
   const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), std({ color: '#f3e8cd', roughness: 0.3 }), 420); drops.frustumCulled = false; scene.add(drops);
   const headAt = (f: number) => (D0 + 1.1 * cl(f / 140)) / len;
@@ -209,7 +209,7 @@ export const createSea = (renderer: THREE.WebGLRenderer, aspect: number, shot = 
     u.boat.value.set(BOAT.x, BOAT.z, cx, -sx);
     seat.position.set(BOAT.x, y - 0.02, BOAT.z); seat.quaternion.copy(boat.quaternion).multiply(Q.setFromEuler(E.set(0, -ry, 0)));
   };
-  if (CFG[shot]) return direct(shot, cfg, { scene, std, add, inst, blocks, stoneBox, at, off, place, boat, seat, clara, camera, u, key, dome, sun, work, ride, BOAT, roadThings, cityThings, siege, PLK, plank, stakes, men: [wB, wH, wC, wA, drops], peg, skin, armGeo, pine, oak, stoneMat, GATE, GAP, len, dir, side, yaw, D0, waveAt, rnd: r });
+  if (CFG[shot]) return direct(shot, cfg, { scene, std, add, inst, blocks, stoneBox, at, off, place, boat, seat, clara, camera, u, key, dome, sun, work, ride, BOAT, roadThings, cityThings, siege, PLK, plank, stakes, men: [wB, wH, wC, wA, drops], peg, skin, armGeo, pine, oak, stoneMat, GATE, GAP, len, dir, side, yaw, D0, waveAt, rnd: r, fixed, fixedMesh, stoneMesh, drops });
   const update = (f: number) => {
     const t = f / 30; u.t.value = t; work(f); ride(t);
     const k = sm(f, 0, SEA_FRAMES); camera.position.set(mix(-0.75, -0.35, k), mix(5.0, 4.5, k), mix(11.8, 10.9, k)); camera.lookAt(mix(0.3, 0.16, k), mix(3.45, 3.3, k), -1); camera.updateMatrixWorld();

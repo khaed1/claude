@@ -1,0 +1,46 @@
+{
+ "voice": "Lily (ElevenLabs, paid plan)",
+ "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.42,
+  "similarity_boost": 0.8,
+  "style": 0.25,
+  "use_speaker_boost": true,
+  "speed": 1.06
+ },
+ "lines": [
+  {
+   "id": "claw",
+   "text": "An iron claw that lifted warships."
+  },
+  {
+   "id": "island",
+   "text": "An island that became land."
+  },
+  {
+   "id": "monster",
+   "text": "A monster who may have been the victim."
+  },
+  {
+   "id": "circle",
+   "text": "An army that walked into a circle."
+  },
+  {
+   "id": "stadium",
+   "text": "A stadium that fell with the crowd inside."
+  },
+  {
+   "id": "table",
+   "text": "Real stories, from ancient writers. Small enough to fit on a table."
+  },
+  {
+   "id": "name",
+   "text": "This is Tiny Ancients."
+  },
+  {
+   "id": "start",
+   "text": "Start with the claw."
+  }
+ ]
+}

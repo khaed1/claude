@@ -1,0 +1,7 @@
+// Fast look at promo shots: [W=300 S=3] node scripts/snap-promo.mjs "s-promo:0,20,40" -> out/snap-promo-1.jpg ...
+import { buildSync } from 'esbuild'; import { createRequire } from 'module'; import fs from 'fs';
+let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { ({ chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright')); }
+const js = `out/snap-promo-${process.pid}.js`; buildSync({ entryPoints: ['scripts/snap-promo.entry.ts'], bundle: true, outfile: js, loader: { '.json': 'json' }, logLevel: 'error' });
+const sim = fs.readFileSync('public/sim.bin').toString('base64'), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+await Promise.all(process.argv.slice(2).map(async (a, i) => { const [s, f] = a.split(':'), p = await b.newPage(); p.setDefaultTimeout(600000); p.on('pageerror', (e) => console.log(s, String(e))); p.on('console', (m) => { if (!/GPU stall|GL Driver/.test(m.text())) console.log(m.text().slice(0, 600)); }); await p.addScriptTag({ path: js }); const d = await p.evaluate(([s, f, m, w, n]) => window.snap(s, f, m, w, n), [s, f.split(',').map(Number), sim, +(process.env.W ?? 300), +(process.env.S ?? 3)]); fs.writeFileSync(`out/snap-promo-${process.env.O ?? ''}${i + 1}.jpg`, Buffer.from(d.split(',')[1], 'base64')); }));
+await b.close(); fs.unlinkSync(js);

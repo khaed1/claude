@@ -1,10 +1,11 @@
 import { FRONT, CLARA, T } from './layout.mjs';
 import tl from './timeline.json';
+import { cueP, lenP } from './promokit';
 import type { ClaraPose } from './clara';
 import type { RigState } from './rig';
 
 // One entry per 3D shot. Frames are local to the shot; cues come from the recorded voice.
-type Cam = { p: number[]; l: number[]; focus?: number[]; fov?: number };
+type Cam = { p: number[]; l: number[]; focus?: number[]; fov?: number; roll?: number; lens?: number };
 type State = { t?: number; clara?: ClaraPose; rig?: RigState; exposure?: number };
 export type Shot = { set: 'arena' | 'rig'; frames: number; at: (f: number) => State; cam: (f: number) => Cam };
 
@@ -19,6 +20,7 @@ export const cue = (sc: string, line: string, w: string, n = 0) => tl.voice.find
 const len = (n: string) => scene(n).dur + scene(n).tail;
 const shake = (f: number, a: number, amp: number, decay = 9) => (f < a ? 0 : Math.sin((f - a) * 2.3) * amp * Math.exp(-(f - a) / decay));
 
+export const P_FALL = cueP('arena', 'stadium', 'fell') - 1; // promo
 export const PRE = 16; // the arena still stands while the pan lands, then it goes
 const HOOK_CAM = { az: 0.02, d: 13.2, h: 3.9, l: [0.05, 1.0, 1.0] };
 const stand = { x: CLARA[0], z: CLARA[1], look: [0.9, 0.6] as [number, number] };
@@ -78,6 +80,12 @@ export const shots: Record<string, Shot> = {
     set: 'arena', frames: len('fall'),
     at: (n) => { const f = Math.max(0, n - PRE); return { t: n < PRE ? 124 : T.fall + f * 0.98, clara: { ...stand, turn: 0.8, flinch: sm(f, 4, 12) * (1 - 0.5 * sm(f, 60, 96)), hop: Math.sin(cl((f - 5) / 9) * Math.PI), grave: true } }; },
     cam: (n) => { const f = Math.max(0, n - PRE), e = Math.min(1, f / 14) * Math.exp(-Math.max(0, f - 46) / 24) * 0.05; const c = orbit(mix(-0.14, 0.12, sm(n, -30, 118)), mix(15.6, 14.0, sm(n, -30, 118)), mix(6.0, 5.0, sm(n, -30, 118)), [0, 0.95, 0.9]); c.p[0] += Math.sin(f * 2.1) * e; c.p[1] += Math.sin(f * 2.7 + 1) * e; return c; },
+  },
+  // promo: straight down on the ring, then down to the bench while it goes. Boards end up on the lens (see scene.ts)
+  pfall: {
+    set: 'arena', frames: lenP('arena'),
+    at: (f) => ({ t: f < P_FALL ? 124 : T.fall + (f - P_FALL) * 1.12 }),
+    cam: (f) => { const k = sm(f, 4, P_FALL + 8), e = Math.exp(-Math.max(0, f - P_FALL - 8) / 26) * cl((f - P_FALL) / 10) * 0.05, el = mix(1.5, 0.27, k), d = mix(mix(7.5, 12.6, sm(f, 0, 13)), 11.8, k) - 1.4 * sm(f, P_FALL + 6, 90), az = FRONT, l = [mix(0, 0.1, k), mix(0.2, 1.35, k), mix(0, 0.6, k)]; return { p: [l[0] + Math.cos(az) * Math.cos(el) * d + Math.sin(f * 2.1) * e, l[1] + Math.sin(el) * d + Math.sin(f * 2.7) * e, l[2] + Math.sin(az) * Math.cos(el) * d], l, fov: 42, roll: 2.4 * Math.pow(1 - cl(f / 15), 2.4), lens: mix(0.02, 0.05, k) }; },
   },
   toll: {
     set: 'arena', frames: len('toll'),

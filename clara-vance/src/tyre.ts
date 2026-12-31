@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { SceneApi } from './scene';
 import tl from './timeline2.json';
+import { cueP, lenP, makeWave, pop, word } from './promokit';
 
 // The shots of short 2. sea.ts builds the shared world; this file dresses it, moves it and films it.
 const cl = (x: number) => Math.min(1, Math.max(0, x)), mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -25,12 +26,13 @@ export const CFG: Record<string, Cfg> = {
   gate: { mood: 'dusk', boat: false, gate: true }, strait: { mood: 'noon', shore: 2 }, climb: { mood: 'noon' }, old: { mood: 'noon', boat: false, shore: -4 },
   fire: { mood: 'night', road: true }, burn: { mood: 'night', road: true, boat: false }, fleet: { mood: 'dawn', city: false },
   breach: { mood: 'noon', boat: false, gap: true }, after: { mood: 'grey', gap: true }, sand: { mood: 'noon', road: true, full: true, boat: false }, end: { mood: 'noon', road: true, full: true },
+  promo: { mood: 'noon', road: true, full: true, boat: false }, mini: { mood: 'noon', road: true, full: true, boat: false },
 };
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const direct = (shot: string, cfg: Cfg, w: any): SceneApi => {
   const { scene, std, add, inst, blocks, stoneBox, at, off, place, boat, seat, clara, camera, u, key, dome, work, ride, BOAT, roadThings, cityThings, siege, PLK, plank, stakes, men, peg, skin, armGeo, pine, oak, stoneMat, GATE, GAP, len, dir, side, yaw, rnd: r } = w;
-  const N = len2(shot), Z = new THREE.Matrix4().makeScale(0, 0, 0), M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), E = new THREE.Euler(), C = new THREE.Color();
+  const N = shot === 'promo' ? lenP('island') : shot === 'mini' ? 1 : len2(shot), Z = new THREE.Matrix4().makeScale(0, 0, 0), M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), E = new THREE.Euler(), C = new THREE.Color();
   const mat = (p: number[], s: number[] | number, rx = 0, ry = 0, rz = 0) => M.compose(P.set(p[0], p[1], p[2]), Q.setFromEuler(E.set(rx, ry, rz)), typeof s === 'number' ? S.setScalar(s) : S.set(s[0], s[1], s[2]));
   if (!cfg.road) roadThings.forEach((o: THREE.Object3D) => { o.visible = false; });
   if (cfg.city === false) cityThings.forEach((o: THREE.Object3D) => { o.visible = false; });
@@ -177,6 +179,26 @@ export const direct = (shot: string, cfg: Cfg, w: any): SceneApi => {
         const run = sm(f, s0 - 10, s1 + 4), ph = run * Math.PI * 2 * 5; keyAt[0] = -38 * Math.cos(ph) - 4 * Math.sin(ph); keyAt[2] = 30 + 10 * Math.sin(ph); keyAt[1] = 30 + 8 * Math.cos(ph); key.intensity = y0 * (1 - 0.22 * (0.5 - 0.5 * Math.cos(ph))); dome.intensity = dm;
         const k = sm(f, 0, N); cam(lerp([-9.5, 13.5, 9.5], [-6.5, 19, 9], k), lerp([1.4, 1, -22], [-1.6, 0, -25], k), 50); return { focus: 32, exposure: 0.95 }; };
     },
+    // promo: out of the water, up over the strait. Stones fall and the road runs to the island, over the I and the S
+    promo: () => {
+      const { fixed, fixedMesh, stoneMesh, drops } = w, be = cueP('island', 'island', 'became'), la = cueP('island', 'island', 'land'), wv = makeWave(scene, camera); noMen(); stoneMesh.visible = false; drops.visible = true; siege.forEach((g: THREE.Object3D) => { g.visible = false; }); const land = makeSand();
+      const DL = 14, D0 = w.D0, at0 = (d: number) => (d < DL ? mix(12, be - 1, Math.pow(cl(d / DL), 0.8)) : mix(be - 1, la - 3, cl((d - DL) / (D0 - DL)))); // when the road gets to d
+      const cap = 2.3, L = word('ISLAND', cap, 0.8, std({ color: '#f8ecd2', roughness: 0.5 }), std({ map: oak, color: '#d9a878' })), off0 = -L.letters[1].x * 0.5 - L.letters[0].x * 0.5 - 1.0; L.letters.forEach((q) => scene.add(q.g));
+      const list: number[][] = []; for (let i = 0; i < 26; i++) { const d = 7 + fract(i * 0.618) * 38, q = (i % 2 ? 1 : -1) * (4.6 + fract(i * 0.37) * 6.5), [x, z] = place(d, q); if (d < 21 && q > -5) continue; list.push([x, land.h(d, q, 1), z, 2.4 + fract(i * 0.71) * 1.5]); } const grow = palms(list), Up = new THREE.Vector3(0, 1, 0);
+      return (f) => {
+        const p = sm(f, la - 4, la + 17); let tip = 0; fixed.forEach((q: any, i: number) => { const t0 = at0(q.d) + fract(q.k * 7) * 4, a = (f - t0 + 8) / 8, [x, z] = place(q.d, q.w); if (a <= 0) { fixedMesh.setMatrixAt(i, Z); return; } if (a >= 1) tip = Math.max(tip, q.d); const k = Math.min(1, a), b = a > 1 ? 0.10 * Math.exp(-(a - 1) * 5) * Math.sin((a - 1) * 16) : 0; fixedMesh.setMatrixAt(i, M.compose(P.set(x, mix(q.y + 7.5, q.y, k * k) + b, z), Q.setFromEuler(E.set((1 - k) * 2 * (q.k - 0.5), yaw + q.ry + (1 - k) * 1.4 * (q.k - 0.5), (1 - k) * 1.6 * (fract(q.k * 5) - 0.5))), S.set(q.sz[0], q.sz[1], q.sz[2]))); }); fixedMesh.instanceMatrix.needsUpdate = true; u.tip.value = tip / len;
+        PLK.forEach((q: any, i: number) => { const a = (f - at0(q.d) - 9) / 6; if (a <= 0) { plank(i, 0, 0, -400); return; } plank(i, 0, 0, a < 1 ? -5 * (1 - a * a) : 0.5 * p); }); stakes.position.y = a0(f) - 0.9 * p; land.set(p); grow((i) => { const q = cl((p - 0.35 - (i / 26) * 0.35) / 0.3); return q * (1 + 0.25 * Math.sin(q * Math.PI)); });
+        // splashes where the stones go in
+        let k = 0; for (let i = 0; i < fixed.length && k < 420; i += 5) { const q = fixed[i], T = (f - at0(q.d) - fract(q.k * 7) * 4) / 30; if (T < 0 || T > 0.62) continue; const [x, z] = place(q.d, q.w); for (let j = 0; j < 7 && k < 420; j++) { const an = j * 2.4 + q.k * 9, v = 0.8 + fract(q.k * 7 + j * 0.37) * 1.6; drops.setMatrixAt(k++, M.compose(P.set(x + Math.cos(an) * v * (0.5 + 1.6 * T), 0.1 + (3.4 + v * 2.2) * T - 9 * T * T, z + Math.sin(an) * v * (0.5 + 1.6 * T)), Q.identity(), S.setScalar(1.5 + fract(j * 0.31) * 1.6))); } }
+        for (const [n, i0] of [[70, 0], [70, 1]]) { const T = (f - be - i0 * 2) / 30, l = L.letters[i0], [x, z] = place(DL, l.x + off0); if (T > 0 && T < 0.9) for (let j = 0; j < n && k < 420; j++) { const an = j * 2.4, v = 0.7 + fract(j * 0.37) * 1.7; drops.setMatrixAt(k++, M.compose(P.set(x + Math.cos(an) * v * (0.5 + 1.8 * T), 0.1 + (4.6 + v * 2.6) * T - 9.5 * T * T, z + Math.sin(an) * v * (0.5 + 1.8 * T)), Q.identity(), S.setScalar(1.6 + fract(j * 0.31) * 2.2))); } }
+        while (k < 420) drops.setMatrixAt(k++, Z); drops.instanceMatrix.needsUpdate = true;
+        // the letters
+        L.letters.forEach((q, i) => { const wd = q.x + off0, [x, z] = place(DL, wd), up = pop(f, 4 + i * 1.5, 10), sea = w.waveAt(x, z, u.t.value) * 0.6, sink = i < 2 ? Math.pow(cl((f - be - i * 2) / 11), 1.5) : 0, stand = i < 2 ? 0 : p; q.g.position.set(x, mix(mix(-3.4, 0.15 + sea, up), land.h(DL, wd, 1) - 0.06, stand) - 3.9 * sink, z); q.g.rotation.set(0.03 * Math.sin(f * 0.12 + i) * (1 - stand) - 0.55 * sink, Math.atan2(-dir.x, -dir.y), (0.04 * Math.sin(f * 0.1 + i * 2) + (i ? -0.5 : 0.45) * sink) * (1 - stand), 'YXZ'); q.g.visible = sink < 1; const hop = i > 1 ? Math.sin(cl((f - la - i * 1.5) / 9) * Math.PI) * 0.5 : 0; q.g.position.y += hop; });
+        const c = 1 - Math.pow(1 - cl((f - 1) / 26), 3), g = f / N, [cx, cz] = place(mix(1, -13, c), mix(3.6, 5.6, c)), [lx, lz] = place(mix(16, 21, c), mix(4.2, 4.6, c) + 1.5 * p); cam([cx, mix(1.1, 12.5, c) + 1.2 * g, cz], [lx, mix(2.6, 0.6, c), lz], 56); void Up; lens = mix(0.01, 0.03, c); wv(f, 1 - sm(f, -3, 15), -1); return { focus: Math.hypot(cx - place(DL, 4)[0], cz - place(DL, 4)[1], 12), exposure: 0.98 }; };
+      function a0(f: number) { return f > la - 4 ? 0 : f > 14 ? -0.0 - 2.4 * (1 - sm(f, 20, la - 4)) : -2.4; }
+    },
+    // the finished road, for the model on the table
+    mini: () => { noMen(); w.stoneMesh.visible = false; siege.forEach((g: THREE.Object3D) => { g.visible = false; }); return () => { u.tip.value = 1; cam([0, 30, 30], [0, 0, -30]); return { focus: 30, exposure: 1 }; }; },
     end: () => {
       noMen(); siege.forEach((g: THREE.Object3D) => { g.visible = false; }); const land = makeSand(), list: number[][] = []; for (let i = 0; i < 18; i++) { const d = 15 + fract(i * 0.618) * 32, q = (i % 2 ? 1 : -1) * (4.6 + fract(i * 0.37) * 6), [x, z] = place(d, q); if (d < 27 && q < 2) continue; list.push([x, land.h(d, q, 1), z, 2.4 + fract(i * 0.71) * 1.6]); } palms(list)(() => 1); land.set(1);
       const P0 = place(11, -7.4) as number[], y = land.h(11, -7.4, 1); u.boat.value.set(900, 900, 1, 0);
