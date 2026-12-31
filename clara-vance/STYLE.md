@@ -52,3 +52,7 @@
 - If something burns, breaks or gets wet, everything it touches reacts too.
 - Look for what the sources really say. When we fill a gap ourselves, write it in the episode notes and keep a short answer ready for the comments.
 - Every small thing the script or the source mentions has its own place in the picture. The episode file lists these details before we build, and we tick them off before we deliver.
+
+## اسم الصفحة واللوجو (معتمد 31 ديسمبر 2026)
+- الاسم: Tiny Ancients. كلارا تفضل شخصية الصفحة.
+- اللوجو: المعبد والجندي الخشب جواه. المصدر في `brand/`، والصور بتطلع في `out/logo/` بالأمر `node brand/logo.mjs`.
