@@ -1,6 +1,6 @@
 # نصوص البوستات، بترتيب النشر
 
-## 0. البرومو (`out/promo-v1.mp4`)، يتثبّت في أعلى الصفحة
+## 0. البرومو (`out/promo-v2.mp4`)، يتثبّت في أعلى الصفحة
 YouTube: Real Ancient Stories, Small Enough for a Table
 
 ```

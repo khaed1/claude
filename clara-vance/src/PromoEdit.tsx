@@ -45,7 +45,7 @@ export const Promo: React.FC = () => {
         { line: 'monster', from: 0, to: 0, hold: 8 },
         { line: 'monster', from: 2, to: 5, hold: 4 },
         { line: 'monster', from: 6, to: 6, hold: 6 },
-        { line: 'circle', from: 0, to: 2, marks: { 1: A }, hold: 8 },
+        { line: 'circle', from: 0, to: 2, marks: { 1: A }, hold: 0 },
         { line: 'stadium', from: 0, to: 0, hold: 4 },
         { line: 'stadium', from: 2, to: 7, marks: { 4: A }, hold: 6 },
         { line: 'table', from: 0, to: 4, marks: { 0: A, 1: A }, hold: 14 },
