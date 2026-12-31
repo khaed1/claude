@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AbsoluteFill, Audio, continueRender, delayRender, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, continueRender, delayRender, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import '@fontsource/libre-franklin/800.css';
 import '@fontsource/im-fell-english/400.css';
 import '@fontsource/alfa-slab-one/400.css';
@@ -21,7 +21,7 @@ const Inside: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <AbsoluteFill style={{ clipPath: turn > 6.1 ? `circle(${r}px at 540px 960px)` : `path('M540 960 L540 ${960 + r} A${r} ${r} 0 ${turn > Math.PI ? 1 : 0} 0 ${x} ${y} Z')` }}>{children}</AbsoluteFill>;
 };
 
-const Shade: React.FC = () => { const f = useCurrentFrame(); return <AbsoluteFill style={{ opacity: interpolate(f, [S('dark') - 14, S('dark')], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }), background: 'linear-gradient(180deg, rgba(10,8,12,.62), rgba(10,8,12,.36) 22%, rgba(10,8,12,0) 36%)' }} />; };
+const Shade: React.FC = () => <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,8,12,.62), rgba(10,8,12,.36) 22%, rgba(10,8,12,0) 36%)' }} />;
 
 export const Promo: React.FC = () => {
   const [h] = useState(() => delayRender('fonts'));
@@ -33,7 +33,7 @@ export const Promo: React.FC = () => {
       <Sequence from={S('island')} durationInFrames={S('monster') - S('island')}><Shot src="t-promo" /></Sequence>
       <Sequence from={S('monster')} durationInFrames={S('circle') - S('monster') + RING_LEAD}><Shot src="m-promo" /></Sequence>
       <Sequence from={S('circle') - RING_LEAD} durationInFrames={S('arena') - S('circle') + RING_LEAD}><Inside><Shot src="c-promo" /></Inside></Sequence>
-      <Sequence from={S('arena')} durationInFrames={S('dark') - S('arena')}><Shot src="pfall" /></Sequence>
+      <Sequence from={S('arena')} durationInFrames={S('table') - S('arena')}><Shot src="pfall" /></Sequence>
       <Sequence from={S('table')}><Shot src="p-table" /></Sequence>
       <Shade />
 

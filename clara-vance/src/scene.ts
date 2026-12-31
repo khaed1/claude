@@ -6,7 +6,7 @@ import { makeClara } from './clara';
 import { makeRig } from './rig';
 import { shots } from './shots';
 import { woodTexture, paperMap, wallTexture } from './textures';
-import { cl, lenP, mix, ownLight, sm, word } from './promokit';
+import { cl, BOARD_DIM, lenP, makeBoards, mix, ownLight, sm, word } from './promokit';
 
 type Piece = { kind: string; bay: number; tier?: number; level?: number; order?: number; size: number[]; pos: number[]; quat: number[]; rand: number; tint?: number };
 
@@ -241,7 +241,7 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
     const F = Math.atan2(Math.sin(FRONT) / RZ * 1, Math.cos(FRONT) / RX * 1); void F; let a = FRONT; const place = (s0: number) => { let t = Math.atan2(Math.sin(FRONT) * RX, Math.cos(FRONT) * RZ), s = 0; const st = s0 > 0 ? -0.002 : 0.002; while (Math.abs(s) < Math.abs(s0)) { t += st; s += Math.hypot(RX * Math.sin(t), RZ * Math.cos(t)) * 0.002; } return t; }; void a;
     return W.letters.map((l) => { const t = place(l.x), x = RX * Math.cos(t), z = RZ * Math.sin(t), ny = Math.atan2(Math.cos(t) / RX, Math.sin(t) / RZ); let best = row[0]; for (const q of row) if (Math.hypot(q.p.pos[0] - x, q.p.pos[2] - z) < Math.hypot(best.p.pos[0] - x, best.p.pos[2] - z)) best = q; const L = new THREE.Matrix4().compose(new THREE.Vector3(x, topY + 0.03, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ny, 0)), new THREE.Vector3(1, 1, 1)); rel.compose(O.set(best.p.pos[0], best.p.pos[1], best.p.pos[2]), new THREE.Quaternion(...(best.p.quat as [number, number, number, number])), new THREE.Vector3(1, 1, 1)); const g = l.g; g.matrixAutoUpdate = false; scene.add(g); return { g, i: best.i, loc: rel.clone().invert().multiply(L) }; }); })();
   // boards that land on the lens and leave it dark
-  const lids = shotName !== 'pfall' ? null : (() => { const root = new THREE.Group(); scene.add(root); const m = ownLight({ map: pine, gain: 0.62 }); return { root, b: Array.from({ length: 7 }, (_, i) => { const q = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.36, 0.05), m.clone()); q.frustumCulled = false; const u2 = q.geometry.attributes.uv as THREE.BufferAttribute; for (let j = 0; j < u2.count; j++) u2.setXY(j, u2.getX(j) * 1.2 + i * 0.37, u2.getY(j) * 0.25 + i * 0.31); root.add(q); return q; }) }; })();
+  const lids = shotName === 'pfall' ? makeBoards(scene, camera, pine) : null;
   const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
   let lensR: number | undefined; let lastT = NaN, lastWall = NaN;
   const update = (f: number) => {
@@ -268,7 +268,7 @@ export const createScene = (renderer: THREE.WebGLRenderer, sim: Float32Array, as
     const c = shot.cam(f);
     camera.fov = c.fov ?? 39; camera.position.copy(v3(c.p)); camera.lookAt(v3(c.l)); if (c.roll) camera.rotateZ(c.roll); camera.updateMatrixWorld(); if (c.lens) lensR = c.lens;
     if (sign) { const Tm = new THREE.Matrix4(), t = s.t!; sign.forEach(({ g, i, loc }) => { pose(i, t, Tm); g.matrix.multiplyMatrices(Tm, loc); if (g.matrix.elements[13] < 0.04) g.matrix.elements[13] = 0.04; g.matrixWorldNeedsUpdate = true; }); }
-    if (lids) { lids.root.position.copy(camera.position); lids.root.quaternion.copy(camera.quaternion); const N0 = lenP('arena'), ORD = [3, 0, 5, 1, 6, 2, 4]; lids.b.forEach((q, i) => { const a = N0 - 26 + i * 2.6, k = cl((f - a) / 6), e = k * k, sd = i % 2 ? 1 : -1, D = 1.9; q.visible = k > 0; const tilt = [0.06, -0.09, 0.05, -0.04, 0.08, -0.06, 0.03][i]; q.position.set(sd * 0.9 * (1 - e) + 0.02 * sd, mix(1.6, (ORD[i] - 3) * 0.225, e), -D + 0.055 * i - 1.2 * (1 - e)); q.rotation.set((1 - e) * 2.6 * sd, 0, tilt + (1 - e) * 1.3 * sd); (q.material as THREE.ShaderMaterial).uniforms.k.value = 0.5 * (1 - 0.94 * sm(f, a + 5, N0 - 2)); }); }
+    if (lids) { const N0 = lenP('arena'); lids((i) => cl((f - (N0 - 48 + i * 4.4)) / 12) ** 2, mix(0.5, BOARD_DIM, sm(f, N0 - 40, N0 - 3))); }
     clara.root.visible = !!s.clara; if (s.clara) clara.update(s.clara, f, camera.position);
     return { focus: v3(c.focus ?? c.l).distanceTo(camera.position), exposure: s.exposure ?? 1 };
   };

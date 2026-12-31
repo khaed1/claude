@@ -85,7 +85,7 @@ export const shots: Record<string, Shot> = {
   pfall: {
     set: 'arena', frames: lenP('arena'),
     at: (f) => ({ t: f < P_FALL ? 124 : T.fall + (f - P_FALL) * 1.12 }),
-    cam: (f) => { const k = sm(f, 4, P_FALL + 8), e = Math.exp(-Math.max(0, f - P_FALL - 8) / 26) * cl((f - P_FALL) / 10) * 0.05, el = mix(1.5, 0.27, k), d = mix(mix(7.5, 12.6, sm(f, 0, 13)), 11.8, k) - 1.4 * sm(f, P_FALL + 6, 90), az = FRONT, l = [mix(0, 0.1, k), mix(0.2, 1.35, k), mix(0, 0.6, k)]; return { p: [l[0] + Math.cos(az) * Math.cos(el) * d + Math.sin(f * 2.1) * e, l[1] + Math.sin(el) * d + Math.sin(f * 2.7) * e, l[2] + Math.sin(az) * Math.cos(el) * d], l, fov: 42, roll: 2.4 * Math.pow(1 - cl(f / 15), 2.4), lens: mix(0.02, 0.05, k) }; },
+    cam: (f) => { const k = sm(f, 5, P_FALL - 8), e = Math.exp(-Math.max(0, f - P_FALL - 8) / 26) * cl((f - P_FALL) / 10) * 0.05, el = mix(1.5, 0.27, k), d = mix(mix(7.5, 12.6, sm(f, 0, 26)), 11.8, k) - 1.4 * sm(f, P_FALL + 6, P_FALL + 100), az = FRONT, l = [mix(0, 0.1, k), mix(0.2, 1.35, k), mix(0, 0.6, k)]; return { p: [l[0] + Math.cos(az) * Math.cos(el) * d + Math.sin(f * 2.1) * e, l[1] + Math.sin(el) * d + Math.sin(f * 2.7) * e, l[2] + Math.sin(az) * Math.cos(el) * d], l, fov: 42, roll: 2.4 * Math.pow(1 - cl(f / 27), 2.4), lens: mix(0.02, 0.05, k) }; },
   },
   toll: {
     set: 'arena', frames: len('toll'),

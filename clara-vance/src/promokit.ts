@@ -8,7 +8,7 @@ export const cl = (x: number) => Math.min(1, Math.max(0, x)), mix = (a: number, 
 export const sm = (f: number, a: number, b: number) => { const t = cl((f - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const hash = (i: number, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 export const sceneP = (n: string) => tl.scenes.find((q) => q.name === n)!;
-export const RING_LEAD = 17; // the battle is already running while the snake closes its circle
+export const RING_LEAD = 30; // the battle is already running while the snake closes its circle
 export const lenP = (n: string) => sceneP(n).dur;
 export const cueP = (sc: string, line: string, w: string) => tl.voice.find((q) => q.line === line)!.words.find((x) => x.w.toLowerCase().startsWith(w))!.s - sceneP(sc).start;
 // spring from 0 to 1 with one small overshoot
@@ -58,3 +58,13 @@ export const makeWave = (scene: THREE.Scene, camera: THREE.PerspectiveCamera) =>
     const p = g.attributes.position; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const a = i / NX, b = j / NY, y = crest(a) - b * h * 1.6; p.setXYZ(j * (NX + 1) + i, (a - 0.5) * w * 1.25, y, -D + 0.32 * Math.exp(-b * 9) + 0.05 * Math.sin(a * 11 + b * 9 + f * 0.2)); } p.needsUpdate = true; g.computeVertexNormals(); (m.material as THREE.ShaderMaterial).uniforms.off.value.set(f * 0.004, 0);
     for (let i = 0; i < N; i++) { const a = hash(i, 11), fly = i % 3 === 0, r = (fly ? 0.004 + 0.014 * hash(i, 12) ** 2 : 0.008 + 0.020 * hash(i, 12) ** 2) * h; const life = (hash(i, 13) + f * (0.035 + 0.02 * hash(i, 14))) % 1, y = fly ? crest(a) + h * (0.36 * life * (1 - life) * 4 * hash(i, 15) - 0.02) : crest(a) + (hash(i, 16) - 0.62) * h * 0.055 + 0.02 * h * Math.sin(f * 0.3 + i); beads.setMatrixAt(i, M.compose(P.set((a - 0.5) * w * 1.25 + 0.03 * w * Math.sin(f * 0.13 + i * 3), y, -D + 0.33 + 0.12 * hash(i, 17)), Q.identity(), S.setScalar(r))); } beads.instanceMatrix.needsUpdate = true; };
 };
+
+// seven boards that close over the lens. The arena ends behind them and the table opens from behind them, so the cut cannot be seen
+export const makeBoards = (scene: THREE.Scene, camera: THREE.PerspectiveCamera, map: THREE.Texture) => {
+  const root = new THREE.Group(), m = ownLight({ map, gain: 0.62 }), ORD = [3, 0, 5, 1, 6, 2, 4], TILT = [0.06, -0.09, 0.05, -0.04, 0.08, -0.06, 0.03], D = 1.9; root.name = 'boards'; scene.add(root);
+  const b = ORD.map((_, i) => { const q = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.36, 0.05), m.clone()); q.frustumCulled = false; const u = q.geometry.attributes.uv as THREE.BufferAttribute; for (let j = 0; j < u.count; j++) u.setXY(j, u.getX(j) * 1.2 + i * 0.37, u.getY(j) * 0.25 + i * 0.31); root.add(q); return q; });
+  // shut: 0..1 per board. open: they are lifted off, upwards; otherwise they fall in from the scene
+  return (shut: (i: number) => number, gain: number, open = false) => { root.position.copy(camera.position); root.quaternion.copy(camera.quaternion); const k = Math.tan((camera.fov * Math.PI) / 360) / Math.tan((21 * Math.PI) / 180); root.scale.set(k, k, 1);
+    b.forEach((q, i) => { const e = shut(i), r = 1 - e, sd = i % 2 ? 1 : -1, y = (ORD[i] - 3) * 0.225; q.visible = e > 0; if (open) { q.position.set(0.02 * sd + 0.25 * sd * r, y + (1.25 - y) * r, -D + 0.055 * i); q.rotation.set(0, 0, TILT[i] + 0.3 * sd * r); } else { q.position.set(sd * 0.9 * r + 0.02 * sd, mix(1.6, y, e), -D + 0.055 * i - 1.2 * r); q.rotation.set(r * 2.6 * sd, 0, TILT[i] + r * 1.3 * sd); } (q.material as THREE.ShaderMaterial).uniforms.k.value = gain; }); };
+};
+export const BOARD_DIM = 0.2; // how bright the closed boards are at the cut

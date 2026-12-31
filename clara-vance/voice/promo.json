@@ -7,28 +7,28 @@
   "similarity_boost": 0.8,
   "style": 0.25,
   "use_speaker_boost": true,
-  "speed": 1.06
+  "speed": 0.95
  },
  "lines": [
   {
    "id": "claw",
-   "text": "An iron claw that lifted warships."
+   "text": "An iron claw... that lifted warships."
   },
   {
    "id": "island",
-   "text": "An island that became land."
+   "text": "An island... that became land."
   },
   {
    "id": "monster",
-   "text": "A monster who may have been the victim."
+   "text": "A monster... who may have been the victim."
   },
   {
    "id": "circle",
-   "text": "An army that walked into a circle."
+   "text": "An army... that walked into a circle."
   },
   {
    "id": "stadium",
-   "text": "A stadium that fell with the crowd inside."
+   "text": "A stadium... that fell with the crowd inside."
   },
   {
    "id": "table",
