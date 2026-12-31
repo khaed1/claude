@@ -1,6 +1,6 @@
 # Short 4: How 50,000 men beat 86,000 (Cannae)
 
-Status: script approved, voice recorded, look approved, all twelve shots, final edit v1 rendered, waiting for approval. About 60 seconds. Category: battle (first of its format): a battle table seen from above and from ground level, armies made of thousands of painted wooden pegs. Same colours, fonts and Clara.
+Status: script approved, voice recorded, look approved, all twelve shots, v1 approved (out/cannae-short4-v1.mp4). About 60 seconds. Category: battle (first of its format): a battle table seen from above and from ground level, armies made of thousands of painted wooden pegs. Same colours, fonts and Clara.
 
 | # | Clara says | Picture | Source |
 | --- | --- | --- | --- |
