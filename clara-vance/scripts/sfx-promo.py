@@ -22,9 +22,9 @@ put(hit, pick(3), go, .8, -.3); chain(go, HIT, 18, .09); splash(HIT, 1.05); put(
 bed(200, 1500, .02, [0, HIT, I - 8, I, I + 14, M - 12, M], [.7, 1, 4.5, 5, 1.2, .9, 0], .4)
 # 2 the island: stones, two letters go down, planks run across, sand
 be, la = cue('island', 'became'), cue('island', 'land'); letters(I + 6, 6, 1.5, .24, 2)
-for i, f in enumerate(np.linspace(I + 12, la - 2, 34)): put(hit, thud(R.uniform(60, 95), 11, .4), f + R.uniform(-.6, .6), R.uniform(.22, .42), R.uniform(-.5, .4)); put(hit, pick(R.choice([2, 3])), f, .16, R.uniform(-.5, .4)); i % 4 == 0 and splash(f, .22, -.2, False)
+for i, f in enumerate(np.linspace(I + 18, la - 2, 32)): put(hit, thud(R.uniform(60, 95), 11, .4), f + R.uniform(-.6, .6), R.uniform(.22, .42), R.uniform(-.5, .4)); put(hit, pick(R.choice([2, 3])), f, .16, R.uniform(-.5, .4)); i % 4 == 0 and splash(f, .22, -.2, False)
 for f in np.arange(I + 22, la + 4, 1.3): put(hit, pick(1), f, .13, R.uniform(-.4, .3))
-splash(be, .55, -.2, False); put(hit, thud(50, 5, .8), be, .6); put(hit, thud(46, 4, 1.0), la, 1.0); bed(900, 4200, .03, [la - 6, la + 4, la + 16, la + 24], [0, 1, .7, 0])
+splash(be - 4, .55, -.2, False); put(hit, thud(50, 5, .8), be - 4, .6); put(hit, thud(46, 4, 1.0), la, 1.0); bed(900, 4200, .03, [la - 6, la + 4, la + 16, la + 24], [0, 1, .7, 0])
 # snakes: paper drawn over paper
 bed(2200, 8000, .075, [M - 17, M - 10, M - 2, M + 6, M + 17], [0, .8, 1, .8, 0], .3); [put(fx, scratch(.16), M - 15 + i * 3.1, .13, (-1) ** i * .5) for i in range(9)]; put(fx, whoosh(.8, 500, 4200), M - 14, .5)
 # 3 the card, the screen goes up, the card turns

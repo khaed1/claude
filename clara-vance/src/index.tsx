@@ -16,7 +16,7 @@ import { lenP, RING_LEAD } from './promokit';
 import { len5 } from './syracuse';
 import { CLAW, ClawTest } from './ClawTest';
 import { Short5 } from './Short5';
-import { Promo } from './Promo';
+import { Promo } from './PromoEdit';
 import tlP from './timeline-promo.json';
 import tl5 from './timeline5.json';
 import { Short4 } from './Short4';
